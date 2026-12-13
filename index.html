@@ -549,8 +549,60 @@
       return JSON.parse(JSON.stringify(defaultSiteData));
     }
 
-    function saveSiteData() {
+    const SUPABASE_URL = 'https://jgaphrwdhfyfnmfwzktz.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_KkNeg4NnGPale7cl6hyOZg_UcO66nJ8';
+
+    async function saveSiteData(syncCloud = false) {
       try { localStorage.setItem(DATA_KEY, JSON.stringify(siteData)); } catch (e) {}
+      if (!syncCloud) return true;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/site_state?on_conflict=id`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates'
+          },
+          body: JSON.stringify({
+            id: 'main',
+            data: siteData,
+            updated_at: new Date().toISOString()
+          })
+        });
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function syncFromSupabase() {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/site_state?id=eq.main&select=data`, {
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`
+          }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
+          const remote = rows[0].data;
+          if (remote.notice !== undefined) siteData.notice = remote.notice;
+          if (remote.lastUpdated) siteData.lastUpdated = remote.lastUpdated;
+          if (Array.isArray(remote.days)) siteData.days = remote.days;
+          if (Array.isArray(remote.schedule)) siteData.schedule = remote.schedule;
+          if (Array.isArray(remote.books)) siteData.books = remote.books;
+          try { localStorage.setItem(DATA_KEY, JSON.stringify(siteData)); } catch (e) {}
+          if (!isPrepEditMode) {
+            renderNotice();
+            renderPrep();
+            renderSchedule();
+            renderBooks();
+    syncFromSupabase();
+          }
+        }
+      } catch (e) {}
     }
 
     let siteData = loadSiteData();
@@ -591,7 +643,7 @@
       }
       persistPinIfChecked(pin, document.getElementById('noticeRememberPin').checked);
       siteData.notice = document.getElementById('noticeTextarea').value.trim();
-      saveSiteData();
+      saveSiteData(true).then(ok => { if (!ok) showToast('حُفظ محلياً (تعذر الاتصال بالسحابة)'); });
       renderNotice();
       document.getElementById('noticeEditorWrap').classList.add('hidden');
       document.getElementById('noticeText').classList.remove('hidden');
@@ -763,8 +815,8 @@
         }
         day.lessons = draftLessons.filter(l => l.subject.trim() || l.text.trim());
         day.holiday = day.lessons.length === 0;
-        siteData.lastUpdated = 'آخر تحديث: الآن';
-        saveSiteData();
+        siteData.lastUpdated = 'آخر تحديث: ' + new Date().toLocaleDateString('ar-IQ');
+        saveSiteData(true).then(ok => { if (ok) showToast('تم الحفظ والنشر لجميع الطلاب ✓'); });
         isPrepEditMode = false;
         renderPrep();
         showToast('تم حفظ التحاضير والتاريخ بنجاح');
@@ -1004,7 +1056,7 @@
         const raw = document.querySelector(`[data-sched-idx="${i}"]`).value;
         s.items = raw.split(/[،,]/).map(x => x.trim()).filter(Boolean);
       });
-      saveSiteData();
+      saveSiteData(true).then(ok => { if (ok) showToast('تم حفظ الجدول ونشره للجميع ✓'); });
       renderSchedule();
       scheduleModal.classList.add('hidden');
       showToast('تم حفظ الجدول الأسبوعي');
@@ -1084,7 +1136,7 @@
       const fileName = selectedBookFileObj ? selectedBookFileObj.name : `${title.replace(/\s+/g, '-')}.pdf`;
       const blobUrl = selectedBookFileObj ? URL.createObjectURL(selectedBookFileObj) : '';
       siteData.books.unshift({ title, file: fileName, url: blobUrl });
-      saveSiteData();
+      saveSiteData(true);
       renderBooks();
 
       document.getElementById('bookTitleInput').value = '';
