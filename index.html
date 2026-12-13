@@ -440,6 +440,16 @@
         </div>
       </div>
 
+      <div class="mb-5 relative">
+        <span class="absolute inset-y-0 right-4 flex items-center text-slate-400 pointer-events-none">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </span>
+        <input id="bookSearchInput" type="search" placeholder="ابحث باسم الكتاب أو الملزمة (مثلاً: الحاسوب، الرياضيات...)" class="w-full pr-11 pl-10 py-3 rounded-2xl border border-slate-200 bg-white focus:border-indigo-600 focus:outline-none text-xs sm:text-sm font-bold text-slate-800 shadow-sm" />
+        <button id="clearBookSearchBtn" type="button" class="hidden absolute inset-y-0 left-3 flex items-center px-1.5 text-slate-400 hover:text-slate-700 font-black text-sm cursor-pointer">✕</button>
+      </div>
+
       <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </div>
   </section>
@@ -1385,10 +1395,29 @@
     // --- كتب الخامس الأدبي (مع لوحة إضافة كتاب داخل الصفحة) ---
     let selectedBookFileObj = null;
 
+    function normalizeArabicSearch(s) {
+      return String(s || '')
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .trim();
+    }
+
     function renderBooks() {
       const grid = document.getElementById('booksGrid');
+      const searchInp = document.getElementById('bookSearchInput');
+      const q = normalizeArabicSearch(searchInp ? searchInp.value : '');
       grid.innerHTML = '';
-      siteData.books.forEach((b, idx) => {
+      const filtered = siteData.books
+        .map((b, idx) => ({ b, idx }))
+        .filter(({ b }) => !q || normalizeArabicSearch(b.title).includes(q));
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm font-bold text-slate-500">لا توجد كتب أو ملازم مطابقة لبحثك.</div>';
+        return;
+      }
+      filtered.forEach(({ b, idx }) => {
         const card = document.createElement('div');
         card.className = 'bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex items-center justify-between gap-4';
         card.innerHTML = `
@@ -1732,7 +1761,23 @@
         await unsubscribeWebPush();
         try { localStorage.setItem(NOTIFY_ENABLED_KEY, '0'); } catch (e) {}
         if (btn) btn.disabled = false;
-        renderNotifyButton();
+        const bookSearchInp = document.getElementById('bookSearchInput');
+    const clearBookSearchBtn = document.getElementById('clearBookSearchBtn');
+    if (bookSearchInp) {
+      bookSearchInp.addEventListener('input', () => {
+        if (clearBookSearchBtn) clearBookSearchBtn.classList.toggle('hidden', !bookSearchInp.value.trim());
+        renderBooks();
+      });
+    }
+    if (clearBookSearchBtn && bookSearchInp) {
+      clearBookSearchBtn.addEventListener('click', () => {
+        bookSearchInp.value = '';
+        clearBookSearchBtn.classList.add('hidden');
+        renderBooks();
+      });
+    }
+
+    renderNotifyButton();
         showToast('تم إيقاف الإشعارات');
         return;
       }
