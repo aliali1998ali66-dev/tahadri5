@@ -1107,16 +1107,35 @@
       grid.querySelectorAll('[data-dl-book]').forEach(btn => {
         btn.addEventListener('click', () => {
           const b = siteData.books[Number(btn.dataset.dlBook)];
-          if (b.url) {
-            const a = document.createElement('a');
-            a.href = b.url;
-            a.download = b.file || 'book.pdf';
-            a.target = '_blank';
-            a.rel = 'noopener';
-            a.click();
-          } else {
+          if (!b.url) {
             showToast(`لم يتم رفع ملف ${b.title} بعد — ارفعه من «إضافة كتاب جديد»`);
+            return;
           }
+          let dlUrl = b.url;
+          if (dlUrl.includes('/storage/v1/object/public/') && !dlUrl.includes('download=')) {
+            const sep = dlUrl.includes('?') ? '&' : '?';
+            dlUrl = `${dlUrl}${sep}download=${encodeURIComponent(b.file || 'book.pdf')}`;
+          }
+          const ua = navigator.userAgent || '';
+          const isAndroid = /Android/i.test(ua);
+          const isInApp = /FBAN|FBAV|FB_IAB|Messenger|Instagram|BytedanceWebview|Musical_ly|TikTok|Snapchat|Line\/|Twitter/i.test(ua);
+
+          if (isAndroid && isInApp && /^https?:\/\//i.test(dlUrl)) {
+            const isHttps = dlUrl.toLowerCase().startsWith('https://');
+            const stripped = dlUrl.replace(/^https?:\/\//i, '');
+            const scheme = isHttps ? 'https' : 'http';
+            window.location.href = `intent://${stripped}#Intent;scheme=${scheme};action=android.intent.action.VIEW;end`;
+            return;
+          }
+
+          const a = document.createElement('a');
+          a.href = dlUrl;
+          a.download = b.file || 'book.pdf';
+          a.target = '_blank';
+          a.rel = 'noopener';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
         });
       });
     }
