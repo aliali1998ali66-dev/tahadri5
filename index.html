@@ -448,10 +448,11 @@
   <footer class="bg-white border-t border-slate-200 py-6">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-bold text-slate-500">
       <div class="flex items-center gap-2.5">
-        <span class="w-7 h-7 rounded-full bg-indigo-700 text-white flex items-center justify-center font-black text-xs">ت</span>
+        <button id="ownerStatsTrigger" type="button" title="تحضيري" class="w-7 h-7 rounded-full bg-indigo-700 text-white flex items-center justify-center font-black text-xs cursor-pointer">ت</button>
         <span class="text-slate-800">دفتر صفنا الرقمي</span>
         <span>•</span>
         <span>خامس أدبي</span>
+        <button id="ownerStatsBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold cursor-pointer">إحصائيات المالك</button>
       </div>
       <div>كل التوفيق بالامتحانات</div>
     </div>
@@ -518,6 +519,42 @@
         <div class="flex items-center gap-2">
           <button id="cancelBookEditModal" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">إلغاء</button>
           <button id="saveBookEditModal" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">حفظ التعديلات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إحصائيات المالك فقط (مخفية عن الزوار) -->
+  <div id="ownerStatsModal" class="hidden fixed inset-0 z-[96] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-slate-900">إحصائيات الموقع (للمالك فقط)</h3>
+        <button id="closeOwnerStatsModal" type="button" class="text-slate-400 hover:text-slate-700 font-black text-lg cursor-pointer">✕</button>
+      </div>
+
+      <div id="ownerStatsAuthWrap" class="space-y-3">
+        <label class="block text-xs font-extrabold text-slate-700">أدخل رمز المالك لعرض الإحصائيات:</label>
+        <div class="flex items-center gap-2">
+          <input id="ownerStatsPinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" class="flex-1 text-center tracking-widest px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:outline-none text-sm font-black" />
+          <button id="unlockOwnerStatsBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">فتح</button>
+        </div>
+      </div>
+
+      <div id="ownerStatsContent" class="hidden space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 text-center">
+            <div class="text-xs font-extrabold text-indigo-700 mb-1">الأشخاص الذين دخلوا الموقع</div>
+            <div id="statVisitorsCount" class="text-2xl font-black text-indigo-900">—</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center">
+            <div class="text-xs font-extrabold text-emerald-700 mb-1">مفعّلو الإشعارات</div>
+            <div id="statPushCount" class="text-2xl font-black text-emerald-900">—</div>
+          </div>
+        </div>
+        <div id="ownerStatsNote" class="text-[11px] font-bold text-slate-500 text-center">يتم حساب كل متصفح/جهاز مرة واحدة فقط.</div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="refreshOwnerStatsBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold cursor-pointer">تحديث الأرقام</button>
+          <button id="doneOwnerStatsBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">إغلاق</button>
         </div>
       </div>
     </div>
@@ -711,10 +748,11 @@
     async function subscribeWebPush() {
       try {
         if (!('serviceWorker' in navigator) || !('PushManager' in window)) return { ok: false, reason: 'unsupported' };
-        const perm = await Notification.requestPermission();
+        const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
         if (perm !== 'granted') return { ok: false, reason: 'denied' };
-        const reg = await navigator.serviceWorker.register('/sw.js');
-        await navigator.serviceWorker.ready;
+        let reg = await navigator.serviceWorker.getRegistration('/sw.js');
+        if (!reg) reg = await navigator.serviceWorker.register('/sw.js');
+        if (!reg.active) await navigator.serviceWorker.ready;
         let sub = await reg.pushManager.getSubscription();
         if (!sub) {
           sub = await reg.pushManager.subscribe({
@@ -723,24 +761,20 @@
           });
         }
         const subJson = sub.toJSON();
-        if (sbClient) {
-          const { error } = await sbClient.from('push_subscriptions').upsert(
-            { endpoint: sub.endpoint, subscription: subJson },
-            { onConflict: 'endpoint' }
-          );
-          if (error) return { ok: false, reason: error.message };
-        } else {
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?on_conflict=endpoint`, {
-            method: 'POST',
-            headers: {
-              'apikey': SUPABASE_KEY,
-              'Content-Type': 'application/json',
-              'Prefer': 'resolution=merge-duplicates,return=minimal'
-            },
-            body: JSON.stringify({ endpoint: sub.endpoint, subscription: subJson })
-          });
-          if (!res.ok) return { ok: false, reason: 'HTTP ' + res.status };
-        }
+        const savePromise = sbClient
+          ? sbClient.from('push_subscriptions').upsert({ endpoint: sub.endpoint, subscription: subJson }, { onConflict: 'endpoint' })
+          : fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?on_conflict=endpoint`, {
+              method: 'POST',
+              headers: {
+                'apikey': SUPABASE_KEY,
+                'Content-Type': 'application/json',
+                'Prefer': 'resolution=merge-duplicates,return=minimal'
+              },
+              body: JSON.stringify({ endpoint: sub.endpoint, subscription: subJson })
+            });
+        const res = await savePromise;
+        if (res && res.error) return { ok: false, reason: res.error.message };
+        if (res && res.ok === false) return { ok: false, reason: 'HTTP ' + res.status };
         return { ok: true };
       } catch (err) {
         return { ok: false, reason: err && err.message ? err.message : 'error' };
@@ -1689,15 +1723,24 @@
         return;
       }
 
+      const btn = document.getElementById('notifyToggleBtn');
+      const txt = document.getElementById('notifyToggleText');
       const currentlyOn = isNotifyEnabled();
       if (currentlyOn) {
+        if (btn) btn.disabled = true;
+        if (txt) txt.textContent = 'جاري الإيقاف...';
         await unsubscribeWebPush();
         try { localStorage.setItem(NOTIFY_ENABLED_KEY, '0'); } catch (e) {}
+        if (btn) btn.disabled = false;
         renderNotifyButton();
         showToast('تم إيقاف الإشعارات');
         return;
       }
+      if (btn) btn.disabled = true;
+      if (txt) txt.textContent = 'جاري التفعيل....';
+      showToast('جاري التفعيل....');
       const subRes = await subscribeWebPush();
+      if (btn) btn.disabled = false;
       try { localStorage.setItem(NOTIFY_ENABLED_KEY, '1'); } catch (e) {}
       saveCurrentSig();
       renderNotifyButton();
@@ -1803,7 +1846,107 @@
       } catch (e) {}
     })();
 
+    // تسجيل زيارة فريدة واحدة لكل جهاز/متصفح في Supabase
+    const VISITOR_ID_KEY = 'tahadri_visitor_id_v1';
+    function getOrCreateVisitorId() {
+      try {
+        let vid = localStorage.getItem(VISITOR_ID_KEY);
+        if (!vid) {
+          vid = 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+          localStorage.setItem(VISITOR_ID_KEY, vid);
+        }
+        return vid;
+      } catch (e) {
+        return 'v_' + Math.random().toString(36).slice(2, 10);
+      }
+    }
+
+    async function trackUniqueVisit() {
+      try {
+        const vid = getOrCreateVisitorId();
+        const nowIso = new Date().toISOString();
+        if (sbClient) {
+          await sbClient.from('site_visits').upsert({ visitor_id: vid, last_visit: nowIso }, { onConflict: 'visitor_id' });
+        } else {
+          await fetch(`${SUPABASE_URL}/rest/v1/site_visits?on_conflict=visitor_id`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Content-Type': 'application/json',
+              'Prefer': 'resolution=merge-duplicates,return=minimal'
+            },
+            body: JSON.stringify({ visitor_id: vid, last_visit: nowIso })
+          });
+        }
+      } catch (e) {}
+    }
+
+    function updateOwnerStatsButtonVisibility() {
+      const btn = document.getElementById('ownerStatsBtn');
+      if (!btn) return;
+      if (isValidPin(getSavedPin())) btn.classList.remove('hidden');
+      else btn.classList.add('hidden');
+    }
+
+    async function loadOwnerStats() {
+      const vEl = document.getElementById('statVisitorsCount');
+      const pEl = document.getElementById('statPushCount');
+      const noteEl = document.getElementById('ownerStatsNote');
+      if (vEl) vEl.textContent = '...';
+      if (pEl) pEl.textContent = '...';
+      try {
+        if (sbClient) {
+          const [vRes, pRes] = await Promise.all([
+            sbClient.from('site_visits').select('*', { count: 'exact', head: true }),
+            sbClient.from('push_subscriptions').select('*', { count: 'exact', head: true })
+          ]);
+          vEl.textContent = vRes.error ? '—' : String(vRes.count ?? 0);
+          pEl.textContent = pRes.error ? '—' : String(pRes.count ?? 0);
+          if (vRes.error && noteEl) noteEl.textContent = 'تأكد من إنشاء جدول site_visits في Supabase لعرض عدد الزوار.';
+          else if (noteEl) noteEl.textContent = 'يتم حساب كل متصفح/جهاز مرة واحدة فقط.';
+        }
+      } catch (e) {
+        if (vEl) vEl.textContent = '—';
+        if (pEl) pEl.textContent = '—';
+      }
+    }
+
+    function openOwnerStatsModal() {
+      const modal = document.getElementById('ownerStatsModal');
+      const authWrap = document.getElementById('ownerStatsAuthWrap');
+      const contentWrap = document.getElementById('ownerStatsContent');
+      const pinInp = document.getElementById('ownerStatsPinInput');
+      if (!modal) return;
+      if (isValidPin(getSavedPin())) {
+        authWrap.classList.add('hidden');
+        contentWrap.classList.remove('hidden');
+        loadOwnerStats();
+      } else {
+        pinInp.value = '';
+        authWrap.classList.remove('hidden');
+        contentWrap.classList.add('hidden');
+      }
+      modal.classList.remove('hidden');
+    }
+
+    document.getElementById('ownerStatsTrigger').addEventListener('click', openOwnerStatsModal);
+    document.getElementById('ownerStatsBtn').addEventListener('click', openOwnerStatsModal);
+    document.getElementById('closeOwnerStatsModal').addEventListener('click', () => document.getElementById('ownerStatsModal').classList.add('hidden'));
+    document.getElementById('doneOwnerStatsBtn').addEventListener('click', () => document.getElementById('ownerStatsModal').classList.add('hidden'));
+    document.getElementById('refreshOwnerStatsBtn').addEventListener('click', loadOwnerStats);
+    document.getElementById('unlockOwnerStatsBtn').addEventListener('click', () => {
+      const pin = document.getElementById('ownerStatsPinInput').value;
+      if (!isValidPin(pin)) { showToast('رمز المالك غير صحيح'); return; }
+      persistPinIfChecked(pin, true);
+      updateOwnerStatsButtonVisibility();
+      document.getElementById('ownerStatsAuthWrap').classList.add('hidden');
+      document.getElementById('ownerStatsContent').classList.remove('hidden');
+      loadOwnerStats();
+    });
+
     // التشغيل الأولي
+    updateOwnerStatsButtonVisibility();
+    trackUniqueVisit();
     renderNotifyButton();
     renderNotice();
     renderPrep();
