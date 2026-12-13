@@ -50,6 +50,25 @@
     <span id="toastText">تم التنفيذ بنجاح</span>
   </div>
 
+  <!-- تنبيه فوري للتحديثات (يعمل في جميع المتصفحات والتطبيقات) -->
+  <div id="liveNotifyBanner" class="hidden fixed top-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-[92] rounded-2xl bg-white text-slate-900 shadow-2xl border-2 border-indigo-500 p-4 transition-all">
+    <div class="flex items-start gap-3">
+      <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+        </svg>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div id="liveNotifyTitle" class="font-black text-sm text-indigo-700">تحديث جديد في تحضيري</div>
+        <p id="liveNotifyBody" class="text-xs font-bold text-slate-600 mt-0.5 leading-relaxed"></p>
+        <div class="flex items-center gap-2 mt-2.5">
+          <a id="liveNotifyLink" href="#prepSection" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold">عرض التحديث</a>
+          <button id="closeLiveNotifyBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold cursor-pointer">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 1. الشريط العلوي + القسم الترحيبي (Hero) -->
   <section id="top" class="hero-bg border-b border-slate-200/80 overflow-hidden">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-14 sm:pb-20">
@@ -66,12 +85,21 @@
           </div>
         </a>
 
-        <button id="shareSiteBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-800 hover:text-indigo-700 border border-slate-200 shadow-sm text-xs sm:text-sm font-bold transition-all cursor-pointer">
-          <svg class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-          </svg>
-          <span>شارك الموقع</span>
-        </button>
+        <div class="flex items-center gap-2">
+          <button id="notifyToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200 shadow-sm text-xs sm:text-sm font-bold transition-all cursor-pointer">
+            <span id="notifyStatusDot" class="hidden w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <svg id="notifyBellIcon" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span id="notifyToggleText">الإشعارات</span>
+          </button>
+          <button id="shareSiteBtn" type="button" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-800 hover:text-indigo-700 border border-slate-200 shadow-sm text-xs sm:text-sm font-bold transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>شارك الموقع</span>
+          </button>
+        </div>
       </header>
 
       <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-8">
@@ -650,7 +678,147 @@
       }
     }
 
-    async function syncFromSupabase() {
+    const NOTIFY_ENABLED_KEY = 'tahadri_notify_enabled_v1';
+    const NOTIFY_SIG_KEY = 'tahadri_notify_sig_v1';
+
+    function isNotifyEnabled() {
+      try { return localStorage.getItem(NOTIFY_ENABLED_KEY) === '1'; } catch (e) { return false; }
+    }
+
+    function computeStateSig(d) {
+      return {
+        notice: String(d.notice || ''),
+        prep: JSON.stringify((d.days || []).map(x => [x.id, x.date, x.holiday, (x.lessons || []).map(l => l.subject + ':' + l.text)])),
+        books: JSON.stringify((d.books || []).map(b => b.title + '|' + b.url))
+      };
+    }
+
+    function saveCurrentSig() {
+      try { localStorage.setItem(NOTIFY_SIG_KEY, JSON.stringify(computeStateSig(siteData))); } catch (e) {}
+    }
+
+    const VAPID_PUBLIC_KEY = 'BCkY-beWbNMokJCj1yIACQeIXv8bV8ymzthPWdcfy_EqF01xpG5qwdmiCEmw0zhROPcfTqbYuRodwwyBjiJBG0c';
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - base64String.length % 4) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+      return outputArray;
+    }
+
+    async function subscribeWebPush() {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) return { ok: false, reason: 'unsupported' };
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') return { ok: false, reason: 'denied' };
+      const reg = await navigator.serviceWorker.register('/sw.js');
+      await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+        });
+      }
+      const subJson = sub.toJSON();
+      if (sbClient) {
+        const { error } = await sbClient.from('push_subscriptions').upsert(
+          { endpoint: sub.endpoint, subscription: subJson },
+          { onConflict: 'endpoint' }
+        );
+        if (error) return { ok: false, reason: error.message };
+      } else {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?on_conflict=endpoint`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+          },
+          body: JSON.stringify({ endpoint: sub.endpoint, subscription: subJson })
+        });
+        if (!res.ok) return { ok: false, reason: 'HTTP ' + res.status };
+      }
+      return { ok: true };
+    }
+
+    async function unsubscribeWebPush() {
+      try {
+        if (!('serviceWorker' in navigator)) return;
+        const reg = await navigator.serviceWorker.getRegistration('/sw.js');
+        if (!reg) return;
+        const sub = await reg.pushManager.getSubscription();
+        if (sub) {
+          const ep = sub.endpoint;
+          await sub.unsubscribe();
+          if (sbClient) {
+            await sbClient.from('push_subscriptions').delete().eq('endpoint', ep);
+          } else {
+            await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?endpoint=eq.${encodeURIComponent(ep)}`, {
+              method: 'DELETE',
+              headers: { 'apikey': SUPABASE_KEY }
+            });
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function triggerPushNotification(bodyText, pin) {
+      try {
+        await fetch(`${SUPABASE_URL}/functions/v1/bright-responder`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            title: 'تحضيري — خامس أدبي',
+            body: bodyText,
+            url: '/',
+            pin: pin
+          })
+        });
+      } catch (e) {}
+    }
+
+    function showLiveUpdateAlert(title, body, targetHref) {
+      const banner = document.getElementById('liveNotifyBanner');
+      if (banner) {
+        document.getElementById('liveNotifyTitle').textContent = title;
+        document.getElementById('liveNotifyBody').textContent = body;
+        document.getElementById('liveNotifyLink').setAttribute('href', targetHref || '#prepSection');
+        banner.classList.remove('hidden');
+      }
+      try {
+        if ('serviceWorker' in navigator && 'Notification' in window && Notification.permission === 'granted') {
+          navigator.serviceWorker.getRegistration('/sw.js').then(reg => {
+            if (reg) reg.showNotification(title, { body, silent: true, tag: 'tahadri-update' });
+          });
+        }
+      } catch (e) {}
+    }
+
+    function renderNotifyButton() {
+      const btn = document.getElementById('notifyToggleBtn');
+      const dot = document.getElementById('notifyStatusDot');
+      const icon = document.getElementById('notifyBellIcon');
+      const txt = document.getElementById('notifyToggleText');
+      if (!btn) return;
+      if (isNotifyEnabled()) {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 shadow-sm text-xs sm:text-sm font-extrabold transition-all cursor-pointer';
+        dot.classList.remove('hidden');
+        icon.className = 'w-4 h-4 text-emerald-600';
+        txt.textContent = 'الإشعارات مفعّلة';
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200 shadow-sm text-xs sm:text-sm font-bold transition-all cursor-pointer';
+        dot.classList.add('hidden');
+        icon.className = 'w-4 h-4 text-slate-500';
+        txt.textContent = 'تفعيل الإشعارات';
+      }
+    }
+
+    async function syncFromSupabase(checkNotify = true) {
       try {
         let rows = null;
         if (sbClient) {
@@ -665,6 +833,9 @@
         }
         if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
           const remote = rows[0].data;
+          let prevSig = null;
+          try { prevSig = JSON.parse(localStorage.getItem(NOTIFY_SIG_KEY) || 'null'); } catch (e) {}
+
           if (remote.notice !== undefined) siteData.notice = remote.notice;
           if (remote.lastUpdated) siteData.lastUpdated = remote.lastUpdated;
           if (Array.isArray(remote.days)) siteData.days = remote.days;
@@ -677,6 +848,25 @@
             });
           }
           try { localStorage.setItem(DATA_KEY, JSON.stringify(siteData)); } catch (e) {}
+
+          if (checkNotify && isNotifyEnabled()) {
+            const newSig = computeStateSig(siteData);
+            if (prevSig) {
+              const changes = [];
+              let targetHref = '#prepSection';
+              if (newSig.prep !== prevSig.prep) changes.push('تحاضير الأسبوع');
+              if (newSig.notice !== prevSig.notice) changes.push('الملاحظة الهامة');
+              if (newSig.books !== prevSig.books) {
+                changes.push('الكتب والملازم');
+                if (changes.length === 1) targetHref = '#booksSection';
+              }
+              if (changes.length > 0) {
+                showLiveUpdateAlert('تحديث جديد في تحضيري', `تم نشر تحديث جديد في: ${changes.join(' و')}`, targetHref);
+              }
+            }
+            saveCurrentSig();
+          }
+
           if (!isPrepEditMode) {
             renderNotice();
             renderPrep();
@@ -725,7 +915,7 @@
       }
       persistPinIfChecked(pin, document.getElementById('noticeRememberPin').checked);
       siteData.notice = document.getElementById('noticeTextarea').value.trim();
-      saveSiteData(true).then(ok => { if (!ok) showToast('حُفظ محلياً (تعذر الاتصال بالسحابة)'); });
+      saveSiteData(true).then(ok => { if (ok) triggerPushNotification('تم تحديث الملاحظة الهامة', pin); else showToast('حُفظ محلياً (تعذر الاتصال بالسحابة)'); });
       renderNotice();
       document.getElementById('noticeEditorWrap').classList.add('hidden');
       document.getElementById('noticeText').classList.remove('hidden');
@@ -898,7 +1088,7 @@
         day.lessons = draftLessons.filter(l => l.subject.trim() || l.text.trim());
         day.holiday = day.lessons.length === 0;
         siteData.lastUpdated = 'آخر تحديث: ' + new Date().toLocaleDateString('ar-IQ');
-        saveSiteData(true).then(ok => { if (ok) showToast('تم الحفظ والنشر لجميع الطلاب ✓'); });
+        saveSiteData(true).then(ok => { if (ok) { showToast('تم الحفظ والنشر لجميع الطلاب ✓'); triggerPushNotification(`تم نشر تحاضير يوم ${day.name} (${day.date})`, pin); } });
         isPrepEditMode = false;
         renderPrep();
         showToast('تم حفظ التحاضير والتاريخ بنجاح');
@@ -1148,7 +1338,7 @@
         const raw = document.querySelector(`[data-sched-idx="${i}"]`).value;
         s.items = raw.split(/[،,]/).map(x => x.trim()).filter(Boolean);
       });
-      saveSiteData(true).then(ok => { if (ok) showToast('تم حفظ الجدول ونشره للجميع ✓'); });
+      saveSiteData(true).then(ok => { if (ok) { showToast('تم حفظ الجدول ونشره للجميع ✓'); triggerPushNotification('تم تحديث جدول الدروس الأسبوعي', pin); } });
       renderSchedule();
       scheduleModal.classList.add('hidden');
       showToast('تم حفظ الجدول الأسبوعي');
@@ -1299,6 +1489,7 @@
       saveBtn.disabled = false;
       saveBtn.textContent = 'حفظ التعديلات';
       bookEditModal.classList.add('hidden');
+      if (synced) triggerPushNotification(`تم تحديث: ${newTitle}`, pin);
       showToast(synced ? 'تم حفظ التعديلات ونشرها للجميع ✓' : 'حُفظ محلياً فقط — تعذر النشر إلى Supabase');
     });
 
@@ -1422,6 +1613,7 @@
       document.getElementById('addBookPlusIcon').textContent = '+';
       if (synced) {
         showToast('تم رفع الكتاب ونشره لجميع الطلاب ✓');
+        triggerPushNotification(`تمت إضافة: ${title}`, pin);
       } else {
         showToast('تم الحفظ في هذا المتصفح فقط — تعذر النشر إلى جدول site_state في Supabase');
       }
@@ -1471,13 +1663,109 @@
       }
     });
 
+    document.getElementById('closeLiveNotifyBtn').addEventListener('click', () => {
+      document.getElementById('liveNotifyBanner').classList.add('hidden');
+    });
+    document.getElementById('liveNotifyLink').addEventListener('click', () => {
+      document.getElementById('liveNotifyBanner').classList.add('hidden');
+    });
+
+    document.getElementById('notifyToggleBtn').addEventListener('click', async () => {
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      const isInApp = /;\s*wv\b|FBAN|FBAV|FB_IAB|Messenger|Instagram|Telegram|WhatsApp|Viber|Discord|LinkedIn|Pinterest|MicroMessenger|BytedanceWebview|Musical_ly|TikTok|Snapchat|Line\/|Twitter/i.test(ua);
+
+      if (isAndroid && isInApp && /^https?:\/\//i.test(window.location.href)) {
+        const cleanHref = window.location.href.split('#')[0].replace(/([?&])notify=1(&|$)/, '$1').replace(/[?&]$/, '');
+        const sep = cleanHref.includes('?') ? '&' : '?';
+        const targetUrl = `${cleanHref}${sep}notify=1`;
+        const isHttps = targetUrl.toLowerCase().startsWith('https://');
+        const stripped = targetUrl.replace(/^https?:\/\//i, '');
+        window.location.href = `intent://${stripped}#Intent;scheme=${isHttps ? 'https' : 'http'};action=android.intent.action.VIEW;end`;
+        return;
+      }
+
+      const currentlyOn = isNotifyEnabled();
+      if (currentlyOn) {
+        await unsubscribeWebPush();
+        try { localStorage.setItem(NOTIFY_ENABLED_KEY, '0'); } catch (e) {}
+        if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+    renderNotifyButton();
+        showToast('تم إيقاف الإشعارات');
+        return;
+      }
+      const subRes = await subscribeWebPush();
+      try { localStorage.setItem(NOTIFY_ENABLED_KEY, '1'); } catch (e) {}
+      saveCurrentSig();
+      renderNotifyButton();
+      if (subRes.ok) {
+        showToast('تم تفعيل إشعارات الهاتف الصامتة بنجاح ✓');
+      } else if (subRes.reason === 'denied') {
+        showToast('تم رفض إذن الإشعارات في المتصفح — فعّله من إعدادات الموقع');
+      } else {
+        showToast('تم تفعيل تنبيهات الموقع الفورية ✓');
+      }
+    });
+
+    // عند الفتح في المتصفح الخارجي بعد التحويل عبر ?notify=1
+    (function handleExternalNotifyRedirect() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('notify') === '1') {
+          localStorage.setItem(NOTIFY_ENABLED_KEY, '1');
+          saveCurrentSig();
+          params.delete('notify');
+          const qs = params.toString();
+          const newUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+          window.history.replaceState({}, '', newUrl);
+          if ('Notification' in window && Notification.permission === 'default') {
+            const banner = document.getElementById('liveNotifyBanner');
+            const titleEl = document.getElementById('liveNotifyTitle');
+            const bodyEl = document.getElementById('liveNotifyBody');
+            const linkEl = document.getElementById('liveNotifyLink');
+            if (banner && titleEl && bodyEl && linkEl) {
+              titleEl.textContent = 'أكمل تفعيل إشعارات الجهاز';
+              bodyEl.textContent = 'اضغط «السماح بالإشعارات» لتصلك تنبيهات التحاضير والكتب على جهازك.';
+              linkEl.textContent = 'السماح بالإشعارات';
+              linkEl.setAttribute('href', '#top');
+              const onGrantClick = async (e) => {
+                e.preventDefault();
+                try {
+                  const subRes = await subscribeWebPush();
+                  showToast(subRes.ok ? 'تم تفعيل إشعارات الهاتف الصامتة بنجاح ✓' : 'تم تفعيل تنبيهات الموقع الفورية ✓');
+                } catch (err) {}
+                banner.classList.add('hidden');
+                linkEl.textContent = 'عرض التحديث';
+                linkEl.removeEventListener('click', onGrantClick);
+              };
+              linkEl.addEventListener('click', onGrantClick);
+              banner.classList.remove('hidden');
+            }
+          } else {
+            showToast('تم تفعيل الإشعارات في المتصفح الخارجي ✓');
+          }
+        }
+      } catch (e) {}
+    })();
+
+    setInterval(() => {
+      if (isNotifyEnabled() && document.visibilityState === 'visible') syncFromSupabase(true);
+    }, 25000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && isNotifyEnabled()) syncFromSupabase(true);
+    });
+
     // التشغيل الأولي
+    renderNotifyButton();
     renderNotice();
     renderPrep();
     renderCalculator();
     renderSchedule();
     renderBooks();
-    syncFromSupabase();
+    syncFromSupabase(true);
   </script>
 </body>
 </html>
