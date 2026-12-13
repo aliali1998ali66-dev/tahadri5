@@ -346,8 +346,8 @@
       <div class="flex items-start justify-between gap-4 mb-6">
         <div>
           <div class="text-xs font-extrabold text-indigo-600 mb-1">مكتبة الصف</div>
-          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">كتب الخامس الأدبي</h2>
-          <p class="text-slate-600 text-xs sm:text-sm mt-1">كتب الصف بصيغة PDF.</p>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">كتب وملازم الخامس الأدبي</h2>
+          <p class="text-slate-600 text-xs sm:text-sm mt-1">كتب وملازم الصف بصيغة PDF.</p>
         </div>
         <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -363,7 +363,7 @@
             <svg class="w-5 h-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            <span>إضافة كتاب جديد</span>
+            <span>إضافة كتاب أو ملزمة جديدة</span>
             <span class="text-xs font-bold text-slate-400">للمالك فقط — رمز التعديل مطلوب</span>
           </div>
           <span id="addBookPlusIcon" class="text-xl font-black text-indigo-600">+</span>
@@ -371,8 +371,8 @@
 
         <div id="addBookPanel" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 space-y-4">
           <div>
-            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">اسم الكتاب</label>
-            <input id="bookTitleInput" type="text" placeholder="مثال: كتاب الرياضيات" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:outline-none text-sm font-bold" />
+            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">اسم الكتاب أو الملزمة</label>
+            <input id="bookTitleInput" type="text" placeholder="مثال: كتاب الرياضيات أو ملزمة التاريخ" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:outline-none text-sm font-bold" />
           </div>
 
           <div>
@@ -405,7 +405,7 @@
               <span>نشر الكتب المحفوظة هنا للجميع</span>
             </button>
             <button id="uploadBookBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
-              <span>رفع الكتاب</span>
+              <span>رفع الكتاب أو الملزمة</span>
             </button>
           </div>
           <div id="supaDiagBox" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200 break-words" dir="ltr"></div>
@@ -1138,7 +1138,7 @@
         btn.addEventListener('click', () => {
           const b = siteData.books[Number(btn.dataset.dlBook)];
           if (!b.url) {
-            showToast(`لم يتم رفع ملف ${b.title} بعد — ارفعه من «إضافة كتاب جديد»`);
+            showToast(`لم يتم رفع ملف ${b.title} بعد — ارفعه من «إضافة كتاب أو ملزمة جديدة»`);
             return;
           }
           let dlUrl = b.url;
