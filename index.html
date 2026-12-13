@@ -565,7 +565,6 @@
           method: 'POST',
           headers: {
             'apikey': SUPABASE_KEY,
-            'Authorization': `Bearer ${SUPABASE_KEY}`,
             'Content-Type': 'application/json',
             'Prefer': 'resolution=merge-duplicates'
           },
@@ -584,9 +583,9 @@
     async function syncFromSupabase() {
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/site_state?id=eq.main&select=data`, {
+          cache: 'no-store',
           headers: {
             'apikey': SUPABASE_KEY,
-            'Authorization': `Bearer ${SUPABASE_KEY}`
           }
         });
         if (!res.ok) return;
@@ -1118,7 +1117,7 @@
           }
           const ua = navigator.userAgent || '';
           const isAndroid = /Android/i.test(ua);
-          const isInApp = /FBAN|FBAV|FB_IAB|Messenger|Instagram|BytedanceWebview|Musical_ly|TikTok|Snapchat|Line\/|Twitter/i.test(ua);
+          const isInApp = /;\s*wv\b|FBAN|FBAV|FB_IAB|Messenger|Instagram|Telegram|WhatsApp|Viber|Discord|LinkedIn|Pinterest|MicroMessenger|BytedanceWebview|Musical_ly|TikTok|Snapchat|Line\/|Twitter/i.test(ua);
 
           if (isAndroid && isInApp && /^https?:\/\//i.test(dlUrl)) {
             const isHttps = dlUrl.toLowerCase().startsWith('https://');
@@ -1168,7 +1167,6 @@
           method: 'POST',
           headers: {
             'apikey': SUPABASE_KEY,
-            'Authorization': `Bearer ${SUPABASE_KEY}`,
             'Content-Type': fileObj.type || 'application/pdf',
             'x-upsert': 'true'
           },
