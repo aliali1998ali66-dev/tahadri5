@@ -857,11 +857,21 @@
       document.body.removeChild(ta);
     }
 
+    function toArabicDigits(num) {
+      const digits = '٠١٢٣٤٥٦٧٨٩';
+      return String(num).replace(/\d/g, d => digits[Number(d)]);
+    }
+
     document.getElementById('copyPrepBtn').addEventListener('click', () => {
       const day = siteData.days.find(d => d.id === activeDayId);
       if (!day) return;
-      const lines = [`تحاضير ${day.name} (${day.date}):`, ...day.lessons.map((l, i) => `${i + 1}. ${l.subject}: ${l.text}`)];
-      copyText(lines.join('\n'), 'تم نسخ تحاضير اليوم بنجاح');
+      const sep = '────────────────────';
+      const header = `تحضيري | الخامس الأدبي\nتحاضير يوم ${day.name} — ${day.date}\n${sep}`;
+      const body = day.holiday || day.lessons.length === 0
+        ? 'لا توجد تحاضير — عطلة رسمية'
+        : day.lessons.map((l, i) => `${toArabicDigits(i + 1)}. ${l.subject}\n   • ${l.text}`).join('\n\n');
+      const footer = `${sep}\nبالتوفيق للجميع`;
+      copyText(`${header}\n${body}\n${footer}`, 'تم نسخ تحاضير اليوم بنجاح');
     });
     document.getElementById('shareSiteBtn').addEventListener('click', () => copyText(window.location.href, 'تم نسخ رابط الموقع'));
     document.getElementById('sharePrepBtn').addEventListener('click', () => copyText(window.location.href, 'تم نسخ رابط التحاضير'));
