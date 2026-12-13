@@ -709,38 +709,42 @@
     }
 
     async function subscribeWebPush() {
-      if (!('serviceWorker' in navigator) || !('PushManager' in window)) return { ok: false, reason: 'unsupported' };
-      const perm = await Notification.requestPermission();
-      if (perm !== 'granted') return { ok: false, reason: 'denied' };
-      const reg = await navigator.serviceWorker.register('/sw.js');
-      await navigator.serviceWorker.ready;
-      let sub = await reg.pushManager.getSubscription();
-      if (!sub) {
-        sub = await reg.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
-        });
+      try {
+        if (!('serviceWorker' in navigator) || !('PushManager' in window)) return { ok: false, reason: 'unsupported' };
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') return { ok: false, reason: 'denied' };
+        const reg = await navigator.serviceWorker.register('/sw.js');
+        await navigator.serviceWorker.ready;
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+          });
+        }
+        const subJson = sub.toJSON();
+        if (sbClient) {
+          const { error } = await sbClient.from('push_subscriptions').upsert(
+            { endpoint: sub.endpoint, subscription: subJson },
+            { onConflict: 'endpoint' }
+          );
+          if (error) return { ok: false, reason: error.message };
+        } else {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?on_conflict=endpoint`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Content-Type': 'application/json',
+              'Prefer': 'resolution=merge-duplicates,return=minimal'
+            },
+            body: JSON.stringify({ endpoint: sub.endpoint, subscription: subJson })
+          });
+          if (!res.ok) return { ok: false, reason: 'HTTP ' + res.status };
+        }
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, reason: err && err.message ? err.message : 'error' };
       }
-      const subJson = sub.toJSON();
-      if (sbClient) {
-        const { error } = await sbClient.from('push_subscriptions').upsert(
-          { endpoint: sub.endpoint, subscription: subJson },
-          { onConflict: 'endpoint' }
-        );
-        if (error) return { ok: false, reason: error.message };
-      } else {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?on_conflict=endpoint`, {
-          method: 'POST',
-          headers: {
-            'apikey': SUPABASE_KEY,
-            'Content-Type': 'application/json',
-            'Prefer': 'resolution=merge-duplicates,return=minimal'
-          },
-          body: JSON.stringify({ endpoint: sub.endpoint, subscription: subJson })
-        });
-        if (!res.ok) return { ok: false, reason: 'HTTP ' + res.status };
-      }
-      return { ok: true };
     }
 
     async function unsubscribeWebPush() {
@@ -1689,10 +1693,7 @@
       if (currentlyOn) {
         await unsubscribeWebPush();
         try { localStorage.setItem(NOTIFY_ENABLED_KEY, '0'); } catch (e) {}
-        if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
-    }
-    renderNotifyButton();
+        renderNotifyButton();
         showToast('تم إيقاف الإشعارات');
         return;
       }
@@ -1701,11 +1702,21 @@
       saveCurrentSig();
       renderNotifyButton();
       if (subRes.ok) {
-        showToast('تم تفعيل إشعارات الهاتف الصامتة بنجاح ✓');
+        showToast('تم تفعيل الإشعارات وحفظها على جهازك ✓');
+        try {
+          const reg = await navigator.serviceWorker.getRegistration('/sw.js');
+          if (reg) {
+            reg.showNotification('تحضيري — خامس أدبي', {
+              body: 'تم تفعيل الإشعارات بنجاح! ستصلك التحديثات هنا تلقائياً.',
+              silent: true,
+              tag: 'tahadri-welcome'
+            });
+          }
+        } catch (e) {}
       } else if (subRes.reason === 'denied') {
         showToast('تم رفض إذن الإشعارات في المتصفح — فعّله من إعدادات الموقع');
       } else {
-        showToast('تم تفعيل تنبيهات الموقع الفورية ✓');
+        showToast('تم التفعيل داخل الموقع (ملاحظة: ' + (subRes.reason || 'تعذر تسجيل إشعار الهاتف') + ')');
       }
     });
 
@@ -1734,7 +1745,21 @@
                 e.preventDefault();
                 try {
                   const subRes = await subscribeWebPush();
-                  showToast(subRes.ok ? 'تم تفعيل إشعارات الهاتف الصامتة بنجاح ✓' : 'تم تفعيل تنبيهات الموقع الفورية ✓');
+                  if (subRes.ok) {
+                    showToast('تم تفعيل الإشعارات وحفظها على جهازك ✓');
+                    try {
+                      const reg = await navigator.serviceWorker.getRegistration('/sw.js');
+                      if (reg) {
+                        reg.showNotification('تحضيري — خامس أدبي', {
+                          body: 'تم تفعيل الإشعارات بنجاح! ستصلك التحديثات هنا تلقائياً.',
+                          silent: true,
+                          tag: 'tahadri-welcome'
+                        });
+                      }
+                    } catch (e2) {}
+                  } else {
+                    showToast('تم تفعيل تنبيهات الموقع الفورية ✓');
+                  }
                 } catch (err) {}
                 banner.classList.add('hidden');
                 linkEl.textContent = 'عرض التحديث';
@@ -1743,6 +1768,10 @@
               linkEl.addEventListener('click', onGrantClick);
               banner.classList.remove('hidden');
             }
+          } else if ('Notification' in window && Notification.permission === 'granted') {
+            subscribeWebPush().then(r => {
+              showToast(r.ok ? 'تم تفعيل الإشعارات وحفظها على جهازك ✓' : 'تم تفعيل الإشعارات ✓');
+            });
           } else {
             showToast('تم تفعيل الإشعارات في المتصفح الخارجي ✓');
           }
@@ -1757,6 +1786,22 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && isNotifyEnabled()) syncFromSupabase(true);
     });
+
+    // تسجيل Service Worker واستعادة حالة الإشعارات المحفوظة تلقائياً
+    (async function initPushState() {
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.register('/sw.js');
+          if ('PushManager' in window && 'Notification' in window && Notification.permission === 'granted') {
+            const sub = await reg.pushManager.getSubscription();
+            if (sub) {
+              localStorage.setItem(NOTIFY_ENABLED_KEY, '1');
+              renderNotifyButton();
+            }
+          }
+        }
+      } catch (e) {}
+    })();
 
     // التشغيل الأولي
     renderNotifyButton();
