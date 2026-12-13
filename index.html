@@ -399,7 +399,10 @@
             </label>
           </div>
 
-          <div class="flex justify-end">
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <button id="syncLocalBooksBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-extrabold cursor-pointer">
+              <span>نشر الكتب المحفوظة هنا للجميع</span>
+            </button>
             <button id="uploadBookBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
               <span>رفع الكتاب</span>
             </button>
@@ -596,7 +599,13 @@
           if (remote.lastUpdated) siteData.lastUpdated = remote.lastUpdated;
           if (Array.isArray(remote.days)) siteData.days = remote.days;
           if (Array.isArray(remote.schedule)) siteData.schedule = remote.schedule;
-          if (Array.isArray(remote.books)) siteData.books = remote.books;
+          if (Array.isArray(remote.books)) {
+            const localUrls = new Map(siteData.books.filter(b => b.url).map(b => [b.title.trim(), b]));
+            siteData.books = remote.books.map(rb => {
+              if (!rb.url && localUrls.has(rb.title.trim())) return localUrls.get(rb.title.trim());
+              return rb;
+            });
+          }
           try { localStorage.setItem(DATA_KEY, JSON.stringify(siteData)); } catch (e) {}
           if (!isPrepEditMode) {
             renderNotice();
@@ -1171,10 +1180,10 @@
           },
           body: fileObj
         });
-        if (!res.ok) return null;
-        return `${SUPABASE_URL}/storage/v1/object/public/books/${safeName}`;
+        if (!res.ok) return { url: null, status: res.status };
+        return { url: `${SUPABASE_URL}/storage/v1/object/public/books/${safeName}`, status: res.status };
       } catch (e) {
-        return null;
+        return { url: null, status: 0 };
       }
     }
 
@@ -1206,14 +1215,14 @@
           uploadBtn.textContent = 'رفع الكتاب';
           return;
         }
-        const uploadedUrl = await uploadPdfToSupabase(selectedBookFileObj);
-        if (!uploadedUrl) {
-          showToast('تعذر الرفع إلى Supabase (تأكد من إنشاء مخزن books)');
+        const uploadRes = await uploadPdfToSupabase(selectedBookFileObj);
+        if (!uploadRes.url) {
+          showToast(`تعذر الرفع إلى Supabase (رمز ${uploadRes.status || 'شبكة'} — تأكد من مخزن books والصلاحيات)`);
           uploadBtn.disabled = false;
           uploadBtn.textContent = 'رفع الكتاب';
           return;
         }
-        finalUrl = uploadedUrl;
+        finalUrl = uploadRes.url;
       }
 
       const existingIdx = siteData.books.findIndex(b => b.title.trim() === title);
@@ -1224,7 +1233,7 @@
         siteData.books.unshift({ title, file: fileName, url: finalUrl });
       }
 
-      await saveSiteData(true);
+      const synced = await saveSiteData(true);
       renderBooks();
 
       document.getElementById('bookTitleInput').value = '';
@@ -1236,7 +1245,28 @@
       uploadBtn.textContent = 'رفع الكتاب';
       document.getElementById('addBookPanel').classList.add('hidden');
       document.getElementById('addBookPlusIcon').textContent = '+';
-      showToast('تم رفع الكتاب ونشره لجميع الطلاب ✓');
+      if (synced) {
+        showToast('تم رفع الكتاب ونشره لجميع الطلاب ✓');
+      } else {
+        showToast('تم الحفظ في هذا المتصفح فقط — تعذر النشر إلى جدول site_state في Supabase');
+      }
+    });
+
+    document.getElementById('syncLocalBooksBtn').addEventListener('click', async () => {
+      const pin = document.getElementById('bookPinInput').value;
+      if (!isValidPin(pin)) { showToast('رمز التعديل غير صحيح'); return; }
+      persistPinIfChecked(pin, document.getElementById('bookRememberPin').checked);
+      const hasAny = siteData.books.some(b => b.url && /^https?:\/\//i.test(b.url));
+      if (!hasAny) {
+        showToast('لا توجد روابط كتب مرفوعة في هذا المتصفح لنشرها');
+        return;
+      }
+      const synced = await saveSiteData(true);
+      if (synced) {
+        showToast('تم نشر جميع الكتب المحفوظة هنا إلى Supabase للجميع ✓');
+      } else {
+        showToast('تعذر الاتصال بجدول site_state في Supabase — تحقق من السياسات');
+      }
     });
 
     // مزامنة حفظ الرمز تلقائياً على جهاز المالك فقط عند إدخاله
