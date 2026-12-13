@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تحضيري — خامس أدبي</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -407,6 +408,7 @@
               <span>رفع الكتاب</span>
             </button>
           </div>
+          <div id="supaDiagBox" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200 break-words" dir="ltr"></div>
         </div>
       </div>
 
@@ -559,40 +561,61 @@
 
     const SUPABASE_URL = 'https://jgaphrwdhfyfnmfwzktz.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_KkNeg4NnGPale7cl6hyOZg_UcO66nJ8';
+    const sbClient = (window.supabase && typeof window.supabase.createClient === 'function')
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+    let lastSyncError = '';
 
     async function saveSiteData(syncCloud = false) {
       try { localStorage.setItem(DATA_KEY, JSON.stringify(siteData)); } catch (e) {}
       if (!syncCloud) return true;
+      lastSyncError = '';
+      const payload = {
+        id: 'main',
+        data: siteData,
+        updated_at: new Date().toISOString()
+      };
       try {
+        if (sbClient) {
+          const { error } = await sbClient.from('site_state').upsert(payload, { onConflict: 'id' });
+          if (!error) return true;
+          lastSyncError = `${error.code || ''} ${error.message || 'Unknown Supabase error'}`.trim();
+          return false;
+        }
         const res = await fetch(`${SUPABASE_URL}/rest/v1/site_state?on_conflict=id`, {
           method: 'POST',
           headers: {
             'apikey': SUPABASE_KEY,
             'Content-Type': 'application/json',
-            'Prefer': 'resolution=merge-duplicates'
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
           },
-          body: JSON.stringify({
-            id: 'main',
-            data: siteData,
-            updated_at: new Date().toISOString()
-          })
+          body: JSON.stringify(payload)
         });
-        return res.ok;
+        if (!res.ok) {
+          const errTxt = await res.text().catch(() => '');
+          lastSyncError = `HTTP ${res.status}: ${errTxt || res.statusText}`;
+          return false;
+        }
+        return true;
       } catch (e) {
+        lastSyncError = e && e.message ? e.message : 'Network/Fetch error';
         return false;
       }
     }
 
     async function syncFromSupabase() {
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/site_state?id=eq.main&select=data`, {
-          cache: 'no-store',
-          headers: {
-            'apikey': SUPABASE_KEY,
-          }
-        });
-        if (!res.ok) return;
-        const rows = await res.json();
+        let rows = null;
+        if (sbClient) {
+          const { data, error } = await sbClient.from('site_state').select('data').eq('id', 'main');
+          if (!error) rows = data;
+        } else {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/site_state?id=eq.main&select=data`, {
+            cache: 'no-store',
+            headers: { 'apikey': SUPABASE_KEY }
+          });
+          if (res.ok) rows = await res.json();
+        }
         if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
           const remote = rows[0].data;
           if (remote.notice !== undefined) siteData.notice = remote.notice;
@@ -1171,6 +1194,14 @@
       try {
         const ext = fileObj.name.split('.').pop() || 'pdf';
         const safeName = `book_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+        if (sbClient) {
+          const { error } = await sbClient.storage.from('books').upload(safeName, fileObj, {
+            contentType: fileObj.type || 'application/pdf',
+            upsert: true
+          });
+          if (error) return { url: null, status: error.statusCode || error.message || 'Storage error' };
+          return { url: `${SUPABASE_URL}/storage/v1/object/public/books/${safeName}`, status: 200 };
+        }
         const res = await fetch(`${SUPABASE_URL}/storage/v1/object/books/${safeName}`, {
           method: 'POST',
           headers: {
@@ -1183,7 +1214,7 @@
         if (!res.ok) return { url: null, status: res.status };
         return { url: `${SUPABASE_URL}/storage/v1/object/public/books/${safeName}`, status: res.status };
       } catch (e) {
-        return { url: null, status: 0 };
+        return { url: null, status: e && e.message ? e.message : 0 };
       }
     }
 
@@ -1261,11 +1292,17 @@
         showToast('لا توجد روابط كتب مرفوعة في هذا المتصفح لنشرها');
         return;
       }
+      const diagBox = document.getElementById('supaDiagBox');
+      if (diagBox) { diagBox.classList.add('hidden'); diagBox.textContent = ''; }
       const synced = await saveSiteData(true);
       if (synced) {
         showToast('تم نشر جميع الكتب المحفوظة هنا إلى Supabase للجميع ✓');
       } else {
-        showToast('تعذر الاتصال بجدول site_state في Supabase — تحقق من السياسات');
+        if (diagBox) {
+          diagBox.textContent = 'Supabase Error: ' + (lastSyncError || 'Unknown error');
+          diagBox.classList.remove('hidden');
+        }
+        showToast('تعذر الاتصال بجدول site_state في Supabase — راجع رسالة الخطأ بالأسفل');
       }
     });
 
