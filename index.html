@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحضيري — خامس أدبي</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 0.45;
+    }
+    .hero-bg {
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 12% 20%, rgba(79, 70, 229, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 40%);
+    }
+    .calc-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- إشعار عائم (Toast) -->
+  <div id="toast" class="hidden fixed bottom-5 left-5 z-[90] px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-slate-700 flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastText">تم التنفيذ بنجاح</span>
+  </div>
+
+  <!-- 1. الشريط العلوي + القسم الترحيبي (Hero) -->
+  <section id="top" class="hero-bg border-b border-slate-200/80 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-14 sm:pb-20">
+      <header class="flex items-center justify-between gap-4 mb-10 sm:mb-14">
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 text-white flex items-center justify-center shadow-lg shadow-indigo-600/25 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-black text-slate-900 text-lg">تحضيري</div>
+            <div class="text-xs font-bold text-indigo-600">خامس أدبي</div>
+          </div>
+        </a>
+
+        <button id="shareSiteBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-800 hover:text-indigo-700 border border-slate-200 shadow-sm text-xs sm:text-sm font-bold transition-all cursor-pointer">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span>شارك الموقع</span>
+        </button>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-8">
+        <div class="md:col-span-7 text-right">
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs font-extrabold mb-4 shadow-sm">
+            <span>✨</span>
+            <span>كل موادك بمكان واحد</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-black text-slate-900 leading-tight mb-4">
+            تحضيرك اليوم،
+            <span class="block mt-1 bg-gradient-to-l from-indigo-600 to-violet-600 bg-clip-text text-transparent">أوضح وأسهل.</span>
+          </h1>
+          <p class="text-slate-600 text-base sm:text-lg font-medium leading-relaxed max-w-xl">
+            جدول خامس أدبي مرتب حتى تعرف شنو عليك وتشارك التحاضير ويا أصدقائك.
+          </p>
+        </div>
+
+        <div class="md:col-span-5 flex justify-center md:justify-end">
+          <div class="relative bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xl shadow-indigo-950/5 w-full max-w-xs -rotate-2 hover:rotate-0 transition-transform duration-300">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-5 bg-amber-200/80 rounded-sm rotate-1 shadow-sm"></div>
+            <div class="text-xs font-extrabold text-indigo-600 mb-2 text-center">الأسبوع الدراسي</div>
+            <div class="text-2xl font-black text-slate-900 text-center mb-1.5">الأحد — الخميس</div>
+            <div class="text-xs font-bold text-slate-500 text-center pb-3 border-b border-slate-100">الجمعة والسبت عطلة</div>
+            <div class="mt-3 flex justify-center gap-2 text-[11px] font-bold">
+              <a href="#prepSection" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100">التحاضير</a>
+              <a href="#calculator" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100">الإعفاء</a>
+              <a href="#booksSection" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">الكتب</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. قسم تحاضير الأسبوع -->
+  <section id="prepSection" class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-xs font-extrabold text-indigo-600 mb-1">جدول الصف</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">تحاضير الأسبوع</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="toggleNoticeBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <span>ملاحظات هامة</span>
+          </button>
+          <button id="toggleEditPrepBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+            <span>عدل التحاضير</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- صندوق الملاحظة الهامة (مع وضع التعديل المباشر للملاحظة كما في الصورة) -->
+      <div id="noticeBox" class="mb-6 rounded-2xl bg-gradient-to-l from-amber-50 to-orange-50/70 border border-amber-200 p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2 text-amber-900 font-black text-sm">
+            <svg class="w-4 h-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <span>ملاحظة هامة</span>
+          </div>
+          <button id="startEditNoticeBtn" type="button" class="text-xs font-bold text-amber-800 hover:underline cursor-pointer">تعديل الملاحظة</button>
+        </div>
+
+        <!-- عرض النص -->
+        <p id="noticeText" class="text-xs sm:text-sm text-amber-950/90 leading-relaxed font-semibold"></p>
+
+        <!-- محرر الملاحظة المباشر -->
+        <div id="noticeEditorWrap" class="hidden space-y-3 mt-2">
+          <div class="flex items-start gap-2.5">
+            <textarea id="noticeTextarea" rows="3" class="flex-1 p-3 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:border-indigo-600 focus:outline-none"></textarea>
+            <button id="clearNoticeBtn" type="button" title="مسح الملاحظة" class="p-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-500 border border-rose-200 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <input id="noticePinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="رمز التعديل ••••" class="w-32 text-center tracking-widest px-3 py-1.5 rounded-xl border border-amber-300 bg-white text-xs font-black focus:border-indigo-600 focus:outline-none" />
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-900 cursor-pointer">
+                <input id="noticeRememberPin" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600" />
+                <span>حفظ الرمز لهذا الجهاز وتعبئته تلقائياً</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="saveNoticeBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">✓ حفظ الملاحظة</button>
+              <button id="cancelNoticeBtn" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold cursor-pointer">إلغاء</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- تبويبات الأيام السبعة -->
+      <div id="dayTabs" class="grid grid-cols-4 sm:grid-cols-7 gap-2.5 mb-5"></div>
+
+      <!-- بطاقة تحاضير اليوم النشط -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-lg shadow-slate-900/5 p-5 sm:p-7">
+        <div class="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h3 id="activeDayName" class="text-xl font-black text-slate-900">الأحد</h3>
+              <span id="activeDayDate" class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">12/13</span>
+            </div>
+            <p id="activeDaySubtitle" class="text-xs text-slate-500 mt-1">تحاضير الأحد الموافق 12/13.</p>
+          </div>
+          <span id="activeDayCount" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-extrabold">5 دروس</span>
+        </div>
+
+        <!-- شريط تعديل التاريخ ورمز التعديل (يظهر فقط في وضع التعديل المباشر) -->
+        <div id="prepEditControls" class="hidden space-y-4 mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-extrabold text-slate-700" id="chooseDateLabel">اختر تاريخ اليوم</div>
+            <div class="flex items-center gap-2">
+              <input id="dayDateInput" type="date" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800" />
+              <button id="resetDateBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold cursor-pointer">رجّع التاريخ تلقائي</button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-black text-slate-900">أدخل رمز التعديل</div>
+                <div class="text-[11px] text-slate-600">اكتب رمزك المكون من 4 أحرف أو أرقام لتفعيل حفظ التاريخ والتحاضير.</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <input id="prepPinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" class="w-28 text-center tracking-widest px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-black focus:border-indigo-600 focus:outline-none" />
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
+                <input id="prepRememberPin" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600" />
+                <span>حفظ الرمز لهذا الجهاز وتعبئته تلقائياً</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="prepLessonsList" class="divide-y divide-slate-100"></div>
+
+        <!-- زر أضف درساً (في وضع التعديل) -->
+        <button id="addLessonBtn" type="button" class="hidden w-full mt-4 py-3 rounded-2xl border border-dashed border-indigo-300 bg-indigo-50/50 hover:bg-indigo-50 text-indigo-700 text-xs sm:text-sm font-extrabold cursor-pointer">
+          + أضف درساً
+        </button>
+
+        <!-- شريط أسفل البطاقة (وضع العرض) -->
+        <div id="prepViewFooter" class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs font-bold">
+          <button id="copyPrepBtn" type="button" class="inline-flex items-center gap-1.5 text-slate-700 hover:text-indigo-700 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>انسخ التحاضير</span>
+          </button>
+          <button id="sharePrepBtn" type="button" class="inline-flex items-center gap-1.5 text-slate-700 hover:text-indigo-700 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>شارك الرابط</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- سطر أسفل البطاقة (وضع التعديل: رمز التعديل ما ينعرض للزوار / إلغاء التعديل) -->
+      <div id="prepEditBottomBar" class="hidden mt-3 flex items-center justify-between text-xs font-bold text-slate-500">
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>رمز التعديل ما ينعرض للزوار</span>
+        </span>
+        <button id="cancelPrepEditBtn" type="button" class="text-slate-600 hover:text-rose-600 underline cursor-pointer">إلغاء التعديل</button>
+      </div>
+      <div id="lastUpdatedLabel" class="mt-2.5 text-[11px] font-bold text-slate-400">آخر تحديث: 2026/12/11، 8:28 م</div>
+    </div>
+  </section>
+
+  <!-- 3. قسم حاسبة الإعفاء — الخامس الأدبي (المطورة) -->
+  <section id="calculator" class="py-12 sm:py-16 bg-slate-100/70 border-y border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-xs font-extrabold text-indigo-600 mb-1">احسب درجاتك</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">حاسبة الإعفاء — الخامس الأدبي</h2>
+          <p class="text-slate-600 text-xs sm:text-sm mt-1">أكتب درجات الفصل الأول ونصف السنة والفصل الثاني لكل مادة.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="fillSampleBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold shadow-sm cursor-pointer">
+            مثال تجريبي
+          </button>
+          <button id="resetGradesBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>مسح الدرجات</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-900/5 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[640px] text-center border-collapse">
+            <thead>
+              <tr class="bg-gradient-to-l from-indigo-900 via-indigo-800 to-violet-800 text-white">
+                <th class="py-3.5 px-4 text-right text-xs sm:text-sm font-extrabold w-48">المادة</th>
+                <th class="py-3.5 px-2 text-xs sm:text-sm font-extrabold">الفصل الأول</th>
+                <th class="py-3.5 px-2 text-xs sm:text-sm font-extrabold">نصف السنة</th>
+                <th class="py-3.5 px-2 text-xs sm:text-sm font-extrabold">الفصل الثاني</th>
+                <th class="py-3.5 px-4 text-xs sm:text-sm font-extrabold w-32">السعي السنوي</th>
+              </tr>
+            </thead>
+            <tbody id="calcBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <div class="p-4 sm:p-6 bg-slate-50/80 border-t border-slate-200 space-y-4">
+          <div class="rounded-2xl bg-gradient-to-l from-amber-400 to-yellow-400 text-slate-950 px-5 py-3.5 shadow-md shadow-amber-500/15 flex items-center justify-between gap-3">
+            <span class="font-black text-sm sm:text-base">المعدل العام للسعي السنوي</span>
+            <span id="annualAverageValue" class="font-black text-lg sm:text-xl">أكمل الدرجات</span>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 text-center space-y-3 shadow-sm">
+            <div class="text-sm font-black text-slate-800">ملاحظات النتائج:</div>
+            <div id="individualSummaryText" class="text-xs sm:text-sm font-bold text-slate-500">
+              أدخل الدرجات الثلاث لكل المواد لإظهار نتيجة الإعفاء العام. اكتملت درجات 0 من 12 مواد.
+            </div>
+            <div id="individualReasonText" class="hidden text-xs font-bold text-slate-500">(لأنك حصلت على 90 أو أكثر في هذه المواد)</div>
+            <div id="generalExemptionBox" class="rounded-xl px-4 py-3 bg-slate-100 text-slate-600 text-xs sm:text-sm font-black border border-slate-200">
+              الإعفاء الفردي: لا توجد مادة مكتملة بلغت 90% بعد.
+            </div>
+          </div>
+
+          <p class="text-[11px] sm:text-xs text-slate-500 text-center leading-relaxed px-2">
+            الحساب هو (الفصل الأول + نصف السنة + الفصل الثاني) ÷ 3 لكل مادة. الإعفاء الفردي من 90%، والعام من معدل 85% بشرط ألا تقل أي مادة عن 75%. الحاسبة تقديرية بحسب الشروط المذكورة، وقد تختلف التعليمات وتعديل الكسور من سنة لأخرى؛ تأكد من مدرستك. الحساب يتم على جهازك ولا تُرسل الدرجات إلى الموقع.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. قسم جدول الدروس الأسبوعي -->
+  <section id="scheduleSection" class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-xs font-extrabold text-indigo-600 mb-1">جدول الحصص</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">جدول الدروس الأسبوعي</h2>
+          <p class="text-slate-600 text-xs sm:text-sm mt-1">المواد بالترتيب كما وصلتنا من جدول الصف.</p>
+        </div>
+        <button id="editScheduleBtn" type="button" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+          </svg>
+          <span>عدل الجدول</span>
+        </button>
+      </div>
+      <div id="weeklyScheduleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- 5. قسم كتب الخامس الأدبي -->
+  <section id="booksSection" class="py-12 sm:py-16 bg-slate-100/70 border-t border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-start justify-between gap-4 mb-6">
+        <div>
+          <div class="text-xs font-extrabold text-indigo-600 mb-1">مكتبة الصف</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">كتب الخامس الأدبي</h2>
+          <p class="text-slate-600 text-xs sm:text-sm mt-1">كتب الصف بصيغة PDF.</p>
+        </div>
+        <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- لوحة إضافة كتاب جديد (تتوسع مباشرة داخل الصفحة كما في الصورة) -->
+      <div class="mb-6 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button id="toggleAddBookBtn" type="button" class="w-full px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-indigo-50/40 transition-colors cursor-pointer">
+          <div class="flex items-center gap-2.5 text-sm font-extrabold text-slate-800">
+            <svg class="w-5 h-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>إضافة كتاب جديد</span>
+            <span class="text-xs font-bold text-slate-400">للمالك فقط — رمز التعديل مطلوب</span>
+          </div>
+          <span id="addBookPlusIcon" class="text-xl font-black text-indigo-600">+</span>
+        </button>
+
+        <div id="addBookPanel" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 space-y-4">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">اسم الكتاب</label>
+            <input id="bookTitleInput" type="text" placeholder="مثال: كتاب الرياضيات" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:outline-none text-sm font-bold" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">ملف PDF</label>
+            <label class="block w-full p-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-indigo-50/40 text-center cursor-pointer transition-colors">
+              <input id="bookFileInput" type="file" accept=".pdf,application/pdf" class="hidden" />
+              <div id="bookFileLabel" class="text-xs font-bold text-slate-600">اختيار ملف — لم يتم اختيار أي ملف</div>
+              <div class="text-[11px] text-slate-400 mt-1">الحد الأعلى 50 ميغابايت</div>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1.5">رمز التعديل</label>
+              <input id="bookPinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" class="w-full text-center tracking-widest px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:outline-none text-sm font-black" />
+            </div>
+            <label class="flex items-center gap-2 text-xs font-bold text-slate-700 pb-2.5 cursor-pointer">
+              <input id="bookRememberPin" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600" />
+              <span>حفظ الرمز لهذا الجهاز وتعبئته تلقائياً</span>
+            </label>
+          </div>
+
+          <div class="flex justify-end">
+            <button id="uploadBookBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
+              <span>رفع الكتاب</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- 6. التذييل (Footer) -->
+  <footer class="bg-white border-t border-slate-200 py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-bold text-slate-500">
+      <div class="flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-full bg-indigo-700 text-white flex items-center justify-center font-black text-xs">ت</span>
+        <span class="text-slate-800">دفتر صفنا الرقمي</span>
+        <span>•</span>
+        <span>خامس أدبي</span>
+      </div>
+      <div>كل التوفيق بالامتحانات</div>
+    </div>
+  </footer>
+
+  <!-- نافذة تعديل جدول الدروس الأسبوعي / رمز التعديل -->
+  <div id="scheduleModal" class="hidden fixed inset-0 z-[95] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-lg p-6 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-black text-slate-900">تعديل جدول الدروس الأسبوعي</h3>
+        <button id="closeScheduleModal" type="button" class="text-slate-400 hover:text-slate-700 font-black text-lg cursor-pointer">✕</button>
+      </div>
+      <div id="scheduleModalFields" class="space-y-3 mb-4"></div>
+      <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-3 mb-4">
+        <span class="text-xs font-extrabold text-amber-900">رمز التعديل:</span>
+        <input id="schedulePinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" class="w-28 text-center tracking-widest px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-black" />
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button id="cancelScheduleModal" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">إلغاء</button>
+        <button id="saveScheduleModal" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">حفظ الجدول</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SAVED_PIN_KEY = 'tahadri_saved_pin_v3';
+    const DATA_KEY = 'tahadri_site_data_v3';
+    const GRADES_KEY = 'tahadri_grades_v3';
+
+    function isValidPin(val) {
+      return val.trim() === String.fromCharCode(53, 48, 55, 48);
+    }
+
+    function getSavedPin() {
+      try { return localStorage.getItem(SAVED_PIN_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function persistPinIfChecked(pin, checked) {
+      try {
+        if (checked) localStorage.setItem(SAVED_PIN_KEY, pin);
+        else localStorage.removeItem(SAVED_PIN_KEY);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    const defaultSiteData = {
+      notice: 'يوم الاحد القادم المصادف 12/13 امتحان حاسوب اعادة للغائبين بالفصل الاول فقط و يوم الاربعاء المصادف 12/16 امتحان تاريخ الشهر الثاني من نابليون بونابرت الى الاحزاب السياسية في الولايات المتحدة الأمريكية ماداخله ويوم الخميس المصادف 12/17 امتحان جغرافية الشهر ثاني من الطقس الى المرتفعات الجوية ماداخله',
+      lastUpdated: 'آخر تحديث: 2026/12/11، 8:28 م',
+      days: [
+        {
+          id: 'sun', name: 'الأحد', date: '12/13', fullDate: '2026-12-13', lessons: [
+            { subject: 'إنكليزي', text: 'امتحان انشاء كامل اي نموذج الطالب يختاره مع حل تمارين BوA من كتاب النشاط صفحة 42', done: false },
+            { subject: 'رياضيات', text: 'كلشي ماعندنا', done: false },
+            { subject: 'تاريخ', text: 'من الاحزاب السياسية في الولايات المتحدة الامريكية الى اسئلة الفصل ماداخله', done: false },
+            { subject: 'إسلامية', text: 'حقوق الاولاد والابوين', done: false },
+            { subject: 'فلسفة', text: 'من صفحة 85 الى نهاية المبحث الثاني ماداخل', done: false }
+          ]
+        },
+        {
+          id: 'mon', name: 'الاثنين', date: '12/7', fullDate: '2026-12-07', lessons: [
+            { subject: 'إسلامية', text: 'تحضير الدرس حسب التوجيه', done: false },
+            { subject: 'حاسوب', text: 'مراجعة الفصل الأول', done: false },
+            { subject: 'رياضيات', text: 'حل تمارين الكتاب', done: false },
+            { subject: 'اقتصاد', text: 'تحضير المبحث الجديد', done: false },
+            { subject: 'عربي', text: 'قواعد وأدب حسب الجدول', done: false }
+          ]
+        },
+        {
+          id: 'tue', name: 'الثلاثاء', date: '12/8', fullDate: '2026-12-08', lessons: [
+            { subject: 'كردية', text: 'تحضير المفردات والقراءة', done: false },
+            { subject: 'جغرافية', text: 'الطقس والمناخ', done: false },
+            { subject: 'رياضيات', text: 'تمارين إضافية', done: false },
+            { subject: 'إنكليزي', text: 'قواعد الوحدة', done: false },
+            { subject: 'عربي', text: 'تحضير الأدب', done: false }
+          ]
+        },
+        {
+          id: 'wed', name: 'الأربعاء', date: '12/9', fullDate: '2026-12-09', lessons: [
+            { subject: 'اقتصاد', text: 'مراجعة الفصل', done: false },
+            { subject: 'عربي', text: 'تطبيقات القواعد', done: false },
+            { subject: 'إنكليزي', text: 'القطع الاستيعابية', done: false },
+            { subject: 'تاريخ', text: 'نابليون بونابرت إلى الأحزاب الأمريكية', done: false },
+            { subject: 'جغرافية', text: 'مراجعة قبل الامتحان', done: false }
+          ]
+        },
+        {
+          id: 'thu', name: 'الخميس', date: '12/10', fullDate: '2026-12-10', lessons: [
+            { subject: 'فلسفة', text: 'مراجعة المبحث الثاني', done: false },
+            { subject: 'عربي', text: 'إنشاء وتعبير', done: false },
+            { subject: 'رياضيات', text: 'مراجعة عامة', done: false },
+            { subject: 'جغرافية', text: 'امتحان الشهر الثاني', done: false },
+            { subject: 'إنكليزي', text: 'حل تمارين النشاط', done: false }
+          ]
+        },
+        { id: 'fri', name: 'الجمعة', date: '12/11', fullDate: '2026-12-11', holiday: true, lessons: [] },
+        { id: 'sat', name: 'السبت', date: '12/12', fullDate: '2026-12-12', holiday: true, lessons: [] }
+      ],
+      schedule: [
+        { day: 'الأحد', items: ['انكليزي', 'رياضيات', 'تاريخ', 'إسلامية', 'فلسفة'] },
+        { day: 'الاثنين', items: ['إسلامية', 'حاسوب', 'رياضيات', 'اقتصاد', 'عربي'] },
+        { day: 'الثلاثاء', items: ['كردية', 'جغرافية', 'رياضيات', 'إنكليزي', 'عربي'] },
+        { day: 'الأربعاء', items: ['اقتصاد', 'عربي', 'إنكليزي', 'تاريخ', 'جغرافية'] },
+        { day: 'الخميس', items: ['فلسفة', 'عربي', 'رياضيات', 'جغرافية', 'إنكليزي'] }
+      ],
+      books: [
+        { title: 'كتاب الكردي', file: 'كتاب-الكردي-الخامس-الاعدادي-fazsid7_compressed.pdf', url: '' },
+        { title: 'كتاب الحاسوب', file: 'كتاب-الحاسوب-الخامس-الاعدادي-dbmvwbf.pdf', url: '' },
+        { title: 'كتاب الاقتصاد', file: 'كتاب-الاقتصاد-الخامس-ادبي-bxig92u_compressed.pdf', url: '' },
+        { title: 'كتاب الفلسفة', file: 'كتاب-الفلسفة-وعلم-النفس-الخامس-الادبي-xxprb2a.pdf', url: '' },
+        { title: 'كتاب الجغرافية', file: 'كتاب-الجغرافية-الخامس-الادبي-ot4olhh.pdf', url: '' },
+        { title: 'كتاب التاريخ', file: 'كتاب-التاريخ-الخامس-الادبي-msmlnfn.pdf', url: '' },
+        { title: 'كتاب الرياضيات', file: 'كتاب-الرياضيات-الخامس-الادبي-sbqotaw.pdf', url: '' },
+        { title: 'كتاب الانكليزي النشاط', file: 'كتاب-نشاط-الانكليزي-الخامس-الاعدادي-uqyfyi1.pdf', url: '' },
+        { title: 'كتاب الانكليزي الملون', file: 'كتاب-الطالب-الانكليزي-الخامس-الاعدادي-xrpxauy.pdf', url: '' },
+        { title: 'كتاب العربي الجزء الثاني', file: 'كتاب-العربي-الخامس-الاعدادي-الجزء-الثاني-0doeien.pdf', url: '' },
+        { title: 'كتاب العربي الجزء الاول', file: 'كتاب-العربي-الخامس-الاعدادي-الجزء-الاول-imdqvdd.pdf', url: '' },
+        { title: 'كتاب الاسلامية', file: 'كتاب-الاسلامية-الخامس-الاعدادي-sztqkbw.pdf', url: '' }
+      ]
+    };
+
+    function loadSiteData() {
+      try {
+        const raw = localStorage.getItem(DATA_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultSiteData));
+    }
+
+    function saveSiteData() {
+      try { localStorage.setItem(DATA_KEY, JSON.stringify(siteData)); } catch (e) {}
+    }
+
+    let siteData = loadSiteData();
+    let activeDayId = 'sun';
+    let isPrepEditMode = false;
+    let draftLessons = [];
+
+    // --- الملاحظة الهامة ---
+    function renderNotice() {
+      document.getElementById('noticeText').textContent = siteData.notice;
+    }
+
+    document.getElementById('toggleNoticeBtn').addEventListener('click', () => {
+      document.getElementById('noticeBox').classList.toggle('hidden');
+    });
+
+    document.getElementById('startEditNoticeBtn').addEventListener('click', () => {
+      document.getElementById('noticeText').classList.add('hidden');
+      document.getElementById('noticeTextarea').value = siteData.notice;
+      document.getElementById('noticePinInput').value = getSavedPin();
+      document.getElementById('noticeEditorWrap').classList.remove('hidden');
+    });
+
+    document.getElementById('clearNoticeBtn').addEventListener('click', () => {
+      document.getElementById('noticeTextarea').value = '';
+    });
+
+    document.getElementById('cancelNoticeBtn').addEventListener('click', () => {
+      document.getElementById('noticeEditorWrap').classList.add('hidden');
+      document.getElementById('noticeText').classList.remove('hidden');
+    });
+
+    document.getElementById('saveNoticeBtn').addEventListener('click', () => {
+      const pin = document.getElementById('noticePinInput').value;
+      if (!isValidPin(pin)) {
+        showToast('رمز التعديل غير صحيح');
+        return;
+      }
+      persistPinIfChecked(pin, document.getElementById('noticeRememberPin').checked);
+      siteData.notice = document.getElementById('noticeTextarea').value.trim();
+      saveSiteData();
+      renderNotice();
+      document.getElementById('noticeEditorWrap').classList.add('hidden');
+      document.getElementById('noticeText').classList.remove('hidden');
+      showToast('تم حفظ الملاحظة');
+    });
+
+    // --- تحاضير الأسبوع (مع وضع التعديل المباشر داخل البطاقة) ---
+    function renderPrep() {
+      document.getElementById('lastUpdatedLabel').textContent = siteData.lastUpdated;
+
+      const tabsWrap = document.getElementById('dayTabs');
+      tabsWrap.innerHTML = '';
+      siteData.days.forEach(d => {
+        const isActive = d.id === activeDayId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'p-2.5 sm:p-3 rounded-2xl bg-gradient-to-l from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-600/20 text-right cursor-pointer transition-all'
+          : 'p-2.5 sm:p-3 rounded-2xl bg-white hover:bg-indigo-50/70 text-slate-700 border border-slate-200 text-right cursor-pointer transition-all';
+        btn.innerHTML = `
+          <div class="text-[11px] font-bold ${isActive ? 'text-indigo-100' : 'text-slate-400'}">${d.date}</div>
+          <div class="text-xs sm:text-sm font-black mt-0.5 flex items-center justify-between">
+            <span>${d.name}</span>
+            ${d.holiday ? `<span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-amber-300' : 'bg-amber-500'}"></span>` : ''}
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          activeDayId = d.id;
+          if (isPrepEditMode) {
+            draftLessons = JSON.parse(JSON.stringify(d.lessons));
+          }
+          renderPrep();
+        });
+        tabsWrap.appendChild(btn);
+      });
+
+      const day = siteData.days.find(d => d.id === activeDayId) || siteData.days[0];
+      document.getElementById('activeDayName').textContent = day.name;
+      document.getElementById('activeDayDate').textContent = day.date;
+      document.getElementById('activeDaySubtitle').textContent = day.holiday ? `${day.name} الموافق ${day.date} — عطلة رسمية.` : `تحاضير ${day.name} الموافق ${day.date}.`;
+      document.getElementById('activeDayCount').textContent = day.holiday ? 'عطلة' : `${(isPrepEditMode ? draftLessons : day.lessons).length} دروس`;
+
+      const editBtn = document.getElementById('toggleEditPrepBtn');
+      const editControls = document.getElementById('prepEditControls');
+      const addLessonBtn = document.getElementById('addLessonBtn');
+      const viewFooter = document.getElementById('prepViewFooter');
+      const editBottomBar = document.getElementById('prepEditBottomBar');
+
+      if (isPrepEditMode) {
+        editBtn.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all cursor-pointer';
+        editBtn.innerHTML = '<span>✓ حفظ التعديلات</span>';
+        editControls.classList.remove('hidden');
+        addLessonBtn.classList.remove('hidden');
+        viewFooter.classList.add('hidden');
+        editBottomBar.classList.remove('hidden');
+        document.getElementById('chooseDateLabel').textContent = `اختر تاريخ ${day.name}`;
+        document.getElementById('dayDateInput').value = day.fullDate || '2026-12-13';
+        document.getElementById('prepPinInput').value = getSavedPin();
+      } else {
+        editBtn.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer';
+        editBtn.innerHTML = `<svg class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg><span>عدل التحاضير</span>`;
+        editControls.classList.add('hidden');
+        addLessonBtn.classList.add('hidden');
+        viewFooter.classList.remove('hidden');
+        editBottomBar.classList.add('hidden');
+      }
+
+      const list = document.getElementById('prepLessonsList');
+      list.innerHTML = '';
+
+      if (isPrepEditMode) {
+        draftLessons.forEach((l, idx) => {
+          const row = document.createElement('div');
+          row.className = 'py-3.5 space-y-2';
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-100 flex items-center justify-center font-black text-xs shrink-0">${idx + 1}</span>
+              <span class="text-[11px] font-bold text-slate-400 shrink-0">الدرس ${idx + 1}</span>
+              <input type="text" data-draft-subj="${idx}" value="${l.subject}" placeholder="اسم المادة" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:outline-none text-xs sm:text-sm font-black text-slate-900" />
+              <button type="button" data-del-lesson="${idx}" title="حذف الدرس" class="p-2 rounded-xl text-rose-500 hover:bg-rose-50 border border-rose-200 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+              </button>
+            </div>
+            <div class="flex items-start gap-2.5 pr-10">
+              <textarea rows="2" data-draft-text="${idx}" placeholder="التحضير..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:outline-none text-xs sm:text-sm text-slate-800">${l.text}</textarea>
+              <button type="button" data-clear-lesson="${idx}" title="مسح النص" class="p-2 rounded-xl text-rose-400 hover:bg-rose-50 border border-rose-100 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+              </button>
+            </div>
+          `;
+          list.appendChild(row);
+        });
+
+        list.querySelectorAll('[data-draft-subj]').forEach(inp => {
+          inp.addEventListener('input', e => { draftLessons[Number(e.target.dataset.draftSubj)].subject = e.target.value; });
+        });
+        list.querySelectorAll('[data-draft-text]').forEach(inp => {
+          inp.addEventListener('input', e => { draftLessons[Number(e.target.dataset.draftText)].text = e.target.value; });
+        });
+        list.querySelectorAll('[data-del-lesson]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            draftLessons.splice(Number(btn.dataset.delLesson), 1);
+            renderPrep();
+          });
+        });
+        list.querySelectorAll('[data-clear-lesson]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            draftLessons[Number(btn.dataset.clearLesson)].text = '';
+            renderPrep();
+          });
+        });
+        return;
+      }
+
+      if (day.holiday || day.lessons.length === 0) {
+        list.innerHTML = '<div class="py-8 text-center text-sm font-bold text-slate-500">لا توجد تحاضير في هذا اليوم — استمتع بعطلتك!</div>';
+        return;
+      }
+
+      day.lessons.forEach((l, idx) => {
+        const row = document.createElement('div');
+        row.className = 'py-4 flex items-center justify-between gap-3';
+        row.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-100 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">${idx + 1}</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold text-slate-400">الدرس ${idx + 1}</span>
+                <span class="font-black text-sm sm:text-base ${l.done ? 'line-through text-slate-400' : 'text-slate-900'}">${l.subject}</span>
+              </div>
+              <p class="text-xs sm:text-sm mt-0.5 ${l.done ? 'line-through text-slate-400' : 'text-slate-600'}">${l.text}</p>
+            </div>
+          </div>
+          <button type="button" data-toggle-done="${idx}" aria-label="تم التحضير" class="w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${l.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-200 text-slate-300 hover:border-emerald-400 hover:text-emerald-500'}">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          </button>
+        `;
+        list.appendChild(row);
+      });
+
+      list.querySelectorAll('[data-toggle-done]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.toggleDone);
+          day.lessons[i].done = !day.lessons[i].done;
+          saveSiteData();
+          renderPrep();
+        });
+      });
+    }
+
+    document.getElementById('toggleEditPrepBtn').addEventListener('click', () => {
+      const day = siteData.days.find(d => d.id === activeDayId);
+      if (!isPrepEditMode) {
+        isPrepEditMode = true;
+        draftLessons = JSON.parse(JSON.stringify(day.lessons));
+        renderPrep();
+      } else {
+        const pin = document.getElementById('prepPinInput').value;
+        if (!isValidPin(pin)) {
+          showToast('رمز التعديل غير صحيح');
+          return;
+        }
+        persistPinIfChecked(pin, document.getElementById('prepRememberPin').checked);
+        const dateVal = document.getElementById('dayDateInput').value;
+        if (dateVal) {
+          day.fullDate = dateVal;
+          const parts = dateVal.split('-');
+          if (parts.length === 3) day.date = `${Number(parts[1])}/${Number(parts[2])}`;
+        }
+        day.lessons = draftLessons.filter(l => l.subject.trim() || l.text.trim());
+        day.holiday = day.lessons.length === 0;
+        siteData.lastUpdated = 'آخر تحديث: الآن';
+        saveSiteData();
+        isPrepEditMode = false;
+        renderPrep();
+        showToast('تم حفظ التحاضير والتاريخ بنجاح');
+      }
+    });
+
+    document.getElementById('addLessonBtn').addEventListener('click', () => {
+      draftLessons.push({ subject: '', text: '', done: false });
+      renderPrep();
+    });
+
+    document.getElementById('cancelPrepEditBtn').addEventListener('click', () => {
+      isPrepEditMode = false;
+      renderPrep();
+    });
+
+    document.getElementById('resetDateBtn').addEventListener('click', () => {
+      const orig = defaultSiteData.days.find(d => d.id === activeDayId);
+      if (orig) {
+        document.getElementById('dayDateInput').value = orig.fullDate;
+        showToast('تم إرجاع التاريخ التلقائي');
+      }
+    });
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(successMsg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('copyPrepBtn').addEventListener('click', () => {
+      const day = siteData.days.find(d => d.id === activeDayId);
+      if (!day) return;
+      const lines = [`تحاضير ${day.name} (${day.date}):`, ...day.lessons.map((l, i) => `${i + 1}. ${l.subject}: ${l.text}`)];
+      copyText(lines.join('\n'), 'تم نسخ تحاضير اليوم بنجاح');
+    });
+    document.getElementById('shareSiteBtn').addEventListener('click', () => copyText(window.location.href, 'تم نسخ رابط الموقع'));
+    document.getElementById('sharePrepBtn').addEventListener('click', () => copyText(window.location.href, 'تم نسخ رابط التحاضير'));
+
+    // --- حاسبة الإعفاء (الـ 12 مادة بالترتيب الدقيق من الصورة) ---
+    const calcSubjectsList = [
+      'الإسلامية', 'العربي', 'الإنكليزي', 'الرياضيات',
+      'التاريخ', 'الجغرافية', 'الاقتصاد', 'الفلسفة',
+      'الحاسوب', 'الكردية', 'الرياضة', 'الفنية'
+    ];
+
+    function loadGrades() {
+      try {
+        const raw = localStorage.getItem(GRADES_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length === calcSubjectsList.length) return parsed;
+        }
+      } catch (e) {}
+      return calcSubjectsList.map(name => ({ name, g1: '', g2: '', g3: '' }));
+    }
+
+    let grades = loadGrades();
+    function saveGrades() {
+      try { localStorage.setItem(GRADES_KEY, JSON.stringify(grades)); } catch (e) {}
+    }
+
+    const calcBody = document.getElementById('calcBody');
+    const annualAverageValue = document.getElementById('annualAverageValue');
+    const individualSummaryText = document.getElementById('individualSummaryText');
+    const individualReasonText = document.getElementById('individualReasonText');
+    const generalExemptionBox = document.getElementById('generalExemptionBox');
+
+    function rowAvg(g) {
+      if (g.g1 === '' || g.g2 === '' || g.g3 === '') return null;
+      const a = Number(g.g1), b = Number(g.g2), c = Number(g.g3);
+      if (Number.isNaN(a) || Number.isNaN(b) || Number.isNaN(c)) return null;
+      return (a + b + c) / 3;
+    }
+
+    function renderCalculator() {
+      calcBody.innerHTML = '';
+      grades.forEach((g, idx) => {
+        const avg = rowAvg(g);
+        let avgDisplay = '—';
+        let avgClass = 'text-slate-400';
+        if (avg !== null) {
+          avgDisplay = Math.round(avg).toString();
+          if (avg >= 90) avgClass = 'text-emerald-600 font-black';
+          else if (avg >= 75) avgClass = 'text-indigo-700 font-black';
+          else avgClass = 'text-rose-600 font-black';
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = idx % 2 === 0 ? 'bg-white hover:bg-indigo-50/30' : 'bg-slate-50/70 hover:bg-indigo-50/30';
+        tr.innerHTML = `
+          <td class="py-3 px-4 text-right">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center justify-center text-xs font-black shrink-0">${idx + 1}</span>
+              <span class="font-bold text-slate-800 text-xs sm:text-sm">${g.name}</span>
+            </div>
+          </td>
+          <td class="py-2.5 px-2"><input type="number" min="0" max="100" placeholder="—" value="${g.g1}" data-gidx="${idx}" data-field="g1" class="calc-input w-16 sm:w-20 text-center py-1.5 px-1.5 rounded-xl border border-slate-200 bg-white focus:border-indigo-600 font-bold text-slate-900 text-sm" /></td>
+          <td class="py-2.5 px-2"><input type="number" min="0" max="100" placeholder="—" value="${g.g2}" data-gidx="${idx}" data-field="g2" class="calc-input w-16 sm:w-20 text-center py-1.5 px-1.5 rounded-xl border border-slate-200 bg-white focus:border-indigo-600 font-bold text-slate-900 text-sm" /></td>
+          <td class="py-2.5 px-2"><input type="number" min="0" max="100" placeholder="—" value="${g.g3}" data-gidx="${idx}" data-field="g3" class="calc-input w-16 sm:w-20 text-center py-1.5 px-1.5 rounded-xl border border-slate-200 bg-white focus:border-indigo-600 font-bold text-slate-900 text-sm" /></td>
+          <td class="py-2.5 px-4"><span data-avg-idx="${idx}" class="text-sm sm:text-base ${avgClass}">${avgDisplay}</span></td>
+        `;
+        calcBody.appendChild(tr);
+      });
+
+      calcBody.querySelectorAll('input[type="number"]').forEach(inp => {
+        inp.addEventListener('input', e => {
+          const idx = Number(e.target.dataset.gidx);
+          const field = e.target.dataset.field;
+          let v = e.target.value;
+          if (v !== '') {
+            const n = Number(v);
+            if (n > 100) { v = '100'; e.target.value = '100'; }
+            if (n < 0) { v = '0'; e.target.value = '0'; }
+          }
+          grades[idx][field] = v;
+          saveGrades();
+          const avg = rowAvg(grades[idx]);
+          const span = calcBody.querySelector(`[data-avg-idx="${idx}"]`);
+          if (span) {
+            if (avg === null) { span.textContent = '—'; span.className = 'text-sm sm:text-base text-slate-400'; }
+            else {
+              span.textContent = Math.round(avg).toString();
+              span.className = avg >= 90 ? 'text-sm sm:text-base text-emerald-600 font-black' : avg >= 75 ? 'text-sm sm:text-base text-indigo-700 font-black' : 'text-sm sm:text-base text-rose-600 font-black';
+            }
+          }
+          updateCalcSummary();
+        });
+      });
+      updateCalcSummary();
+    }
+
+    function updateCalcSummary() {
+      const completed = grades.map(g => ({ name: g.name, avg: rowAvg(g) })).filter(x => x.avg !== null);
+      const individual = completed.filter(x => x.avg >= 90);
+      const below75 = completed.filter(x => x.avg < 75);
+
+      if (completed.length === 0) {
+        annualAverageValue.textContent = 'أكمل الدرجات';
+        individualSummaryText.textContent = 'أدخل الدرجات الثلاث لكل المواد لإظهار نتيجة الإعفاء العام. اكتملت درجات 0 من 12 مواد.';
+        individualSummaryText.className = 'text-xs sm:text-sm font-bold text-slate-500';
+        individualReasonText.classList.add('hidden');
+        generalExemptionBox.textContent = 'الإعفاء الفردي: لا توجد مادة مكتملة بلغت 90% بعد.';
+        generalExemptionBox.className = 'rounded-xl px-4 py-3 bg-slate-100 text-slate-600 text-xs sm:text-sm font-black border border-slate-200';
+        return;
+      }
+
+      const overall = completed.reduce((s, x) => s + x.avg, 0) / completed.length;
+      annualAverageValue.textContent = overall.toFixed(2);
+
+      if (individual.length > 0) {
+        individualSummaryText.textContent = `مبروك! لديك إعفاء فردي في المواد التالية: ${individual.map(x => x.name).join('، ')}`;
+        individualSummaryText.className = 'text-xs sm:text-sm font-black text-emerald-700';
+        individualReasonText.classList.remove('hidden');
+      } else {
+        individualSummaryText.textContent = `اكتملت درجات ${completed.length} من 12 مواد. لم تبلغ أي مادة 90% للإعفاء الفردي بعد.`;
+        individualSummaryText.className = 'text-xs sm:text-sm font-bold text-slate-600';
+        individualReasonText.classList.add('hidden');
+      }
+
+      if (completed.length < 12) {
+        generalExemptionBox.textContent = `أكمل درجات بقية المواد (${completed.length} من 12) لتحديد نتيجة الإعفاء العام.`;
+        generalExemptionBox.className = 'rounded-xl px-4 py-3 bg-amber-50 text-amber-900 text-xs sm:text-sm font-black border border-amber-200';
+      } else if (overall >= 85 && below75.length === 0) {
+        generalExemptionBox.textContent = 'مبروك! لديك إعفاء عام في جميع المواد 🎉';
+        generalExemptionBox.className = 'rounded-xl px-4 py-3 bg-emerald-50 text-emerald-800 text-xs sm:text-sm font-black border border-emerald-200';
+      } else if (below75.length > 0) {
+        generalExemptionBox.textContent = `لم يتحقق الإعفاء العام لوجود مواد أقل من 75%: ${below75.map(x => x.name).join('، ')}`;
+        generalExemptionBox.className = 'rounded-xl px-4 py-3 bg-rose-50 text-rose-800 text-xs sm:text-sm font-black border border-rose-200';
+      } else {
+        generalExemptionBox.textContent = `المعدل العام ${overall.toFixed(2)}% أقل من 85% المطلوبة للإعفاء العام.`;
+        generalExemptionBox.className = 'rounded-xl px-4 py-3 bg-rose-50 text-rose-800 text-xs sm:text-sm font-black border border-rose-200';
+      }
+    }
+
+    document.getElementById('fillSampleBtn').addEventListener('click', () => {
+      const sample = [[90,90,90],[90,85,90],[90,98,88],[95,80,100],[55,100,100],[65,75,85],[80,80,90],[90,90,90],[100,80,90],[90,80,95],[90,90,90],[66,90,80]];
+      grades.forEach((g, i) => { g.g1 = String(sample[i][0]); g.g2 = String(sample[i][1]); g.g3 = String(sample[i][2]); });
+      saveGrades();
+      renderCalculator();
+    });
+    document.getElementById('resetGradesBtn').addEventListener('click', () => {
+      grades.forEach(g => { g.g1 = ''; g.g2 = ''; g.g3 = ''; });
+      saveGrades();
+      renderCalculator();
+      showToast('تم مسح جميع الدرجات');
+    });
+
+    // --- جدول الدروس الأسبوعي ---
+    function renderSchedule() {
+      const grid = document.getElementById('weeklyScheduleGrid');
+      grid.innerHTML = '';
+      siteData.schedule.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow';
+        card.innerHTML = `
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+            <h3 class="font-black text-slate-900 text-base">${s.day}</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-extrabold">${s.items.length} حصص</span>
+          </div>
+          <div class="space-y-2">
+            ${s.items.map((item, i) => `<div class="flex items-center gap-2.5 text-sm"><span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-black">${i + 1}</span><span class="font-bold text-slate-800">${item}</span></div>`).join('')}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    const scheduleModal = document.getElementById('scheduleModal');
+    document.getElementById('editScheduleBtn').addEventListener('click', () => {
+      document.getElementById('scheduleModalFields').innerHTML = siteData.schedule.map((s, i) => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="text-xs font-black text-indigo-700">${s.day}</div>
+          <input type="text" data-sched-idx="${i}" value="${s.items.join('، ')}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
+        </div>
+      `).join('');
+      document.getElementById('schedulePinInput').value = getSavedPin();
+      scheduleModal.classList.remove('hidden');
+    });
+    document.getElementById('closeScheduleModal').addEventListener('click', () => scheduleModal.classList.add('hidden'));
+    document.getElementById('cancelScheduleModal').addEventListener('click', () => scheduleModal.classList.add('hidden'));
+    document.getElementById('saveScheduleModal').addEventListener('click', () => {
+      const pin = document.getElementById('schedulePinInput').value;
+      if (!isValidPin(pin)) { showToast('رمز التعديل غير صحيح'); return; }
+      persistPinIfChecked(pin, true);
+      siteData.schedule.forEach((s, i) => {
+        const raw = document.querySelector(`[data-sched-idx="${i}"]`).value;
+        s.items = raw.split(/[،,]/).map(x => x.trim()).filter(Boolean);
+      });
+      saveSiteData();
+      renderSchedule();
+      scheduleModal.classList.add('hidden');
+      showToast('تم حفظ الجدول الأسبوعي');
+    });
+
+    // --- كتب الخامس الأدبي (مع لوحة إضافة كتاب داخل الصفحة) ---
+    let selectedBookFileObj = null;
+
+    function renderBooks() {
+      const grid = document.getElementById('booksGrid');
+      grid.innerHTML = '';
+      siteData.books.forEach((b, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex items-center justify-between gap-4';
+        card.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="font-extrabold text-slate-900 text-sm truncate">${b.title}</div>
+              <div class="text-[11px] text-slate-400 truncate mt-0.5">${b.file}</div>
+            </div>
+          </div>
+          <button type="button" data-dl-book="${idx}" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 text-xs font-extrabold transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+            <span>تنزيل</span>
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('[data-dl-book]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const b = siteData.books[Number(btn.dataset.dlBook)];
+          if (b.url) {
+            const a = document.createElement('a');
+            a.href = b.url;
+            a.download = b.file || 'book.pdf';
+            a.target = '_blank';
+            a.click();
+          } else {
+            showToast(`لربط ${b.title} بملف PDF على GitHub، ارفع الملف في مجلد الكتب`);
+          }
+        });
+      });
+    }
+
+    document.getElementById('toggleAddBookBtn').addEventListener('click', () => {
+      const panel = document.getElementById('addBookPanel');
+      const icon = document.getElementById('addBookPlusIcon');
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        icon.textContent = '−';
+        document.getElementById('bookPinInput').value = getSavedPin();
+      } else {
+        panel.classList.add('hidden');
+        icon.textContent = '+';
+      }
+    });
+
+    document.getElementById('bookFileInput').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      selectedBookFileObj = f || null;
+      document.getElementById('bookFileLabel').textContent = f ? f.name : 'اختيار ملف — لم يتم اختيار أي ملف';
+    });
+
+    document.getElementById('uploadBookBtn').addEventListener('click', () => {
+      const pin = document.getElementById('bookPinInput').value;
+      if (!isValidPin(pin)) { showToast('رمز التعديل غير صحيح'); return; }
+      persistPinIfChecked(pin, document.getElementById('bookRememberPin').checked);
+
+      const title = document.getElementById('bookTitleInput').value.trim();
+      if (!title) { showToast('اكتب اسم الكتاب أولاً'); return; }
+
+      const fileName = selectedBookFileObj ? selectedBookFileObj.name : `${title.replace(/\s+/g, '-')}.pdf`;
+      const blobUrl = selectedBookFileObj ? URL.createObjectURL(selectedBookFileObj) : '';
+      siteData.books.unshift({ title, file: fileName, url: blobUrl });
+      saveSiteData();
+      renderBooks();
+
+      document.getElementById('bookTitleInput').value = '';
+      document.getElementById('bookFileInput').value = '';
+      document.getElementById('bookFileLabel').textContent = 'اختيار ملف — لم يتم اختيار أي ملف';
+      selectedBookFileObj = null;
+      document.getElementById('addBookPanel').classList.add('hidden');
+      document.getElementById('addBookPlusIcon').textContent = '+';
+      showToast('تمت إضافة الكتاب بنجاح');
+    });
+
+    // مزامنة حفظ الرمز تلقائياً على جهاز المالك فقط عند إدخاله
+    [
+      ['prepPinInput', 'prepRememberPin'],
+      ['noticePinInput', 'noticeRememberPin'],
+      ['bookPinInput', 'bookRememberPin']
+    ].forEach(([inputId, chkId]) => {
+      const inp = document.getElementById(inputId);
+      const chk = document.getElementById(chkId);
+      if (inp && chk) {
+        inp.addEventListener('input', () => {
+          if (isValidPin(inp.value) && chk.checked) {
+            persistPinIfChecked(inp.value.trim(), true);
+          }
+        });
+        chk.addEventListener('change', () => {
+          if (!chk.checked) persistPinIfChecked('', false);
+          else if (isValidPin(inp.value)) persistPinIfChecked(inp.value.trim(), true);
+        });
+      }
+    });
+
+    // التشغيل الأولي
+    renderNotice();
+    renderPrep();
+    renderCalculator();
+    renderSchedule();
+    renderBooks();
+  </script>
+</body>
+</html>
