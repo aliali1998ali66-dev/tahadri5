@@ -574,6 +574,10 @@
             <div id="statPushCount" class="text-2xl font-black text-emerald-900">—</div>
           </div>
         </div>
+        <div id="ownerLastPushBox" class="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-center">
+          <div class="text-[11px] font-extrabold text-amber-800 mb-0.5">حالة آخر إرسال إشعار</div>
+          <div id="statLastPushText" class="text-xs font-black text-amber-950">لم يتم إرسال إشعار بعد من هذا الجهاز</div>
+        </div>
         <div id="ownerStatsNote" class="text-[11px] font-bold text-slate-500 text-center">يتم حساب كل متصفح/جهاز مرة واحدة فقط.</div>
         <div class="flex justify-end gap-2 pt-2">
           <button id="refreshOwnerStatsBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold cursor-pointer">تحديث الأرقام</button>
@@ -825,9 +829,17 @@
       } catch (e) {}
     }
 
+    const LAST_PUSH_INFO_KEY = 'tahadri_last_push_info_v1';
+    function saveLastPushStatus(msg) {
+      try {
+        const timeStr = new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
+        localStorage.setItem(LAST_PUSH_INFO_KEY, `${msg} (${timeStr})`);
+      } catch (e) {}
+    }
+
     async function triggerPushNotification(bodyText, pin) {
       try {
-        await fetch(`${SUPABASE_URL}/functions/v1/bright-responder`, {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/bright-responder`, {
           method: 'POST',
           headers: {
             'apikey': SUPABASE_KEY,
@@ -840,7 +852,15 @@
             pin: pin
           })
         });
-      } catch (e) {}
+        if (!res.ok) {
+          saveLastPushStatus(`تعذر الإرسال (رمز ${res.status} — تأكد من إطفاء Verify JWT في bright-responder)`);
+          return;
+        }
+        const info = await res.json().catch(() => ({}));
+        saveLastPushStatus(`أُرسل بنجاح إلى ${info.sent ?? 0} جهاز (فشل ${info.failed ?? 0})`);
+      } catch (e) {
+        saveLastPushStatus('تعذر الاتصال بدالة الإشعارات في Supabase');
+      }
     }
 
     function showLiveUpdateAlert(title, body, targetHref) {
@@ -2072,6 +2092,12 @@
       const vEl = document.getElementById('statVisitorsCount');
       const pEl = document.getElementById('statPushCount');
       const noteEl = document.getElementById('ownerStatsNote');
+      const lpEl = document.getElementById('statLastPushText');
+      if (lpEl) {
+        try {
+          lpEl.textContent = localStorage.getItem(LAST_PUSH_INFO_KEY) || 'لم يتم إرسال إشعار بعد من هذا الجهاز';
+        } catch (e) {}
+      }
       if (vEl) vEl.textContent = '...';
       if (pEl) pEl.textContent = '...';
       try {
