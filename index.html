@@ -1055,7 +1055,7 @@
             <div class="flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-100 flex items-center justify-center font-black text-xs shrink-0">${idx + 1}</span>
               <span class="text-[11px] font-bold text-slate-400 shrink-0">الدرس ${idx + 1}</span>
-              <input type="text" data-draft-subj="${idx}" value="${l.subject}" placeholder="اسم المادة" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:outline-none text-xs sm:text-sm font-black ${l.done ? 'line-through text-slate-400' : 'text-slate-900'}" />
+              <input type="text" data-draft-subj="${idx}" value="${l.subject}" placeholder="اسم المادة" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:outline-none text-xs sm:text-sm font-black text-slate-900" />
               <button type="button" data-draft-done="${idx}" title="شطب / إلغاء شطب الدرس" class="w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${l.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 bg-white text-slate-400 hover:border-emerald-400 hover:text-emerald-600'}">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
               </button>
@@ -1115,7 +1115,7 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2">
                 <span class="text-[11px] font-bold text-slate-400">الدرس ${idx + 1}</span>
-                <span class="font-black text-sm sm:text-base ${l.done ? 'line-through text-slate-400' : 'text-slate-900'}">${l.subject}</span>
+                <span class="font-black text-sm sm:text-base text-slate-900">${l.subject}</span>
               </div>
               <p class="text-xs sm:text-sm mt-0.5 break-words ${l.done ? 'line-through text-slate-400' : 'text-slate-600'}">${l.text}</p>
             </div>
