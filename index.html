@@ -1160,7 +1160,9 @@
           const parts = dateVal.split('-');
           if (parts.length === 3) day.date = `${Number(parts[1])}/${Number(parts[2])}`;
         }
-        day.lessons = draftLessons.filter(l => l.subject.trim() || l.text.trim());
+        day.lessons = draftLessons
+          .filter(l => l.subject.trim() || l.text.trim())
+          .map(l => ({ ...l, subject: autoCorrectSubjectName(l.subject) }));
         day.holiday = day.lessons.length === 0;
         siteData.lastUpdated = 'آخر تحديث: ' + new Date().toLocaleDateString('ar-IQ');
         saveSiteData(true).then(ok => { if (ok) { showToast('تم الحفظ والنشر لجميع الطلاب ✓'); triggerPushNotification(`تم نشر تحاضير يوم ${day.name} (${day.date})`, pin); } });
@@ -1383,6 +1385,101 @@
       showToast('تم مسح جميع الدرجات');
     });
 
+    const SUBJECT_ALIASES = [
+      ['إسلامية', ['اسلامية', 'اسلاميه', 'الاسلامية', 'الاسلاميه', 'تربية اسلامية']],
+      ['عربي', ['عربي', 'العربي', 'لغة عربية']],
+      ['إنكليزي', ['انكليزي', 'انجليزي', 'الانكليزي', 'الانجليزي']],
+      ['رياضيات', ['رياضيات', 'الرياضيات']],
+      ['تاريخ', ['تاريخ', 'التاريخ']],
+      ['جغرافية', ['جغرافية', 'جغرافيه', 'جغرافيا', 'الجغرافية', 'الجغرافيا']],
+      ['اقتصاد', ['اقتصاد', 'الاقتصاد']],
+      ['فلسفة', ['فلسفة', 'فلسفه', 'الفلسفة']],
+      ['حاسوب', ['حاسوب', 'الحاسوب']],
+      ['كردية', ['كردية', 'كرديه', 'كردي', 'الكردية', 'الكردي']],
+      ['رياضة', ['رياضة', 'رياضه', 'الرياضة']],
+      ['فنية', ['فنية', 'فنيه', 'الفنية']]
+    ];
+    function normSubjectAr(s) {
+      return String(s || '')
+        .replace(/[\u064B-\u065F\u0670]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .trim();
+    }
+    function levDist(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+          );
+        }
+      }
+      return dp[m][n];
+    }
+    function matchCanonicalSubject(token) {
+      const nt = normSubjectAr(token);
+      if (!nt) return null;
+      let best = null, bestDist = 99;
+      for (const [canon, list] of SUBJECT_ALIASES) {
+        for (const al of list) {
+          const nal = normSubjectAr(al);
+          if (nt === nal) return { canon, dist: 0 };
+          const d = levDist(nt, nal);
+          const maxD = nal.length >= 6 ? 2 : 1;
+          if (d <= maxD && d < bestDist) {
+            bestDist = d;
+            best = canon;
+          }
+        }
+      }
+      return best ? { canon: best, dist: bestDist } : null;
+    }
+    function segmentGluedSubjects(chunk) {
+      const n = chunk.length;
+      const dp = Array(n + 1).fill(null);
+      dp[0] = { cost: 0, items: [] };
+      for (let i = 0; i < n; i++) {
+        if (!dp[i]) continue;
+        for (let len = 3; len <= Math.min(10, n - i); len++) {
+          const sub = chunk.slice(i, i + len);
+          const m = matchCanonicalSubject(sub);
+          if (m) {
+            const nextCost = dp[i].cost + m.dist;
+            if (!dp[i + len] || nextCost < dp[i + len].cost) {
+              dp[i + len] = { cost: nextCost, items: [...dp[i].items, m.canon] };
+            }
+          }
+        }
+      }
+      if (dp[n]) return dp[n].items;
+      const single = matchCanonicalSubject(chunk);
+      return single ? [single.canon] : [chunk];
+    }
+    function smartParseScheduleSubjects(raw) {
+      const parts = String(raw || '').split(/[،,\s\n\/|]+/).map(x => x.trim()).filter(Boolean);
+      const out = [];
+      for (const p of parts) {
+        const m = matchCanonicalSubject(p);
+        if (m && m.dist === 0) out.push(m.canon);
+        else if (p.length >= 7) out.push(...segmentGluedSubjects(p));
+        else if (m) out.push(m.canon);
+        else out.push(p);
+      }
+      return out;
+    }
+    function autoCorrectSubjectName(name) {
+      const trimmed = String(name || '').trim();
+      if (!trimmed) return '';
+      const m = matchCanonicalSubject(trimmed);
+      return m ? m.canon : trimmed;
+    }
+
     // --- جدول الدروس الأسبوعي ---
     function renderSchedule() {
       const grid = document.getElementById('weeklyScheduleGrid');
@@ -1422,7 +1519,7 @@
       persistPinIfChecked(pin, true);
       siteData.schedule.forEach((s, i) => {
         const raw = document.querySelector(`[data-sched-idx="${i}"]`).value;
-        s.items = raw.split(/[،,]/).map(x => x.trim()).filter(Boolean);
+        s.items = smartParseScheduleSubjects(raw);
       });
       saveSiteData(true).then(ok => { if (ok) { showToast('تم حفظ الجدول ونشره للجميع ✓'); triggerPushNotification('تم تحديث جدول الدروس الأسبوعي', pin); } });
       renderSchedule();
