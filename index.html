@@ -40,7 +40,86 @@
       outline: none;
       box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
     }
+    /* الوضع الليلي (Dark Mode) */
+    html.dark body {
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    html.dark .hero-bg {
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(circle at 12% 20%, rgba(99, 102, 241, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.12) 0%, transparent 40%);
+    }
+    html.dark .bg-white { background-color: #131c31 !important; }
+    html.dark .bg-slate-50 { background-color: #0f172a !important; }
+    html.dark .bg-slate-100 { background-color: #1e293b !important; }
+    html.dark .bg-slate-200 { background-color: #334155 !important; }
+    html.dark .hover\:bg-slate-100:hover { background-color: #1e293b !important; }
+    html.dark .hover\:bg-slate-200:hover { background-color: #334155 !important; }
+    html.dark .hover\:bg-indigo-50:hover { background-color: rgba(79, 70, 229, 0.22) !important; }
+    html.dark .text-slate-900 { color: #f8fafc !important; }
+    html.dark .text-slate-800 { color: #e2e8f0 !important; }
+    html.dark .text-slate-700 { color: #cbd5e1 !important; }
+    html.dark .text-slate-600 { color: #94a3b8 !important; }
+    html.dark .text-slate-500 { color: #94a3b8 !important; }
+    html.dark .border-slate-100 { border-color: #1e293b !important; }
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-200\/90 { border-color: #26334d !important; }
+    html.dark .border-slate-300 { border-color: #334155 !important; }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+    html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #1e293b !important; }
+
+    /* ألوان مميزة متوازنة في الوضع الليلي */
+    html.dark .bg-indigo-50 { background-color: rgba(79, 70, 229, 0.16) !important; }
+    html.dark .text-indigo-600 { color: #818cf8 !important; }
+    html.dark .text-indigo-700,
+    html.dark .text-indigo-800,
+    html.dark .text-indigo-900 { color: #a5b4fc !important; }
+    html.dark .border-indigo-200 { border-color: rgba(129, 140, 248, 0.35) !important; }
+
+    html.dark .bg-amber-50,
+    html.dark .from-amber-50 { background-color: rgba(245, 158, 11, 0.14) !important; --tw-gradient-from: rgba(245, 158, 11, 0.14) !important; --tw-gradient-to: rgba(245, 158, 11, 0.05) !important; }
+    html.dark .bg-amber-100\/80,
+    html.dark .bg-amber-100 { background-color: rgba(245, 158, 11, 0.22) !important; }
+    html.dark .text-amber-800,
+    html.dark .text-amber-900,
+    html.dark .text-amber-950\/90 { color: #fde68a !important; }
+    html.dark .border-amber-200,
+    html.dark .border-amber-200\/80 { border-color: rgba(251, 191, 36, 0.35) !important; }
+
+    html.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.14) !important; }
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-800 { color: #6ee7b7 !important; }
+    html.dark .border-emerald-200 { border-color: rgba(52, 211, 153, 0.35) !important; }
+
+    html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.14) !important; }
+    html.dark .text-rose-700,
+    html.dark .text-rose-800 { color: #fda4af !important; }
+    html.dark .border-rose-200 { border-color: rgba(251, 113, 133, 0.35) !important; }
+
+    html.dark input,
+    html.dark textarea,
+    html.dark select {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    html.dark input::placeholder,
+    html.dark textarea::placeholder {
+      color: #64748b !important;
+    }
   </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('tahadri_theme_v1') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="antialiased selection:bg-indigo-600 selection:text-white">
 
@@ -86,6 +165,15 @@
         </a>
 
         <div class="flex items-center gap-2">
+          <button id="themeToggleBtn" type="button" title="الوضع الليلي / النهاري" class="inline-flex items-center justify-center w-10 h-10 sm:w-auto sm:px-3 sm:gap-1.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200 shadow-sm text-xs sm:text-sm font-bold transition-all cursor-pointer">
+            <svg id="themeMoonIcon" class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <svg id="themeSunIcon" class="hidden w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <span id="themeToggleText" class="hidden sm:inline">ليلي</span>
+          </button>
           <button id="notifyToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200 shadow-sm text-xs sm:text-sm font-bold transition-all cursor-pointer">
             <span id="notifyStatusDot" class="hidden w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <svg id="notifyBellIcon" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -2195,6 +2283,28 @@
     renderSchedule();
     renderBooks();
     syncFromSupabase(true);
+  </script>
+  <script>
+    (function initThemeToggle() {
+      const btn = document.getElementById('themeToggleBtn');
+      const moon = document.getElementById('themeMoonIcon');
+      const sun = document.getElementById('themeSunIcon');
+      const txt = document.getElementById('themeToggleText');
+      function syncThemeUI() {
+        const isDark = document.documentElement.classList.contains('dark');
+        if (moon) moon.classList.toggle('hidden', isDark);
+        if (sun) sun.classList.toggle('hidden', !isDark);
+        if (txt) txt.textContent = isDark ? 'نهاري' : 'ليلي';
+      }
+      syncThemeUI();
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem('tahadri_theme_v1', isDark ? 'dark' : 'light'); } catch (e) {}
+          syncThemeUI();
+        });
+      }
+    })();
   </script>
 </body>
 </html>
