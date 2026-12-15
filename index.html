@@ -1451,9 +1451,21 @@
     const individualReasonText = document.getElementById('individualReasonText');
     const generalExemptionBox = document.getElementById('generalExemptionBox');
 
+    function normalizeScoreDigits(val) {
+      let s = String(val ?? '')
+        .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0))
+        .replace(/[\u066B\u066C,،]/g, '.')
+        .replace(/[^0-9.]/g, '');
+      const dotIdx = s.indexOf('.');
+      if (dotIdx !== -1) s = s.slice(0, dotIdx + 1) + s.slice(dotIdx + 1).replace(/\./g, '');
+      return s;
+    }
+
     function rowAvg(g) {
-      if (g.g1 === '' || g.g2 === '' || g.g3 === '') return null;
-      const a = Number(g.g1), b = Number(g.g2), c = Number(g.g3);
+      const s1 = normalizeScoreDigits(g.g1), s2 = normalizeScoreDigits(g.g2), s3 = normalizeScoreDigits(g.g3);
+      if (s1 === '' || s2 === '' || s3 === '') return null;
+      const a = Number(s1), b = Number(s2), c = Number(s3);
       if (Number.isNaN(a) || Number.isNaN(b) || Number.isNaN(c)) return null;
       return (a + b + c) / 3;
     }
@@ -1480,24 +1492,27 @@
               <span class="font-bold text-slate-800 text-xs sm:text-sm">${g.name}</span>
             </div>
           </td>
-          <td class="py-2.5 px-2"><input type="number" min="0" max="100" placeholder="—" value="${g.g1}" data-gidx="${idx}" data-field="g1" class="calc-input w-16 sm:w-20 text-center py-1.5 px-1.5 rounded-xl border border-slate-200 bg-white focus:border-indigo-600 font-bold text-slate-900 text-sm" /></td>
-          <td class="py-2.5 px-2"><input type="number" min="0" max="100" placeholder="—" value="${g.g2}" data-gidx="${idx}" data-field="g2" class="calc-input w-16 sm:w-20 text-center py-1.5 px-1.5 rounded-xl border border-slate-200 bg-white focus:border-indigo-600 font-bold text-slate-900 text-sm" /></td>
-          <td class="py-2.5 px-2"><input type="number" min="0" max="100" placeholder="—" value="${g.g3}" data-gidx="${idx}" data-field="g3" class="calc-input w-16 sm:w-20 text-center py-1.5 px-1.5 rounded-xl border border-slate-200 bg-white focus:border-indigo-600 font-bold text-slate-900 text-sm" /></td>
+          <td class="py-2.5 px-2"><input type="text" inputmode="numeric" maxlength="5" placeholder="—" value="${g.g1}" data-gidx="${idx}" data-field="g1" class="calc-input w-16 sm:w-20 text-center py-1.5 px-1.5 rounded-xl border border-slate-200 bg-white focus:border-indigo-600 font-bold text-slate-900 text-sm" /></td>
+          <td class="py-2.5 px-2"><input type="text" inputmode="numeric" maxlength="5" placeholder="—" value="${g.g2}" data-gidx="${idx}" data-field="g2" class="calc-input w-16 sm:w-20 text-center py-1.5 px-1.5 rounded-xl border border-slate-200 bg-white focus:border-indigo-600 font-bold text-slate-900 text-sm" /></td>
+          <td class="py-2.5 px-2"><input type="text" inputmode="numeric" maxlength="5" placeholder="—" value="${g.g3}" data-gidx="${idx}" data-field="g3" class="calc-input w-16 sm:w-20 text-center py-1.5 px-1.5 rounded-xl border border-slate-200 bg-white focus:border-indigo-600 font-bold text-slate-900 text-sm" /></td>
           <td class="py-2.5 px-4"><span data-avg-idx="${idx}" class="text-sm sm:text-base ${avgClass}">${avgDisplay}</span></td>
         `;
         calcBody.appendChild(tr);
       });
 
-      calcBody.querySelectorAll('input[type="number"]').forEach(inp => {
+      calcBody.querySelectorAll('.calc-input').forEach(inp => {
         inp.addEventListener('input', e => {
           const idx = Number(e.target.dataset.gidx);
           const field = e.target.dataset.field;
-          let v = e.target.value;
-          if (v !== '') {
+          let v = normalizeScoreDigits(e.target.value);
+          if (v !== '' && v !== '.') {
             const n = Number(v);
-            if (n > 100) { v = '100'; e.target.value = '100'; }
-            if (n < 0) { v = '0'; e.target.value = '0'; }
+            if (!Number.isNaN(n)) {
+              if (n > 100) v = '100';
+              if (n < 0) v = '0';
+            }
           }
+          if (e.target.value !== v) e.target.value = v;
           grades[idx][field] = v;
           saveGrades();
           const avg = rowAvg(grades[idx]);
