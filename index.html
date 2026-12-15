@@ -1916,7 +1916,44 @@
         await unsubscribeWebPush();
         try { localStorage.setItem(NOTIFY_ENABLED_KEY, '0'); } catch (e) {}
         if (btn) btn.disabled = false;
-        const bookSearchInp = document.getElementById('bookSearchInput');
+        renderNotifyButton();
+        showToast('تم إيقاف الإشعارات');
+        return;
+      }
+      if (btn) btn.disabled = true;
+      if (txt) txt.textContent = 'جاري التفعيل....';
+      showToast('جاري التفعيل....');
+      const subRes = await subscribeWebPush();
+      if (btn) btn.disabled = false;
+      if (subRes.ok) {
+        try { localStorage.setItem(NOTIFY_ENABLED_KEY, '1'); } catch (e) {}
+        saveCurrentSig();
+        renderNotifyButton();
+        showToast('تم تفعيل الإشعارات وحفظها على جهازك ✓');
+        try {
+          const reg = await navigator.serviceWorker.getRegistration('/sw.js');
+          if (reg) {
+            reg.showNotification('تحضيري — خامس أدبي', {
+              body: 'تم تفعيل الإشعارات بنجاح! ستصلك التحديثات هنا تلقائياً.',
+              silent: true,
+              tag: 'tahadri-welcome'
+            });
+          }
+        } catch (e) {}
+      } else {
+        try { localStorage.setItem(NOTIFY_ENABLED_KEY, '0'); } catch (e) {}
+        renderNotifyButton();
+        if (subRes.reason === 'denied') {
+          showToast('تم رفض إذن الإشعارات — فعّله من إعدادات المتصفح للموقع');
+        } else if (subRes.reason === 'unsupported' && /iPad|iPhone|iPod/i.test(navigator.userAgent || '')) {
+          showToast('على الآيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية» لتفعيل الإشعارات');
+        } else {
+          showToast('تعذر تفعيل الإشعارات (' + (subRes.reason || 'حاول مرة أخرى') + ')');
+        }
+      }
+    });
+
+    const bookSearchInp = document.getElementById('bookSearchInput');
     const clearBookSearchBtn = document.getElementById('clearBookSearchBtn');
     if (bookSearchInp) {
       bookSearchInp.addEventListener('input', () => {
@@ -1932,44 +1969,11 @@
       });
     }
 
-    renderNotifyButton();
-        showToast('تم إيقاف الإشعارات');
-        return;
-      }
-      if (btn) btn.disabled = true;
-      if (txt) txt.textContent = 'جاري التفعيل....';
-      showToast('جاري التفعيل....');
-      const subRes = await subscribeWebPush();
-      if (btn) btn.disabled = false;
-      try { localStorage.setItem(NOTIFY_ENABLED_KEY, '1'); } catch (e) {}
-      saveCurrentSig();
-      renderNotifyButton();
-      if (subRes.ok) {
-        showToast('تم تفعيل الإشعارات وحفظها على جهازك ✓');
-        try {
-          const reg = await navigator.serviceWorker.getRegistration('/sw.js');
-          if (reg) {
-            reg.showNotification('تحضيري — خامس أدبي', {
-              body: 'تم تفعيل الإشعارات بنجاح! ستصلك التحديثات هنا تلقائياً.',
-              silent: true,
-              tag: 'tahadri-welcome'
-            });
-          }
-        } catch (e) {}
-      } else if (subRes.reason === 'denied') {
-        showToast('تم رفض إذن الإشعارات في المتصفح — فعّله من إعدادات الموقع');
-      } else {
-        showToast('تم التفعيل داخل الموقع (ملاحظة: ' + (subRes.reason || 'تعذر تسجيل إشعار الهاتف') + ')');
-      }
-    });
-
     // عند الفتح في المتصفح الخارجي بعد التحويل عبر ?notify=1
     (function handleExternalNotifyRedirect() {
       try {
         const params = new URLSearchParams(window.location.search);
         if (params.get('notify') === '1') {
-          localStorage.setItem(NOTIFY_ENABLED_KEY, '1');
-          saveCurrentSig();
           params.delete('notify');
           const qs = params.toString();
           const newUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
@@ -1989,6 +1993,9 @@
                 try {
                   const subRes = await subscribeWebPush();
                   if (subRes.ok) {
+                    try { localStorage.setItem(NOTIFY_ENABLED_KEY, '1'); } catch (e3) {}
+                    saveCurrentSig();
+                    renderNotifyButton();
                     showToast('تم تفعيل الإشعارات وحفظها على جهازك ✓');
                     try {
                       const reg = await navigator.serviceWorker.getRegistration('/sw.js');
@@ -2001,7 +2008,9 @@
                       }
                     } catch (e2) {}
                   } else {
-                    showToast('تم تفعيل تنبيهات الموقع الفورية ✓');
+                    try { localStorage.setItem(NOTIFY_ENABLED_KEY, '0'); } catch (e3) {}
+                    renderNotifyButton();
+                    showToast('اضغط «تفعيل الإشعارات» بالأعلى واختر سماح');
                   }
                 } catch (err) {}
                 banner.classList.add('hidden');
@@ -2013,10 +2022,15 @@
             }
           } else if ('Notification' in window && Notification.permission === 'granted') {
             subscribeWebPush().then(r => {
-              showToast(r.ok ? 'تم تفعيل الإشعارات وحفظها على جهازك ✓' : 'تم تفعيل الإشعارات ✓');
+              if (r.ok) {
+                try { localStorage.setItem(NOTIFY_ENABLED_KEY, '1'); } catch (e3) {}
+                saveCurrentSig();
+                renderNotifyButton();
+              }
+              showToast(r.ok ? 'تم تفعيل الإشعارات وحفظها على جهازك ✓' : 'تعذر تسجيل الإشعارات، حاول مجدداً');
             });
           } else {
-            showToast('تم تفعيل الإشعارات في المتصفح الخارجي ✓');
+            showToast('اضغط «تفعيل الإشعارات» من الأعلى واختر سماح');
           }
         }
       } catch (e) {}
@@ -2030,15 +2044,36 @@
       if (document.visibilityState === 'visible' && isNotifyEnabled()) syncFromSupabase(true);
     });
 
-    // تسجيل Service Worker واستعادة حالة الإشعارات المحفوظة تلقائياً
+    // تسجيل Service Worker ومزامنة الاشتراك تلقائياً مع Supabase
     (async function initPushState() {
       try {
         if ('serviceWorker' in navigator) {
           const reg = await navigator.serviceWorker.register('/sw.js');
-          if ('PushManager' in window && 'Notification' in window && Notification.permission === 'granted') {
-            const sub = await reg.pushManager.getSubscription();
-            if (sub) {
-              localStorage.setItem(NOTIFY_ENABLED_KEY, '1');
+          if ('PushManager' in window && 'Notification' in window) {
+            if (Notification.permission === 'granted') {
+              let sub = await reg.pushManager.getSubscription();
+              if (sub) {
+                const subJson = sub.toJSON();
+                if (sbClient) {
+                  await sbClient.from('push_subscriptions').upsert({ endpoint: sub.endpoint, subscription: subJson }, { onConflict: 'endpoint' });
+                } else {
+                  await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?on_conflict=endpoint`, {
+                    method: 'POST',
+                    headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+                    body: JSON.stringify({ endpoint: sub.endpoint, subscription: subJson })
+                  });
+                }
+                localStorage.setItem(NOTIFY_ENABLED_KEY, '1');
+                renderNotifyButton();
+              } else if (isNotifyEnabled()) {
+                const r = await subscribeWebPush();
+                if (!r.ok) {
+                  localStorage.setItem(NOTIFY_ENABLED_KEY, '0');
+                  renderNotifyButton();
+                }
+              }
+            } else if (isNotifyEnabled()) {
+              localStorage.setItem(NOTIFY_ENABLED_KEY, '0');
               renderNotifyButton();
             }
           }
