@@ -17,6 +17,8 @@ self.addEventListener('push', (event) => {
   const title = data.title || 'تحضيري — خامس أدبي';
   const options = {
     body: data.body || 'تم نشر تحديث جديد في الموقع',
+    icon: '/icon-192.png',
+    badge: '/icon-192.png',
     silent: true,
     tag: 'tahadri-update',
     renotify: true,
