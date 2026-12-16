@@ -1172,18 +1172,6 @@
       showToast('تم حفظ الملاحظة');
     });
 
-    function todayIsoDate() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function isUpdatedToday(dateStr) {
-      return Boolean(dateStr) && dateStr === todayIsoDate();
-    }
-
     // --- تحاضير الأسبوع (مع وضع التعديل المباشر داخل البطاقة) ---
     function renderPrep() {
       document.getElementById('lastUpdatedLabel').textContent = siteData.lastUpdated;
@@ -1201,7 +1189,7 @@
           <div class="text-[11px] font-bold ${isActive ? 'text-indigo-100' : 'text-slate-400'}">${d.date}</div>
           <div class="text-xs sm:text-sm font-black mt-0.5 flex items-center justify-between">
             <span>${d.name}</span>
-            ${d.holiday ? `<span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-amber-300' : 'bg-amber-500'}"></span>` : ((d.lessons || []).some(l => isUpdatedToday(l.updatedDate)) ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-black ${isActive ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">جديد</span>` : '')}
+            ${d.holiday ? `<span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-amber-300' : 'bg-amber-500'}"></span>` : ''}
           </div>
         `;
         btn.addEventListener('click', () => {
@@ -1316,10 +1304,9 @@
           <div class="flex items-start gap-3 min-w-0 flex-1">
             <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-100 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">${idx + 1}</div>
             <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-2">
                 <span class="text-[11px] font-bold text-slate-400">الدرس ${idx + 1}</span>
                 <span class="font-black text-sm sm:text-base text-slate-900">${l.subject}</span>
-                ${isUpdatedToday(l.updatedDate) ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-black shrink-0">✨ محدّث اليوم</span>' : ''}
               </div>
               <p class="text-xs sm:text-sm mt-0.5 break-words ${(l.done && day.id !== 'fri' && day.id !== 'sat') ? 'line-through text-slate-400' : 'text-slate-600'}">${l.text}</p>
             </div>
@@ -1362,20 +1349,9 @@
           const parts = dateVal.split('-');
           if (parts.length === 3) day.date = `${Number(parts[1])}/${Number(parts[2])}`;
         }
-        const prevLessons = Array.isArray(day.lessons) ? day.lessons : [];
-        const todayStr = todayIsoDate();
         day.lessons = draftLessons
           .filter(l => l.subject.trim() || l.text.trim())
-          .map((l, idx) => {
-            const fixedSubj = autoCorrectSubjectName(l.subject);
-            const prev = prevLessons[idx];
-            const changed = !prev || prev.subject !== fixedSubj || prev.text !== l.text;
-            return {
-              ...l,
-              subject: fixedSubj,
-              updatedDate: changed ? todayStr : (l.updatedDate || prev.updatedDate || '')
-            };
-          });
+          .map(l => ({ ...l, subject: autoCorrectSubjectName(l.subject) }));
         day.holiday = day.lessons.length === 0;
         siteData.lastUpdated = 'آخر تحديث: ' + new Date().toLocaleDateString('ar-IQ');
         saveSiteData(true).then(ok => { if (ok) { showToast('تم الحفظ والنشر لجميع الطلاب ✓'); triggerPushNotification(`تم نشر تحاضير يوم ${day.name} (${day.date})`, pin); } });
@@ -1789,10 +1765,7 @@
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
             </div>
             <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <div data-toggle-title class="font-extrabold text-slate-900 text-sm leading-snug break-words line-clamp-2 cursor-pointer" title="اضغط لعرض الاسم كاملاً">${b.title}</div>
-                ${isUpdatedToday(b.updatedDate) ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-black shrink-0">✨ محدّث اليوم</span>' : ''}
-              </div>
+              <div data-toggle-title class="font-extrabold text-slate-900 text-sm leading-snug break-words line-clamp-2 cursor-pointer" title="اضغط لعرض الاسم كاملاً">${b.title}</div>
               <div class="text-[11px] text-slate-400 truncate mt-0.5">${b.title}.pdf</div>
             </div>
           </div>
@@ -1916,7 +1889,7 @@
         finalFile = `${newTitle}.pdf`;
       }
 
-      siteData.books[editingBookIdx] = { title: newTitle, file: finalFile, url: finalUrl, updatedDate: todayIsoDate() };
+      siteData.books[editingBookIdx] = { title: newTitle, file: finalFile, url: finalUrl };
       const synced = await saveSiteData(true);
       renderBooks();
       saveBtn.disabled = false;
@@ -2028,9 +2001,8 @@
       if (existingIdx !== -1) {
         siteData.books[existingIdx].file = fileName;
         siteData.books[existingIdx].url = finalUrl;
-        siteData.books[existingIdx].updatedDate = todayIsoDate();
       } else {
-        siteData.books.unshift({ title, file: fileName, url: finalUrl, updatedDate: todayIsoDate() });
+        siteData.books.unshift({ title, file: fileName, url: finalUrl });
       }
 
       const synced = await saveSiteData(true);
