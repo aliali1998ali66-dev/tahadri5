@@ -590,7 +590,7 @@
             <label class="block w-full p-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-indigo-50/40 text-center cursor-pointer transition-colors">
               <input id="bookFileInput" type="file" accept=".pdf,application/pdf" class="hidden" />
               <div id="bookFileLabel" class="text-xs font-bold text-slate-600">اختيار ملف — لم يتم اختيار أي ملف</div>
-              <div class="text-[11px] text-slate-400 mt-1">الحد الأعلى 500 ميغابايت</div>
+              <div class="text-[11px] text-slate-400 mt-1">الحد الأعلى 50 ميغابايت</div>
             </label>
           </div>
 
@@ -1899,8 +1899,8 @@
       let finalFile = `${newTitle}.pdf`;
 
       if (editBookFileObj) {
-        if (editBookFileObj.size > 500 * 1024 * 1024) {
-          showToast('حجم الملف يتجاوز 500 ميغابايت');
+        if (editBookFileObj.size > 50 * 1024 * 1024) {
+          showToast('حجم الملف يتجاوز 50 ميغابايت');
           saveBtn.disabled = false;
           saveBtn.textContent = 'حفظ التعديلات';
           return;
@@ -2008,8 +2008,8 @@
       let fileName = `${title.trim()}.pdf`;
 
       if (selectedBookFileObj) {
-        if (selectedBookFileObj.size > 500 * 1024 * 1024) {
-          showToast('حجم الملف يتجاوز 500 ميغابايت');
+        if (selectedBookFileObj.size > 50 * 1024 * 1024) {
+          showToast('حجم الملف يتجاوز 50 ميغابايت');
           uploadBtn.disabled = false;
           uploadBtn.textContent = 'رفع الكتاب';
           return;
