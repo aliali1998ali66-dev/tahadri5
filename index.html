@@ -2553,7 +2553,6 @@
           <div id="pdfPreviewTitle" class="font-black text-sm sm:text-base text-slate-900 dark:text-slate-100 truncate">معاينة الكتاب</div>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <a id="pdfOpenExternalLink" href="#" target="_blank" rel="noopener" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-extrabold whitespace-nowrap">فتح خارجياً</a>
           <button id="closePdfPreviewModal" type="button" aria-label="إغلاق المعاينة" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 text-xl font-bold cursor-pointer">×</button>
         </div>
       </div>
@@ -2769,7 +2768,7 @@
         const page = await docRef.getPage(pageNum);
         if (currentPdfDoc !== docRef) return;
         const viewport = page.getViewport({ scale: currentPdfZoom });
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
         const w = Math.floor(viewport.width);
         const h = Math.floor(viewport.height);
 
@@ -2925,7 +2924,6 @@
     async function openPdfPreviewModal(title, url) {
       const modal = document.getElementById('pdfPreviewModal');
       const titleEl = document.getElementById('pdfPreviewTitle');
-      const extLink = document.getElementById('pdfOpenExternalLink');
       const errOpenLink = document.getElementById('pdfErrorOpenLink');
       const loadingState = document.getElementById('pdfLoadingState');
       const loadingText = document.getElementById('pdfLoadingText');
@@ -2937,7 +2935,6 @@
       cleanupPdfViewer();
       currentPdfUrl = url;
       titleEl.textContent = title || 'معاينة الكتاب';
-      extLink.href = url;
       if (errOpenLink) errOpenLink.href = url;
 
       pdfFitMode = true;
@@ -2959,6 +2956,11 @@
 
           const loadingTask = pdfjsLib.getDocument({
             url: url,
+            cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/',
+            cMapPacked: true,
+            standardFontDataUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/',
+            useSystemFonts: true,
+            disableFontFace: false,
             rangeChunkSize: 131072,
             disableAutoFetch: true,
             disableStream: false
