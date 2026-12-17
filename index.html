@@ -2634,12 +2634,13 @@
       });
     })();
 
-    // --- #14: تحويل زر معاينة مباشرةً إلى موقع قارئ تحضيري المستقل ---
-    const TAHADRI_READER_BASE_URL = 'https://tahadri-reader.vercel.app/';
+    // --- #14: فتح جميع الكتب والملازم عبر عارض Google Drive / Viewer مباشرةً (الطريقة الوحيدة الموحدة) ---
     function openPdfPreviewModal(title, url) {
       if (!url) return;
-      const backUrl = window.location.href.split('#')[0];
-      const target = `${TAHADRI_READER_BASE_URL}?title=${encodeURIComponent(title || 'كتاب')}&url=${encodeURIComponent(url)}&back=${encodeURIComponent(backUrl)}`;
+      const driveMatch = String(url).match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([a-zA-Z0-9_-]{10,})/i);
+      const target = (driveMatch && driveMatch[1])
+        ? `https://drive.google.com/file/d/${driveMatch[1]}/view`
+        : `https://docs.google.com/viewerng/viewer?url=${encodeURIComponent(url)}`;
       window.location.href = target;
     }
 
