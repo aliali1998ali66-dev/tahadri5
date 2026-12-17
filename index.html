@@ -2690,7 +2690,7 @@
         }
         const h = 76 + prepLines.length * 42 + (examLines.length ? 68 + examLines.length * 38 : 0) + 28;
         contentH += h + 20;
-        return { idx: idx + 1, subject: l.subject || '', prepLines, examLines, h };
+        return { idx: idx + 1, subject: l.subject || '', prepLines, examLines, h, done: !!l.done };
       });
       if (lessons.length === 0) contentH += 140;
       contentH += 95;
@@ -2753,16 +2753,56 @@
           ctx.font = '700 24px "IBM Plex Sans Arabic", sans-serif';
           ctx.fillText(String(b.idx), W - pad - 47, y + 54);
 
+          const mutedCol = isDark ? '#64748b' : '#94a3b8';
+          const strikeCol = isDark ? '#94a3b8' : '#64748b';
+
+          // علامة ✓ خضراء على يسار البطاقة إذا كان التحضير مشطوباً (منجزاً)
+          if (b.done) {
+            const cx = pad + 48;
+            const cy = y + 45;
+            ctx.fillStyle = '#10b981';
+            ctx.beginPath();
+            ctx.arc(cx, cy, 20, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(cx - 8, cy + 1);
+            ctx.lineTo(cx - 2, cy + 7);
+            ctx.lineTo(cx + 9, cy - 6);
+            ctx.stroke();
+          }
+
           ctx.textAlign = 'right';
-          ctx.fillStyle = textMain;
+          ctx.fillStyle = b.done ? mutedCol : textMain;
           ctx.font = '700 32px "IBM Plex Sans Arabic", sans-serif';
           ctx.fillText(b.subject, W - pad - 88, y + 55);
+          if (b.done && b.subject) {
+            const sw = ctx.measureText(b.subject).width;
+            ctx.strokeStyle = strikeCol;
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            ctx.moveTo(W - pad - 88, y + 45);
+            ctx.lineTo(W - pad - 88 - sw, y + 45);
+            ctx.stroke();
+          }
 
           let ly = y + 102;
-          ctx.fillStyle = textSub;
+          ctx.fillStyle = b.done ? mutedCol : textSub;
           ctx.font = '500 28px "IBM Plex Sans Arabic", sans-serif';
           b.prepLines.forEach(line => {
             ctx.fillText(line, W - pad - 34, ly);
+            if (b.done && line.trim()) {
+              const lw = ctx.measureText(line).width;
+              ctx.strokeStyle = strikeCol;
+              ctx.lineWidth = 2.2;
+              ctx.beginPath();
+              ctx.moveTo(W - pad - 34, ly - 9);
+              ctx.lineTo(W - pad - 34 - lw, ly - 9);
+              ctx.stroke();
+            }
             ly += 42;
           });
 
