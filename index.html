@@ -201,9 +201,6 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-  <link rel="preconnect" href="https://jgaphrwdhfyfnmfwzktz.supabase.co" crossorigin />
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@embedpdf/viewer@3/dist/embedpdf.js"></script>
 </head>
 <body class="antialiased selection:bg-indigo-600 selection:text-white">
 
@@ -2543,23 +2540,6 @@
     </div>
   </div>
 
-  <!-- نافذة معاينة ملف PDF بمحرك EmbedPDF / PDFium WASM (نفس محرك Chrome) (#14) -->
-  <div id="pdfPreviewModal" class="hidden fixed inset-0 z-[96] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-0 sm:p-3">
-    <div class="bg-white dark:bg-slate-900 sm:rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl w-full max-w-5xl h-full sm:h-[94vh] flex flex-col overflow-hidden relative">
-      <!-- الترويسة -->
-      <div class="px-3.5 sm:px-5 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 text-base">📖</span>
-          <div id="pdfPreviewTitle" class="font-black text-sm sm:text-base text-slate-900 dark:text-slate-100 truncate">معاينة الكتاب</div>
-        </div>
-        <button id="closePdfPreviewModal" type="button" aria-label="إغلاق المعاينة" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 text-xl font-bold cursor-pointer shrink-0">×</button>
-      </div>
-
-      <!-- حاوية قارئ EmbedPDF (PDFium WebAssembly) -->
-      <div id="embedPdfHost" class="flex-1 bg-slate-100 dark:bg-slate-950 relative overflow-hidden"></div>
-    </div>
-  </div>
-
   <!-- نافذة تصفية الإشعارات حسب الاختيار (#20) -->
   <div id="notifyPrefsModal" class="hidden fixed inset-0 z-[96] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-sm w-full p-5 sm:p-6 space-y-4">
@@ -2620,73 +2600,14 @@
       });
     })();
 
-    // --- #14: معاينة ملف PDF بمحرك EmbedPDF / PDFium WebAssembly (نفس محرك Google Chrome) ---
-    function isSiteDarkMode() {
-      return document.documentElement.classList.contains('dark')
-        || document.body.classList.contains('dark')
-        || (localStorage.getItem('tahadri_theme_v1') === 'dark');
-    }
-
+    // --- #14: تحويل زر معاينة مباشرةً إلى موقع قارئ تحضيري المستقل ---
+    const TAHADRI_READER_BASE_URL = 'https://tahadri-reader.vercel.app/';
     function openPdfPreviewModal(title, url) {
-      const modal = document.getElementById('pdfPreviewModal');
-      const titleEl = document.getElementById('pdfPreviewTitle');
-      const host = document.getElementById('embedPdfHost');
-      if (!modal || !host) return;
-
-      if (titleEl) titleEl.textContent = title || 'معاينة الكتاب';
-      host.innerHTML = '';
-
-      const viewer = document.createElement('embedpdf-viewer');
-      viewer.style.width = '100%';
-      viewer.style.height = '100%';
-      viewer.style.display = 'block';
-      viewer.setAttribute('theme', isSiteDarkMode() ? 'dark' : 'light');
-      viewer.setAttribute('locale', 'auto');
-      try {
-        viewer.config = {
-          src: url,
-          theme: {
-            preference: isSiteDarkMode() ? 'dark' : 'light',
-            accent: '#4f46e5'
-          },
-          features: {
-            annotations: false,
-            forms: false,
-            redaction: false,
-            measurement: false,
-            shapes: false
-          }
-        };
-      } catch (e) {
-        viewer.setAttribute('src', url);
-      }
-      viewer.setAttribute('src', url);
-      host.appendChild(viewer);
-
-      modal.classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
+      if (!url) return;
+      const backUrl = window.location.href.split('#')[0];
+      const target = `${TAHADRI_READER_BASE_URL}?title=${encodeURIComponent(title || 'كتاب')}&url=${encodeURIComponent(url)}&back=${encodeURIComponent(backUrl)}`;
+      window.location.href = target;
     }
-
-    (function initPdfPreviewModal() {
-      const modal = document.getElementById('pdfPreviewModal');
-      const closeBtn = document.getElementById('closePdfPreviewModal');
-      const host = document.getElementById('embedPdfHost');
-      if (!modal || !closeBtn) return;
-
-      const closeModal = () => {
-        modal.classList.add('hidden');
-        document.body.classList.remove('overflow-hidden');
-        if (host) host.innerHTML = '';
-      };
-
-      closeBtn.addEventListener('click', closeModal);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (!modal.classList.contains('hidden') && e.key === 'Escape') closeModal();
-      });
-    })();
 
     // --- #8: حفظ تحاضير اليوم كصورة PNG ---
     function wrapCanvasLines(ctx, text, maxWidth) {
