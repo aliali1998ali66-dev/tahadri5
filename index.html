@@ -262,6 +262,11 @@
             </svg>
             <span id="notifyToggleText">الإشعارات</span>
           </button>
+          <button id="notifyPrefsBtn" type="button" title="اختيار نوع الإشعارات" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 shadow-sm transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+          </button>
           <button id="shareSiteBtn" type="button" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-800 hover:text-indigo-700 border border-slate-200 shadow-sm text-xs sm:text-sm font-bold transition-all cursor-pointer">
             <svg class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
@@ -438,12 +443,20 @@
 
         <!-- شريط أسفل البطاقة (وضع العرض) -->
         <div id="prepViewFooter" class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs font-bold">
-          <button id="copyPrepBtn" type="button" class="inline-flex items-center gap-1.5 text-slate-700 hover:text-indigo-700 cursor-pointer">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
-            <span>انسخ التحاضير</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-4">
+            <button id="copyPrepBtn" type="button" class="inline-flex items-center gap-1.5 text-slate-700 hover:text-indigo-700 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>انسخ التحاضير</span>
+            </button>
+            <button id="savePrepImageBtn" type="button" class="inline-flex items-center gap-1.5 text-indigo-700 hover:text-indigo-900 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>حفظ كصورة</span>
+            </button>
+          </div>
           <button id="sharePrepBtn" type="button" class="inline-flex items-center gap-1.5 text-slate-700 hover:text-indigo-700 cursor-pointer">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
@@ -520,6 +533,10 @@
             <div id="individualReasonText" class="hidden text-xs font-bold text-slate-500">(لأنك حصلت على 90 أو أكثر في هذه المواد)</div>
             <div id="generalExemptionBox" class="rounded-xl px-4 py-3 bg-slate-100 text-slate-600 text-xs sm:text-sm font-black border border-slate-200">
               الإعفاء الفردي: لا توجد مادة مكتملة بلغت 90% بعد.
+            </div>
+            <div id="neededGradesBox" class="hidden rounded-2xl px-4 py-3 bg-indigo-50/70 border border-indigo-200 text-right space-y-1.5">
+              <div class="text-xs font-black text-indigo-800">كم درجة باقيلك للإعفاء؟</div>
+              <div id="neededGradesList" class="space-y-1 text-xs font-bold text-slate-700"></div>
             </div>
           </div>
 
@@ -1105,9 +1122,10 @@
             if (prevSig) {
               const changes = [];
               let targetHref = '#prepSection';
-              if (newSig.prep !== prevSig.prep) changes.push('تحاضير الأسبوع');
-              if (newSig.notice !== prevSig.notice) changes.push('الملاحظة الهامة');
-              if (newSig.books !== prevSig.books) {
+              const prefs = (typeof getNotifyPrefs === 'function') ? getNotifyPrefs() : { prep: true, notice: true, schedule: true, books: true };
+              if (prefs.prep !== false && newSig.prep !== prevSig.prep) changes.push('تحاضير الأسبوع');
+              if (prefs.notice !== false && newSig.notice !== prevSig.notice) changes.push('الملاحظة الهامة');
+              if (prefs.books !== false && newSig.books !== prevSig.books) {
                 changes.push('الكتب والملازم');
                 if (changes.length === 1) targetHref = '#booksSection';
               }
@@ -1585,11 +1603,47 @@
       updateCalcSummary();
     }
 
+    function renderNeededGrades() {
+      const box = document.getElementById('neededGradesBox');
+      const list = document.getElementById('neededGradesList');
+      if (!box || !list) return;
+      const lines = [];
+      grades.forEach(g => {
+        const vals = [
+          { label: 'الفصل الأول', v: normalizeScoreDigits(g.g1) },
+          { label: 'نصف السنة', v: normalizeScoreDigits(g.g2) },
+          { label: 'الفصل الثاني', v: normalizeScoreDigits(g.g3) }
+        ];
+        const filled = vals.filter(x => x.v !== '' && !Number.isNaN(Number(x.v)));
+        const missing = vals.filter(x => x.v === '' || Number.isNaN(Number(x.v)));
+        if (filled.length === 2 && missing.length === 1) {
+          const sum = Number(filled[0].v) + Number(filled[1].v);
+          const need90 = Math.ceil(270 - sum);
+          const need75 = Math.ceil(225 - sum);
+          let msg = '';
+          if (need90 <= 0) msg = `مبروك! ضامن الإعفاء الفردي (90%) مهما كانت درجة ${missing[0].label}.`;
+          else if (need90 <= 100) msg = `تحتاج <strong class="text-indigo-700">${need90}</strong> في ${missing[0].label} للإعفاء الفردي (90%)`;
+          else if (need75 <= 0) msg = `ضامن شرط 75% للإعفاء العام (صعب 90%).`;
+          else if (need75 <= 100) msg = `تحتاج <strong class="text-amber-700">${need75}</strong> في ${missing[0].label} للبقاء ضمن شرط 75% (تجاوزت 90%).`;
+          else msg = `لا يمكن بلوغ 75% في هذه المادة من درجة ${missing[0].label}.`;
+          lines.push(`<div class="px-2.5 py-1.5 rounded-lg bg-white border border-indigo-100">${g.name}: ${msg}</div>`);
+        }
+      });
+      if (lines.length === 0) {
+        box.classList.add('hidden');
+        list.innerHTML = '';
+      } else {
+        list.innerHTML = lines.join('');
+        box.classList.remove('hidden');
+      }
+    }
+
     function updateCalcSummary() {
       const completed = grades.map(g => ({ name: g.name, avg: rowAvg(g) })).filter(x => x.avg !== null);
       const individual = completed.filter(x => x.avg >= 90);
       const below75 = completed.filter(x => x.avg < 75);
 
+      renderNeededGrades();
       if (completed.length === 0) {
         annualAverageValue.textContent = 'أكمل الدرجات';
         individualSummaryText.textContent = 'أدخل الدرجات الثلاث لكل المواد لإظهار نتيجة الإعفاء العام. اكتملت درجات 0 من 12 مواد.';
@@ -1825,6 +1879,9 @@
             <button type="button" data-edit-book="${idx}" title="تعديل الاسم أو الملف" class="inline-flex items-center justify-center p-2 rounded-xl bg-slate-50 hover:bg-amber-50 text-slate-500 hover:text-amber-700 border border-slate-200 hover:border-amber-200 transition-colors cursor-pointer">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
             </button>
+            <button type="button" data-preview-book="${idx}" title="معاينة داخل الموقع" class="inline-flex items-center justify-center p-2 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+            </button>
             <button type="button" data-dl-book="${idx}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 text-xs font-extrabold transition-colors cursor-pointer">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
               <span>تنزيل</span>
@@ -1832,6 +1889,17 @@
           </div>
         `;
         grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('[data-preview-book]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const b = siteData.books[Number(btn.dataset.previewBook)];
+          if (!b || !b.url) {
+            showToast(`لم يتم رفع ملف ${b ? b.title : 'الكتاب'} بعد`);
+            return;
+          }
+          openPdfPreviewModal(b.title, b.url);
+        });
       });
 
       grid.querySelectorAll('[data-dl-book]').forEach(btn => {
@@ -2452,6 +2520,298 @@
           syncThemeUI();
         });
       }
+    })();
+  </script>
+
+  <!-- نافذة حفظ التحضير كصورة (#8) -->
+  <div id="prepImageModal" class="hidden fixed inset-0 z-[96] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="font-black text-base text-slate-900">صورة تحاضير اليوم</div>
+        <button id="closePrepImageModal" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 cursor-pointer">×</button>
+      </div>
+      <div class="p-4 max-h-[68vh] overflow-y-auto bg-slate-50 flex justify-center">
+        <img id="prepImagePreview" alt="تحاضير اليوم" class="max-w-full h-auto rounded-2xl border border-slate-200 shadow-md" />
+      </div>
+      <div class="px-5 py-3.5 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button id="cancelPrepImageBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">إغلاق</button>
+        <a id="downloadPrepImageLink" download="tahadri.png" href="#" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">تنزيل الصورة</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة معاينة ملف PDF داخل الموقع (#14) -->
+  <div id="pdfPreviewModal" class="hidden fixed inset-0 z-[96] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-2">
+        <div id="pdfPreviewTitle" class="font-black text-sm sm:text-base text-slate-900 truncate">معاينة الكتاب</div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="pdfOpenExternalLink" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold">فتح خارجياً</a>
+          <button id="closePdfPreviewModal" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 cursor-pointer">×</button>
+        </div>
+      </div>
+      <div class="flex-1 bg-slate-100 relative">
+        <iframe id="pdfPreviewFrame" title="معاينة PDF" class="w-full h-full border-0"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تصفية الإشعارات حسب الاختيار (#20) -->
+  <div id="notifyPrefsModal" class="hidden fixed inset-0 z-[96] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-sm w-full p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="font-black text-base text-slate-900">تصفية الإشعارات</div>
+        <button id="closeNotifyPrefsModal" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-1 cursor-pointer">×</button>
+      </div>
+      <p class="text-xs text-slate-500 font-semibold">اختر التنبيهات التي تريد ظهورها داخل الموقع على جهازك:</p>
+      <div class="space-y-2.5">
+        <label class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+          <span class="text-sm font-bold text-slate-800">تحاضير الأسبوع</span>
+          <input id="prefPrep" type="checkbox" class="w-4 h-4 rounded text-indigo-600" />
+        </label>
+        <label class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+          <span class="text-sm font-bold text-slate-800">الملاحظة الهامة</span>
+          <input id="prefNotice" type="checkbox" class="w-4 h-4 rounded text-indigo-600" />
+        </label>
+        <label class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+          <span class="text-sm font-bold text-slate-800">الكتب والملازم</span>
+          <input id="prefBooks" type="checkbox" class="w-4 h-4 rounded text-indigo-600" />
+        </label>
+      </div>
+      <button id="saveNotifyPrefsBtn" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold cursor-pointer">حفظ الاختيارات</button>
+    </div>
+  </div>
+
+  <script>
+    // --- #20: تصفية الإشعارات حسب الاختيار ---
+    const NOTIFY_PREFS_KEY = 'tahadri_notify_prefs_v1';
+    function getNotifyPrefs() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(NOTIFY_PREFS_KEY) || 'null');
+        if (saved && typeof saved === 'object') return saved;
+      } catch (e) {}
+      return { prep: true, notice: true, books: true };
+    }
+    (function initNotifyPrefsModal() {
+      const btn = document.getElementById('notifyPrefsBtn');
+      const modal = document.getElementById('notifyPrefsModal');
+      if (!btn || !modal) return;
+      btn.addEventListener('click', () => {
+        const prefs = getNotifyPrefs();
+        document.getElementById('prefPrep').checked = prefs.prep !== false;
+        document.getElementById('prefNotice').checked = prefs.notice !== false;
+        document.getElementById('prefBooks').checked = prefs.books !== false;
+        modal.classList.remove('hidden');
+      });
+      document.getElementById('closeNotifyPrefsModal').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('saveNotifyPrefsBtn').addEventListener('click', () => {
+        const prefs = {
+          prep: document.getElementById('prefPrep').checked,
+          notice: document.getElementById('prefNotice').checked,
+          books: document.getElementById('prefBooks').checked
+        };
+        try { localStorage.setItem(NOTIFY_PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
+        modal.classList.add('hidden');
+        if (typeof showToast === 'function') showToast('تم حفظ تفضيلات الإشعارات ✓');
+      });
+    })();
+
+    // --- #14: معاينة ملف PDF داخل الموقع ---
+    function openPdfPreviewModal(title, url) {
+      const modal = document.getElementById('pdfPreviewModal');
+      const frame = document.getElementById('pdfPreviewFrame');
+      const titleEl = document.getElementById('pdfPreviewTitle');
+      const extLink = document.getElementById('pdfOpenExternalLink');
+      if (!modal || !frame) return;
+      titleEl.textContent = title || 'معاينة الكتاب';
+      extLink.href = url;
+      frame.src = 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(url);
+      modal.classList.remove('hidden');
+    }
+    (function initPdfPreviewModal() {
+      const modal = document.getElementById('pdfPreviewModal');
+      const closeBtn = document.getElementById('closePdfPreviewModal');
+      const frame = document.getElementById('pdfPreviewFrame');
+      if (!modal || !closeBtn) return;
+      closeBtn.addEventListener('click', () => {
+        modal.classList.add('hidden');
+        if (frame) frame.src = 'about:blank';
+      });
+    })();
+
+    // --- #8: حفظ تحاضير اليوم كصورة PNG ---
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const lines = [];
+      String(text || '').split(/\r?\n/).forEach(para => {
+        const words = para.split(/\s+/).filter(Boolean);
+        if (words.length === 0) { lines.push(''); return; }
+        let line = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const test = line + ' ' + words[i];
+          if (ctx.measureText(test).width <= maxWidth) line = test;
+          else { lines.push(line); line = words[i]; }
+        }
+        lines.push(line);
+      });
+      return lines;
+    }
+
+    function generatePrepCardImage(day) {
+      const W = 1080;
+      const pad = 56;
+      const innerW = W - pad * 2;
+      const isDark = document.documentElement.classList.contains('dark');
+      const bg = isDark ? '#0b1120' : '#f1f5f9';
+      const cardBg = isDark ? '#131c31' : '#ffffff';
+      const textMain = isDark ? '#f8fafc' : '#0f172a';
+      const textSub = isDark ? '#cbd5e1' : '#475569';
+      const borderCol = isDark ? '#26334d' : '#e2e8f0';
+      const examBg = isDark ? 'rgba(244,63,94,0.16)' : '#fff1f2';
+      const examBorder = isDark ? 'rgba(251,113,133,0.4)' : '#fecdd3';
+      const examText = isDark ? '#fecdd3' : '#be123c';
+
+      const measureCanvas = document.createElement('canvas');
+      const mctx = measureCanvas.getContext('2d');
+      const lessons = (day.holiday || !Array.isArray(day.lessons) || day.lessons.length === 0) ? [] : day.lessons;
+
+      let contentH = 220;
+      const blocks = lessons.map((l, idx) => {
+        mctx.font = '500 28px "IBM Plex Sans Arabic", sans-serif';
+        const prepLines = wrapCanvasLines(mctx, l.text || '', innerW - 96);
+        let examLines = [];
+        if (l.examTopics && l.examTopics.trim()) {
+          mctx.font = '500 25px "IBM Plex Sans Arabic", sans-serif';
+          examLines = wrapCanvasLines(mctx, l.examTopics.trim(), innerW - 128);
+        }
+        const h = 76 + prepLines.length * 42 + (examLines.length ? 68 + examLines.length * 38 : 0) + 28;
+        contentH += h + 20;
+        return { idx: idx + 1, subject: l.subject || '', prepLines, examLines, h };
+      });
+      if (lessons.length === 0) contentH += 140;
+      contentH += 95;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = Math.max(contentH, 520);
+      const ctx = canvas.getContext('2d');
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, canvas.height);
+
+      // Header gradient card
+      const grad = ctx.createLinearGradient(W, 0, 0, 170);
+      grad.addColorStop(0, '#4f46e5');
+      grad.addColorStop(1, '#7c3aed');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, innerW, 136, 28);
+      ctx.fill();
+
+      ctx.fillStyle = '#e0e7ff';
+      ctx.font = '600 24px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText('تحضيري — خامس أدبي', W - pad - 34, pad + 52);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 42px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText(`تحاضير يوم ${day.name} — ${day.date}`, W - pad - 34, pad + 106);
+
+      let y = pad + 164;
+      if (blocks.length === 0) {
+        ctx.fillStyle = cardBg;
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(pad, y, innerW, 110, 24);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = textSub;
+        ctx.textAlign = 'center';
+        ctx.font = '700 32px "IBM Plex Sans Arabic", sans-serif';
+        ctx.fillText('لا توجد تحاضير — عطلة رسمية', W / 2, y + 66);
+        y += 130;
+      } else {
+        blocks.forEach(b => {
+          ctx.fillStyle = cardBg;
+          ctx.strokeStyle = borderCol;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(pad, y, innerW, b.h, 24);
+          ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = isDark ? 'rgba(99,102,241,0.22)' : '#eef2ff';
+          ctx.beginPath();
+          ctx.roundRect(W - pad - 70, y + 22, 46, 46, 14);
+          ctx.fill();
+          ctx.fillStyle = isDark ? '#a5b4fc' : '#4338ca';
+          ctx.textAlign = 'center';
+          ctx.font = '700 24px "IBM Plex Sans Arabic", sans-serif';
+          ctx.fillText(String(b.idx), W - pad - 47, y + 54);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = textMain;
+          ctx.font = '700 32px "IBM Plex Sans Arabic", sans-serif';
+          ctx.fillText(b.subject, W - pad - 88, y + 55);
+
+          let ly = y + 102;
+          ctx.fillStyle = textSub;
+          ctx.font = '500 28px "IBM Plex Sans Arabic", sans-serif';
+          b.prepLines.forEach(line => {
+            ctx.fillText(line, W - pad - 34, ly);
+            ly += 42;
+          });
+
+          if (b.examLines.length) {
+            const eh = 50 + b.examLines.length * 38;
+            ctx.fillStyle = examBg;
+            ctx.strokeStyle = examBorder;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.roundRect(pad + 26, ly - 10, innerW - 52, eh, 16);
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = examText;
+            ctx.font = '700 22px "IBM Plex Sans Arabic", sans-serif';
+            ctx.fillText('المواضيع الداخلة بالامتحان', W - pad - 44, ly + 22);
+            let ey = ly + 56;
+            ctx.fillStyle = textMain;
+            ctx.font = '500 25px "IBM Plex Sans Arabic", sans-serif';
+            b.examLines.forEach(line => {
+              ctx.fillText(line, W - pad - 44, ey);
+              ey += 38;
+            });
+          }
+          y += b.h + 20;
+        });
+      }
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+      ctx.font = '600 24px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText('بالتوفيق للجميع • تحضيري — خامس أدبي', W / 2, y + 40);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    (function initPrepImageExport() {
+      const btn = document.getElementById('savePrepImageBtn');
+      const modal = document.getElementById('prepImageModal');
+      const img = document.getElementById('prepImagePreview');
+      const dl = document.getElementById('downloadPrepImageLink');
+      if (!btn || !modal) return;
+      btn.addEventListener('click', () => {
+        const day = (typeof siteData !== 'undefined' && siteData.days)
+          ? (siteData.days.find(d => d.id === activeDayId) || siteData.days[0])
+          : null;
+        if (!day) return;
+        const dataUrl = generatePrepCardImage(day);
+        img.src = dataUrl;
+        const safeDate = String(day.date || 'today').replace(/[^0-9-]/g, '-');
+        dl.href = dataUrl;
+        dl.download = `تحضير-${day.name}-${safeDate}.png`;
+        modal.classList.remove('hidden');
+      });
+      document.getElementById('closePrepImageModal').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('cancelPrepImageBtn').addEventListener('click', () => modal.classList.add('hidden'));
     })();
   </script>
 </body>
