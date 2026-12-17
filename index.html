@@ -464,6 +464,60 @@
         <button id="cancelPrepEditBtn" type="button" class="text-slate-600 hover:text-rose-600 underline cursor-pointer">إلغاء التعديل</button>
       </div>
       <div id="lastUpdatedLabel" class="mt-2.5 text-[11px] font-bold text-slate-400">آخر تحديث: 2026/12/11، 8:28 م</div>
+
+      <!-- خانة المواضيع والأشياء الداخلة بالامتحان -->
+      <div id="examTopicsBox" class="mt-6 bg-white rounded-3xl border border-slate-200 shadow-lg shadow-slate-900/5 p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-slate-900">المواضيع أو الأشياء الداخلة بالامتحان</h3>
+              <p class="text-xs text-slate-500 mt-0.5">المواد والمواضيع المطلوبة في الامتحانات القادمة.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="examTopicsCount" class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-extrabold">0 مواد</span>
+            <button id="toggleEditExamTopicsBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold shadow-sm transition-all cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>إضافة / تعديل</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- عرض المواضيع للجميع -->
+        <div id="examTopicsList" class="space-y-3"></div>
+
+        <!-- محرر المواضيع (محمي برمز المالك) -->
+        <div id="examTopicsEditorWrap" class="hidden space-y-4">
+          <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs font-black text-slate-900">أدخل رمز التعديل لحفظ التغييرات أو الحذف</div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <input id="examPinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" class="w-28 text-center tracking-widest px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-black focus:border-indigo-600 focus:outline-none" />
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
+                <input id="examRememberPin" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600" />
+                <span>حفظ الرمز</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="examTopicsDraftList" class="space-y-3"></div>
+
+          <button id="addExamTopicRowBtn" type="button" class="w-full py-3 rounded-2xl border border-dashed border-indigo-300 bg-indigo-50/50 hover:bg-indigo-50 text-indigo-700 text-xs sm:text-sm font-extrabold cursor-pointer">
+            + إضافة مادة أو موضوع امتحان
+          </button>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button id="cancelExamTopicsBtn" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold cursor-pointer">إلغاء</button>
+            <button id="saveExamTopicsBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">✓ حفظ ونشر للجميع</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -856,7 +910,8 @@
         { title: 'كتاب العربي الجزء الثاني', file: 'كتاب-العربي-الخامس-الاعدادي-الجزء-الثاني-0doeien.pdf', url: '' },
         { title: 'كتاب العربي الجزء الاول', file: 'كتاب-العربي-الخامس-الاعدادي-الجزء-الاول-imdqvdd.pdf', url: '' },
         { title: 'كتاب الاسلامية', file: 'كتاب-الاسلامية-الخامس-الاعدادي-sztqkbw.pdf', url: '' }
-      ]
+      ],
+      examTopics: []
     };
 
     function loadSiteData() {
@@ -1090,6 +1145,7 @@
           if (remote.lastUpdated) siteData.lastUpdated = remote.lastUpdated;
           if (Array.isArray(remote.days)) siteData.days = remote.days;
           if (Array.isArray(remote.schedule)) siteData.schedule = remote.schedule;
+          if (Array.isArray(remote.examTopics)) siteData.examTopics = remote.examTopics;
           if (Array.isArray(remote.books)) {
             const localUrls = new Map(siteData.books.filter(b => b.url).map(b => [b.title.trim(), b]));
             siteData.books = remote.books.map(rb => {
@@ -1122,6 +1178,9 @@
             renderPrep();
             renderSchedule();
             renderBooks();
+          }
+          if (!isExamEditMode) {
+            renderExamTopics();
           }
         }
       } catch (e) {}
@@ -1424,6 +1483,143 @@
     document.getElementById('shareSiteBtn').addEventListener('click', () => copyText(window.location.href, 'تم نسخ رابط الموقع'));
     document.getElementById('copyNoticeBtn').addEventListener('click', () => copyText(siteData.notice || '', 'تم نسخ الملاحظة الهامة ✓'));
     document.getElementById('sharePrepBtn').addEventListener('click', () => copyText(window.location.href, 'تم نسخ رابط التحاضير'));
+
+    // --- المواضيع والأشياء الداخلة بالامتحان ---
+    let isExamEditMode = false;
+    let draftExamTopics = [];
+
+    function renderExamTopics() {
+      if (!Array.isArray(siteData.examTopics)) siteData.examTopics = [];
+      const listEl = document.getElementById('examTopicsList');
+      const editorWrap = document.getElementById('examTopicsEditorWrap');
+      const draftList = document.getElementById('examTopicsDraftList');
+      const countEl = document.getElementById('examTopicsCount');
+      const toggleBtn = document.getElementById('toggleEditExamTopicsBtn');
+      if (!listEl || !editorWrap || !draftList) return;
+
+      const items = isExamEditMode ? draftExamTopics : siteData.examTopics;
+      if (countEl) {
+        countEl.textContent = items.length === 1 ? 'مادة واحدة' : items.length === 2 ? 'مادتان' : `${items.length} مواد`;
+      }
+
+      if (isExamEditMode) {
+        listEl.classList.add('hidden');
+        editorWrap.classList.remove('hidden');
+        if (toggleBtn) toggleBtn.classList.add('hidden');
+        document.getElementById('examPinInput').value = getSavedPin();
+        draftList.innerHTML = '';
+
+        if (draftExamTopics.length === 0) {
+          draftList.innerHTML = '<div class="py-5 text-center text-xs font-bold text-slate-400">اضغط «+ إضافة مادة أو موضوع امتحان» لإضافة أول موضوع.</div>';
+          return;
+        }
+
+        draftExamTopics.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5';
+          row.innerHTML = `
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 flex items-center justify-center text-xs font-black shrink-0">${idx + 1}</span>
+              <input type="text" data-exam-subj="${idx}" value="${String(item.subject || '').replace(/"/g, '&quot;')}" placeholder="اسم المادة (مثال: تاريخ)" class="flex-1 min-w-[140px] px-3 py-2 rounded-xl border border-slate-200 bg-white focus:border-indigo-600 focus:outline-none text-xs sm:text-sm font-black text-slate-900" />
+              <input type="text" data-exam-date="${idx}" value="${String(item.date || '').replace(/"/g, '&quot;')}" placeholder="التاريخ/اليوم (اختياري)" class="w-full sm:w-44 px-3 py-2 rounded-xl border border-slate-200 bg-white focus:border-indigo-600 focus:outline-none text-xs font-bold text-slate-700" />
+              <button type="button" data-del-exam="${idx}" title="حذف" class="p-2 rounded-xl text-rose-500 hover:bg-rose-50 border border-rose-200 cursor-pointer shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+              </button>
+            </div>
+            <textarea rows="2" data-exam-topics="${idx}" placeholder="اكتب المواضيع أو الصفحات الداخلة بالامتحان..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:border-indigo-600 focus:outline-none text-xs sm:text-sm font-semibold text-slate-800">${item.topics || ''}</textarea>
+          `;
+          draftList.appendChild(row);
+        });
+
+        draftList.querySelectorAll('[data-exam-subj]').forEach(inp => {
+          inp.addEventListener('input', e => { draftExamTopics[Number(e.target.dataset.examSubj)].subject = e.target.value; });
+        });
+        draftList.querySelectorAll('[data-exam-date]').forEach(inp => {
+          inp.addEventListener('input', e => { draftExamTopics[Number(e.target.dataset.examDate)].date = e.target.value; });
+        });
+        draftList.querySelectorAll('[data-exam-topics]').forEach(inp => {
+          inp.addEventListener('input', e => { draftExamTopics[Number(e.target.dataset.examTopics)].topics = e.target.value; });
+        });
+        draftList.querySelectorAll('[data-del-exam]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            draftExamTopics.splice(Number(btn.dataset.delExam), 1);
+            renderExamTopics();
+          });
+        });
+        return;
+      }
+
+      editorWrap.classList.add('hidden');
+      listEl.classList.remove('hidden');
+      if (toggleBtn) toggleBtn.classList.remove('hidden');
+      listEl.innerHTML = '';
+
+      if (siteData.examTopics.length === 0) {
+        listEl.innerHTML = '<div class="py-6 text-center text-xs sm:text-sm font-bold text-slate-400">لا توجد مواضيع امتحان مضافة حالياً.</div>';
+        return;
+      }
+
+      siteData.examTopics.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-slate-50/80 border border-slate-200 flex items-start gap-3';
+        const dateBadge = item.date ? `<span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-[11px] font-extrabold shrink-0">${item.date}</span>` : '';
+        card.innerHTML = `
+          <div class="w-8 h-8 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">${idx + 1}</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="font-black text-sm sm:text-base text-slate-900">${item.subject}</span>
+              ${dateBadge}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 whitespace-pre-wrap break-words leading-relaxed font-semibold">${item.topics}</p>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    document.getElementById('toggleEditExamTopicsBtn').addEventListener('click', () => {
+      isExamEditMode = true;
+      draftExamTopics = JSON.parse(JSON.stringify(Array.isArray(siteData.examTopics) ? siteData.examTopics : []));
+      if (draftExamTopics.length === 0) draftExamTopics.push({ subject: '', date: '', topics: '' });
+      renderExamTopics();
+    });
+
+    document.getElementById('addExamTopicRowBtn').addEventListener('click', () => {
+      draftExamTopics.push({ subject: '', date: '', topics: '' });
+      renderExamTopics();
+    });
+
+    document.getElementById('cancelExamTopicsBtn').addEventListener('click', () => {
+      isExamEditMode = false;
+      draftExamTopics = [];
+      renderExamTopics();
+    });
+
+    document.getElementById('saveExamTopicsBtn').addEventListener('click', () => {
+      const pin = document.getElementById('examPinInput').value;
+      if (!isValidPin(pin)) {
+        showToast('رمز التعديل غير صحيح');
+        return;
+      }
+      persistPinIfChecked(pin, document.getElementById('examRememberPin').checked);
+      siteData.examTopics = draftExamTopics
+        .filter(x => (x.subject || '').trim() || (x.topics || '').trim())
+        .map(x => ({
+          subject: autoCorrectSubjectName((x.subject || '').trim()),
+          date: (x.date || '').trim(),
+          topics: (x.topics || '').trim()
+        }));
+      isExamEditMode = false;
+      renderExamTopics();
+      saveSiteData(true).then(ok => {
+        if (ok) {
+          showToast('تم حفظ ونشر مواضيع الامتحان للجميع ✓');
+          triggerPushNotification('تم تحديث المواضيع الداخلة بالامتحان', pin);
+        } else {
+          showToast('حُفظ محلياً فقط — تعذر الاتصال بالسحابة');
+        }
+      });
+    });
 
     // --- حاسبة الإعفاء (الـ 12 مادة بالترتيب الدقيق من الصورة) ---
     const calcSubjectsList = [
@@ -2375,6 +2571,7 @@
     renderNotifyButton();
     renderNotice();
     renderPrep();
+    renderExamTopics();
     renderCalculator();
     renderSchedule();
     renderBooks();
