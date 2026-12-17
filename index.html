@@ -201,6 +201,9 @@
       } catch (e) {}
     })();
   </script>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://jgaphrwdhfyfnmfwzktz.supabase.co" crossorigin />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 </head>
 <body class="antialiased selection:bg-indigo-600 selection:text-white">
 
@@ -2540,11 +2543,11 @@
     </div>
   </div>
 
-  <!-- نافذة معاينة ملف PDF داخل الموقع عبر PDF.js (#14) -->
-  <div id="pdfPreviewModal" class="hidden fixed inset-0 z-[96] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4">
-    <div class="bg-white dark:bg-slate-900 sm:rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl w-full max-w-5xl h-full sm:h-[92vh] flex flex-col overflow-hidden">
+  <!-- نافذة معاينة ملف PDF بتصفح عمودي سريع مثل الشورتس عبر PDF.js (#14) -->
+  <div id="pdfPreviewModal" class="hidden fixed inset-0 z-[96] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-0 sm:p-3">
+    <div class="bg-white dark:bg-slate-900 sm:rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl w-full max-w-4xl h-full sm:h-[94vh] flex flex-col overflow-hidden relative">
       <!-- الترويسة -->
-      <div class="px-3.5 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+      <div class="px-3.5 sm:px-5 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-2 min-w-0">
           <span class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 text-base">📖</span>
           <div id="pdfPreviewTitle" class="font-black text-sm sm:text-base text-slate-900 dark:text-slate-100 truncate">معاينة الكتاب</div>
@@ -2555,46 +2558,46 @@
         </div>
       </div>
 
-      <!-- شريط التحكم بالتصفح والتكبير -->
-      <div class="px-3 sm:px-5 py-2 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0 text-xs">
+      <!-- شريط مختصر لرقم الصفحة والتكبير (بدون أزرار السابق/التالي — التصفح بالسحب العمودي مثل الشورتس) -->
+      <div class="px-3 sm:px-5 py-2 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0 text-xs">
         <div class="flex items-center gap-1.5">
-          <button id="pdfPrevBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 cursor-pointer">السابقة</button>
-          <div class="flex items-center gap-1 px-1.5">
-            <input id="pdfPageInput" type="number" min="1" value="1" aria-label="رقم الصفحة" class="w-14 text-center py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 font-extrabold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <span class="text-slate-500 dark:text-slate-400 font-bold">/ <span id="pdfPageCount">—</span></span>
-          </div>
-          <button id="pdfNextBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 cursor-pointer">التالية</button>
+          <span class="text-slate-500 dark:text-slate-400 font-bold hidden sm:inline">صفحة</span>
+          <input id="pdfPageInput" type="number" min="1" value="1" aria-label="رقم الصفحة" class="w-14 text-center py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 font-extrabold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <span class="text-slate-500 dark:text-slate-400 font-bold">/ <span id="pdfPageCount">—</span></span>
         </div>
         <div class="flex items-center gap-1.5">
           <button id="pdfZoomOutBtn" type="button" title="تصغير" class="w-8 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-black hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">−</button>
-          <span id="pdfZoomLabel" class="min-w-[44px] text-center font-extrabold text-slate-700 dark:text-slate-200">100%</span>
+          <span id="pdfZoomLabel" class="min-w-[42px] text-center font-extrabold text-slate-700 dark:text-slate-200">100%</span>
           <button id="pdfZoomInBtn" type="button" title="تكبير" class="w-8 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-black hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">+</button>
-          <button id="pdfFitWidthBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">ملاءمة</button>
+          <button id="pdfFitWidthBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">ملاءمة</button>
         </div>
       </div>
 
-      <!-- منطقة عرض الصفحات -->
-      <div id="pdfViewerBody" class="flex-1 bg-slate-200/80 dark:bg-slate-950 overflow-auto relative flex flex-col items-center p-2 sm:p-4">
+      <!-- منطقة التصفح العمودي (مثل الشورتس) -->
+      <div id="pdfViewerBody" class="flex-1 bg-slate-200/85 dark:bg-slate-950 overflow-y-auto overflow-x-auto relative scroll-smooth" style="-webkit-overflow-scrolling: touch; scroll-snap-type: y proximity;">
         <!-- حالة التحميل -->
-        <div id="pdfLoadingState" class="hidden my-auto flex flex-col items-center justify-center gap-3 p-6 text-center max-w-sm">
+        <div id="pdfLoadingState" class="hidden absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center z-10 bg-slate-200/90 dark:bg-slate-950/90">
           <div class="w-10 h-10 rounded-full border-4 border-indigo-200 dark:border-indigo-900 border-t-indigo-600 animate-spin"></div>
           <div id="pdfLoadingText" class="text-sm font-extrabold text-slate-700 dark:text-slate-200">جاري فتح الكتاب...</div>
           <div class="w-52 h-2 rounded-full bg-slate-300/70 dark:bg-slate-800 overflow-hidden">
-            <div id="pdfProgressBar" class="h-full bg-indigo-600 transition-all duration-200" style="width: 10%"></div>
+            <div id="pdfProgressBar" class="h-full bg-indigo-600 transition-all duration-150" style="width: 15%"></div>
           </div>
-          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">يتم فتح الصفحات مباشرةً دون الحاجة لتحميل الكتاب كاملاً</div>
+          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">اسحب للأعلى والأسفل لتقليب الصفحات مباشرةً</div>
         </div>
 
         <!-- حالة الخطأ -->
-        <div id="pdfErrorState" class="hidden my-auto flex flex-col items-center justify-center gap-3 p-6 text-center max-w-sm bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg">
+        <div id="pdfErrorState" class="hidden m-auto mt-16 flex flex-col items-center justify-center gap-3 p-6 text-center max-w-sm bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg">
           <div class="text-3xl">📄</div>
           <div id="pdfErrorText" class="text-sm font-extrabold text-slate-800 dark:text-slate-100">تعذّر عرض هذا الكتاب داخل النافذة</div>
           <a id="pdfErrorOpenLink" href="#" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">فتح الكتاب مباشرةً</a>
         </div>
 
-        <!-- لوحة رسم الصفحة -->
-        <canvas id="pdfPreviewCanvas" class="hidden bg-white shadow-xl rounded-md max-w-none"></canvas>
+        <!-- حاوية الصفحات المتتابعة -->
+        <div id="pdfPagesContainer" class="flex flex-col items-center gap-3 py-3 px-2 sm:px-4 min-h-full"></div>
       </div>
+
+      <!-- مؤشر رقم الصفحة العائم أثناء السحب -->
+      <div id="pdfFloatingPagePill" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-slate-900/80 text-white text-xs font-extrabold shadow-lg pointer-events-none backdrop-blur-sm">1 / —</div>
     </div>
   </div>
 
@@ -2658,121 +2661,264 @@
       });
     })();
 
-    // --- #14: معاينة ملف PDF مباشرةً داخل الموقع عبر PDF.js (بدون حد 25MB) ---
+    // --- #14: معاينة ملف PDF سريعة بتصفح عمودي مثل الشورتس عبر PDF.js ---
     let pdfJsLoadingPromise = null;
     let currentPdfLoadingTask = null;
     let currentPdfDoc = null;
-    let currentPdfRenderTask = null;
+    let currentPdfUrl = '';
     let currentPdfPage = 1;
     let currentPdfZoom = 1.0;
     let pdfFitMode = true;
+    let pdfObserver = null;
+    let pdfActiveObserver = null;
+    let pdfBaseWidth = 600;
+    let pdfBaseHeight = 840;
+    let pdfRenderQueue = new Map();
+    const pdfDocCache = new Map();
+
+    function ensurePdfJsWorker() {
+      if (window.pdfjsLib && !window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+    }
 
     function loadPdfJsLibrary() {
-      if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+      if (window.pdfjsLib) {
+        ensurePdfJsWorker();
+        return Promise.resolve(window.pdfjsLib);
+      }
       if (pdfJsLoadingPromise) return pdfJsLoadingPromise;
       pdfJsLoadingPromise = new Promise((resolve, reject) => {
+        const existing = document.querySelector('script[src*="pdf.min.js"]');
+        if (existing) {
+          existing.addEventListener('load', () => {
+            if (window.pdfjsLib) { ensurePdfJsWorker(); resolve(window.pdfjsLib); }
+            else reject(new Error('PDF.js init failed'));
+          });
+          existing.addEventListener('error', () => { pdfJsLoadingPromise = null; reject(new Error('PDF.js load failed')); });
+          return;
+        }
         const script = document.createElement('script');
         script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
         script.async = true;
         script.onload = () => {
-          if (window.pdfjsLib) {
-            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-            resolve(window.pdfjsLib);
-          } else {
-            reject(new Error('PDF.js failed to initialize'));
-          }
+          if (window.pdfjsLib) { ensurePdfJsWorker(); resolve(window.pdfjsLib); }
+          else reject(new Error('PDF.js init failed'));
         };
-        script.onerror = () => {
-          pdfJsLoadingPromise = null;
-          reject(new Error('Failed to load PDF.js'));
-        };
+        script.onerror = () => { pdfJsLoadingPromise = null; reject(new Error('PDF.js load failed')); };
         document.head.appendChild(script);
       });
       return pdfJsLoadingPromise;
     }
 
     function updatePdfControls() {
-      const prevBtn = document.getElementById('pdfPrevBtn');
-      const nextBtn = document.getElementById('pdfNextBtn');
       const pageInput = document.getElementById('pdfPageInput');
       const pageCount = document.getElementById('pdfPageCount');
       const zoomLabel = document.getElementById('pdfZoomLabel');
+      const pill = document.getElementById('pdfFloatingPagePill');
       const total = currentPdfDoc ? currentPdfDoc.numPages : 0;
       if (pageCount) pageCount.textContent = total ? String(total) : '—';
       if (pageInput) {
-        pageInput.value = total ? String(currentPdfPage) : '1';
+        if (document.activeElement !== pageInput) pageInput.value = total ? String(currentPdfPage) : '1';
         pageInput.max = total ? String(total) : '1';
         pageInput.disabled = !total;
       }
-      if (prevBtn) prevBtn.disabled = !total || currentPdfPage <= 1;
-      if (nextBtn) nextBtn.disabled = !total || currentPdfPage >= total;
       if (zoomLabel) zoomLabel.textContent = Math.round(currentPdfZoom * 100) + '%';
+      if (pill) {
+        if (total) {
+          pill.textContent = `${currentPdfPage} / ${total}`;
+          pill.classList.remove('hidden');
+        } else {
+          pill.classList.add('hidden');
+        }
+      }
     }
 
-    async function renderPdfPage(num) {
-      if (!currentPdfDoc) return;
-      const canvas = document.getElementById('pdfPreviewCanvas');
-      const viewerBody = document.getElementById('pdfViewerBody');
-      const loadingState = document.getElementById('pdfLoadingState');
-      if (!canvas || !viewerBody) return;
-
-      const clamped = Math.max(1, Math.min(num, currentPdfDoc.numPages));
-      currentPdfPage = clamped;
-      updatePdfControls();
-
-      if (currentPdfRenderTask) {
-        try { currentPdfRenderTask.cancel(); } catch (e) {}
-        currentPdfRenderTask = null;
-      }
-
-      try {
-        const page = await currentPdfDoc.getPage(clamped);
-        const baseViewport = page.getViewport({ scale: 1 });
-        if (pdfFitMode) {
-          const availWidth = Math.max(260, viewerBody.clientWidth - 28);
-          currentPdfZoom = Math.min(2.2, Math.max(0.45, availWidth / baseViewport.width));
-          updatePdfControls();
-        }
-        const viewport = page.getViewport({ scale: currentPdfZoom });
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(viewport.width * dpr);
-        canvas.height = Math.floor(viewport.height * dpr);
-        canvas.style.width = Math.floor(viewport.width) + 'px';
-        canvas.style.height = Math.floor(viewport.height) + 'px';
-
-        const ctx = canvas.getContext('2d', { alpha: false });
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const task = page.render({ canvasContext: ctx, viewport });
-        currentPdfRenderTask = task;
-        await task.promise;
-        currentPdfRenderTask = null;
-
-        if (loadingState) loadingState.classList.add('hidden');
-        canvas.classList.remove('hidden');
-        viewerBody.scrollTop = 0;
-      } catch (err) {
-        if (err && err.name === 'RenderingCancelledException') return;
-        console.warn('PDF render error:', err);
-      }
+    function disconnectPdfObservers() {
+      if (pdfObserver) { pdfObserver.disconnect(); pdfObserver = null; }
+      if (pdfActiveObserver) { pdfActiveObserver.disconnect(); pdfActiveObserver = null; }
     }
 
     function cleanupPdfViewer() {
-      if (currentPdfRenderTask) {
-        try { currentPdfRenderTask.cancel(); } catch (e) {}
-        currentPdfRenderTask = null;
-      }
+      disconnectPdfObservers();
+      pdfRenderQueue.forEach(task => { try { task.cancel(); } catch (e) {} });
+      pdfRenderQueue.clear();
       if (currentPdfLoadingTask) {
         try { currentPdfLoadingTask.destroy(); } catch (e) {}
         currentPdfLoadingTask = null;
       }
       currentPdfDoc = null;
+      currentPdfUrl = '';
       currentPdfPage = 1;
-      const canvas = document.getElementById('pdfPreviewCanvas');
-      if (canvas) {
-        const ctx = canvas.getContext('2d');
-        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
-        canvas.classList.add('hidden');
+      const container = document.getElementById('pdfPagesContainer');
+      if (container) container.innerHTML = '';
+      const pill = document.getElementById('pdfFloatingPagePill');
+      if (pill) pill.classList.add('hidden');
+    }
+
+    function getTargetSlotDimensions() {
+      const w = Math.floor(pdfBaseWidth * currentPdfZoom);
+      const h = Math.floor(pdfBaseHeight * currentPdfZoom);
+      return { w, h };
+    }
+
+    async function renderSlotPage(slot, pageNum) {
+      if (!currentPdfDoc || !slot || slot.dataset.rendered === '1' || pdfRenderQueue.has(pageNum)) return;
+      const docRef = currentPdfDoc;
+      try {
+        const page = await docRef.getPage(pageNum);
+        if (currentPdfDoc !== docRef) return;
+        const viewport = page.getViewport({ scale: currentPdfZoom });
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const w = Math.floor(viewport.width);
+        const h = Math.floor(viewport.height);
+
+        slot.style.width = w + 'px';
+        slot.style.height = h + 'px';
+
+        let canvas = slot.querySelector('canvas');
+        if (!canvas) {
+          canvas = document.createElement('canvas');
+          canvas.className = 'block w-full h-full rounded-md';
+          slot.appendChild(canvas);
+        }
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        const ctx = canvas.getContext('2d', { alpha: false });
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const task = page.render({ canvasContext: ctx, viewport });
+        pdfRenderQueue.set(pageNum, task);
+        await task.promise;
+        pdfRenderQueue.delete(pageNum);
+        if (currentPdfDoc !== docRef) return;
+
+        slot.dataset.rendered = '1';
+        const loader = slot.querySelector('.pdf-slot-spinner');
+        if (loader) loader.remove();
+      } catch (err) {
+        pdfRenderQueue.delete(pageNum);
+        if (err && err.name === 'RenderingCancelledException') return;
+        console.warn('PDF page render error:', err);
+      }
+    }
+
+    function releaseDistantPages(centerPage) {
+      const container = document.getElementById('pdfPagesContainer');
+      if (!container) return;
+      const slots = container.querySelectorAll('.pdf-page-slot[data-rendered="1"]');
+      slots.forEach(slot => {
+        const p = parseInt(slot.dataset.page, 10);
+        if (Math.abs(p - centerPage) > 8) {
+          const canvas = slot.querySelector('canvas');
+          if (canvas) {
+            canvas.width = 0;
+            canvas.height = 0;
+            canvas.remove();
+          }
+          delete slot.dataset.rendered;
+          if (!slot.querySelector('.pdf-slot-spinner')) {
+            const sp = document.createElement('div');
+            sp.className = 'pdf-slot-spinner text-xs font-bold text-slate-400';
+            sp.textContent = `صفحة ${p}`;
+            slot.appendChild(sp);
+          }
+        }
+      });
+    }
+
+    function buildPdfScrollPages(keepPage) {
+      const viewerBody = document.getElementById('pdfViewerBody');
+      const container = document.getElementById('pdfPagesContainer');
+      if (!currentPdfDoc || !viewerBody || !container) return;
+
+      disconnectPdfObservers();
+      pdfRenderQueue.forEach(task => { try { task.cancel(); } catch (e) {} });
+      pdfRenderQueue.clear();
+      container.innerHTML = '';
+
+      if (pdfFitMode) {
+        const availW = Math.max(260, viewerBody.clientWidth - 20);
+        currentPdfZoom = Math.min(2.2, Math.max(0.45, availW / pdfBaseWidth));
+      }
+
+      const { w, h } = getTargetSlotDimensions();
+      const total = currentPdfDoc.numPages;
+      const frag = document.createDocumentFragment();
+
+      for (let i = 1; i <= total; i++) {
+        const slot = document.createElement('div');
+        slot.className = 'pdf-page-slot bg-white shadow-lg rounded-md flex items-center justify-center relative shrink-0';
+        slot.dataset.page = String(i);
+        slot.style.width = w + 'px';
+        slot.style.height = h + 'px';
+        slot.style.scrollSnapAlign = 'start';
+        slot.style.scrollMarginTop = '8px';
+
+        const sp = document.createElement('div');
+        sp.className = 'pdf-slot-spinner text-xs font-bold text-slate-400';
+        sp.textContent = `صفحة ${i}`;
+        slot.appendChild(sp);
+        frag.appendChild(slot);
+      }
+      container.appendChild(frag);
+
+      // رسم الصفحة الظاهرة + الصفحات القريبة مسبقاً ليكون التصفح فورياً
+      pdfObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const p = parseInt(entry.target.dataset.page, 10);
+            renderSlotPage(entry.target, p);
+          }
+        });
+      }, { root: viewerBody, rootMargin: '950px 0px' });
+
+      // تحديث رقم الصفحة العائم أثناء السحب مثل الشورتس
+      pdfActiveObserver = new IntersectionObserver((entries) => {
+        let best = null;
+        let bestRatio = 0;
+        entries.forEach(entry => {
+          if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
+            bestRatio = entry.intersectionRatio;
+            best = entry.target;
+          }
+        });
+        if (best) {
+          const p = parseInt(best.dataset.page, 10);
+          if (p && p !== currentPdfPage) {
+            currentPdfPage = p;
+            updatePdfControls();
+            releaseDistantPages(p);
+          }
+        }
+      }, { root: viewerBody, threshold: [0.35, 0.55, 0.75] });
+
+      const allSlots = container.querySelectorAll('.pdf-page-slot');
+      allSlots.forEach(s => {
+        pdfObserver.observe(s);
+        pdfActiveObserver.observe(s);
+      });
+
+      const targetPage = Math.max(1, Math.min(keepPage || 1, total));
+      currentPdfPage = targetPage;
+      updatePdfControls();
+      const targetSlot = container.querySelector(`.pdf-page-slot[data-page="${targetPage}"]`);
+      if (targetSlot) {
+        if (targetPage > 1) targetSlot.scrollIntoView({ behavior: 'auto', block: 'start' });
+        renderSlotPage(targetSlot, targetPage);
+      }
+    }
+
+    function jumpToPdfPage(num) {
+      if (!currentPdfDoc) return;
+      const clamped = Math.max(1, Math.min(num, currentPdfDoc.numPages));
+      const container = document.getElementById('pdfPagesContainer');
+      const slot = container ? container.querySelector(`.pdf-page-slot[data-page="${clamped}"]`) : null;
+      if (slot) {
+        currentPdfPage = clamped;
+        updatePdfControls();
+        slot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        renderSlotPage(slot, clamped);
       }
     }
 
@@ -2789,6 +2935,7 @@
       if (!modal) return;
 
       cleanupPdfViewer();
+      currentPdfUrl = url;
       titleEl.textContent = title || 'معاينة الكتاب';
       extLink.href = url;
       if (errOpenLink) errOpenLink.href = url;
@@ -2799,40 +2946,50 @@
 
       if (errorState) errorState.classList.add('hidden');
       if (loadingState) loadingState.classList.remove('hidden');
-      if (loadingText) loadingText.textContent = 'جاري تجهيز عارض الكتاب...';
-      if (progressBar) progressBar.style.width = '12%';
+      if (loadingText) loadingText.textContent = 'جاري فتح الكتاب بسرعة...';
+      if (progressBar) progressBar.style.width = '18%';
       modal.classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
 
       try {
-        const pdfjsLib = await loadPdfJsLibrary();
-        if (modal.classList.contains('hidden')) return;
-        if (loadingText) loadingText.textContent = 'جاري فتح الصفحات...';
+        let pdfDoc = pdfDocCache.get(url);
+        if (!pdfDoc) {
+          const pdfjsLib = await loadPdfJsLibrary();
+          if (modal.classList.contains('hidden') || currentPdfUrl !== url) return;
 
-        const loadingTask = pdfjsLib.getDocument({
-          url: url,
-          rangeChunkSize: 524288,
-          disableAutoFetch: true,
-          disableStream: false
-        });
-        currentPdfLoadingTask = loadingTask;
+          const loadingTask = pdfjsLib.getDocument({
+            url: url,
+            rangeChunkSize: 131072,
+            disableAutoFetch: true,
+            disableStream: false
+          });
+          currentPdfLoadingTask = loadingTask;
 
-        loadingTask.onProgress = (progress) => {
-          if (progress && progress.total > 0) {
-            const pct = Math.min(98, Math.max(12, Math.round((progress.loaded / progress.total) * 100)));
-            if (progressBar) progressBar.style.width = pct + '%';
-            if (loadingText) loadingText.textContent = `جاري تحميل الكتاب... ${pct}%`;
+          loadingTask.onProgress = (progress) => {
+            if (progress && progress.total > 0) {
+              const pct = Math.min(96, Math.max(18, Math.round((progress.loaded / progress.total) * 100)));
+              if (progressBar) progressBar.style.width = pct + '%';
+              if (loadingText) loadingText.textContent = `جاري فتح الصفحات... ${pct}%`;
+            }
+          };
+
+          pdfDoc = await loadingTask.promise;
+          currentPdfLoadingTask = null;
+          if (modal.classList.contains('hidden') || currentPdfUrl !== url) {
+            pdfDocCache.set(url, pdfDoc);
+            return;
           }
-        };
-
-        const pdfDoc = await loadingTask.promise;
-        if (modal.classList.contains('hidden') || currentPdfLoadingTask !== loadingTask) {
-          try { pdfDoc.destroy(); } catch (e) {}
-          return;
+          pdfDocCache.set(url, pdfDoc);
         }
+
         currentPdfDoc = pdfDoc;
-        if (progressBar) progressBar.style.width = '100%';
-        await renderPdfPage(1);
+        const firstPage = await pdfDoc.getPage(1);
+        const vp1 = firstPage.getViewport({ scale: 1 });
+        pdfBaseWidth = vp1.width || 600;
+        pdfBaseHeight = vp1.height || 840;
+
+        if (loadingState) loadingState.classList.add('hidden');
+        buildPdfScrollPages(1);
       } catch (err) {
         if (modal.classList.contains('hidden')) return;
         console.warn('PDF open error:', err);
@@ -2845,8 +3002,6 @@
     (function initPdfPreviewModal() {
       const modal = document.getElementById('pdfPreviewModal');
       const closeBtn = document.getElementById('closePdfPreviewModal');
-      const prevBtn = document.getElementById('pdfPrevBtn');
-      const nextBtn = document.getElementById('pdfNextBtn');
       const pageInput = document.getElementById('pdfPageInput');
       const zoomInBtn = document.getElementById('pdfZoomInBtn');
       const zoomOutBtn = document.getElementById('pdfZoomOutBtn');
@@ -2864,40 +3019,31 @@
         if (e.target === modal) closeModal();
       });
 
-      if (prevBtn) prevBtn.addEventListener('click', () => {
-        if (currentPdfDoc && currentPdfPage > 1) renderPdfPage(currentPdfPage - 1);
-      });
-      if (nextBtn) nextBtn.addEventListener('click', () => {
-        if (currentPdfDoc && currentPdfPage < currentPdfDoc.numPages) renderPdfPage(currentPdfPage + 1);
-      });
       if (pageInput) pageInput.addEventListener('change', () => {
         const val = parseInt(pageInput.value, 10);
-        if (!Number.isNaN(val) && currentPdfDoc) renderPdfPage(val);
+        if (!Number.isNaN(val) && currentPdfDoc) jumpToPdfPage(val);
       });
       if (zoomInBtn) zoomInBtn.addEventListener('click', () => {
         if (!currentPdfDoc) return;
         pdfFitMode = false;
-        currentPdfZoom = Math.min(3.0, +(currentPdfZoom + 0.2).toFixed(2));
-        renderPdfPage(currentPdfPage);
+        currentPdfZoom = Math.min(2.6, +(currentPdfZoom + 0.2).toFixed(2));
+        buildPdfScrollPages(currentPdfPage);
       });
       if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => {
         if (!currentPdfDoc) return;
         pdfFitMode = false;
         currentPdfZoom = Math.max(0.4, +(currentPdfZoom - 0.2).toFixed(2));
-        renderPdfPage(currentPdfPage);
+        buildPdfScrollPages(currentPdfPage);
       });
       if (fitWidthBtn) fitWidthBtn.addEventListener('click', () => {
         if (!currentPdfDoc) return;
         pdfFitMode = true;
-        renderPdfPage(currentPdfPage);
+        buildPdfScrollPages(currentPdfPage);
       });
 
       document.addEventListener('keydown', (e) => {
         if (modal.classList.contains('hidden')) return;
         if (e.key === 'Escape') closeModal();
-        else if (e.target === pageInput) return;
-        else if (e.key === 'ArrowLeft' && currentPdfDoc && currentPdfPage < currentPdfDoc.numPages) renderPdfPage(currentPdfPage + 1);
-        else if (e.key === 'ArrowRight' && currentPdfDoc && currentPdfPage > 1) renderPdfPage(currentPdfPage - 1);
       });
     })();
 
