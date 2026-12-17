@@ -1872,7 +1872,10 @@
             </div>
             <div class="min-w-0">
               <div data-toggle-title class="font-extrabold text-slate-900 text-sm leading-snug break-words line-clamp-2 cursor-pointer" title="اضغط لعرض الاسم كاملاً">${b.title}</div>
-              <div class="text-[11px] text-slate-400 truncate mt-0.5">${b.title}.pdf</div>
+              <div class="text-[11px] text-slate-400 truncate mt-0.5 flex items-center gap-1.5 flex-wrap">
+                <span class="truncate">${b.title}.pdf</span>
+                <span data-book-size-idx="${idx}" class="hidden px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold whitespace-nowrap"></span>
+              </div>
             </div>
           </div>
           <div class="shrink-0 flex items-center gap-1.5">
@@ -1889,6 +1892,37 @@
           </div>
         `;
         grid.appendChild(card);
+      });
+
+      // جلب وعرض حجم كل كتاب بالميغابايت تلقائياً مع حفظه مؤقتاً
+      if (!window.__tahadriBookSizes) {
+        try { window.__tahadriBookSizes = JSON.parse(localStorage.getItem('tahadri_book_sizes_v1') || '{}') || {}; }
+        catch (e) { window.__tahadriBookSizes = {}; }
+      }
+      const formatBookBytes = (bytes) => {
+        if (!bytes || bytes <= 0) return '';
+        if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+        const mb = bytes / (1024 * 1024);
+        return (mb >= 10 ? Math.round(mb) : mb.toFixed(1).replace(/\.0$/, '')) + ' MB';
+      };
+      grid.querySelectorAll('[data-book-size-idx]').forEach(el => {
+        const b = siteData.books[Number(el.dataset.bookSizeIdx)];
+        if (!b || !b.url || /drive\.google\.com/i.test(b.url)) return;
+        const cached = window.__tahadriBookSizes[b.url];
+        if (cached) {
+          el.textContent = formatBookBytes(cached);
+          if (el.textContent) el.classList.remove('hidden');
+          return;
+        }
+        fetch(b.url, { method: 'HEAD' }).then(res => {
+          const len = parseInt(res.headers.get('content-length') || '0', 10);
+          if (len > 0) {
+            window.__tahadriBookSizes[b.url] = len;
+            try { localStorage.setItem('tahadri_book_sizes_v1', JSON.stringify(window.__tahadriBookSizes)); } catch (e) {}
+            const txt = formatBookBytes(len);
+            if (txt) { el.textContent = txt; el.classList.remove('hidden'); }
+          }
+        }).catch(() => {});
       });
 
       grid.querySelectorAll('[data-preview-book]').forEach(btn => {
