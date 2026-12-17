@@ -1485,7 +1485,7 @@
         : day.lessons.map((l, i) => {
             const base = `${toArabicDigits(i + 1)}. ${l.subject}\n   • ${l.text}`;
             return (l.examTopics && l.examTopics.trim())
-              ? `${base}\n   المواضيع الداخلة بالامتحان:\n   ${l.examTopics.trim().replace(/\n/g, '\n   ')}`
+              ? `${base}\n   ${l.examTopics.trim().replace(/\n/g, '\n   ')}`
               : base;
           }).join('\n\n');
       const footer = `${sep}\nبالتوفيق للجميع`;
