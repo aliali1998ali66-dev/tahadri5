@@ -201,15 +201,6 @@
       } catch (e) {}
     })();
   </script>
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-  <script>
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    OneSignalDeferred.push(async function(OneSignal) {
-      await OneSignal.init({
-        appId: "4e188016-5873-45fe-994f-af25eb4c2d97",
-      });
-    });
-  </script>
 </head>
 <body class="antialiased selection:bg-indigo-600 selection:text-white">
 
@@ -811,19 +802,18 @@
             <div class="text-xs font-extrabold text-indigo-700 mb-1">الأشخاص الذين دخلوا الموقع</div>
             <div id="statVisitorsCount" class="text-2xl font-black text-indigo-900">—</div>
           </div>
-          <a href="https://dashboard.onesignal.com/apps/4e188016-5873-45fe-994f-af25eb4c2d97" target="_blank" rel="noopener" class="rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 p-4 text-center transition-colors flex flex-col items-center justify-center">
-            <div class="text-xs font-extrabold text-emerald-700 mb-1">مشتركو الإشعارات</div>
-            <div id="statPushCount" class="text-2xl font-black text-emerald-900">...</div>
-            <div id="statPushSub" class="text-[10px] font-bold text-emerald-700/80 mt-0.5">فتح OneSignal ↗</div>
-          </a>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center">
+            <div class="text-xs font-extrabold text-emerald-700 mb-1">مفعّلو الإشعارات</div>
+            <div id="statPushCount" class="text-2xl font-black text-emerald-900">—</div>
+          </div>
           <div class="col-span-2 rounded-2xl bg-violet-50 border border-violet-200 p-4 text-center">
             <div class="text-xs font-extrabold text-violet-700 mb-1">الأشخاص الذين حفظوا التحاضير كصور</div>
             <div id="statPrepSavesCount" class="text-2xl font-black text-violet-900">—</div>
           </div>
         </div>
         <div id="ownerLastPushBox" class="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-center">
-          <div class="text-[11px] font-extrabold text-amber-800 mb-0.5">الإشعارات مربوطة الآن بـ OneSignal</div>
-          <div id="statLastPushText" class="text-xs font-black text-amber-950">لإرسال إشعار أو رؤية عدد المشتركين افتح لوحة OneSignal أعلاه</div>
+          <div class="text-[11px] font-extrabold text-amber-800 mb-0.5">حالة آخر إرسال إشعار</div>
+          <div id="statLastPushText" class="text-xs font-black text-amber-950">لم يتم إرسال إشعار بعد من هذا الجهاز</div>
         </div>
         <div id="ownerStatsNote" class="text-[11px] font-bold text-slate-500 text-center">يتم حساب كل متصفح/جهاز مرة واحدة فقط.</div>
         <div class="flex justify-end gap-2 pt-2">
@@ -1021,61 +1011,136 @@
 
     async function subscribeWebPush() {
       try {
-        if (!('Notification' in window)) {
+        if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
           return { ok: false, reason: 'unsupported', fallbackLocal: true };
         }
-        if (window.OneSignalDeferred) {
-          let osRes = null;
-          await new Promise((resolve) => {
-            let done = false;
-            const finish = (v) => { if (!done) { done = true; osRes = v; resolve(); } };
-            const timer = setTimeout(() => finish({ ok: false, reason: 'timeout', fallbackLocal: true }), 8000);
-            window.OneSignalDeferred.push(async function(OneSignal) {
-              try {
-                const granted = await OneSignal.Notifications.requestPermission();
-                if (!granted && Notification.permission === 'denied') {
-                  clearTimeout(timer);
-                  finish({ ok: false, reason: 'denied' });
-                  return;
-                }
-                if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optIn) {
-                  await OneSignal.User.PushSubscription.optIn();
-                }
-                const optedIn = Boolean(OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn);
-                const permNow = ('Notification' in window) ? Notification.permission : 'default';
-                clearTimeout(timer);
-                if (permNow === 'denied') {
-                  finish({ ok: false, reason: 'denied' });
-                } else if (optedIn || permNow === 'granted') {
-                  finish({ ok: true, optedIn });
-                } else {
-                  finish({ ok: false, reason: 'not_subscribed', fallbackLocal: true });
-                }
-              } catch (err) {
-                clearTimeout(timer);
-                const msg = err && err.message ? err.message : 'push_service';
-                finish({ ok: false, reason: msg, fallbackLocal: true });
-              }
+        const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+        if (perm !== 'granted') return { ok: false, reason: 'denied' };
+
+        let reg = await navigator.serviceWorker.getRegistration('/sw.js');
+        if (!reg) reg = await navigator.serviceWorker.register('/sw.js');
+        reg = await navigator.serviceWorker.ready;
+
+        const keyBytes = urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
+        let sub = null;
+        try {
+          sub = await reg.pushManager.getSubscription();
+          if (!sub) {
+            sub = await reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: keyBytes
             });
-          });
-          if (osRes) return osRes;
+          }
+        } catch (firstErr) {
+          // Clear any stale/corrupted subscription and retry once automatically
+          try {
+            const stale = await reg.pushManager.getSubscription();
+            if (stale) await stale.unsubscribe();
+          } catch (e) {}
+          await new Promise(r => setTimeout(r, 900));
+          try {
+            reg = await navigator.serviceWorker.register('/sw.js');
+            reg = await navigator.serviceWorker.ready;
+            sub = await reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: keyBytes
+            });
+          } catch (retryErr) {
+            const msg = String((retryErr && retryErr.message) || (firstErr && firstErr.message) || '');
+            return { ok: false, reason: msg || 'push_service', fallbackLocal: true };
+          }
         }
-        return { ok: false, reason: 'onesignal_loading', fallbackLocal: true };
+
+        const subJson = sub.toJSON();
+        const savePromise = sbClient
+          ? sbClient.from('push_subscriptions').upsert({ endpoint: sub.endpoint, subscription: subJson }, { onConflict: 'endpoint' })
+          : fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?on_conflict=endpoint`, {
+              method: 'POST',
+              headers: {
+                'apikey': SUPABASE_KEY,
+                'Content-Type': 'application/json',
+                'Prefer': 'resolution=merge-duplicates,return=minimal'
+              },
+              body: JSON.stringify({ endpoint: sub.endpoint, subscription: subJson })
+            });
+        const res = await savePromise;
+        if (res && res.error) return { ok: false, reason: res.error.message };
+        if (res && res.ok === false) return { ok: false, reason: 'HTTP ' + res.status };
+        return { ok: true };
       } catch (err) {
         const msg = err && err.message ? err.message : 'error';
-        return { ok: false, reason: msg, fallbackLocal: true };
+        const isPushBlock = /push service|registration failed|not allowed|abort/i.test(msg);
+        return { ok: false, reason: msg, fallbackLocal: isPushBlock };
       }
     }
 
     async function unsubscribeWebPush() {
       try {
-        if (window.OneSignalDeferred) {
-          window.OneSignalDeferred.push(async function(OneSignal) {
-            try {
-              if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optOut) {
-                await OneSignal.User.PushSubscription.optOut();
-              }
-            } catch (e) {}
+        if (!('serviceWorker' in navigator)) return;
+        const reg = await navigator.serviceWorker.getRegistration('/sw.js');
+        if (!reg) return;
+        const sub = await reg.pushManager.getSubscription();
+        if (sub) {
+          const ep = sub.endpoint;
+          await sub.unsubscribe();
+          if (sbClient) {
+            await sbClient.from('push_subscriptions').delete().eq('endpoint', ep);
+          } else {
+            await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?endpoint=eq.${encodeURIComponent(ep)}`, {
+              method: 'DELETE',
+              headers: { 'apikey': SUPABASE_KEY }
+            });
+          }
+        }
+      } catch (e) {}
+    }
+
+    const LAST_PUSH_INFO_KEY = 'tahadri_last_push_info_v1';
+    function saveLastPushStatus(msg) {
+      try {
+        const timeStr = new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
+        localStorage.setItem(LAST_PUSH_INFO_KEY, `${msg} (${timeStr})`);
+      } catch (e) {}
+    }
+
+    async function triggerPushNotification(bodyText, pin) {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/bright-responder`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            title: 'تحضيري — خامس أدبي',
+            body: bodyText,
+            url: '/',
+            pin: pin
+          })
+        });
+        if (!res.ok) {
+          saveLastPushStatus(`تعذر الإرسال (رمز ${res.status} — تأكد من إطفاء Verify JWT في bright-responder)`);
+          return;
+        }
+        const info = await res.json().catch(() => ({}));
+        saveLastPushStatus(`أُرسل بنجاح إلى ${info.sent ?? 0} جهاز (فشل ${info.failed ?? 0})`);
+      } catch (e) {
+        saveLastPushStatus('تعذر الاتصال بدالة الإشعارات في Supabase');
+      }
+    }
+
+    function showLiveUpdateAlert(title, body, targetHref) {
+      const banner = document.getElementById('liveNotifyBanner');
+      if (banner) {
+        document.getElementById('liveNotifyTitle').textContent = title;
+        document.getElementById('liveNotifyBody').textContent = body;
+        document.getElementById('liveNotifyLink').setAttribute('href', targetHref || '#prepSection');
+        banner.classList.remove('hidden');
+      }
+      try {
+        if ('serviceWorker' in navigator && 'Notification' in window && Notification.permission === 'granted') {
+          navigator.serviceWorker.getRegistration('/sw.js').then(reg => {
+            if (reg) reg.showNotification(title, { body, silent: true, tag: 'tahadri-update' });
           });
         }
       } catch (e) {}
@@ -2409,7 +2474,16 @@
         saveCurrentSig();
         renderNotifyButton();
         showToast('تم تفعيل الإشعارات وحفظها على جهازك ✓');
-        // إشعار الترحيب يتم إرساله تلقائياً عبر OneSignal
+        try {
+          const reg = await navigator.serviceWorker.getRegistration('/sw.js');
+          if (reg) {
+            reg.showNotification('تحضيري — خامس أدبي', {
+              body: 'تم تفعيل الإشعارات بنجاح! ستصلك التحديثات هنا تلقائياً.',
+              silent: false,
+              tag: 'tahadri-welcome'
+            });
+          }
+        } catch (e) {}
       } else if (subRes.fallbackLocal) {
         try { localStorage.setItem(NOTIFY_ENABLED_KEY, '1'); } catch (e) {}
         saveCurrentSig();
@@ -2526,58 +2600,40 @@
       if (document.visibilityState === 'visible' && isNotifyEnabled()) syncFromSupabase(true);
     });
 
-    // إرسال إشعار تلقائي عبر OneSignal (من خلال دالة Vercel الآمنة)
-    const LAST_PUSH_KEY = 'tahadri_last_push_v1';
-    async function triggerPushNotification(message, pin) {
+    // تسجيل Service Worker ومزامنة الاشتراك تلقائياً مع Supabase
+    (async function initPushState() {
       try {
-        const resp = await fetch('/api/onesignal-send', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            title: 'تحضيري — خامس أدبي',
-            message: String(message || 'تم نشر تحديث جديد في الموقع'),
-            pin: String(pin || getSavedPin() || '')
-          })
-        });
-        const data = await resp.json().catch(() => ({}));
-        const nowStr = new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
-        if (data && data.ok) {
-          const rec = typeof data.recipients === 'number' ? data.recipients : null;
-          const warn = data.warning ? ` — تنبيه: ${data.warning}` : '';
-          const statusMsg = rec !== null
-            ? `تم الإرسال عبر OneSignal إلى ${rec} مشترك (${nowStr})${warn}`
-            : `تم قبول الإرسال في OneSignal (${nowStr})${warn}`;
-          localStorage.setItem(LAST_PUSH_KEY, statusMsg);
-        } else {
-          const errMsg = (data && data.error) ? String(data.error) : 'خطأ غير معروف';
-          localStorage.setItem(LAST_PUSH_KEY, `لم يُرسل (${nowStr}): ${errMsg}`);
-        }
-      } catch (e) {
-        try { localStorage.setItem(LAST_PUSH_KEY, 'تعذر الاتصال بخادم الإشعارات'); } catch (_) {}
-      }
-    }
-
-    // مزامنة حالة زر الإشعارات مع OneSignal v16 بدون أي تعارض مع sw.js
-    (function initPushState() {
-      try {
-        if (!window.OneSignalDeferred) return;
-        window.OneSignalDeferred.push(function(OneSignal) {
-          try {
-            const syncUi = () => {
-              const optedIn = Boolean(OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn);
-              if (optedIn) {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.register('/sw.js');
+          if ('PushManager' in window && 'Notification' in window) {
+            if (Notification.permission === 'granted') {
+              let sub = await reg.pushManager.getSubscription();
+              if (sub) {
+                const subJson = sub.toJSON();
+                if (sbClient) {
+                  await sbClient.from('push_subscriptions').upsert({ endpoint: sub.endpoint, subscription: subJson }, { onConflict: 'endpoint' });
+                } else {
+                  await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?on_conflict=endpoint`, {
+                    method: 'POST',
+                    headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+                    body: JSON.stringify({ endpoint: sub.endpoint, subscription: subJson })
+                  });
+                }
                 localStorage.setItem(NOTIFY_ENABLED_KEY, '1');
-              } else if ('Notification' in window && Notification.permission === 'granted' && isNotifyEnabled()) {
-                // يبقى مفعّل محلياً
+                renderNotifyButton();
+              } else if (isNotifyEnabled()) {
+                const r = await subscribeWebPush();
+                if (!r.ok) {
+                  localStorage.setItem(NOTIFY_ENABLED_KEY, '0');
+                  renderNotifyButton();
+                }
               }
+            } else if (isNotifyEnabled()) {
+              localStorage.setItem(NOTIFY_ENABLED_KEY, '0');
               renderNotifyButton();
-            };
-            syncUi();
-            if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.addEventListener) {
-              OneSignal.User.PushSubscription.addEventListener('change', syncUi);
             }
-          } catch (e) {}
-        });
+          }
+        }
       } catch (e) {}
     })();
 
@@ -2646,50 +2702,31 @@
     async function loadOwnerStats() {
       const vEl = document.getElementById('statVisitorsCount');
       const pEl = document.getElementById('statPushCount');
-      const pSubEl = document.getElementById('statPushSub');
       const sEl = document.getElementById('statPrepSavesCount');
       const noteEl = document.getElementById('ownerStatsNote');
       const lpEl = document.getElementById('statLastPushText');
-      if (lpEl) { const savedLast = localStorage.getItem(LAST_PUSH_KEY); lpEl.textContent = savedLast || 'سيتم الإرسال تلقائياً عبر OneSignal عند حفظ أي تعديل جديد'; }
+      if (lpEl) {
+        try {
+          lpEl.textContent = localStorage.getItem(LAST_PUSH_INFO_KEY) || 'لم يتم إرسال إشعار بعد من هذا الجهاز';
+        } catch (e) {}
+      }
       if (vEl) vEl.textContent = '...';
       if (pEl) pEl.textContent = '...';
-      if (pSubEl) pSubEl.textContent = 'فتح OneSignal ↗';
       if (sEl) sEl.textContent = '...';
-
-      const osPromise = fetch('/api/onesignal-count', { cache: 'no-store' })
-        .then(r => r.ok ? r.json() : null)
-        .catch(() => null);
-
       try {
-        const [sbPair, osData] = await Promise.all([
-          sbClient
-            ? Promise.all([
-                sbClient.from('site_visits').select('*', { count: 'exact', head: true }),
-                sbClient.from('prep_image_saves').select('*', { count: 'exact', head: true })
-              ])
-            : Promise.resolve([null, null]),
-          osPromise
-        ]);
-        const [vRes, sRes] = sbPair;
-        if (vEl) vEl.textContent = (!vRes || vRes.error) ? '—' : String(vRes.count ?? 0);
-        if (sEl) sEl.textContent = (!sRes || sRes.error) ? '—' : String(sRes.count ?? 0);
-
-        if (pEl) {
-          if (osData && typeof osData.count === 'number') {
-            pEl.textContent = String(osData.count);
-            if (pSubEl) pSubEl.textContent = 'من OneSignal ↗';
-          } else if (osData && osData.configured === false) {
-            pEl.textContent = '—';
-            if (pSubEl) pSubEl.textContent = 'أضف المفتاح بـ Vercel ↗';
-          } else {
-            pEl.textContent = '—';
-            if (pSubEl) pSubEl.textContent = 'فتح OneSignal ↗';
-          }
+        if (sbClient) {
+          const [vRes, pRes, sRes] = await Promise.all([
+            sbClient.from('site_visits').select('*', { count: 'exact', head: true }),
+            sbClient.from('push_subscriptions').select('*', { count: 'exact', head: true }),
+            sbClient.from('prep_image_saves').select('*', { count: 'exact', head: true })
+          ]);
+          vEl.textContent = vRes.error ? '—' : String(vRes.count ?? 0);
+          pEl.textContent = pRes.error ? '—' : String(pRes.count ?? 0);
+          if (sEl) sEl.textContent = sRes.error ? '—' : String(sRes.count ?? 0);
+          if (vRes.error && noteEl) noteEl.textContent = 'تأكد من إنشاء جدول site_visits في Supabase لعرض عدد الزوار.';
+          else if (sRes.error && noteEl) noteEl.textContent = 'تأكد من إنشاء جدول prep_image_saves في Supabase لعرض عدد حافظي الصور.';
+          else if (noteEl) noteEl.textContent = 'يتم حساب كل متصفح/جهاز مرة واحدة فقط.';
         }
-
-        if (vRes && vRes.error && noteEl) noteEl.textContent = 'تأكد من إنشاء جدول site_visits في Supabase لعرض عدد الزوار.';
-        else if (sRes && sRes.error && noteEl) noteEl.textContent = 'تأكد من إنشاء جدول prep_image_saves في Supabase لعرض عدد حافظي الصور.';
-        else if (noteEl) noteEl.textContent = 'يتم حساب كل متصفح/جهاز مرة واحدة فقط.';
       } catch (e) {
         if (vEl) vEl.textContent = '—';
         if (pEl) pEl.textContent = '—';
