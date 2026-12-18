@@ -2634,15 +2634,80 @@
       });
     })();
 
-    // --- #14: فتح الكتب المحوّلة إلى WebP على قارئ tahadri-reader السريع، وباقي الكتب على Google Drive ---
+    // --- #14: ربط تلقائي ذكي مع قارئ tahadri-reader (WebP) لجميع الكتب المرفوعة، مع Google Drive كبديل فقط ---
+    const WEBP_READER_BASE = 'https://tahadri-reader.vercel.app';
+    const WEBP_INDEX_URL = 'https://jgaphrwdhfyfnmfwzktz.supabase.co/storage/v1/object/public/books/webp_index.json';
     const WEBP_READER_BOOKS = [
-      { match: /رياضيات|math/i, readerUrl: 'https://tahadri-reader.vercel.app/?book=math-5-literary' }
+      { match: /رياضيات|math/i, readerUrl: `${WEBP_READER_BASE}/?book=math-5-literary` }
     ];
-    function openPdfPreviewModal(title, url) {
+    let liveWebpBooks = [];
+
+    function normalizeArabicBookTitle(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[ً-ٰٟ]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/[^ء-يa-z0-9\s]/g, ' ')
+        .replace(/(كتاب|ماده|مادة|خامس|الخامس|ادبي|الأدبي|الادبي|اعدادي|الاعدادي|الصف|للصف|العراق|pdf)/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function findMatchingWebpBook(title) {
+      const targetNorm = normalizeArabicBookTitle(title);
+      if (!targetNorm) return null;
+      const targetTokens = targetNorm.split(' ').filter(t => t.length >= 2);
+      const isMalzamaTarget = /ملزم|حل|اسئل|ملخص/.test(targetNorm);
+      const isActivityTarget = /نشاط|activity/.test(targetNorm);
+
+      let best = null;
+      let bestScore = 0;
+
+      for (const b of liveWebpBooks) {
+        if (!b || !b.id || b.hidden || String(b.id).startsWith('__builtin_override__')) continue;
+        const bNorm = normalizeArabicBookTitle(b.title);
+        if (!bNorm) continue;
+        const isMalzamaBook = /ملزم|حل|اسئل|ملخص/.test(bNorm);
+        const isActivityBook = /نشاط|activity/.test(bNorm);
+        if (isMalzamaTarget !== isMalzamaBook) continue;
+        if (isActivityTarget !== isActivityBook) continue;
+
+        if (bNorm === targetNorm) return b;
+        const bTokens = bNorm.split(' ').filter(t => t.length >= 2);
+        const overlap = targetTokens.filter(t => bTokens.some(bt => bt === t || bt.replace(/^ال/, '') === t.replace(/^ال/, ''))).length;
+        if (overlap > bestScore) {
+          bestScore = overlap;
+          best = b;
+        }
+      }
+      return bestScore >= 1 ? best : null;
+    }
+
+    async function refreshLiveWebpBooks() {
+      try {
+        const res = await fetch(`${WEBP_INDEX_URL}?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data)) liveWebpBooks = data;
+      } catch (e) {}
+    }
+    refreshLiveWebpBooks();
+
+    async function openPdfPreviewModal(title, url) {
       if (!url) return;
       const rawUrl = String(url).trim();
       if (/^https?:\/\/tahadri-reader\.vercel\.app/i.test(rawUrl)) {
         window.location.href = rawUrl;
+        return;
+      }
+      if (!liveWebpBooks.length) {
+        await refreshLiveWebpBooks();
+      }
+      const cloudMatch = findMatchingWebpBook(title);
+      if (cloudMatch) {
+        window.location.href = `${WEBP_READER_BASE}/?book=${encodeURIComponent(cloudMatch.id)}`;
         return;
       }
       const label = String(title || '');
