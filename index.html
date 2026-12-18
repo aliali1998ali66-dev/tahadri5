@@ -665,7 +665,7 @@
         <span class="text-slate-800">دفتر صفنا الرقمي</span>
         <span>•</span>
         <span>خامس أدبي</span>
-        <button id="ownerStatsBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold cursor-pointer">إحصائيات المالك</button>
+        <button id="ownerStatsBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold cursor-pointer">إعدادات المالك</button>
       </div>
       <div>كل التوفيق بالامتحانات</div>
     </div>
@@ -809,6 +809,14 @@
           <div class="col-span-2 rounded-2xl bg-violet-50 border border-violet-200 p-4 text-center">
             <div class="text-xs font-extrabold text-violet-700 mb-1">الأشخاص الذين حفظوا التحاضير كصور</div>
             <div id="statPrepSavesCount" class="text-2xl font-black text-violet-900">—</div>
+          </div>
+          <div class="rounded-2xl bg-teal-50 border border-teal-200 p-3 text-center">
+            <div class="text-[11px] font-extrabold text-teal-700 mb-0.5">نجح اتصالهم</div>
+            <div id="statPushSentCount" class="text-xl font-black text-teal-900">—</div>
+          </div>
+          <div class="rounded-2xl bg-rose-50 border border-rose-200 p-3 text-center">
+            <div class="text-[11px] font-extrabold text-rose-700 mb-0.5">فشل اتصالهم</div>
+            <div id="statPushFailedCount" class="text-xl font-black text-rose-900">—</div>
           </div>
         </div>
         <div id="ownerLastPushBox" class="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-center">
@@ -1096,10 +1104,20 @@
     }
 
     const LAST_PUSH_INFO_KEY = 'tahadri_last_push_info_v1';
+    const LAST_PUSH_STATS_KEY = 'tahadri_last_push_stats_v1';
     function saveLastPushStatus(msg) {
       try {
         const timeStr = new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
         localStorage.setItem(LAST_PUSH_INFO_KEY, `${msg} (${timeStr})`);
+      } catch (e) {}
+    }
+    function saveLastPushStats(sent, failed) {
+      try {
+        localStorage.setItem(LAST_PUSH_STATS_KEY, JSON.stringify({
+          sent: Number(sent ?? 0),
+          failed: Number(failed ?? 0),
+          ts: Date.now()
+        }));
       } catch (e) {}
     }
 
@@ -1123,6 +1141,7 @@
           return;
         }
         const info = await res.json().catch(() => ({}));
+        saveLastPushStats(info.sent ?? 0, info.failed ?? 0);
         saveLastPushStatus(`أُرسل بنجاح إلى ${info.sent ?? 0} جهاز (فشل ${info.failed ?? 0})`);
       } catch (e) {
         saveLastPushStatus('تعذر الاتصال بدالة الإشعارات في Supabase');
@@ -2479,7 +2498,7 @@
           if (reg) {
             reg.showNotification('تحضيري — خامس أدبي', {
               body: 'تم تفعيل الإشعارات بنجاح! ستصلك التحديثات هنا تلقائياً.',
-              silent: false,
+              silent: true,
               tag: 'tahadri-welcome'
             });
           }
@@ -2692,10 +2711,31 @@
       } catch (e) {}
     }
 
+    const OWNER_DEVICE_KEY = 'tahadri_owner_device_v1';
+    function isOwnerDevice() {
+      try {
+        const sp = new URLSearchParams(window.location.search || '');
+        if (sp.get('owner') === 'unlock') {
+          localStorage.setItem(OWNER_DEVICE_KEY, '1');
+          sp.delete('owner');
+          const clean = window.location.pathname + (sp.toString() ? '?' + sp.toString() : '') + window.location.hash;
+          window.history.replaceState({}, '', clean);
+        } else if (sp.get('owner') === 'lock') {
+          localStorage.removeItem(OWNER_DEVICE_KEY);
+          sp.delete('owner');
+          const clean = window.location.pathname + (sp.toString() ? '?' + sp.toString() : '') + window.location.hash;
+          window.history.replaceState({}, '', clean);
+        }
+        return localStorage.getItem(OWNER_DEVICE_KEY) === '1' || isValidPin(getSavedPin());
+      } catch (e) {
+        return isValidPin(getSavedPin());
+      }
+    }
+
     function updateOwnerStatsButtonVisibility() {
       const btn = document.getElementById('ownerStatsBtn');
       if (!btn) return;
-      if (isValidPin(getSavedPin())) btn.classList.remove('hidden');
+      if (isOwnerDevice()) btn.classList.remove('hidden');
       else btn.classList.add('hidden');
     }
 
@@ -2705,9 +2745,22 @@
       const sEl = document.getElementById('statPrepSavesCount');
       const noteEl = document.getElementById('ownerStatsNote');
       const lpEl = document.getElementById('statLastPushText');
+      const sentEl = document.getElementById('statPushSentCount');
+      const failEl = document.getElementById('statPushFailedCount');
       if (lpEl) {
         try {
-          lpEl.textContent = localStorage.getItem(LAST_PUSH_INFO_KEY) || 'لم يتم إرسال إشعار بعد من هذا الجهاز';
+          const rawInfo = localStorage.getItem(LAST_PUSH_INFO_KEY) || 'لم يتم إرسال إشعار بعد من هذا الجهاز';
+          lpEl.textContent = rawInfo;
+          let st = null;
+          try { st = JSON.parse(localStorage.getItem(LAST_PUSH_STATS_KEY) || 'null'); } catch (_) {}
+          if (st && typeof st.sent === 'number' && typeof st.failed === 'number') {
+            if (sentEl) sentEl.textContent = String(st.sent);
+            if (failEl) failEl.textContent = String(st.failed);
+          } else {
+            const m = rawInfo.match(/إلى\s*(\d+)\s*جهاز.*فشل\s*(\d+)/);
+            if (sentEl) sentEl.textContent = m ? m[1] : '—';
+            if (failEl) failEl.textContent = m ? m[2] : '—';
+          }
         } catch (e) {}
       }
       if (vEl) vEl.textContent = '...';
@@ -2740,7 +2793,7 @@
       const contentWrap = document.getElementById('ownerStatsContent');
       const pinInp = document.getElementById('ownerStatsPinInput');
       if (!modal) return;
-      if (isValidPin(getSavedPin())) {
+      if (isOwnerDevice()) {
         authWrap.classList.add('hidden');
         contentWrap.classList.remove('hidden');
         loadOwnerStats();
