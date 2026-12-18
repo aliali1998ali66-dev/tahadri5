@@ -806,6 +806,10 @@
             <div class="text-xs font-extrabold text-emerald-700 mb-1">مفعّلو الإشعارات</div>
             <div id="statPushCount" class="text-2xl font-black text-emerald-900">—</div>
           </div>
+          <div class="col-span-2 rounded-2xl bg-violet-50 border border-violet-200 p-4 text-center">
+            <div class="text-xs font-extrabold text-violet-700 mb-1">الأشخاص الذين حفظوا التحاضير كصور</div>
+            <div id="statPrepSavesCount" class="text-2xl font-black text-violet-900">—</div>
+          </div>
         </div>
         <div id="ownerLastPushBox" class="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-center">
           <div class="text-[11px] font-extrabold text-amber-800 mb-0.5">حالة آخر إرسال إشعار</div>
@@ -2627,6 +2631,26 @@
       } catch (e) {}
     }
 
+    async function trackUniquePrepImageSave() {
+      try {
+        const vid = getOrCreateVisitorId();
+        const nowIso = new Date().toISOString();
+        if (sbClient) {
+          await sbClient.from('prep_image_saves').upsert({ visitor_id: vid, last_saved: nowIso }, { onConflict: 'visitor_id' });
+        } else {
+          await fetch(`${SUPABASE_URL}/rest/v1/prep_image_saves?on_conflict=visitor_id`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Content-Type': 'application/json',
+              'Prefer': 'resolution=merge-duplicates,return=minimal'
+            },
+            body: JSON.stringify({ visitor_id: vid, last_saved: nowIso })
+          });
+        }
+      } catch (e) {}
+    }
+
     function updateOwnerStatsButtonVisibility() {
       const btn = document.getElementById('ownerStatsBtn');
       if (!btn) return;
@@ -2637,6 +2661,7 @@
     async function loadOwnerStats() {
       const vEl = document.getElementById('statVisitorsCount');
       const pEl = document.getElementById('statPushCount');
+      const sEl = document.getElementById('statPrepSavesCount');
       const noteEl = document.getElementById('ownerStatsNote');
       const lpEl = document.getElementById('statLastPushText');
       if (lpEl) {
@@ -2646,20 +2671,25 @@
       }
       if (vEl) vEl.textContent = '...';
       if (pEl) pEl.textContent = '...';
+      if (sEl) sEl.textContent = '...';
       try {
         if (sbClient) {
-          const [vRes, pRes] = await Promise.all([
+          const [vRes, pRes, sRes] = await Promise.all([
             sbClient.from('site_visits').select('*', { count: 'exact', head: true }),
-            sbClient.from('push_subscriptions').select('*', { count: 'exact', head: true })
+            sbClient.from('push_subscriptions').select('*', { count: 'exact', head: true }),
+            sbClient.from('prep_image_saves').select('*', { count: 'exact', head: true })
           ]);
           vEl.textContent = vRes.error ? '—' : String(vRes.count ?? 0);
           pEl.textContent = pRes.error ? '—' : String(pRes.count ?? 0);
+          if (sEl) sEl.textContent = sRes.error ? '—' : String(sRes.count ?? 0);
           if (vRes.error && noteEl) noteEl.textContent = 'تأكد من إنشاء جدول site_visits في Supabase لعرض عدد الزوار.';
+          else if (sRes.error && noteEl) noteEl.textContent = 'تأكد من إنشاء جدول prep_image_saves في Supabase لعرض عدد حافظي الصور.';
           else if (noteEl) noteEl.textContent = 'يتم حساب كل متصفح/جهاز مرة واحدة فقط.';
         }
       } catch (e) {
         if (vEl) vEl.textContent = '—';
         if (pEl) pEl.textContent = '—';
+        if (sEl) sEl.textContent = '—';
       }
     }
 
@@ -2737,11 +2767,16 @@
         <div class="font-black text-base text-slate-900">صورة تحاضير اليوم</div>
         <button id="closePrepImageModal" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 cursor-pointer">×</button>
       </div>
-      <div class="p-4 max-h-[68vh] overflow-y-auto bg-slate-50 flex justify-center">
-        <img id="prepImagePreview" alt="تحاضير اليوم" class="max-w-full h-auto rounded-2xl border border-slate-200 shadow-md" />
+      <div id="prepImageInAppHint" class="hidden px-4 py-2.5 bg-amber-50 border-b border-amber-200 text-amber-900 text-[11px] sm:text-xs font-bold text-center leading-relaxed">
+        لأنك داخل متصفح تطبيق (مثل ماسنجر): اضغط <b>مطوّلاً على الصورة</b> واختر <b>«حفظ الصورة»</b>، أو اضغط <b>«مشاركة / حفظ»</b> بالأسفل.
       </div>
-      <div class="px-5 py-3.5 border-t border-slate-100 flex items-center justify-end gap-2">
-        <button id="cancelPrepImageBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">إغلاق</button>
+      <div class="p-4 max-h-[62vh] overflow-y-auto bg-slate-50 flex justify-center">
+        <img id="prepImagePreview" alt="تحاضير اليوم" class="max-w-full h-auto rounded-2xl border border-slate-200 shadow-md select-none" style="-webkit-touch-callout:default !important; user-select:auto;" />
+      </div>
+      <div class="px-5 py-3.5 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2">
+        <button id="cancelPrepImageBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">إغلاق</button>
+        <button id="openPrepInChromeBtn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold cursor-pointer">فتح في Chrome</button>
+        <button id="sharePrepImageBtn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">مشاركة / حفظ</button>
         <a id="downloadPrepImageLink" download="tahadri.png" href="#" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">تنزيل الصورة</a>
       </div>
     </div>
@@ -3094,21 +3129,217 @@
       const modal = document.getElementById('prepImageModal');
       const img = document.getElementById('prepImagePreview');
       const dl = document.getElementById('downloadPrepImageLink');
+      const shareBtn = document.getElementById('sharePrepImageBtn');
+      const chromeBtn = document.getElementById('openPrepInChromeBtn');
+      const inAppHint = document.getElementById('prepImageInAppHint');
       if (!btn || !modal) return;
-      btn.addEventListener('click', () => {
-        const day = (typeof siteData !== 'undefined' && siteData.days)
+
+      let currentBlob = null;
+      let currentBlobUrl = '';
+      let currentFilename = 'tahadri.png';
+
+      function isInAppBrowser() {
+        const ua = navigator.userAgent || '';
+        return /;\s*wv\b|FBAN|FBAV|FB_IAB|Messenger|Instagram|Telegram|WhatsApp|Viber|Discord|LinkedIn|Pinterest|MicroMessenger|BytedanceWebview|TikTok|Snapchat|Line\//i.test(ua);
+      }
+
+      function isAndroidDevice() {
+        return /Android/i.test(navigator.userAgent || '');
+      }
+
+      function buildChromeAutoDownloadUrl(dayId) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('autodl', 'prep');
+        if (dayId) url.searchParams.set('day', String(dayId));
+        return url.toString();
+      }
+
+      function redirectToChromeForDownload(dayId) {
+        const target = buildChromeAutoDownloadUrl(dayId);
+        const clean = target.replace(/^https?:\/\//i, '');
+        const scheme = (new URL(target).protocol || 'https:').replace(':', '');
+        window.location.href = `intent://${clean}#Intent;scheme=${scheme};package=com.android.chrome;end`;
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        try {
+          const parts = dataUrl.split(',');
+          const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/png';
+          const bin = atob(parts[1]);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return new Blob([bytes], { type: mime });
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function triggerBlobDownload(blobUrl, filename) {
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { try { a.remove(); } catch (e) {} }, 1000);
+      }
+
+      function preparePrepImageModal(day, autoDownload = false) {
+        const dataUrl = generatePrepCardImage(day);
+        if (currentBlobUrl) {
+          try { URL.revokeObjectURL(currentBlobUrl); } catch (e) {}
+          currentBlobUrl = '';
+        }
+        currentBlob = dataUrlToBlob(dataUrl);
+        img.src = dataUrl;
+
+        const safeDate = String(day.date || 'today').replace(/[^0-9-]/g, '-');
+        currentFilename = `تحضير-${day.name}-${safeDate}.png`;
+        dl.download = currentFilename;
+
+        if (currentBlob) {
+          try {
+            currentBlobUrl = URL.createObjectURL(currentBlob);
+            dl.href = currentBlobUrl;
+          } catch (e) {
+            dl.href = dataUrl;
+          }
+        } else {
+          dl.href = dataUrl;
+        }
+
+        const inApp = isInAppBrowser();
+        const isAndroid = isAndroidDevice();
+        const canShareFile = (() => {
+          try {
+            if (!currentBlob || !navigator.share) return false;
+            const testFile = new File([currentBlob], currentFilename, { type: 'image/png' });
+            return !navigator.canShare || navigator.canShare({ files: [testFile] });
+          } catch (e) {
+            return false;
+          }
+        })();
+
+        if (inAppHint) {
+          inAppHint.innerHTML = 'جاري فتح الصفحة في <b>Chrome</b> لحفظ الصورة تلقائياً — أو اضغط <b>«فتح في Chrome»</b> بالأسفل.';
+          inAppHint.classList.toggle('hidden', !inApp);
+        }
+        if (shareBtn) shareBtn.classList.toggle('hidden', !canShareFile);
+        if (chromeBtn) chromeBtn.classList.toggle('hidden', !(inApp && isAndroid && /^https?:\/\//i.test(window.location.href)));
+
+        modal.classList.remove('hidden');
+
+        if (autoDownload) {
+          triggerBlobDownload(dl.href, currentFilename);
+          if (typeof trackUniquePrepImageSave === 'function') trackUniquePrepImageSave();
+          if (typeof showToast === 'function') showToast('تم حفظ صورة تحاضير اليوم تلقائياً ✓');
+        }
+      }
+
+      async function shareCurrentImage() {
+        if (!currentBlob) return false;
+        try {
+          const file = new File([currentBlob], currentFilename, { type: 'image/png' });
+          if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+            await navigator.share({
+              files: [file],
+              title: currentFilename.replace(/\.png$/i, ''),
+              text: 'صورة تحاضير اليوم — تحضيري'
+            });
+            if (typeof trackUniquePrepImageSave === 'function') trackUniquePrepImageSave();
+            return true;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return true;
+        }
+        return false;
+      }
+
+      function getCurrentDay() {
+        return (typeof siteData !== 'undefined' && siteData.days)
           ? (siteData.days.find(d => d.id === activeDayId) || siteData.days[0])
           : null;
+      }
+
+      btn.addEventListener('click', () => {
+        const day = getCurrentDay();
         if (!day) return;
-        const dataUrl = generatePrepCardImage(day);
-        img.src = dataUrl;
-        const safeDate = String(day.date || 'today').replace(/[^0-9-]/g, '-');
-        dl.href = dataUrl;
-        dl.download = `تحضير-${day.name}-${safeDate}.png`;
-        modal.classList.remove('hidden');
+
+        // Inside Android in-app browsers (Messenger, Telegram, Instagram, etc.), redirect straight to Chrome to auto-save!
+        if (isInAppBrowser() && isAndroidDevice() && /^https?:\/\//i.test(window.location.href)) {
+          preparePrepImageModal(day, false);
+          setTimeout(() => redirectToChromeForDownload(day.id), 120);
+          return;
+        }
+
+        preparePrepImageModal(day, false);
       });
+
+      if (shareBtn) {
+        shareBtn.addEventListener('click', async () => {
+          const ok = await shareCurrentImage();
+          if (!ok && typeof showToast === 'function') {
+            showToast('اضغط مطوّلاً على الصورة لحفظها بالاستوديو');
+          }
+        });
+      }
+
+      if (chromeBtn) {
+        chromeBtn.addEventListener('click', () => {
+          const day = getCurrentDay();
+          redirectToChromeForDownload(day ? day.id : '');
+        });
+      }
+
+      dl.addEventListener('click', async (e) => {
+        if (isInAppBrowser()) {
+          e.preventDefault();
+          if (isAndroidDevice() && /^https?:\/\//i.test(window.location.href)) {
+            const day = getCurrentDay();
+            redirectToChromeForDownload(day ? day.id : '');
+            return;
+          }
+          const shared = await shareCurrentImage();
+          if (!shared && typeof showToast === 'function') {
+            showToast('اضغط مطوّلاً على الصورة واختر «حفظ الصورة»');
+          }
+          return;
+        }
+        if (typeof trackUniquePrepImageSave === 'function') trackUniquePrepImageSave();
+      });
+
       document.getElementById('closePrepImageModal').addEventListener('click', () => modal.classList.add('hidden'));
       document.getElementById('cancelPrepImageBtn').addEventListener('click', () => modal.classList.add('hidden'));
+
+      // Auto-download when redirected into Chrome with ?autodl=prep&day=<id>
+      (function handleChromeAutoDownload() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('autodl') !== 'prep') return;
+        if (isInAppBrowser()) return;
+        const targetDayId = params.get('day') || '';
+
+        const run = async () => {
+          try {
+            if (document.fonts && document.fonts.ready) await document.fonts.ready;
+          } catch (e) {}
+          setTimeout(() => {
+            const day = (typeof siteData !== 'undefined' && siteData.days)
+              ? (siteData.days.find(d => String(d.id) === String(targetDayId)) || siteData.days.find(d => d.id === activeDayId) || siteData.days[0])
+              : null;
+            if (!day) return;
+            preparePrepImageModal(day, true);
+            try {
+              const cleanUrl = new URL(window.location.href);
+              cleanUrl.searchParams.delete('autodl');
+              cleanUrl.searchParams.delete('day');
+              window.history.replaceState({}, '', cleanUrl.pathname + (cleanUrl.search || '') + (cleanUrl.hash || ''));
+            } catch (e) {}
+          }, 550);
+        };
+
+        if (document.readyState === 'complete') run();
+        else window.addEventListener('load', run, { once: true });
+      })();
     })();
   </script>
 </body>
