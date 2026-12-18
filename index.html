@@ -1041,8 +1041,16 @@
                 if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optIn) {
                   await OneSignal.User.PushSubscription.optIn();
                 }
+                const optedIn = Boolean(OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn);
+                const permNow = ('Notification' in window) ? Notification.permission : 'default';
                 clearTimeout(timer);
-                finish({ ok: true });
+                if (permNow === 'denied') {
+                  finish({ ok: false, reason: 'denied' });
+                } else if (optedIn || permNow === 'granted') {
+                  finish({ ok: true, optedIn });
+                } else {
+                  finish({ ok: false, reason: 'not_subscribed', fallbackLocal: true });
+                }
               } catch (err) {
                 clearTimeout(timer);
                 const msg = err && err.message ? err.message : 'push_service';
@@ -2401,16 +2409,7 @@
         saveCurrentSig();
         renderNotifyButton();
         showToast('تم تفعيل الإشعارات وحفظها على جهازك ✓');
-        try {
-          const reg = await navigator.serviceWorker.getRegistration('/sw.js');
-          if (reg) {
-            reg.showNotification('تحضيري — خامس أدبي', {
-              body: 'تم تفعيل الإشعارات بنجاح! ستصلك التحديثات هنا تلقائياً.',
-              silent: true,
-              tag: 'tahadri-welcome'
-            });
-          }
-        } catch (e) {}
+        // إشعار الترحيب يتم إرساله تلقائياً عبر OneSignal
       } else if (subRes.fallbackLocal) {
         try { localStorage.setItem(NOTIFY_ENABLED_KEY, '1'); } catch (e) {}
         saveCurrentSig();
@@ -2544,12 +2543,14 @@
         const nowStr = new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
         if (data && data.ok) {
           const rec = typeof data.recipients === 'number' ? data.recipients : null;
+          const warn = data.warning ? ` — تنبيه: ${data.warning}` : '';
           const statusMsg = rec !== null
-            ? `تم الإرسال عبر OneSignal إلى ${rec} مشترك (${nowStr})`
-            : `تم إرسال الإشعار عبر OneSignal (${nowStr})`;
+            ? `تم الإرسال عبر OneSignal إلى ${rec} مشترك (${nowStr})${warn}`
+            : `تم قبول الإرسال في OneSignal (${nowStr})${warn}`;
           localStorage.setItem(LAST_PUSH_KEY, statusMsg);
         } else {
-          localStorage.setItem(LAST_PUSH_KEY, `تعذر الإرسال التلقائي (${nowStr})`);
+          const errMsg = (data && data.error) ? String(data.error) : 'خطأ غير معروف';
+          localStorage.setItem(LAST_PUSH_KEY, `لم يُرسل (${nowStr}): ${errMsg}`);
         }
       } catch (e) {
         try { localStorage.setItem(LAST_PUSH_KEY, 'تعذر الاتصال بخادم الإشعارات'); } catch (_) {}
