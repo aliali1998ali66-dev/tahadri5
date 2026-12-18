@@ -488,7 +488,7 @@
         <div>
           <div class="text-xs font-extrabold text-indigo-600 mb-1">احسب درجاتك</div>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900">حاسبة الإعفاء — الخامس الأدبي</h2>
-          <p class="text-slate-600 text-xs sm:text-sm mt-1">أكتب درجات الفصل الأول ونصف السنة والفصل الثاني لكل مادة.</p>
+          <p class="text-slate-600 text-xs sm:text-sm mt-1">أكتب درجات النصف الأول ونصف السنة والنصف الثاني لكل مادة.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="editCalcSubjectsBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold shadow-sm cursor-pointer">
@@ -512,9 +512,9 @@
             <thead>
               <tr class="bg-gradient-to-l from-indigo-900 via-indigo-800 to-violet-800 text-white">
                 <th class="py-3.5 px-4 text-right text-xs sm:text-sm font-extrabold w-48">المادة</th>
-                <th class="py-3.5 px-2 text-xs sm:text-sm font-extrabold">الفصل الأول</th>
+                <th class="py-3.5 px-2 text-xs sm:text-sm font-extrabold">النصف الأول</th>
                 <th class="py-3.5 px-2 text-xs sm:text-sm font-extrabold">نصف السنة</th>
-                <th class="py-3.5 px-2 text-xs sm:text-sm font-extrabold">الفصل الثاني</th>
+                <th class="py-3.5 px-2 text-xs sm:text-sm font-extrabold">النصف الثاني</th>
                 <th class="py-3.5 px-4 text-xs sm:text-sm font-extrabold w-32">السعي السنوي</th>
               </tr>
             </thead>
@@ -544,7 +544,7 @@
           </div>
 
           <p class="text-[11px] sm:text-xs text-slate-500 text-center leading-relaxed px-2">
-            الحساب هو (الفصل الأول + نصف السنة + الفصل الثاني) ÷ 3 لكل مادة. الإعفاء الفردي من 90%، والعام من معدل 85% بشرط ألا تقل أي مادة عن 75%. الحاسبة تقديرية بحسب الشروط المذكورة، وقد تختلف التعليمات وتعديل الكسور من سنة لأخرى؛ تأكد من مدرستك. الحساب يتم على جهازك ولا تُرسل الدرجات إلى الموقع.
+            الحساب هو (النصف الأول + نصف السنة + النصف الثاني) ÷ 3 لكل مادة. الإعفاء الفردي من 90%، والعام من معدل 85% بشرط ألا تقل أي مادة عن 75%. الحاسبة تقديرية بحسب الشروط المذكورة، وقد تختلف التعليمات وتعديل الكسور من سنة لأخرى؛ تأكد من مدرستك. الحساب يتم على جهازك ولا تُرسل الدرجات إلى الموقع.
           </p>
         </div>
       </div>
@@ -1690,9 +1690,9 @@
       const lines = [];
       grades.forEach(g => {
         const vals = [
-          { label: 'الفصل الأول', v: normalizeScoreDigits(g.g1) },
+          { label: 'النصف الأول', v: normalizeScoreDigits(g.g1) },
           { label: 'نصف السنة', v: normalizeScoreDigits(g.g2) },
-          { label: 'الفصل الثاني', v: normalizeScoreDigits(g.g3) }
+          { label: 'النصف الثاني', v: normalizeScoreDigits(g.g3) }
         ];
         const filled = vals.filter(x => x.v !== '' && !Number.isNaN(Number(x.v)));
         const missing = vals.filter(x => x.v === '' || Number.isNaN(Number(x.v)));
