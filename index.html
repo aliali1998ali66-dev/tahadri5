@@ -321,7 +321,7 @@
             <svg class="w-4 h-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
             </svg>
-            <span>ملاحظات هامة</span>
+            <span>⚠️ ملاحظات هامة</span>
           </button>
           <button id="toggleEditPrepBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer">
             <svg class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -2634,13 +2634,27 @@
       });
     })();
 
-    // --- #14: فتح جميع الكتب والملازم عبر عارض Google Drive / Viewer مباشرةً (الطريقة الوحيدة الموحدة) ---
+    // --- #14: فتح الكتب المحوّلة إلى WebP على قارئ tahadri-reader السريع، وباقي الكتب على Google Drive ---
+    const WEBP_READER_BOOKS = [
+      { match: /رياضيات|math/i, readerUrl: 'https://tahadri-reader.vercel.app/?book=math-5-literary' }
+    ];
     function openPdfPreviewModal(title, url) {
       if (!url) return;
-      const driveMatch = String(url).match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([a-zA-Z0-9_-]{10,})/i);
+      const rawUrl = String(url).trim();
+      if (/^https?:\/\/tahadri-reader\.vercel\.app/i.test(rawUrl)) {
+        window.location.href = rawUrl;
+        return;
+      }
+      const label = String(title || '');
+      const webpHit = WEBP_READER_BOOKS.find(item => item.match.test(label) && !/ملزمة|حل|اسئلة|أسئلة|ملخص/i.test(label));
+      if (webpHit) {
+        window.location.href = webpHit.readerUrl;
+        return;
+      }
+      const driveMatch = rawUrl.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([a-zA-Z0-9_-]{10,})/i);
       const target = (driveMatch && driveMatch[1])
         ? `https://drive.google.com/file/d/${driveMatch[1]}/view`
-        : `https://docs.google.com/viewerng/viewer?url=${encodeURIComponent(url)}`;
+        : `https://docs.google.com/viewerng/viewer?url=${encodeURIComponent(rawUrl)}`;
       window.location.href = target;
     }
 
