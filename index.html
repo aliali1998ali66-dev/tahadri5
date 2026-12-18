@@ -490,7 +490,10 @@
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900">حاسبة الإعفاء — الخامس الأدبي</h2>
           <p class="text-slate-600 text-xs sm:text-sm mt-1">أكتب درجات الفصل الأول ونصف السنة والفصل الثاني لكل مادة.</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="editCalcSubjectsBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold shadow-sm cursor-pointer">
+            تعديل المواد
+          </button>
           <button id="fillSampleBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold shadow-sm cursor-pointer">
             مثال تجريبي
           </button>
@@ -735,7 +738,50 @@
   </div>
 
   <!-- نافذة إحصائيات المالك فقط (مخفية عن الزوار) -->
-  <div id="ownerStatsModal" class="hidden fixed inset-0 z-[96] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- نافذة إدارة مواد حاسبة الإعفاء (إضافة / تعديل / حذف) -->
+  <div id="calcSubjectsModal" class="hidden fixed inset-0 z-[95] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 w-full max-w-md max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50/70">
+        <div>
+          <h3 class="text-base font-black text-slate-900">إدارة مواد حاسبة الإعفاء</h3>
+          <p class="text-[11px] font-bold text-slate-500">إضافة مادة، تعديل الاسم، أو حذف مادة — بنفس رمز المالك</p>
+        </div>
+        <button id="closeCalcSubjectsModal" type="button" class="text-slate-400 hover:text-slate-700 font-black text-lg cursor-pointer px-1">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 overflow-y-auto flex-1 text-xs font-bold">
+        <div class="flex items-center gap-2 bg-amber-50/80 border border-amber-200 rounded-2xl p-3">
+          <input id="calcPinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="رمز التعديل ••••" class="w-32 text-center px-3 py-2 rounded-xl border border-amber-300 bg-white text-slate-900 text-xs font-black tracking-widest" />
+          <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 cursor-pointer select-none">
+            <input id="calcRememberPin" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600" />
+            <span>تذكر الرمز</span>
+          </label>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="block text-slate-700">إضافة مادة جديدة</label>
+          <div class="flex items-center gap-2">
+            <input id="newCalcSubjectInput" type="text" placeholder="مثال: الاجتماعيات أو اللغة الفرنسية" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs font-bold focus:outline-none focus:border-indigo-500" />
+            <button id="addCalcSubjectBtn" type="button" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">+ إضافة</button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-700">المواد الحالية (<span id="calcSubjectsCountLabel">0</span>)</span>
+          </div>
+          <div id="calcSubjectsEditorList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50/70 flex items-center gap-2">
+        <button id="saveCalcSubjectsBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-black cursor-pointer">حفظ ونشر للجميع</button>
+        <button id="cancelCalcSubjectsBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs sm:text-sm font-bold cursor-pointer">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+    <div id="ownerStatsModal" class="hidden fixed inset-0 z-[96] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md p-6 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-black text-slate-900">إحصائيات الموقع (للمالك فقط)</h3>
@@ -1108,6 +1154,11 @@
           if (remote.lastUpdated) siteData.lastUpdated = remote.lastUpdated;
           if (Array.isArray(remote.days)) siteData.days = remote.days;
           if (Array.isArray(remote.schedule)) siteData.schedule = remote.schedule;
+          if (Array.isArray(remote.calcSubjects) && remote.calcSubjects.length > 0) {
+            siteData.calcSubjects = remote.calcSubjects.map(x => String(x || '').trim()).filter(Boolean);
+            if (typeof syncGradesWithSubjects === 'function') syncGradesWithSubjects();
+            if (typeof renderCalculator === 'function') renderCalculator();
+          }
           if (Array.isArray(remote.books)) {
             const localUrls = new Map(siteData.books.filter(b => b.url).map(b => [b.title.trim(), b]));
             siteData.books = remote.books.map(rb => {
@@ -1495,25 +1546,54 @@
     document.getElementById('copyNoticeBtn').addEventListener('click', () => copyText(siteData.notice || '', 'تم نسخ الملاحظة الهامة ✓'));
     document.getElementById('sharePrepBtn').addEventListener('click', () => copyText(window.location.href, 'تم نسخ رابط التحاضير'));
 
-    // --- حاسبة الإعفاء (الـ 12 مادة بالترتيب الدقيق من الصورة) ---
-    const calcSubjectsList = [
+    // --- حاسبة الإعفاء (قابلة للإضافة والتعديل والحذف برمز المالك) ---
+    const DEFAULT_CALC_SUBJECTS = [
       'الإسلامية', 'العربي', 'الإنكليزي', 'الرياضيات',
       'التاريخ', 'الجغرافية', 'الاقتصاد', 'الفلسفة',
       'الحاسوب', 'الكردية', 'الرياضة', 'الفنية'
     ];
 
+    function getCalcSubjects() {
+      if (Array.isArray(siteData.calcSubjects) && siteData.calcSubjects.length > 0) {
+        const clean = siteData.calcSubjects.map(x => String(x || '').trim()).filter(Boolean);
+        if (clean.length > 0) return clean;
+      }
+      return DEFAULT_CALC_SUBJECTS.slice();
+    }
+
+    function alignGradesToSubjects(existingGrades, subjects) {
+      const prevMap = new Map();
+      (Array.isArray(existingGrades) ? existingGrades : []).forEach(item => {
+        if (item && item.name) prevMap.set(String(item.name).trim(), item);
+      });
+      return subjects.map((name, i) => {
+        const byName = prevMap.get(name);
+        if (byName) return { name, g1: byName.g1 ?? '', g2: byName.g2 ?? '', g3: byName.g3 ?? '' };
+        const byIdx = Array.isArray(existingGrades) ? existingGrades[i] : null;
+        if (byIdx && !subjects.includes(String(byIdx.name || '').trim())) {
+          return { name, g1: byIdx.g1 ?? '', g2: byIdx.g2 ?? '', g3: byIdx.g3 ?? '' };
+        }
+        return { name, g1: '', g2: '', g3: '' };
+      });
+    }
+
     function loadGrades() {
+      const subjects = getCalcSubjects();
       try {
         const raw = localStorage.getItem(GRADES_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length === calcSubjectsList.length) return parsed;
+          if (Array.isArray(parsed)) return alignGradesToSubjects(parsed, subjects);
         }
       } catch (e) {}
-      return calcSubjectsList.map(name => ({ name, g1: '', g2: '', g3: '' }));
+      return subjects.map(name => ({ name, g1: '', g2: '', g3: '' }));
     }
 
     let grades = loadGrades();
+    function syncGradesWithSubjects() {
+      grades = alignGradesToSubjects(grades, getCalcSubjects());
+      saveGrades();
+    }
     function saveGrades() {
       try { localStorage.setItem(GRADES_KEY, JSON.stringify(grades)); } catch (e) {}
     }
@@ -1644,9 +1724,10 @@
       const below75 = completed.filter(x => x.avg < 75);
 
       renderNeededGrades();
+      const totalSubjects = grades.length;
       if (completed.length === 0) {
         annualAverageValue.textContent = 'أكمل الدرجات';
-        individualSummaryText.textContent = 'أدخل الدرجات الثلاث لكل المواد لإظهار نتيجة الإعفاء العام. اكتملت درجات 0 من 12 مواد.';
+        individualSummaryText.textContent = `أدخل الدرجات الثلاث لكل المواد لإظهار نتيجة الإعفاء العام. اكتملت درجات 0 من ${totalSubjects} مواد.`;
         individualSummaryText.className = 'text-xs sm:text-sm font-bold text-slate-500';
         individualReasonText.classList.add('hidden');
         generalExemptionBox.textContent = 'الإعفاء الفردي: لا توجد مادة مكتملة بلغت 90% بعد.';
@@ -1662,13 +1743,13 @@
         individualSummaryText.className = 'text-xs sm:text-sm font-black text-emerald-700';
         individualReasonText.classList.remove('hidden');
       } else {
-        individualSummaryText.textContent = `اكتملت درجات ${completed.length} من 12 مواد. لم تبلغ أي مادة 90% للإعفاء الفردي بعد.`;
+        individualSummaryText.textContent = `اكتملت درجات ${completed.length} من ${totalSubjects} مواد. لم تبلغ أي مادة 90% للإعفاء الفردي بعد.`;
         individualSummaryText.className = 'text-xs sm:text-sm font-bold text-slate-600';
         individualReasonText.classList.add('hidden');
       }
 
-      if (completed.length < 12) {
-        generalExemptionBox.textContent = `أكمل درجات بقية المواد (${completed.length} من 12) لتحديد نتيجة الإعفاء العام.`;
+      if (completed.length < totalSubjects) {
+        generalExemptionBox.textContent = `أكمل درجات بقية المواد (${completed.length} من ${totalSubjects}) لتحديد نتيجة الإعفاء العام.`;
         generalExemptionBox.className = 'rounded-xl px-4 py-3 bg-amber-50 text-amber-900 text-xs sm:text-sm font-black border border-amber-200';
       } else if (overall >= 85 && below75.length === 0) {
         generalExemptionBox.textContent = 'مبروك! لديك إعفاء عام في جميع المواد 🎉';
@@ -1684,7 +1765,7 @@
 
     document.getElementById('fillSampleBtn').addEventListener('click', () => {
       const sample = [[90,90,90],[90,85,90],[90,98,88],[95,80,100],[55,100,100],[65,75,85],[80,80,90],[90,90,90],[100,80,90],[90,80,95],[90,90,90],[66,90,80]];
-      grades.forEach((g, i) => { g.g1 = String(sample[i][0]); g.g2 = String(sample[i][1]); g.g3 = String(sample[i][2]); });
+      grades.forEach((g, i) => { const row = sample[i % sample.length]; g.g1 = String(row[0]); g.g2 = String(row[1]); g.g3 = String(row[2]); });
       saveGrades();
       renderCalculator();
     });
@@ -1693,6 +1774,98 @@
       saveGrades();
       renderCalculator();
       showToast('تم مسح جميع الدرجات');
+    });
+
+    // --- إدارة مواد حاسبة الإعفاء (إضافة / تعديل / حذف برمز المالك نفسه) ---
+    let tempCalcSubjects = [];
+    const calcSubjectsModal = document.getElementById('calcSubjectsModal');
+    const calcSubjectsEditorList = document.getElementById('calcSubjectsEditorList');
+    const calcSubjectsCountLabel = document.getElementById('calcSubjectsCountLabel');
+    const newCalcSubjectInput = document.getElementById('newCalcSubjectInput');
+    const calcPinInput = document.getElementById('calcPinInput');
+    const calcRememberPin = document.getElementById('calcRememberPin');
+
+    function renderCalcSubjectsEditor() {
+      calcSubjectsEditorList.innerHTML = '';
+      calcSubjectsCountLabel.textContent = String(tempCalcSubjects.length);
+      tempCalcSubjects.forEach((name, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2';
+        row.innerHTML = `
+          <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-[11px] font-black shrink-0">${idx + 1}</span>
+          <input type="text" data-cidx="${idx}" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs font-bold focus:outline-none focus:border-indigo-500" />
+          <button type="button" data-cdel="${idx}" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-extrabold cursor-pointer">حذف</button>
+        `;
+        const inp = row.querySelector('input');
+        inp.value = name;
+        inp.addEventListener('input', (e) => {
+          tempCalcSubjects[idx] = e.target.value;
+        });
+        row.querySelector('[data-cdel]').addEventListener('click', () => {
+          if (tempCalcSubjects.length <= 1) {
+            showToast('لا يمكن حذف آخر مادة في الحاسبة');
+            return;
+          }
+          tempCalcSubjects.splice(idx, 1);
+          renderCalcSubjectsEditor();
+        });
+        calcSubjectsEditorList.appendChild(row);
+      });
+    }
+
+    function openCalcSubjectsModal() {
+      tempCalcSubjects = getCalcSubjects().slice();
+      newCalcSubjectInput.value = '';
+      calcPinInput.value = getSavedPin();
+      renderCalcSubjectsEditor();
+      calcSubjectsModal.classList.remove('hidden');
+    }
+
+    document.getElementById('editCalcSubjectsBtn').addEventListener('click', openCalcSubjectsModal);
+    document.getElementById('closeCalcSubjectsModal').addEventListener('click', () => calcSubjectsModal.classList.add('hidden'));
+    document.getElementById('cancelCalcSubjectsBtn').addEventListener('click', () => calcSubjectsModal.classList.add('hidden'));
+
+    document.getElementById('addCalcSubjectBtn').addEventListener('click', () => {
+      const val = newCalcSubjectInput.value.trim();
+      if (!val) { showToast('اكتب اسم المادة الجديدة أولاً'); return; }
+      tempCalcSubjects.push(val);
+      newCalcSubjectInput.value = '';
+      renderCalcSubjectsEditor();
+      calcSubjectsEditorList.scrollTop = calcSubjectsEditorList.scrollHeight;
+    });
+
+    newCalcSubjectInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('addCalcSubjectBtn').click();
+      }
+    });
+
+    document.getElementById('saveCalcSubjectsBtn').addEventListener('click', async () => {
+      const pin = calcPinInput.value;
+      if (!isValidPin(pin)) {
+        showToast('رمز التعديل غير صحيح');
+        return;
+      }
+      const cleaned = tempCalcSubjects.map(s => String(s || '').trim()).filter(Boolean);
+      if (!cleaned.length) {
+        showToast('أضف مادة واحدة على الأقل');
+        return;
+      }
+      persistPinIfChecked(pin, calcRememberPin.checked);
+      siteData.calcSubjects = cleaned;
+      syncGradesWithSubjects();
+      renderCalculator();
+      const btn = document.getElementById('saveCalcSubjectsBtn');
+      const prevTxt = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'جاري الحفظ...';
+      const synced = await saveSiteData(true);
+      btn.disabled = false;
+      btn.textContent = prevTxt;
+      calcSubjectsModal.classList.add('hidden');
+      if (synced) showToast('تم حفظ مواد الحاسبة ونشرها للجميع ✓');
+      else showToast('حُفظ محلياً (تعذّر النشر إلى Supabase)');
     });
 
     const SUBJECT_ALIASES = [
