@@ -36,15 +36,25 @@ module.exports = async function handler(req, res) {
       })
     });
     const data = await resp.json().catch(() => ({}));
-    if (!resp.ok) {
-      return res.status(200).json({ ok: false, status: resp.status, error: data.errors || 'onesignal_error' });
+    const errText = Array.isArray(data.errors)
+      ? data.errors.join(' | ')
+      : (data.errors ? JSON.stringify(data.errors) : '');
+    if (!resp.ok || !data.id) {
+      return res.status(200).json({
+        ok: false,
+        status: resp.status,
+        id: data.id || null,
+        recipients: typeof data.recipients === 'number' ? data.recipients : 0,
+        error: errText || `HTTP ${resp.status} (no id)`
+      });
     }
     return res.status(200).json({
       ok: true,
-      id: data.id || null,
-      recipients: typeof data.recipients === 'number' ? data.recipients : null
+      id: data.id,
+      recipients: typeof data.recipients === 'number' ? data.recipients : null,
+      warning: errText || null
     });
   } catch (e) {
-    return res.status(200).json({ ok: false, error: 'send_failed' });
+    return res.status(200).json({ ok: false, error: String(e && e.message || 'send_failed') });
   }
 };
