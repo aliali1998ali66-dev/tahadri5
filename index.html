@@ -1338,14 +1338,278 @@
       .tc-cloud-3 { width: 290px; height: 105px; }
     }
 
+    /* =====================================================================
+       طيور تحاضير اليوم والأيام غير المكتملة (SVG + CSS فقط)
+       ===================================================================== */
+    .tc-tab-bird {
+      position: absolute;
+      top: -19px;
+      right: 10px;
+      width: 22px;
+      height: 19px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+      transform-origin: 50% 92%;
+      animation: tcBirdHop var(--tc-hop-dur, 5.4s) ease-in-out var(--tc-delay, 0s) infinite;
+      will-change: transform;
+    }
+    @media (min-width: 640px) {
+      .tc-tab-bird {
+        top: -21px;
+        right: 12px;
+        width: 26px;
+        height: 22px;
+      }
+    }
+    .tc-tab-bird.tc-tab-bird-leaving,
+    .tc-active-bird-leaving {
+      pointer-events: none;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: tcBirdFlyAway 0.95s cubic-bezier(0.22, 0.88, 0.36, 1) forwards !important;
+    }
+    .tc-tab-bird-leaving .tc-bird-wing,
+    .tc-active-bird-leaving .tc-bird-wing {
+      animation: tcBirdFlapFast 0.16s ease-in-out infinite !important;
+    }
+
+    .tc-active-birds {
+      position: relative;
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 26px;
+      pointer-events: none;
+      user-select: none;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+    .tc-active-bird {
+      position: relative;
+      display: inline-flex;
+      width: 24px;
+      height: 20px;
+      pointer-events: none;
+      transform-origin: 50% 90%;
+      will-change: transform;
+    }
+    @media (min-width: 640px) {
+      .tc-active-bird {
+        width: 28px;
+        height: 24px;
+      }
+    }
+    .tc-active-bird--1 {
+      animation: tcBirdActivePlay 4.8s ease-in-out infinite;
+    }
+    .tc-active-bird--1 .tc-bird-wing {
+      animation: tcBirdFlapSoft 2.4s ease-in-out infinite;
+    }
+    .tc-active-bird--2 {
+      animation: tcBirdArcOne 8.6s ease-in-out 0.9s infinite;
+    }
+    .tc-active-bird--2 .tc-bird-wing {
+      animation: tcBirdFlapArc 8.6s ease-in-out 0.9s infinite;
+    }
+    .tc-active-bird--3 {
+      width: 21px;
+      height: 18px;
+      animation: tcBirdArcTwo 10.2s ease-in-out 2.3s infinite;
+    }
+    @media (min-width: 640px) {
+      .tc-active-bird--3 {
+        width: 24px;
+        height: 20px;
+      }
+    }
+    @media (max-width: 400px) {
+      .tc-active-bird--3 {
+        display: none;
+      }
+    }
+    .tc-active-bird--3 .tc-bird-wing {
+      animation: tcBirdFlapArc 10.2s ease-in-out 2.3s infinite;
+    }
+
+    .tc-bird {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+    /* ألوان الوضع النهاري: أزرق / بنفسجي / ذهبي ناعم */
+    .tc-bird--blue {
+      --bird-body: #60a5fa;
+      --bird-wing: #3b82f6;
+      --bird-belly: #eff6ff;
+      --bird-beak: #f59e0b;
+      --bird-cheek: #fda4af;
+      --bird-eye: #1e293b;
+      --bird-feet: #d97706;
+      --bird-glow: drop-shadow(0 2px 3px rgba(59, 130, 246, 0.25));
+    }
+    .tc-bird--violet {
+      --bird-body: #a78bfa;
+      --bird-wing: #7c3aed;
+      --bird-belly: #f5f3ff;
+      --bird-beak: #fbbf24;
+      --bird-cheek: #f9a8d4;
+      --bird-eye: #1e1b4b;
+      --bird-feet: #d97706;
+      --bird-glow: drop-shadow(0 2px 3px rgba(124, 58, 237, 0.26));
+    }
+    .tc-bird--gold {
+      --bird-body: #fbbf24;
+      --bird-wing: #f59e0b;
+      --bird-belly: #fffbeb;
+      --bird-beak: #ea580c;
+      --bird-cheek: #fda4af;
+      --bird-eye: #1e293b;
+      --bird-feet: #b45309;
+      --bird-glow: drop-shadow(0 2px 3px rgba(245, 158, 11, 0.28));
+    }
+
+    /* ألوان الوضع الليلي: أبيض مائل للبنفسجي مع لمعة خفيفة */
+    html.dark .tc-bird--blue {
+      --bird-body: #ede9fe;
+      --bird-wing: #c4b5fd;
+      --bird-belly: #ffffff;
+      --bird-beak: #fde68a;
+      --bird-cheek: #f5d0fe;
+      --bird-eye: #1e1b4b;
+      --bird-feet: #fde68a;
+      --bird-glow: drop-shadow(0 0 5px rgba(196, 181, 253, 0.58));
+    }
+    html.dark .tc-bird--violet {
+      --bird-body: #f5f3ff;
+      --bird-wing: #a78bfa;
+      --bird-belly: #ffffff;
+      --bird-beak: #fde68a;
+      --bird-cheek: #fbcfe8;
+      --bird-eye: #1e1b4b;
+      --bird-feet: #fcd34d;
+      --bird-glow: drop-shadow(0 0 6px rgba(167, 139, 250, 0.62));
+    }
+    html.dark .tc-bird--gold {
+      --bird-body: #faf5ff;
+      --bird-wing: #ddd6fe;
+      --bird-belly: #fef9c3;
+      --bird-beak: #fcd34d;
+      --bird-cheek: #fbcfe8;
+      --bird-eye: #1e1b4b;
+      --bird-feet: #fde68a;
+      --bird-glow: drop-shadow(0 0 5px rgba(233, 213, 255, 0.60));
+    }
+
+    .tc-bird {
+      filter: var(--bird-glow);
+    }
+    .tc-bird-head {
+      transform-origin: 20px 15px;
+      animation: tcBirdTilt var(--tc-tilt-dur, 4.6s) ease-in-out var(--tc-delay, 0s) infinite;
+    }
+    .tc-bird-wing {
+      transform-origin: 17px 17px;
+      animation: tcBirdWingIdle var(--tc-wing-dur, 5.8s) ease-in-out var(--tc-delay, 0s) infinite;
+    }
+    .tc-bird-eye {
+      transform-origin: 24px 10.5px;
+      animation: tcBirdBlink var(--tc-blink-dur, 4.3s) ease-in-out var(--tc-delay, 0s) infinite;
+    }
+    .tc-bird-tail {
+      transform-origin: 11px 19px;
+      animation: tcBirdTail var(--tc-tilt-dur, 4.6s) ease-in-out var(--tc-delay, 0s) infinite;
+    }
+
+    @keyframes tcBirdHop {
+      0%, 66%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+      70% { transform: translate3d(0, 1px, 0) scale(1.06, 0.92); }
+      76% { transform: translate3d(0, -6px, 0) scale(0.96, 1.05); }
+      82% { transform: translate3d(0, 0, 0) scale(1.04, 0.95); }
+      86% { transform: translate3d(0, -2.5px, 0) scale(1, 1); }
+      91% { transform: translate3d(0, 0, 0) scale(1, 1); }
+    }
+    @keyframes tcBirdTilt {
+      0%, 34%, 72%, 100% { transform: rotate(0deg); }
+      44%, 56% { transform: rotate(-9deg); }
+      82%, 90% { transform: rotate(6deg); }
+    }
+    @keyframes tcBirdBlink {
+      0%, 44%, 49%, 92%, 97%, 100% { transform: scaleY(1); }
+      46.5%, 94.5% { transform: scaleY(0.12); }
+    }
+    @keyframes tcBirdWingIdle {
+      0%, 72%, 100% { transform: rotate(0deg); }
+      75% { transform: rotate(-16deg); }
+      78% { transform: rotate(3deg); }
+      81% { transform: rotate(-12deg); }
+      85% { transform: rotate(0deg); }
+    }
+    @keyframes tcBirdTail {
+      0%, 40%, 74%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(8deg); }
+      84% { transform: rotate(-6deg); }
+    }
+    @keyframes tcBirdActivePlay {
+      0%, 24%, 60%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      28% { transform: translate3d(0, -7px, 0) rotate(-6deg); }
+      34% { transform: translate3d(-3px, 0, 0) rotate(0deg); }
+      39% { transform: translate3d(-3px, -5px, 0) rotate(5deg); }
+      45% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      72% { transform: translate3d(0, -3px, 0) rotate(-4deg); }
+      78% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    }
+    @keyframes tcBirdFlapSoft {
+      0%, 22%, 48%, 100% { transform: rotate(0deg); }
+      26%, 32%, 38%, 44% { transform: rotate(-28deg); }
+      29%, 35%, 41% { transform: rotate(6deg); }
+    }
+    @keyframes tcBirdFlapFast {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-34deg); }
+    }
+    @keyframes tcBirdArcOne {
+      0%, 44%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      49% { transform: translate3d(4px, -11px, 0) rotate(-10deg); }
+      56% { transform: translate3d(38px, -24px, 0) rotate(-14deg); }
+      63% { transform: translate3d(78px, -14px, 0) rotate(6deg) scaleX(-1); }
+      69% { transform: translate3d(46px, -26px, 0) rotate(12deg) scaleX(-1); }
+      76% { transform: translate3d(10px, -10px, 0) rotate(-4deg); }
+      81% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    }
+    @keyframes tcBirdArcTwo {
+      0%, 54%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      59% { transform: translate3d(-4px, -9px, 0) rotate(8deg); }
+      66% { transform: translate3d(26px, -20px, 0) rotate(-10deg); }
+      74% { transform: translate3d(-10px, -22px, 0) rotate(8deg); }
+      82% { transform: translate3d(0, -6px, 0) rotate(-4deg); }
+      87% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    }
+    @keyframes tcBirdFlapArc {
+      0%, 42%, 82%, 100% { transform: rotate(0deg); }
+      46%, 50%, 54%, 58%, 62%, 66%, 70%, 74%, 78% { transform: rotate(-30deg); }
+      48%, 52%, 56%, 60%, 64%, 68%, 72%, 76%, 80% { transform: rotate(8deg); }
+    }
+    @keyframes tcBirdFlyAway {
+      0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); opacity: 1; }
+      28% { transform: translate3d(-10px, -14px, 0) scale(1.04) rotate(-14deg); opacity: 1; }
+      100% { transform: translate3d(-48px, -58px, 0) scale(0.55) rotate(-28deg); opacity: 0; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
         animation: none !important;
         transition: none !important;
       }
-      .tc-day-sun, .tc-day-tint, .tc-cloud {
+      .tc-day-sun, .tc-day-tint, .tc-cloud,
+      .tc-tab-bird, .tc-active-bird,
+      .tc-bird-head, .tc-bird-wing, .tc-bird-eye, .tc-bird-tail {
         animation: none !important;
+      }
+      .tc-tab-bird-leaving, .tc-active-bird-leaving {
+        display: none !important;
       }
     }
   </style>
@@ -1738,15 +2002,16 @@
       </div>
 
       <!-- تبويبات الأيام السبعة -->
-      <div id="dayTabs" class="grid grid-cols-4 sm:grid-cols-7 gap-2.5 mb-5"></div>
+      <div id="dayTabs" class="grid grid-cols-4 sm:grid-cols-7 gap-x-2.5 gap-y-6 sm:gap-y-3 pt-4 mb-5 overflow-visible"></div>
 
       <!-- بطاقة تحاضير اليوم النشط -->
       <div class="bg-white rounded-3xl border border-slate-200 shadow-lg shadow-slate-900/5 p-5 sm:p-7">
         <div class="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
           <div>
-            <div class="flex items-center gap-2.5">
+            <div class="flex flex-wrap items-center gap-2.5">
               <h3 id="activeDayName" class="text-xl font-black text-slate-900">الأحد</h3>
               <span id="activeDayDate" class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">12/13</span>
+              <span id="activeDayBirds" class="tc-active-birds" data-html2canvas-ignore="true" aria-hidden="true"></span>
             </div>
             <p id="activeDaySubtitle" class="text-xs text-slate-500 mt-1">تحاضير الأحد الموافق 12/13.</p>
           </div>
@@ -2677,19 +2942,72 @@
       showToast('تم حفظ الملاحظة');
     });
 
+    // --- طيور صغيرة متحركة للتحاضير غير المكتملة (SVG + CSS فقط) ---
+    const TC_BIRD_VARIANTS = ['blue', 'violet', 'gold'];
+    function createTcBirdSvg(variant = 'blue', opts = {}) {
+      const delay = opts.delay || '0s';
+      const hopDur = opts.hopDur || '5.4s';
+      const tiltDur = opts.tiltDur || '4.6s';
+      const blinkDur = opts.blinkDur || '4.3s';
+      const wingDur = opts.wingDur || '5.8s';
+      const styleVars = `--tc-delay:${delay};--tc-hop-dur:${hopDur};--tc-tilt-dur:${tiltDur};--tc-blink-dur:${blinkDur};--tc-wing-dur:${wingDur};`;
+      return `
+        <svg class="tc-bird tc-bird--${variant}" viewBox="0 0 36 30" fill="none" style="${styleVars}" aria-hidden="true" focusable="false">
+          <g stroke="var(--bird-feet)" stroke-width="1.6" stroke-linecap="round">
+            <path d="M15 24.5v3.2M13.6 27.7h2.8" />
+            <path d="M20.2 24.5v3.2M18.8 27.7h2.8" />
+          </g>
+          <path class="tc-bird-tail" d="M11 19.2L4.2 17.1c-.9-.3-1.1 1.1-.2 1.6l5.4 2.8L4.8 22.7c-.8.3-.4 1.6.5 1.4l6.2-1.6z" fill="var(--bird-wing)" />
+          <ellipse cx="17.2" cy="18.2" rx="8.1" ry="6.7" fill="var(--bird-body)" />
+          <ellipse cx="18.3" cy="20.4" rx="5.1" ry="3.7" fill="var(--bird-belly)" opacity="0.92" />
+          <g class="tc-bird-wing">
+            <path d="M17.5 16.5c-3.9-.8-7.4 1.2-7.8 4.2 3.1 1.3 6.8.1 8.5-2.6.3-.5-.1-1.5-.7-1.6z" fill="var(--bird-wing)" />
+            <path d="M15.8 18.2c-2 .1-3.6 1-4.3 2.1" stroke="var(--bird-belly)" stroke-width="0.9" stroke-linecap="round" opacity="0.65" />
+          </g>
+          <g class="tc-bird-head">
+            <path d="M19.8 6.4c-.7-1.9.7-3 1.7-1.5.7-1.5 2-.8 1.4 1.1z" fill="var(--bird-wing)" />
+            <circle cx="22.1" cy="11.2" r="5.6" fill="var(--bird-body)" />
+            <path d="M27 10.6l4.6 1.2-4.4 1.9c-.6-1-.6-2.1-.2-3.1z" fill="var(--bird-beak)" />
+            <circle cx="24.2" cy="13.2" r="1.35" fill="var(--bird-cheek)" opacity="0.78" />
+            <g class="tc-bird-eye">
+              <circle cx="24" cy="10.4" r="1.45" fill="var(--bird-eye)" />
+              <circle cx="24.5" cy="9.85" r="0.52" fill="#ffffff" />
+            </g>
+          </g>
+        </svg>
+      `;
+    }
+
+    function prefersTcReducedMotion() {
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function dayHasUndoneLessons(d) {
+      if (!d || d.holiday) return false;
+      const lessons = (d.id === activeDayId && isPrepEditMode) ? draftLessons : (Array.isArray(d.lessons) ? d.lessons : []);
+      return lessons.length > 0 && lessons.some(l => !l.done);
+    }
+
     // --- تحاضير الأسبوع (مع وضع التعديل المباشر داخل البطاقة) ---
     function renderPrep() {
       document.getElementById('lastUpdatedLabel').textContent = siteData.lastUpdated;
 
+      const prevTabUndone = window.__tcPrevTabUndone || {};
+      const nextTabUndone = {};
+      const reduceMotion = prefersTcReducedMotion();
+
       const tabsWrap = document.getElementById('dayTabs');
       tabsWrap.innerHTML = '';
-      siteData.days.forEach(d => {
+      siteData.days.forEach((d, idx) => {
         const isActive = d.id === activeDayId;
+        const hasUndone = dayHasUndoneLessons(d);
+        nextTabUndone[d.id] = hasUndone;
+        const variant = TC_BIRD_VARIANTS[idx % TC_BIRD_VARIANTS.length];
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = isActive
+        btn.className = (isActive
           ? 'p-2.5 sm:p-3 rounded-2xl bg-gradient-to-l from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-600/20 text-right cursor-pointer transition-all'
-          : 'p-2.5 sm:p-3 rounded-2xl bg-white hover:bg-indigo-50/70 text-slate-700 border border-slate-200 text-right cursor-pointer transition-all';
+          : 'p-2.5 sm:p-3 rounded-2xl bg-white hover:bg-indigo-50/70 text-slate-700 border border-slate-200 text-right cursor-pointer transition-all') + ' relative overflow-visible';
         btn.innerHTML = `
           <div class="text-[11px] font-bold ${isActive ? 'text-indigo-100' : 'text-slate-400'}">${d.date}</div>
           <div class="text-xs sm:text-sm font-black mt-0.5 flex items-center justify-between">
@@ -2697,6 +3015,28 @@
             ${d.holiday ? `<span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-amber-300' : 'bg-amber-500'}"></span>` : ''}
           </div>
         `;
+        if (hasUndone) {
+          const birdEl = document.createElement('span');
+          birdEl.className = 'tc-tab-bird';
+          birdEl.setAttribute('data-html2canvas-ignore', 'true');
+          birdEl.setAttribute('aria-hidden', 'true');
+          birdEl.innerHTML = createTcBirdSvg(variant, {
+            delay: `${(idx * 0.55).toFixed(2)}s`,
+            hopDur: `${(4.9 + (idx % 3) * 0.85).toFixed(2)}s`,
+            tiltDur: `${(4.1 + (idx % 4) * 0.65).toFixed(2)}s`,
+            blinkDur: `${(3.8 + (idx % 3) * 0.9).toFixed(2)}s`,
+            wingDur: `${(5.2 + (idx % 3) * 0.95).toFixed(2)}s`
+          });
+          btn.appendChild(birdEl);
+        } else if (prevTabUndone[d.id] === true && !reduceMotion) {
+          const leaving = document.createElement('span');
+          leaving.className = 'tc-tab-bird tc-tab-bird-leaving';
+          leaving.setAttribute('data-html2canvas-ignore', 'true');
+          leaving.setAttribute('aria-hidden', 'true');
+          leaving.innerHTML = createTcBirdSvg(variant);
+          btn.appendChild(leaving);
+          setTimeout(() => leaving.remove(), 1000);
+        }
         btn.addEventListener('click', () => {
           activeDayId = d.id;
           if (isPrepEditMode) {
@@ -2706,12 +3046,40 @@
         });
         tabsWrap.appendChild(btn);
       });
+      window.__tcPrevTabUndone = nextTabUndone;
 
       const day = siteData.days.find(d => d.id === activeDayId) || siteData.days[0];
       document.getElementById('activeDayName').textContent = day.name;
       document.getElementById('activeDayDate').textContent = day.date;
       document.getElementById('activeDaySubtitle').textContent = day.holiday ? `${day.name} الموافق ${day.date} — عطلة رسمية.` : `تحاضير ${day.name} الموافق ${day.date}.`;
       document.getElementById('activeDayCount').textContent = day.holiday ? 'عطلة' : `${(isPrepEditMode ? draftLessons : day.lessons).length} دروس`;
+
+      const activeBirdsWrap = document.getElementById('activeDayBirds');
+      if (activeBirdsWrap) {
+        const activeHasUndone = dayHasUndoneLessons(day);
+        const prevActive = window.__tcPrevActiveUndone || { dayId: null, hasUndone: false };
+        if (activeHasUndone) {
+          activeBirdsWrap.innerHTML = `
+            <span class="tc-active-bird tc-active-bird--1" data-html2canvas-ignore="true">${createTcBirdSvg('blue', { delay: '0.1s', tiltDur: '4.2s', blinkDur: '4.0s' })}</span>
+            <span class="tc-active-bird tc-active-bird--2" data-html2canvas-ignore="true">${createTcBirdSvg('violet', { delay: '0.7s', tiltDur: '4.9s', blinkDur: '4.7s' })}</span>
+            <span class="tc-active-bird tc-active-bird--3" data-html2canvas-ignore="true">${createTcBirdSvg('gold', { delay: '1.3s', tiltDur: '5.3s', blinkDur: '4.4s' })}</span>
+          `;
+        } else if (prevActive.dayId === day.id && prevActive.hasUndone && !reduceMotion) {
+          activeBirdsWrap.innerHTML = `
+            <span class="tc-active-bird tc-active-bird-leaving" data-html2canvas-ignore="true">${createTcBirdSvg('blue')}</span>
+            <span class="tc-active-bird tc-active-bird-leaving" style="animation-delay:0.08s" data-html2canvas-ignore="true">${createTcBirdSvg('violet')}</span>
+            <span class="tc-active-bird tc-active-bird--3 tc-active-bird-leaving" style="animation-delay:0.15s" data-html2canvas-ignore="true">${createTcBirdSvg('gold')}</span>
+          `;
+          setTimeout(() => {
+            if (activeBirdsWrap && !dayHasUndoneLessons(siteData.days.find(d => d.id === activeDayId))) {
+              activeBirdsWrap.innerHTML = '';
+            }
+          }, 1150);
+        } else {
+          activeBirdsWrap.innerHTML = '';
+        }
+        window.__tcPrevActiveUndone = { dayId: day.id, hasUndone: activeHasUndone };
+      }
 
       const editBtn = document.getElementById('toggleEditPrepBtn');
       const editControls = document.getElementById('prepEditControls');
