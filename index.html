@@ -296,8 +296,68 @@ button:not(:disabled):active{transform:scale(.975)}
 @media(max-width:640px){#top.hero-bg{min-height:0}#top>.max-w-6xl{padding-top:14px;padding-bottom:48px}#top header{margin:0 -5px 38px;padding:9px 8px;border-radius:17px;gap:8px}#top header button{min-height:38px}#top .grid.grid-cols-1{gap:30px}#top h1{font-size:2.35rem}section:not(#top){padding-top:40px;padding-bottom:40px}section:not(#top) .max-w-6xl{padding-left:16px;padding-right:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
+
+<style id="tahadri-reference-layout-style">
+:root{--tr-bg:#070b22;--tr-panel:#101735;--tr-purple:#7545f5;--tr-blue:#168bff;--tr-gold:#f2c96d}
+body{background:#070b22!important;color:#f7f5ff!important;background-image:radial-gradient(ellipse at 12% 0%,rgba(83,49,180,.23),transparent 34%),radial-gradient(ellipse at 82% 28%,rgba(20,111,214,.12),transparent 30%)!important}
+#tahadri-reference-layout{position:fixed;z-index:80;right:0;top:0;bottom:0;width:214px;padding:25px 17px 18px;background:linear-gradient(180deg,rgba(8,13,39,.98),rgba(9,15,43,.97));border-left:1px solid rgba(123,143,255,.28);box-shadow:-18px 0 55px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:28px;backdrop-filter:blur(22px)}
+.tr-brand{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:5px 8px 21px;border-bottom:1px solid rgba(135,153,255,.2);color:#fff}
+.tr-brand-mark{width:66px;height:66px;display:grid;place-items:center;border-radius:22px;background:radial-gradient(circle at 35% 25%,#a88aff,#5121d4 65%,#17165a);border:1px solid rgba(211,195,255,.55);box-shadow:0 0 32px rgba(116,66,255,.42);font-size:35px;color:#ffe28b}
+.tr-brand-name{font-size:25px;font-weight:1000;letter-spacing:-1px}
+.tr-brand-sub{font-size:12px;color:#b8b6db;letter-spacing:2px;font-weight:800}
+.tr-nav{display:flex;flex-direction:column;gap:9px}
+.tr-nav-link{display:flex;align-items:center;gap:12px;padding:13px 12px;border:1px solid transparent;border-radius:14px;color:#e5e8ff;text-decoration:none;font-size:14px;font-weight:850;transition:all .2s}
+.tr-nav-link span{width:25px;text-align:center;font-size:21px;color:#b9c5ff}
+.tr-nav-link:hover,.tr-nav-link:focus-visible{background:linear-gradient(100deg,rgba(111,66,255,.34),rgba(35,103,255,.12));border-color:rgba(161,140,255,.38);box-shadow:0 0 22px rgba(105,64,255,.2);color:#fff;transform:translateX(-3px)}
+.tr-sidebar-note{margin-top:auto;border:1px solid rgba(132,151,255,.3);border-radius:17px;padding:15px 12px;text-align:center;background:linear-gradient(145deg,rgba(89,57,190,.2),rgba(16,29,69,.5));display:flex;flex-direction:column;gap:6px;color:#fff}
+.tr-sidebar-note span{font-size:23px;color:var(--tr-gold)}.tr-sidebar-note b{font-size:13px}.tr-sidebar-note small{font-size:10px;color:#b7c0e5}
+body>#top,body>section,body>footer{margin-right:214px}
+#top.hero-bg{min-height:470px!important;overflow:hidden;background:radial-gradient(ellipse at 15% 42%,rgba(232,127,255,.2),transparent 30%),radial-gradient(ellipse at 88% 25%,rgba(37,116,255,.25),transparent 34%),linear-gradient(115deg,#090d2b 0%,#17104a 48%,#081c48 100%)!important;border:0!important}
+#top.hero-bg:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 12% 24%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 76% 16%,#a7c7ff 50%,transparent 60%),radial-gradient(1px 1px at 58% 70%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 34% 82%,#e7b8ff 50%,transparent 60%);background-size:180px 160px,230px 210px,150px 130px,250px 200px}
+#top>.max-w-6xl{z-index:1;position:relative}
+#top header{margin-bottom:42px!important;border-radius:18px;background:rgba(4,10,35,.52)!important;border-color:rgba(126,148,255,.24)!important}
+#top h1{font-size:clamp(2.6rem,5.5vw,5rem)!important;line-height:1.22!important;text-shadow:0 5px 28px rgba(129,75,255,.32)}
+#top h1 span:last-child{background-image:linear-gradient(90deg,#b68aff,#f4e5ff,#69a9ff)!important}
+#top .relative.bg-white{background:linear-gradient(145deg,rgba(28,37,92,.86),rgba(12,20,55,.88))!important;border:1px solid rgba(147,165,255,.34)!important;box-shadow:0 22px 65px rgba(0,0,0,.32),0 0 32px rgba(100,72,255,.13)!important}
+#top .relative.bg-white .text-slate-900{color:#fff!important}
+#top .relative.bg-white .text-slate-500{color:#c6cbed!important}
+#top .relative.bg-white .border-slate-100{border-color:rgba(255,255,255,.14)!important}
+#top .relative.bg-white a{background:rgba(105,82,226,.2)!important;color:#eeeaff!important}
+section:not(#top){background:transparent!important;border-color:rgba(130,151,255,.15)!important}
+section:not(#top) h2{color:#fff!important}
+section:not(#top) .text-slate-900,section:not(#top) .text-slate-800{color:#f5f4ff!important}
+section:not(#top) .text-slate-700,section:not(#top) .text-slate-600,section:not(#top) .text-slate-500{color:#c1c9e8!important}
+section:not(#top) .bg-white.rounded-2xl,section:not(#top) .bg-white.rounded-3xl,section:not(#top) .bg-slate-50.rounded-2xl,section:not(#top) .bg-slate-50.rounded-3xl{background:linear-gradient(145deg,rgba(22,31,72,.96),rgba(10,18,49,.97))!important;border:1px solid rgba(117,142,255,.28)!important;box-shadow:0 16px 38px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045)!important;color:#fff}
+section:not(#top) .bg-white.rounded-2xl:hover,section:not(#top) .bg-white.rounded-3xl:hover{border-color:rgba(174,143,255,.6)!important;box-shadow:0 18px 45px rgba(55,38,158,.25)!important}
+section:not(#top) h2:after{background:linear-gradient(90deg,#a778ff,#49b6ff)!important}
+section:not(#top) input,section:not(#top) textarea,section:not(#top) select{background:#0b1435!important;color:#fff!important;border-color:rgba(133,151,255,.35)!important}
+section:not(#top) button.bg-indigo-600,section:not(#top) a.bg-indigo-600{background:linear-gradient(100deg,#6535e8,#2478ff)!important}
+footer{background:#080e2b!important;border-color:rgba(128,148,255,.22)!important;color:#c9d0f0!important}
+footer .text-slate-800{color:#fff!important}
+#toast,#liveNotifyBanner{z-index:120!important}
+html.dark body{background:#06091b!important}
+@media(max-width:900px){#tahadri-reference-layout{width:175px;padding:18px 10px}body>#top,body>section,body>footer{margin-right:175px}.tr-nav-link{font-size:12px;padding:11px 8px}}
+@media(max-width:640px){#tahadri-reference-layout{position:relative;top:auto;right:auto;bottom:auto;width:auto;padding:10px 12px;display:block;border-left:0;border-bottom:1px solid rgba(123,143,255,.25);box-shadow:0 12px 30px rgba(0,0,0,.22)}.tr-brand{display:none}.tr-nav{flex-direction:row;overflow-x:auto;gap:7px;scrollbar-width:none}.tr-nav::-webkit-scrollbar{display:none}.tr-nav-link{white-space:nowrap;flex:0 0 auto;padding:9px 11px;font-size:11px;background:rgba(20,30,75,.7);border-color:rgba(123,143,255,.2)}.tr-nav-link span{font-size:16px;width:auto}.tr-sidebar-note{display:none}body>#top,body>section,body>footer{margin-right:0}#top.hero-bg{min-height:0!important}#top header{margin-bottom:30px!important}#top h1{font-size:2.5rem!important}}
+</style>
 </head>
-<body class="antialiased selection:bg-indigo-600 selection:text-white">
+<body class="antialiased selection:bg-indigo-600 selection:text-white">\n
+  <!-- قائمة تنقل جانبية: روابط للأقسام الموجودة فعلياً فقط -->
+  <aside id="tahadri-reference-layout" aria-label="التنقل الرئيسي">
+    <a class="tr-brand" href="#top" aria-label="تحضيري - الرئيسية">
+      <span class="tr-brand-mark">✦</span>
+      <span class="tr-brand-name">تحاضيري</span>
+      <span class="tr-brand-sub">خامس أدبي</span>
+    </a>
+    <nav class="tr-nav">
+      <a href="#top" class="tr-nav-link"><span>⌂</span> الرئيسية</a>
+      <a href="#prepSection" class="tr-nav-link"><span>▤</span> التحاضير</a>
+      <a href="#calculator" class="tr-nav-link"><span>▦</span> حاسبة الإعفاء</a>
+      <a href="#booksSection" class="tr-nav-link"><span>◫</span> الكتب والملازم</a>
+      <a href="#scheduleSection" class="tr-nav-link"><span>▦</span> جدول الحصص</a>
+    </nav>
+    <div class="tr-sidebar-note"><span>✦</span><b>تحاضيري</b><small>كل أدواتك الدراسية بمكان واحد</small></div>
+  </aside>
+
 
   <!-- إشعار عائم (Toast) -->
   <div id="toast" class="hidden fixed bottom-5 left-5 z-[90] px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-slate-700 flex items-center gap-2.5">
