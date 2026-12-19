@@ -195,178 +195,995 @@
   <script>
     (function () {
       try {
-        if (localStorage.getItem('tahadri_theme_v1') === 'dark') {
+        if (localStorage.getItem('tahadri_theme_v1') !== 'light') {
           document.documentElement.classList.add('dark');
         }
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
     })();
   </script>
-<style id="royal-redesign-v1">
-:root{--royal-gold:#d6ad62}
-html{scroll-behavior:smooth}
-body{background:#f5f3ff;background-image:radial-gradient(ellipse at 8% 4%,rgba(124,58,237,.12),transparent 34%),radial-gradient(ellipse at 94% 18%,rgba(214,173,98,.12),transparent 30%)}
-#top.hero-bg{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#100d27,#21134b 48%,#31206b);color:#fff;border:0}
-#top.hero-bg:before,#top.hero-bg:after{content:"";position:absolute;z-index:-1;border-radius:999px;pointer-events:none}
-#top.hero-bg:before{width:420px;height:420px;top:-220px;right:-100px;border:1px solid rgba(226,190,112,.34);box-shadow:0 0 0 32px rgba(226,190,112,.035),0 0 0 68px rgba(226,190,112,.025)}
-#top.hero-bg:after{width:360px;height:360px;bottom:-240px;left:-80px;background:radial-gradient(circle,rgba(139,92,246,.34),transparent 68%)}
-#top header .font-black,#top h1{color:#fff!important}#top header .text-indigo-600{color:#e9c879!important}
-#top header button,#top .relative.bg-white{background:rgba(255,255,255,.09)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:blur(16px);box-shadow:0 12px 35px rgba(0,0,0,.16)}
-#top header button:hover{background:rgba(255,255,255,.16)!important;transform:translateY(-2px)}
-#top .text-slate-600,#top .text-slate-500{color:#d7d1ec!important}
-#top .bg-amber-50{background:rgba(214,173,98,.14)!important;border-color:rgba(238,205,137,.4)!important;color:#f5d995!important}
-#top .relative.bg-white{transform:none;border-radius:26px!important}#top .relative.bg-white .text-slate-900{color:#fff!important}#top .relative.bg-white .text-slate-500{color:#d8d0ec!important}#top .relative.bg-white .border-slate-100{border-color:rgba(255,255,255,.15)!important}
-section:not(#top) h2{letter-spacing:-.035em}section:not(#top) h2:after{content:"";display:block;width:58px;height:3px;margin-top:10px;border-radius:9px;background:linear-gradient(90deg,var(--royal-gold),#8b5cf6)}
-section:not(#top) .bg-white.rounded-2xl,section:not(#top) .bg-white.rounded-3xl,section:not(#top) .bg-slate-50.rounded-2xl,section:not(#top) .bg-slate-50.rounded-3xl{border:1px solid rgba(109,40,217,.10);box-shadow:0 12px 34px rgba(49,30,92,.065);transition:box-shadow .25s,border-color .25s,transform .25s}
-section:not(#top) .bg-white.rounded-2xl:hover,section:not(#top) .bg-white.rounded-3xl:hover{box-shadow:0 18px 42px rgba(49,30,92,.11);border-color:rgba(139,92,246,.25)}
-button,a{-webkit-tap-highlight-color:transparent}button:not(:disabled){transition:transform .2s,box-shadow .2s,filter .2s}button:not(:disabled):active{transform:scale(.975)}
-button.bg-indigo-600,a.bg-indigo-600,button.bg-violet-600{box-shadow:0 7px 18px rgba(79,70,229,.22)}
-input,textarea,select{border-radius:12px}:focus-visible{outline:3px solid rgba(214,173,98,.72)!important;outline-offset:3px}#toast,#liveNotifyBanner{backdrop-filter:blur(18px)}
-@media(prefers-reduced-motion:no-preference){#top h1 span:last-child{animation:royalGlow 5s ease-in-out infinite alternate}@keyframes royalGlow{from{filter:drop-shadow(0 0 0 rgba(216,180,100,0))}to{filter:drop-shadow(0 0 13px rgba(216,180,100,.22))}}}
-html.dark body{background:#080817;background-image:radial-gradient(ellipse at 8% 4%,rgba(124,58,237,.17),transparent 34%),radial-gradient(ellipse at 94% 18%,rgba(214,173,98,.09),transparent 30%)}
-html.dark #top.hero-bg{background:linear-gradient(135deg,#080716,#17102f 52%,#24184b)}
-html.dark section:not(#top) .bg-white.rounded-2xl,html.dark section:not(#top) .bg-white.rounded-3xl,html.dark section:not(#top) .bg-slate-50.rounded-2xl,html.dark section:not(#top) .bg-slate-50.rounded-3xl{border-color:rgba(167,139,250,.16);box-shadow:0 14px 36px rgba(0,0,0,.20)}
-html.dark section:not(#top) .bg-white.rounded-2xl:hover,html.dark section:not(#top) .bg-white.rounded-3xl:hover{border-color:rgba(214,173,98,.32)}
-@media(max-width:640px){#top .max-w-6xl{padding-top:18px;padding-bottom:48px}#top header{margin-bottom:34px}#top header button{min-height:40px}section:not(#top){padding-top:38px;padding-bottom:38px}}
-</style>
 
-<style id="royal-redesign-v2">
-:root{--lux-gold:#d9b66f;--lux-violet:#7654d6;--lux-ink:#17132b;--lux-line:rgba(112,82,173,.13)}
-html{scroll-behavior:smooth;scroll-padding-top:22px}
-body{background:#f7f5fb;background-image:radial-gradient(ellipse at 7% 8%,rgba(126,87,194,.10),transparent 29%),radial-gradient(ellipse at 92% 38%,rgba(217,182,111,.12),transparent 27%);color:#211b35}
-::selection{background:#7654d6;color:#fff}
-#top.hero-bg{min-height:510px;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% 20%,rgba(128,91,214,.30),transparent 35%),linear-gradient(125deg,#100d20 0%,#21163d 48%,#30204f 100%);border:0;color:#fff}
-#top.hero-bg:before{content:"";position:absolute;z-index:-1;width:540px;height:540px;right:-180px;top:-310px;border:1px solid rgba(226,194,127,.38);border-radius:50%;box-shadow:0 0 0 34px rgba(226,194,127,.045),0 0 0 72px rgba(226,194,127,.035),0 0 0 112px rgba(226,194,127,.025)}
-#top.hero-bg:after{content:"";position:absolute;z-index:-1;width:390px;height:390px;left:-170px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,rgba(132,93,218,.35),transparent 68%);filter:blur(5px)}
-#top>.max-w-6xl{position:relative;z-index:1}
-#top header{padding:12px 16px;margin:0 -16px 58px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(255,255,255,.055);backdrop-filter:blur(18px)}
-#top header .font-black,#top h1{color:#fff!important}
-#top header .text-indigo-600{color:#e7c77f!important}
-#top header button{background:rgba(255,255,255,.075)!important;color:#f8f5ff!important;border-color:rgba(255,255,255,.16)!important;box-shadow:0 7px 22px rgba(0,0,0,.12)!important;backdrop-filter:blur(12px)}
-#top header button:hover{background:rgba(255,255,255,.16)!important;border-color:rgba(226,194,127,.45)!important;transform:translateY(-2px)}
-#top header svg{color:#e6c77f}
-#top .grid.grid-cols-1{gap:42px}
-#top h1{font-size:clamp(2.25rem,5vw,4.3rem);line-height:1.35;letter-spacing:-.045em}
-#top h1 span:last-child{background-image:linear-gradient(90deg,#f5dfa8,#d8b46d 45%,#bca2ff)!important}
-#top .text-slate-600{color:#d4cde4!important}
-#top .bg-amber-50{background:rgba(222,185,111,.12)!important;border-color:rgba(222,185,111,.36)!important;color:#f3d99f!important}
-#top .relative.bg-white{transform:none!important;border-radius:28px!important;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.055))!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 28px 75px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.18)!important;backdrop-filter:blur(18px)}
-#top .relative.bg-white:before{content:"✦";position:absolute;top:18px;right:22px;color:#e6c77f;font-size:18px}
-#top .relative.bg-white .text-slate-900{color:#fff!important}
-#top .relative.bg-white .text-slate-500{color:#d8cfe8!important}
-#top .relative.bg-white .border-slate-100{border-color:rgba(255,255,255,.17)!important}
-#top .relative.bg-white a{border:1px solid rgba(255,255,255,.12);transition:all .2s}
-#top .relative.bg-white a:hover{transform:translateY(-3px);filter:brightness(1.15)}
-#top .relative.bg-white>div:first-child{display:none}
-section:not(#top){position:relative}
-section:not(#top)>.max-w-6xl{position:relative}
-section#prepSection,section#scheduleSection{background:rgba(255,255,255,.32)}
-section#calculator,section#booksSection{background:linear-gradient(135deg,rgba(237,232,248,.78),rgba(250,247,239,.8));border-color:rgba(112,82,173,.10)}
-section:not(#top) h2{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.04em;color:#211936}
-section:not(#top) h2:after{width:76px;height:4px;margin-top:13px;background:linear-gradient(90deg,#d9b66f,#8a6ad8);box-shadow:0 3px 12px rgba(118,84,214,.18)}
-section:not(#top) .bg-white.rounded-2xl,section:not(#top) .bg-white.rounded-3xl,section:not(#top) .bg-slate-50.rounded-2xl,section:not(#top) .bg-slate-50.rounded-3xl{border:1px solid rgba(112,82,173,.13);border-radius:22px;box-shadow:0 14px 38px rgba(37,24,65,.065),0 2px 7px rgba(37,24,65,.025);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-section:not(#top) .bg-white.rounded-2xl:hover,section:not(#top) .bg-white.rounded-3xl:hover,section:not(#top) .bg-slate-50.rounded-2xl:hover,section:not(#top) .bg-slate-50.rounded-3xl:hover{transform:translateY(-3px);border-color:rgba(118,84,214,.27);box-shadow:0 20px 48px rgba(37,24,65,.10)}
-section:not(#top) button,footer a,footer button{border-radius:13px}
-section:not(#top) button.bg-indigo-600,section:not(#top) a.bg-indigo-600{background-image:linear-gradient(120deg,#6847c5,#8b68dd)!important;border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 20px rgba(104,71,197,.22)}
-section:not(#top) button.bg-indigo-600:hover,section:not(#top) a.bg-indigo-600:hover{filter:brightness(1.08);box-shadow:0 12px 26px rgba(104,71,197,.28)}
-section:not(#top) button.bg-amber-50,section:not(#top) button.bg-amber-100{border-color:rgba(201,159,83,.25)}
-#dayTabs button{border-radius:14px}
-#prepLessonsList>*{border-radius:17px}
-#weeklyScheduleGrid>*{border-radius:18px}
-#booksGrid>*{overflow:hidden;border-radius:20px}
-input,textarea,select{border-radius:13px!important;border-color:rgba(112,82,173,.20)!important}
-input:focus,textarea:focus,select:focus{border-color:#8a6ad8!important;box-shadow:0 0 0 4px rgba(138,106,216,.12)!important}
-#toast,#liveNotifyBanner{border-radius:18px;box-shadow:0 18px 55px rgba(18,12,35,.22);backdrop-filter:blur(20px)}
-[id$="Modal"]>div{border-radius:24px!important;box-shadow:0 30px 90px rgba(0,0,0,.28)}
-footer{background:rgba(255,255,255,.78)!important;backdrop-filter:blur(12px)}
-html.dark body{background:#0b0914;background-image:radial-gradient(ellipse at 7% 8%,rgba(126,87,194,.17),transparent 29%),radial-gradient(ellipse at 92% 38%,rgba(217,182,111,.07),transparent 27%);color:#eee9f8}
-html.dark #top.hero-bg{background:radial-gradient(ellipse at 78% 20%,rgba(128,91,214,.22),transparent 35%),linear-gradient(125deg,#080710,#151024 50%,#211633)}
-html.dark section#prepSection,html.dark section#scheduleSection{background:rgba(20,16,31,.48)}
-html.dark section#calculator,html.dark section#booksSection{background:linear-gradient(135deg,rgba(22,17,34,.96),rgba(26,21,34,.96));border-color:rgba(167,139,250,.12)}
-html.dark section:not(#top) h2{color:#f3effb}
-html.dark section:not(#top) h2:after{box-shadow:0 3px 14px rgba(138,106,216,.22)}
-html.dark section:not(#top) .bg-white.rounded-2xl,html.dark section:not(#top) .bg-white.rounded-3xl,html.dark section:not(#top) .bg-slate-50.rounded-2xl,html.dark section:not(#top) .bg-slate-50.rounded-3xl{border-color:rgba(167,139,250,.15);box-shadow:0 16px 40px rgba(0,0,0,.20)}
-html.dark section:not(#top) .bg-white.rounded-2xl:hover,html.dark section:not(#top) .bg-white.rounded-3xl:hover{border-color:rgba(217,182,111,.30)}
-html.dark footer{background:rgba(18,14,28,.92)!important;border-color:rgba(167,139,250,.13)!important}
-html.dark input,html.dark textarea,html.dark select{border-color:rgba(167,139,250,.22)!important}
-button,a{-webkit-tap-highlight-color:transparent}
-button:not(:disabled){transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
-button:not(:disabled):active{transform:scale(.975)}
-:focus-visible{outline:3px solid rgba(217,182,111,.78)!important;outline-offset:3px}
-@media(prefers-reduced-motion:no-preference){#top.hero-bg:before{animation:luxOrbit 24s linear infinite}#top .relative.bg-white{animation:luxFloat 6s ease-in-out infinite}@keyframes luxOrbit{to{transform:rotate(360deg)}}@keyframes luxFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}}
-@media(max-width:640px){#top.hero-bg{min-height:0}#top>.max-w-6xl{padding-top:14px;padding-bottom:48px}#top header{margin:0 -5px 38px;padding:9px 8px;border-radius:17px;gap:8px}#top header button{min-height:38px}#top .grid.grid-cols-1{gap:30px}#top h1{font-size:2.35rem}section:not(#top){padding-top:40px;padding-bottom:40px}section:not(#top) .max-w-6xl{padding-left:16px;padding-right:16px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style>
+  <style id="tahadri-cosmic-design">
+    :root {
+      --tc-bg: #06091e;
+      --tc-bg-2: #0a0f2e;
+      --tc-panel: rgba(16, 22, 54, 0.78);
+      --tc-panel-solid: #101636;
+      --tc-border: rgba(129, 140, 248, 0.24);
+      --tc-text: #f8faff;
+      --tc-muted: #b8c2ea;
+      --tc-violet: #7c3aed;
+      --tc-indigo: #4f46e5;
+      --tc-blue: #2563eb;
+      --tc-gold: #f5c85c;
+      --tc-sidebar-w: 228px;
+    }
 
-<style id="tahadri-reference-layout-style">
-:root{--tr-bg:#070b22;--tr-panel:#101735;--tr-purple:#7545f5;--tr-blue:#168bff;--tr-gold:#f2c96d}
-body{background:#070b22!important;color:#f7f5ff!important;background-image:radial-gradient(ellipse at 12% 0%,rgba(83,49,180,.23),transparent 34%),radial-gradient(ellipse at 82% 28%,rgba(20,111,214,.12),transparent 30%)!important}
-#tahadri-reference-layout{position:fixed;z-index:80;right:0;top:0;bottom:0;width:214px;padding:25px 17px 18px;background:linear-gradient(180deg,rgba(8,13,39,.98),rgba(9,15,43,.97));border-left:1px solid rgba(123,143,255,.28);box-shadow:-18px 0 55px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:28px;backdrop-filter:blur(22px)}
-.tr-brand{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:5px 8px 21px;border-bottom:1px solid rgba(135,153,255,.2);color:#fff}
-.tr-brand-mark{width:66px;height:66px;display:grid;place-items:center;border-radius:22px;background:radial-gradient(circle at 35% 25%,#a88aff,#5121d4 65%,#17165a);border:1px solid rgba(211,195,255,.55);box-shadow:0 0 32px rgba(116,66,255,.42);font-size:35px;color:#ffe28b}
-.tr-brand-name{font-size:25px;font-weight:1000;letter-spacing:-1px}
-.tr-brand-sub{font-size:12px;color:#b8b6db;letter-spacing:2px;font-weight:800}
-.tr-nav{display:flex;flex-direction:column;gap:9px}
-.tr-nav-link{display:flex;align-items:center;gap:12px;padding:13px 12px;border:1px solid transparent;border-radius:14px;color:#e5e8ff;text-decoration:none;font-size:14px;font-weight:850;transition:all .2s}
-.tr-nav-link span{width:25px;text-align:center;font-size:21px;color:#b9c5ff}
-.tr-nav-link:hover,.tr-nav-link:focus-visible{background:linear-gradient(100deg,rgba(111,66,255,.34),rgba(35,103,255,.12));border-color:rgba(161,140,255,.38);box-shadow:0 0 22px rgba(105,64,255,.2);color:#fff;transform:translateX(-3px)}
-.tr-sidebar-note{margin-top:auto;border:1px solid rgba(132,151,255,.3);border-radius:17px;padding:15px 12px;text-align:center;background:linear-gradient(145deg,rgba(89,57,190,.2),rgba(16,29,69,.5));display:flex;flex-direction:column;gap:6px;color:#fff}
-.tr-sidebar-note span{font-size:23px;color:var(--tr-gold)}.tr-sidebar-note b{font-size:13px}.tr-sidebar-note small{font-size:10px;color:#b7c0e5}
-body>#top,body>section,body>footer{margin-right:214px}
-#top.hero-bg{min-height:470px!important;overflow:hidden;background:radial-gradient(ellipse at 15% 42%,rgba(232,127,255,.2),transparent 30%),radial-gradient(ellipse at 88% 25%,rgba(37,116,255,.25),transparent 34%),linear-gradient(115deg,#090d2b 0%,#17104a 48%,#081c48 100%)!important;border:0!important}
-#top.hero-bg:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 12% 24%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 76% 16%,#a7c7ff 50%,transparent 60%),radial-gradient(1px 1px at 58% 70%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 34% 82%,#e7b8ff 50%,transparent 60%);background-size:180px 160px,230px 210px,150px 130px,250px 200px}
-#top>.max-w-6xl{z-index:1;position:relative}
-#top header{margin-bottom:42px!important;border-radius:18px;background:rgba(4,10,35,.52)!important;border-color:rgba(126,148,255,.24)!important}
-#top h1{font-size:clamp(2.6rem,5.5vw,5rem)!important;line-height:1.22!important;text-shadow:0 5px 28px rgba(129,75,255,.32)}
-#top h1 span:last-child{background-image:linear-gradient(90deg,#b68aff,#f4e5ff,#69a9ff)!important}
-#top .relative.bg-white{background:linear-gradient(145deg,rgba(28,37,92,.86),rgba(12,20,55,.88))!important;border:1px solid rgba(147,165,255,.34)!important;box-shadow:0 22px 65px rgba(0,0,0,.32),0 0 32px rgba(100,72,255,.13)!important}
-#top .relative.bg-white .text-slate-900{color:#fff!important}
-#top .relative.bg-white .text-slate-500{color:#c6cbed!important}
-#top .relative.bg-white .border-slate-100{border-color:rgba(255,255,255,.14)!important}
-#top .relative.bg-white a{background:rgba(105,82,226,.2)!important;color:#eeeaff!important}
-section:not(#top){background:transparent!important;border-color:rgba(130,151,255,.15)!important}
-section:not(#top) h2{color:#fff!important}
-section:not(#top) .text-slate-900,section:not(#top) .text-slate-800{color:#f5f4ff!important}
-section:not(#top) .text-slate-700,section:not(#top) .text-slate-600,section:not(#top) .text-slate-500{color:#c1c9e8!important}
-section:not(#top) .bg-white.rounded-2xl,section:not(#top) .bg-white.rounded-3xl,section:not(#top) .bg-slate-50.rounded-2xl,section:not(#top) .bg-slate-50.rounded-3xl{background:linear-gradient(145deg,rgba(22,31,72,.96),rgba(10,18,49,.97))!important;border:1px solid rgba(117,142,255,.28)!important;box-shadow:0 16px 38px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045)!important;color:#fff}
-section:not(#top) .bg-white.rounded-2xl:hover,section:not(#top) .bg-white.rounded-3xl:hover{border-color:rgba(174,143,255,.6)!important;box-shadow:0 18px 45px rgba(55,38,158,.25)!important}
-section:not(#top) h2:after{background:linear-gradient(90deg,#a778ff,#49b6ff)!important}
-section:not(#top) input,section:not(#top) textarea,section:not(#top) select{background:#0b1435!important;color:#fff!important;border-color:rgba(133,151,255,.35)!important}
-section:not(#top) button.bg-indigo-600,section:not(#top) a.bg-indigo-600{background:linear-gradient(100deg,#6535e8,#2478ff)!important}
-footer{background:#080e2b!important;border-color:rgba(128,148,255,.22)!important;color:#c9d0f0!important}
-footer .text-slate-800{color:#fff!important}
-#toast,#liveNotifyBanner{z-index:120!important}
-html.dark body{background:#06091b!important}
-@media(max-width:900px){#tahadri-reference-layout{width:175px;padding:18px 10px}body>#top,body>section,body>footer{margin-right:175px}.tr-nav-link{font-size:12px;padding:11px 8px}}
-@media(max-width:640px){#tahadri-reference-layout{position:relative;top:auto;right:auto;bottom:auto;width:auto;padding:10px 12px;display:block;border-left:0;border-bottom:1px solid rgba(123,143,255,.25);box-shadow:0 12px 30px rgba(0,0,0,.22)}.tr-brand{display:none}.tr-nav{flex-direction:row;overflow-x:auto;gap:7px;scrollbar-width:none}.tr-nav::-webkit-scrollbar{display:none}.tr-nav-link{white-space:nowrap;flex:0 0 auto;padding:9px 11px;font-size:11px;background:rgba(20,30,75,.7);border-color:rgba(123,143,255,.2)}.tr-nav-link span{font-size:16px;width:auto}.tr-sidebar-note{display:none}body>#top,body>section,body>footer{margin-right:0}#top.hero-bg{min-height:0!important}#top header{margin-bottom:30px!important}#top h1{font-size:2.5rem!important}}
-</style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 20px;
+    }
+
+    /* Dark cosmic default (matches reference) */
+    html.dark body {
+      background-color: var(--tc-bg) !important;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 15% 0%, rgba(124, 58, 237, 0.22), transparent 55%),
+        radial-gradient(ellipse 55% 40% at 85% 10%, rgba(37, 99, 235, 0.18), transparent 50%),
+        radial-gradient(ellipse 50% 45% at 50% 100%, rgba(139, 92, 246, 0.14), transparent 60%) !important;
+      background-attachment: fixed;
+      color: var(--tc-text) !important;
+    }
+
+    /* Clean light mode when user switches toggle */
+    html:not(.dark) body {
+      background-color: #f3f5fc !important;
+      background-image:
+        radial-gradient(ellipse 60% 40% at 10% 0%, rgba(124, 58, 237, 0.08), transparent 55%),
+        radial-gradient(ellipse 55% 35% at 90% 15%, rgba(37, 99, 235, 0.07), transparent 50%) !important;
+      color: #0f172a !important;
+    }
+
+    ::selection {
+      background: #7c3aed;
+      color: #fff;
+    }
+
+    /* Right fixed sidebar (RTL) */
+    #tcSidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--tc-sidebar-w);
+      z-index: 70;
+      padding: 20px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      background: linear-gradient(180deg, rgba(7, 11, 34, 0.96) 0%, rgba(10, 14, 42, 0.97) 100%);
+      border-left: 1px solid rgba(129, 140, 248, 0.24);
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(22px);
+    }
+
+    html:not(.dark) #tcSidebar {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 246, 255, 0.97) 100%);
+      border-left: 1px solid rgba(99, 102, 241, 0.18);
+      box-shadow: -8px 0 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .tc-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      text-decoration: none;
+      padding: 4px 8px 14px;
+      border-bottom: 1px solid rgba(129, 140, 248, 0.20);
+      gap: 4px;
+    }
+
+    .tc-brand-crest {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      box-shadow: 0 0 28px rgba(99, 102, 241, 0.38);
+      background: #070b22;
+      transition: transform 0.2s ease;
+    }
+
+    .tc-brand:hover .tc-brand-crest {
+      transform: scale(1.04);
+    }
+
+    .tc-brand-crest img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tc-brand-name {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #ffffff;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    html:not(.dark) .tc-brand-name {
+      color: #1e1b4b;
+    }
+
+    .tc-brand-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #a5b4fc;
+      letter-spacing: 0.14em;
+    }
+
+    html:not(.dark) .tc-brand-sub {
+      color: #4f46e5;
+    }
+
+    .tc-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tc-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #dbe3ff;
+      text-decoration: none;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    html:not(.dark) .tc-nav-link {
+      color: #334155;
+    }
+
+    .tc-nav-link svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    .tc-nav-link:hover {
+      background: rgba(124, 58, 237, 0.18);
+      border-color: rgba(167, 139, 250, 0.35);
+      color: #ffffff;
+    }
+
+    html:not(.dark) .tc-nav-link:hover {
+      background: rgba(99, 102, 241, 0.10);
+      border-color: rgba(99, 102, 241, 0.25);
+      color: #312e81;
+    }
+
+    .tc-nav-link.is-active {
+      background: linear-gradient(105deg, #6d28d9 0%, #4f46e5 55%, #3b82f6 100%) !important;
+      border-color: rgba(196, 181, 253, 0.65) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 22px rgba(124, 58, 237, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .tc-sidebar-card {
+      margin-top: auto;
+      border-radius: 18px;
+      padding: 14px 12px;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(88, 28, 135, 0.28), rgba(17, 24, 66, 0.62));
+      border: 1px solid rgba(167, 139, 250, 0.30);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    html:not(.dark) .tc-sidebar-card {
+      background: linear-gradient(145deg, #eef2ff, #f5f3ff);
+      border-color: rgba(99, 102, 241, 0.22);
+    }
+
+    .tc-sidebar-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 6px;
+    }
+
+    html:not(.dark) .tc-sidebar-card-title {
+      color: #1e1b4b;
+    }
+
+    .tc-sidebar-card-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: #c4b5fd;
+      margin-top: 2px;
+    }
+
+    html:not(.dark) .tc-sidebar-card-sub {
+      color: #4f46e5;
+    }
+
+    /* Main workspace offset for fixed RTL sidebar */
+    body > #top,
+    body > section,
+    body > footer {
+      margin-right: var(--tc-sidebar-w);
+    }
+
+    /* Top utility bar inside dashboard */
+    .tc-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 18px;
+      border-radius: 18px;
+      background: rgba(8, 12, 36, 0.72);
+      border: 1px solid rgba(129, 140, 248, 0.24);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      position: relative;
+      z-index: 40;
+    }
+
+    html:not(.dark) .tc-topbar {
+      background: rgba(255, 255, 255, 0.90);
+      border-color: rgba(99, 102, 241, 0.20);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    .tc-slogan {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8ff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    html:not(.dark) .tc-slogan {
+      color: #1e293b;
+    }
+
+    .tc-search-wrap {
+      flex: 1;
+      max-width: 480px;
+      min-width: 140px;
+      position: relative;
+    }
+
+    .tc-search-input {
+      width: 100%;
+      height: 42px;
+      border-radius: 9999px !important;
+      padding: 0 42px 0 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #f8fafc !important;
+      background: rgba(15, 23, 58, 0.85) !important;
+      border: 1px solid rgba(148, 163, 255, 0.30) !important;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tc-search-input::placeholder {
+      color: #94a3c8 !important;
+    }
+
+    .tc-search-input:focus {
+      border-color: #a78bfa !important;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.28) !important;
+    }
+
+    html:not(.dark) .tc-search-input {
+      color: #0f172a !important;
+      background: #f8fafc !important;
+      border-color: rgba(99, 102, 241, 0.28) !important;
+    }
+
+    html:not(.dark) .tc-search-input::placeholder {
+      color: #64748b !important;
+    }
+
+    .tc-search-results {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      left: 0;
+      border-radius: 18px;
+      background: rgba(11, 16, 46, 0.98);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 8px;
+      z-index: 60;
+      backdrop-filter: blur(22px);
+    }
+
+    html:not(.dark) .tc-search-results {
+      background: #ffffff;
+      border-color: rgba(99, 102, 241, 0.25);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+    }
+
+    .tc-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f5f3ff !important;
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.72), rgba(55, 48, 163, 0.78)) !important;
+      border: 1px solid rgba(196, 181, 253, 0.38) !important;
+      box-shadow: 0 0 18px rgba(124, 58, 237, 0.26);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .tc-pill-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.45);
+      filter: brightness(1.08);
+    }
+
+    .tc-pill-btn-icon {
+      width: 40px;
+      padding: 0;
+    }
+
+    html:not(.dark) .tc-pill-btn {
+      color: #312e81 !important;
+      background: linear-gradient(135deg, #ede9fe, #e0e7ff) !important;
+      border-color: rgba(99, 102, 241, 0.30) !important;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
+    }
+
+    /* Anime Night Campus Hero */
+    .tc-hero {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 365px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 46px 24px;
+      border: 1px solid rgba(167, 139, 250, 0.30);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45), 0 0 42px rgba(124, 58, 237, 0.18);
+      background: #0d0b2b;
+    }
+
+    .tc-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+    }
+
+    .tc-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(20, 14, 58, 0.62) 0%, rgba(10, 10, 38, 0.36) 52%, rgba(6, 9, 30, 0.56) 100%),
+        linear-gradient(180deg, rgba(8, 11, 34, 0.35) 0%, rgba(8, 11, 34, 0.22) 55%, rgba(6, 9, 30, 0.80) 100%);
+      pointer-events: none;
+    }
+
+    .tc-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .tc-hero-title {
+      font-size: clamp(3rem, 6.2vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #ffffff 18%, #e9d5ff 58%, #c084fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 26px rgba(124, 58, 237, 0.65));
+      margin-bottom: 10px;
+    }
+
+    .tc-hero-sub {
+      font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 3px 16px rgba(6, 9, 30, 0.85);
+      margin-bottom: 18px;
+    }
+
+    .tc-hero-strip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 22px;
+      border-radius: 9999px;
+      background: rgba(18, 16, 56, 0.68);
+      border: 1px solid rgba(196, 181, 253, 0.45);
+      backdrop-filter: blur(14px);
+      color: #f3e8ff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 0 22px rgba(124, 58, 237, 0.25);
+      margin-bottom: 22px;
+      max-width: 100%;
+    }
+
+    .tc-hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 38px;
+      border-radius: 9999px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff !important;
+      text-decoration: none;
+      background: linear-gradient(105deg, #6d28d9 0%, #7c3aed 50%, #4f46e5 100%);
+      border: 1px solid rgba(221, 214, 254, 0.7);
+      box-shadow: 0 0 30px rgba(124, 58, 237, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .tc-hero-cta:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 42px rgba(139, 92, 246, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      filter: brightness(1.08);
+    }
+
+    /* 5 Glowing Feature Portal Cards */
+    .tc-portal-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .tc-portal-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 22px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      text-decoration: none;
+      color: #ffffff;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      backdrop-filter: blur(18px);
+    }
+
+    .tc-portal-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .tc-portal-icon {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+      transition: transform 0.22s ease;
+    }
+
+    .tc-portal-card:hover .tc-portal-icon {
+      transform: scale(1.08);
+    }
+
+    .tc-portal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .tc-portal-desc {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(241, 245, 255, 0.85);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .tc-portal-btn {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 18px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .tc-portal-card:hover .tc-portal-btn {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Color themes matching reference screenshot */
+    .tc-card-rose {
+      background: radial-gradient(circle at 50% 0%, rgba(244, 63, 94, 0.42), transparent 65%), linear-gradient(165deg, rgba(131, 24, 67, 0.72), rgba(29, 14, 48, 0.92));
+      border: 1px solid rgba(251, 113, 133, 0.58);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), 0 0 22px rgba(244, 63, 94, 0.22);
+    }
+    .tc-card-rose:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.40), 0 0 32px rgba(244, 63, 94, 0.42); }
+
+    .tc-card-blue {
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.40), transparent 65%), linear-gradient(165deg, rgba(12, 74, 158, 0.76), rgba(10, 22, 62, 0.94));
+      border: 1px solid rgba(96, 165, 250, 0.62);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), 0 0 22px rgba(59, 130, 246, 0.24);
+    }
+    .tc-card-blue:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.40), 0 0 32px rgba(59, 130, 246, 0.45); }
+
+    .tc-card-amber {
+      background: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.38), transparent 65%), linear-gradient(165deg, rgba(146, 64, 14, 0.74), rgba(34, 20, 28, 0.94));
+      border: 1px solid rgba(251, 191, 36, 0.60);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), 0 0 22px rgba(245, 158, 11, 0.22);
+    }
+    .tc-card-amber:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.40), 0 0 32px rgba(245, 158, 11, 0.42); }
+
+    .tc-card-teal {
+      background: radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.36), transparent 65%), linear-gradient(165deg, rgba(17, 94, 89, 0.76), rgba(9, 28, 42, 0.94));
+      border: 1px solid rgba(45, 212, 191, 0.56);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), 0 0 22px rgba(20, 184, 166, 0.22);
+    }
+    .tc-card-teal:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.40), 0 0 32px rgba(20, 184, 166, 0.42); }
+
+    .tc-card-violet {
+      background: radial-gradient(circle at 50% 0%, rgba(167, 139, 250, 0.42), transparent 65%), linear-gradient(165deg, rgba(76, 29, 149, 0.76), rgba(18, 16, 56, 0.94));
+      border: 1px solid rgba(167, 139, 250, 0.60);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), 0 0 22px rgba(139, 92, 246, 0.24);
+    }
+    .tc-card-violet:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.40), 0 0 32px rgba(139, 92, 246, 0.45); }
+
+    /* Bottom 3-card Showcase Bento Row */
+    .tc-bento-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr 1.05fr;
+      gap: 16px;
+      margin-top: 18px;
+      align-items: stretch;
+    }
+
+    .tc-glass-panel {
+      border-radius: 22px;
+      padding: 18px;
+      background: linear-gradient(155deg, rgba(16, 22, 56, 0.88), rgba(9, 13, 38, 0.92));
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    html:not(.dark) .tc-glass-panel {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(99, 102, 241, 0.20);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .tc-stat-mini {
+      border-radius: 16px;
+      padding: 14px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tc-stat-gold {
+      background: linear-gradient(160deg, rgba(120, 53, 15, 0.40), rgba(20, 18, 42, 0.78));
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      color: #fde68a;
+    }
+
+    .tc-stat-teal {
+      background: linear-gradient(160deg, rgba(17, 94, 89, 0.42), rgba(12, 22, 48, 0.78));
+      border: 1px solid rgba(45, 212, 191, 0.38);
+      color: #99f6e4;
+    }
+
+    .tc-stat-violet {
+      background: linear-gradient(160deg, rgba(76, 29, 149, 0.45), rgba(16, 16, 48, 0.78));
+      border: 1px solid rgba(167, 139, 250, 0.42);
+      color: #ddd6fe;
+    }
+
+    html:not(.dark) .tc-stat-gold {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    html:not(.dark) .tc-stat-teal {
+      background: #f0fdfa;
+      border-color: #5eead4;
+      color: #115e59;
+    }
+
+    html:not(.dark) .tc-stat-violet {
+      background: #f5f3ff;
+      border-color: #c4b5fd;
+      color: #5b21b6;
+    }
+
+    .tc-quote-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(167, 139, 250, 0.36);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36), 0 0 26px rgba(124, 58, 237, 0.16);
+      display: flex;
+      align-items: center;
+      padding: 20px 24px;
+      min-height: 170px;
+      background: #140f3b;
+    }
+
+    .tc-quote-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .tc-quote-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(16, 12, 48, 0.88) 0%, rgba(16, 12, 48, 0.68) 54%, rgba(16, 12, 48, 0.25) 100%);
+      pointer-events: none;
+    }
+
+    .tc-quote-text {
+      position: relative;
+      z-index: 2;
+      max-width: 66%;
+      margin-right: auto;
+      margin-left: 0;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .tc-news-thumb {
+      width: 96px;
+      height: 96px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(196, 181, 253, 0.38);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .tc-news-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Unified cosmic styling for inner sections (#prepSection, #calculator, #scheduleSection, #booksSection) */
+    section#prepSection,
+    section#calculator,
+    section#scheduleSection,
+    section#booksSection {
+      background: transparent !important;
+      border-color: rgba(129, 140, 248, 0.14) !important;
+    }
+
+    section:not(#top) h2 {
+      letter-spacing: -0.025em;
+    }
+
+    section:not(#top) h2::after {
+      content: "";
+      display: block;
+      width: 64px;
+      height: 3.5px;
+      margin-top: 10px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #a855f7, #38bdf8);
+      box-shadow: 0 2px 12px rgba(139, 92, 246, 0.45);
+    }
+
+    html.dark section:not(#top) .bg-white {
+      background: linear-gradient(155deg, rgba(16, 22, 56, 0.90), rgba(10, 15, 42, 0.94)) !important;
+      border-color: rgba(129, 140, 248, 0.24) !important;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.30);
+    }
+
+    html.dark section:not(#top) .bg-slate-50,
+    html.dark section:not(#top) .bg-slate-50\/70,
+    html.dark section:not(#top) .bg-slate-50\/80 {
+      background-color: rgba(10, 14, 38, 0.72) !important;
+    }
+
+    html.dark #dayTabs button {
+      border-radius: 14px;
+      border-color: rgba(129, 140, 248, 0.24);
+    }
+
+    html.dark button.bg-indigo-600,
+    html.dark a.bg-indigo-600 {
+      background-image: linear-gradient(105deg, #6d28d9, #4f46e5) !important;
+      box-shadow: 0 6px 20px rgba(109, 40, 217, 0.38);
+    }
+
+    html.dark footer.tc-footer {
+      background: linear-gradient(90deg, rgba(7, 11, 34, 0.94), rgba(12, 16, 46, 0.94)) !important;
+      border-top: 1px solid rgba(129, 140, 248, 0.24) !important;
+      color: #cbd5e1 !important;
+    }
+
+    html:not(.dark) footer.tc-footer {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border-top: 1px solid rgba(99, 102, 241, 0.18) !important;
+      color: #475569 !important;
+    }
+
+    html.dark [id$="Modal"] > div {
+      background: linear-gradient(160deg, #111842, #0b102e) !important;
+      border-color: rgba(129, 140, 248, 0.32) !important;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+    }
+
+    .tc-footer-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(129, 140, 248, 0.30);
+      color: #c7d2fe;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+      text-decoration: none;
+    }
+
+    .tc-footer-icon:hover {
+      transform: translateY(-2px);
+      background: rgba(124, 58, 237, 0.35);
+      color: #ffffff;
+    }
+
+    html:not(.dark) .tc-footer-icon {
+      background: #eef2ff;
+      border-color: rgba(99, 102, 241, 0.25);
+      color: #4338ca;
+    }
+
+    /* Responsive layout */
+    @media (max-width: 1180px) {
+      .tc-portal-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .tc-bento-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .tc-quote-card {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 960px) {
+      :root { --tc-sidebar-w: 186px; }
+      .tc-brand-crest { width: 62px; height: 62px; }
+      .tc-brand-name { font-size: 20px; }
+      .tc-nav-link { font-size: 13px; padding: 10px 10px; }
+      .tc-slogan { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      :root { --tc-sidebar-w: 0px; }
+      #tcSidebar {
+        position: sticky;
+        top: 0;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        border-left: 0;
+        border-bottom: 1px solid rgba(129, 140, 248, 0.24);
+      }
+      .tc-brand {
+        flex-direction: row;
+        padding: 0;
+        border-bottom: 0;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .tc-brand-crest { width: 38px; height: 38px; border-radius: 12px; }
+      .tc-brand-name { font-size: 16px; margin-top: 0; }
+      .tc-brand-sub, .tc-sidebar-card { display: none; }
+      .tc-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 6px;
+        flex: 1;
+      }
+      .tc-nav::-webkit-scrollbar { display: none; }
+      .tc-nav-link {
+        width: auto;
+        flex: 0 0 auto;
+        padding: 7px 11px;
+        font-size: 12px;
+        border-radius: 10px;
+        gap: 6px;
+      }
+      .tc-nav-link svg { width: 15px; height: 15px; }
+      body > #top,
+      body > section,
+      body > footer {
+        margin-right: 0;
+      }
+      .tc-topbar {
+        flex-wrap: wrap;
+        padding: 10px 12px;
+        gap: 10px;
+      }
+      .tc-search-wrap {
+        order: 3;
+        max-width: 100%;
+        flex-basis: 100%;
+      }
+      .tc-hero {
+        min-height: 290px;
+        padding: 32px 16px;
+      }
+      .tc-portal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .tc-portal-card:last-child {
+        grid-column: 1 / -1;
+      }
+      .tc-bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .tc-quote-text {
+        max-width: 100%;
+      }
+      .tc-quote-scrim {
+        background: linear-gradient(180deg, rgba(16, 12, 48, 0.82), rgba(16, 12, 48, 0.72));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-indigo-600 selection:text-white">\n
-  <!-- قائمة تنقل جانبية: روابط للأقسام الموجودة فعلياً فقط -->
-  <aside id="tahadri-reference-layout" aria-label="التنقل الرئيسي">
-    <a class="tr-brand" href="#top" aria-label="تحضيري - الرئيسية">
-      <span class="tr-brand-mark">✦</span>
-      <span class="tr-brand-name">تحاضيري</span>
-      <span class="tr-brand-sub">خامس أدبي</span>
+<body class="antialiased selection:bg-indigo-600 selection:text-white">
+  <!-- القائمة الجانبية اليمنى (تحضيري) -->
+  <aside id="tcSidebar" aria-label="التنقل الرئيسي">
+    <a class="tc-brand" href="#top" aria-label="تحضيري - الرئيسية">
+      <div class="tc-brand-crest">
+        <img src="/src/assets/images/tahadri_logo_crest_1797644506240.jpg" alt="شعار تحضيري" referrerpolicy="no-referrer" />
+      </div>
+      <span class="tc-brand-name">تحضيري</span>
+      <span class="tc-brand-sub">Tahadri</span>
     </a>
-    <nav class="tr-nav">
-      <a href="#top" class="tr-nav-link"><span>⌂</span> الرئيسية</a>
-      <a href="#prepSection" class="tr-nav-link"><span>▤</span> التحاضير</a>
-      <a href="#calculator" class="tr-nav-link"><span>▦</span> حاسبة الإعفاء</a>
-      <a href="#booksSection" class="tr-nav-link"><span>◫</span> الكتب والملازم</a>
-      <a href="#scheduleSection" class="tr-nav-link"><span>▦</span> جدول الحصص</a>
+
+    <nav class="tc-nav" aria-label="روابط الأقسام">
+      <a href="#top" data-nav="top" class="tc-nav-link is-active">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span>الرئيسية</span>
+      </a>
+      <a href="#prepSection" data-nav="prepSection" class="tc-nav-link">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span>التحاضير</span>
+      </a>
+      <a href="#calculator" data-nav="calculator" class="tc-nav-link">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        <span>حاسبة الإعفاء</span>
+      </a>
+      <a href="#booksSection" data-nav="booksSection" class="tc-nav-link">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>الكتب والملازم</span>
+      </a>
+      <a href="#scheduleSection" data-nav="scheduleSection" class="tc-nav-link">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span>جدول الحصص</span>
+      </a>
+      <button id="sidebarNoticeBtn" type="button" class="tc-nav-link">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        <span>ملاحظات هامة</span>
+      </button>
+      <button id="sidebarSettingsBtn" type="button" class="tc-nav-link">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span>الإعدادات</span>
+      </button>
     </nav>
-    <div class="tr-sidebar-note"><span>✦</span><b>تحاضيري</b><small>كل أدواتك الدراسية بمكان واحد</small></div>
+
+    <div class="tc-sidebar-card">
+      <div class="flex justify-center">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <path d="M3 18L5 8l4.5 4L12 5l2.5 7L19 8l2 10H3z" fill="url(#crownGoldGrad)" stroke="#fef08a" stroke-width="0.8" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="crownGoldGrad" x1="3" y1="5" x2="21" y2="18" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="tc-sidebar-card-title">موقع تحضيري</div>
+      <div class="tc-sidebar-card-sub">خامس أدبي · لأن نجاحك يهمنا ❤️</div>
+    </div>
   </aside>
 
-
   <!-- إشعار عائم (Toast) -->
-  <div id="toast" class="hidden fixed bottom-5 left-5 z-[90] px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-slate-700 flex items-center gap-2.5">
+  <div id="toast" class="hidden fixed bottom-5 left-5 z-[110] px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-indigo-400/40 flex items-center gap-2.5">
     <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
     <span id="toastText">تم التنفيذ بنجاح</span>
   </div>
 
-  <!-- تنبيه فوري للتحديثات (يعمل في جميع المتصفحات والتطبيقات) -->
-  <div id="liveNotifyBanner" class="hidden fixed top-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-[92] rounded-2xl bg-white text-slate-900 shadow-2xl border-2 border-indigo-500 p-4 transition-all">
+  <!-- تنبيه فوري للتحديثات -->
+  <div id="liveNotifyBanner" class="hidden fixed top-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-[112] rounded-2xl bg-white text-slate-900 shadow-2xl border-2 border-indigo-500 p-4 transition-all">
     <div class="flex items-start gap-3">
       <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -384,79 +1201,222 @@ html.dark body{background:#06091b!important}
     </div>
   </div>
 
-  <!-- 1. الشريط العلوي + القسم الترحيبي (Hero) -->
-  <section id="top" class="hero-bg border-b border-slate-200/80 overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-14 sm:pb-20">
-      <header class="flex items-center justify-between gap-2 sm:gap-4 mb-10 sm:mb-14">
-        <a href="#top" class="flex items-center gap-2 sm:gap-3 group shrink-0">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 text-white flex items-center justify-center shadow-lg shadow-indigo-600/25 group-hover:scale-105 transition-transform">
-            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <div class="leading-tight">
-            <div class="font-black text-slate-900 text-base sm:text-lg">تحضيري</div>
-            <div class="text-[11px] sm:text-xs font-bold text-indigo-600">خامس أدبي</div>
-          </div>
-        </a>
+  <!-- 1. لوحة القيادة الرئيسية (Hero + 5 بوابات + أخبار واقتباس وإحصائيات حقيقية) -->
+  <section id="top" class="pt-4 pb-8 sm:pb-10">
+    <div class="max-w-[1320px] mx-auto px-3 sm:px-5 lg:px-6 space-y-4">
+      <!-- الشريط العلوي -->
+      <header class="tc-topbar">
+        <div class="tc-slogan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+          <span>معاً نحو مستقبل أفضل</span>
+        </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button id="themeToggleBtn" type="button" title="الوضع الليلي / النهاري" class="inline-flex items-center justify-center w-9 h-9 sm:w-auto sm:h-10 sm:px-3 sm:gap-1.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200 shadow-sm text-xs sm:text-sm font-bold transition-all cursor-pointer">
-            <svg id="themeMoonIcon" class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <div class="tc-search-wrap">
+          <span class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-indigo-300">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </span>
+          <input id="globalSearchInput" type="search" autocomplete="off" placeholder="ابحث عن تحاضير، كتب، أو دروس..." class="tc-search-input" />
+          <div id="globalSearchResults" class="tc-search-results hidden"></div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="themeToggleBtn" type="button" title="الوضع الليلي / النهاري" class="tc-pill-btn">
+            <svg id="themeMoonIcon" class="w-4 h-4 text-violet-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
-            <svg id="themeSunIcon" class="hidden w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg id="themeSunIcon" class="hidden w-4 h-4 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <span id="themeToggleText" class="hidden sm:inline">الوضع الليلي</span>
+            <span id="themeToggleText" class="hidden sm:inline">الوضع النهاري</span>
           </button>
-          <button id="notifyToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200 shadow-sm text-xs sm:text-sm font-bold transition-all cursor-pointer">
-            <span id="notifyStatusDot" class="hidden w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <svg id="notifyBellIcon" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+
+          <button id="notifyToggleBtn" type="button" class="tc-pill-btn">
+            <span id="notifyStatusDot" class="hidden w-2 h-2 rounded-full bg-emerald-400"></span>
+            <svg id="notifyBellIcon" class="w-4 h-4 text-violet-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
             </svg>
-            <span id="notifyToggleText">الإشعارات</span>
+            <span id="notifyToggleText" class="hidden sm:inline">الإشعارات</span>
           </button>
-          <button id="notifyPrefsBtn" type="button" title="اختيار نوع الإشعارات" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 shadow-sm transition-all cursor-pointer">
+
+          <button id="notifyPrefsBtn" type="button" title="اختيار نوع الإشعارات" class="tc-pill-btn tc-pill-btn-icon">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
             </svg>
           </button>
-          <button id="shareSiteBtn" type="button" title="شارك الموقع" class="inline-flex items-center justify-center w-9 h-9 sm:w-auto sm:h-10 sm:gap-2 sm:px-4 rounded-xl bg-white hover:bg-indigo-50 text-slate-800 hover:text-indigo-700 border border-slate-200 shadow-sm text-xs sm:text-sm font-bold transition-all cursor-pointer">
-            <svg class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+
+          <button id="shareSiteBtn" type="button" title="شارك الموقع" class="tc-pill-btn tc-pill-btn-icon">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
             </svg>
-            <span class="hidden sm:inline">شارك الموقع</span>
           </button>
         </div>
       </header>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-8">
-        <div class="md:col-span-7 text-right">
-          <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs font-extrabold mb-4 shadow-sm">
-            <span>✨</span>
-            <span>كل موادك بمكان واحد</span>
+      <!-- بانر الأنمي الليلي الترحيبي -->
+      <div class="tc-hero">
+        <img class="tc-hero-img" src="/src/assets/images/hero_anime_campus_1797644505290.jpg" alt="خلفية تحضيري المسائية" referrerpolicy="no-referrer" />
+        <div class="tc-hero-scrim" aria-hidden="true"></div>
+        <div class="tc-hero-content">
+          <h1 class="tc-hero-title">تحضيري</h1>
+          <p class="tc-hero-sub">كل ما تحتاجه في مكان واحد .. وبأسهل طريقة!</p>
+          <div class="tc-hero-strip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbf24" class="shrink-0"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            <span>تحاضير، كتب وملازم، حاسبة الإعفاء، وجدول الحصص — الخامس الأدبي</span>
           </div>
-          <h1 class="text-3xl sm:text-5xl font-black text-slate-900 leading-[1.45] mb-4">
-            <span class="block">تحضيرك اليوم،</span>
-            <span class="block mt-1 pt-1 pb-2 leading-[1.5] bg-gradient-to-l from-indigo-600 to-violet-600 bg-clip-text text-transparent">أوضح وأسهل.</span>
-          </h1>
-          <p class="text-slate-600 text-base sm:text-lg font-medium leading-relaxed max-w-xl">
-            جدول خامس أدبي مرتب حتى تعرف شنو عليك وتشارك التحاضير ويا أصدقائك.
-          </p>
+          <div>
+            <a href="#prepSection" class="tc-hero-cta">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <span>ابدأ الآن</span>
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 بطاقات متوهجة للبوابات الرئيسية -->
+      <div class="tc-portal-grid" aria-label="أقسام الموقع السريعة">
+        <!-- ملاحظات هامة (وردي متوهج) -->
+        <button id="portalNoticeCard" type="button" class="tc-portal-card tc-card-rose">
+          <div class="tc-portal-icon" aria-hidden="true">
+            <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+              <defs><linearGradient id="gStar" x1="12" y1="6" x2="52" y2="58"><stop stop-color="#fef08a"/><stop offset="0.5" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs>
+              <path d="M32 6l7.5 15.2 16.8 2.4-12.2 11.8 2.9 16.7L32 44.2 17 52.1l2.9-16.7L7.7 23.6l16.8-2.4L32 6z" fill="url(#gStar)" stroke="#fff7ed" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="tc-portal-title">ملاحظات هامة</div>
+          <div class="tc-portal-desc">التنبيهات ومواعيد الامتحانات</div>
+          <span class="tc-portal-btn">عرض الآن ←</span>
+        </button>
+
+        <!-- التحاضير (أزرق متوهج) -->
+        <a href="#prepSection" class="tc-portal-card tc-card-blue">
+          <div class="tc-portal-icon" aria-hidden="true">
+            <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+              <defs><linearGradient id="gFolder" x1="8" y1="12" x2="56" y2="54"><stop stop-color="#7dd3fc"/><stop offset="0.5" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs>
+              <path d="M8 18a6 6 0 016-6h12l5 6h19a6 6 0 016 6v24a6 6 0 01-6 6H14a6 6 0 01-6-6V18z" fill="url(#gFolder)" stroke="#e0f2fe" stroke-width="1.5"/>
+              <path d="M32 25v16m0 0l-6-6m6 6l6-6" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="tc-portal-title">التحاضير</div>
+          <div class="tc-portal-desc">أحدث تحاضير الأسبوع دائماً</div>
+          <span class="tc-portal-btn">عرض الآن ←</span>
+        </a>
+
+        <!-- حاسبة الإعفاء (ذهبي/عنبر متوهج) -->
+        <a href="#calculator" class="tc-portal-card tc-card-amber">
+          <div class="tc-portal-icon" aria-hidden="true">
+            <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+              <defs><linearGradient id="gCalc" x1="14" y1="8" x2="50" y2="56"><stop stop-color="#fde68a"/><stop offset="0.5" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e40af"/></linearGradient></defs>
+              <rect x="14" y="8" width="36" height="48" rx="8" fill="#1d4ed8" stroke="#fde68a" stroke-width="2"/>
+              <rect x="20" y="14" width="24" height="10" rx="3" fill="#bae6fd"/>
+              <circle cx="23" cy="33" r="3" fill="#fde68a"/><circle cx="32" cy="33" r="3" fill="#93c5fd"/><circle cx="41" cy="33" r="3" fill="#86efac"/>
+              <circle cx="23" cy="43" r="3" fill="#93c5fd"/><circle cx="32" cy="43" r="3" fill="#93c5fd"/><rect x="38" y="40" width="6" height="9" rx="2" fill="#f59e0b"/>
+            </svg>
+          </div>
+          <div class="tc-portal-title">حاسبة الإعفاء</div>
+          <div class="tc-portal-desc">احسب فرصتك بدقة</div>
+          <span class="tc-portal-btn">جرّب الآن ←</span>
+        </a>
+
+        <!-- الكتب والملازم (تركواز/أخضر متوهج) -->
+        <a href="#booksSection" class="tc-portal-card tc-card-teal">
+          <div class="tc-portal-icon" aria-hidden="true">
+            <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+              <rect x="10" y="38" width="44" height="12" rx="4" fill="#34d399" stroke="#ecfdf5" stroke-width="1.3"/>
+              <rect x="13" y="25" width="38" height="12" rx="4" fill="#f59e0b" stroke="#fffbeb" stroke-width="1.3"/>
+              <rect x="16" y="12" width="34" height="12" rx="4" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.3"/>
+              <path d="M18 18h20M17 31h20M15 44h22" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="tc-portal-title">الكتب والملازم</div>
+          <div class="tc-portal-desc">مكتبتك الشاملة PDF</div>
+          <span class="tc-portal-btn">عرض الآن ←</span>
+        </a>
+
+        <!-- جدول الحصص (بنفسجي متوهج) -->
+        <a href="#scheduleSection" class="tc-portal-card tc-card-violet">
+          <div class="tc-portal-icon" aria-hidden="true">
+            <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+              <rect x="10" y="14" width="38" height="36" rx="8" fill="#6366f1" stroke="#e0e7ff" stroke-width="1.5"/>
+              <rect x="10" y="14" width="38" height="11" rx="5" fill="#8b5cf6"/>
+              <rect x="17" y="9" width="5" height="9" rx="2.5" fill="#ddd6fe"/>
+              <rect x="36" y="9" width="5" height="9" rx="2.5" fill="#ddd6fe"/>
+              <circle cx="20" cy="34" r="2.5" fill="#e0e7ff"/><circle cx="29" cy="34" r="2.5" fill="#e0e7ff"/>
+              <circle cx="44" cy="42" r="11" fill="#1e1b4b" stroke="#c4b5fd" stroke-width="2"/>
+              <path d="M44 36v6l4 2.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="tc-portal-title">جدول الحصص</div>
+          <div class="tc-portal-desc">نظم أسبوعك بسهولة</div>
+          <span class="tc-portal-btn">عرض الآن ←</span>
+        </a>
+      </div>
+
+      <!-- صف العرض السفلي: إحصائيات حقيقية + بانر تحفيزي + أخبار وملاحظات حية -->
+      <div class="tc-bento-grid">
+        <!-- إحصائيات حقيقية من بيانات الموقع -->
+        <div class="tc-glass-panel">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold flex items-center gap-2">
+              <svg class="w-5 h-5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              <span>ملخص المحتوى</span>
+            </h3>
+            <span class="text-[11px] font-semibold opacity-70">بيانات مباشرة</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 flex-1">
+            <div class="tc-stat-mini tc-stat-gold">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+              <div id="dashStatSubjects" class="text-2xl font-bold leading-none">12</div>
+              <div class="text-[11px] font-semibold opacity-90">مادة دراسية</div>
+            </div>
+            <div class="tc-stat-mini tc-stat-teal">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              <div id="dashStatBooks" class="text-2xl font-bold leading-none">—</div>
+              <div class="text-[11px] font-semibold opacity-90">كتاب وملزمة</div>
+            </div>
+            <div class="tc-stat-mini tc-stat-violet">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              <div id="dashStatLessons" class="text-2xl font-bold leading-none">25</div>
+              <div class="text-[11px] font-semibold opacity-90">تحضير أسبوعي</div>
+            </div>
+          </div>
         </div>
 
-        <div class="md:col-span-5 flex justify-center md:justify-end">
-          <div class="relative bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xl shadow-indigo-950/5 w-full max-w-xs -rotate-2 hover:rotate-0 transition-transform duration-300">
-            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-5 bg-amber-200/80 rounded-sm rotate-1 shadow-sm"></div>
-            <div class="text-xs font-extrabold text-indigo-600 mb-2 text-center">الأسبوع الدراسي</div>
-            <div class="text-2xl font-black text-slate-900 text-center mb-1.5">الأحد — الخميس</div>
-            <div class="text-xs font-bold text-slate-500 text-center pb-3 border-b border-slate-100">الجمعة والسبت عطلة</div>
-            <div class="mt-3 flex justify-center gap-2 text-[11px] font-bold">
-              <a href="#prepSection" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100">التحاضير</a>
-              <a href="#calculator" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100">الإعفاء</a>
-              <a href="#booksSection" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">الكتب</a>
+        <!-- بانر تحفيزي ليلي -->
+        <div class="tc-quote-card">
+          <img src="/src/assets/images/quote_anime_stargazer_1797644506726.jpg" alt="منظر ليلي ملهم" referrerpolicy="no-referrer" />
+          <div class="tc-quote-scrim" aria-hidden="true"></div>
+          <div class="tc-quote-text">
+            <div class="flex justify-center mb-1.5">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M3 18L5 8l4.5 4L12 5l2.5 7L19 8l2 10H3z" stroke="#fde68a" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
             </div>
+            <div class="text-base sm:text-lg font-bold leading-relaxed">
+              كل حلم كبير يبدأ بخطوة صغيرة ..<br />وأنت قادر على تحقيقه
+            </div>
+            <div class="text-xs font-semibold text-violet-200 mt-1.5">— تحضيري —</div>
+          </div>
+        </div>
+
+        <!-- أخبار وملاحظات هامة حية من الموقع -->
+        <div class="tc-glass-panel">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold flex items-center gap-2">
+              <svg class="w-5 h-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+              <span>أخبار وملاحظات</span>
+            </h3>
+            <button id="dashNewsViewAll" type="button" class="text-xs font-bold text-indigo-300 hover:text-white cursor-pointer whitespace-nowrap">عرض الكل ←</button>
+          </div>
+          <div class="flex items-center gap-3.5 flex-1">
+            <div class="tc-news-thumb">
+              <img src="/src/assets/images/news_hand_writing_1797644506107.jpg" alt="ملاحظات وتحديثات" referrerpolicy="no-referrer" />
+            </div>
+            <ul id="dashNewsList" class="flex-1 space-y-2 text-xs font-semibold leading-relaxed min-w-0">
+              <li class="truncate">• جارٍ تحميل آخر الملاحظات...</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -813,16 +1773,33 @@ html.dark body{background:#06091b!important}
   </section>
 
   <!-- 6. التذييل (Footer) -->
-  <footer class="bg-white border-t border-slate-200 py-6">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-bold text-slate-500">
-      <div class="flex items-center gap-2.5">
-        <button id="ownerStatsTrigger" type="button" title="تحضيري" class="w-7 h-7 rounded-full bg-indigo-700 text-white flex items-center justify-center font-black text-xs cursor-pointer">ت</button>
-        <span class="text-slate-800">دفتر صفنا الرقمي</span>
-        <span>•</span>
-        <span>خامس أدبي</span>
-        <button id="ownerStatsBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold cursor-pointer">إعدادات المالك</button>
+  <footer class="tc-footer py-4">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-semibold">
+      <div class="flex items-center gap-2">
+        <span class="text-amber-400">✦</span>
+        <span>تحضيري .. طريقك للنجاح أسهل</span>
       </div>
-      <div>كل التوفيق بالامتحانات</div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="ownerStatsTrigger" type="button" title="تحضيري" class="w-7 h-7 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-xs cursor-pointer shadow-md">ت</button>
+        <span>© تحضيري — خامس أدبي · جميع الحقوق محفوظة</span>
+        <button id="ownerStatsBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 text-[11px] font-bold cursor-pointer">إعدادات المالك</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="#prepSection" title="التحاضير" class="tc-footer-icon">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </a>
+        <a href="#calculator" title="حاسبة الإعفاء" class="tc-footer-icon">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        </a>
+        <a href="#booksSection" title="الكتب والملازم" class="tc-footer-icon">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </a>
+        <button id="footerShareBtn" type="button" title="مشاركة الموقع" class="tc-footer-icon">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+        </button>
+      </div>
     </div>
   </footer>
 
@@ -3617,6 +4594,273 @@ html.dark body{background:#06091b!important}
         else window.addEventListener('load', run, { once: true });
       })();
     })();
+  </script>
+  <script id="tahadri-cosmic-dashboard-js">
+  (function () {
+    function scrollToNotice() {
+      const box = document.getElementById('noticeBox');
+      if (box) box.classList.remove('hidden');
+      const target = box || document.getElementById('prepSection');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    const sidebarNoticeBtn = document.getElementById('sidebarNoticeBtn');
+    if (sidebarNoticeBtn) sidebarNoticeBtn.addEventListener('click', scrollToNotice);
+
+    const portalNoticeCard = document.getElementById('portalNoticeCard');
+    if (portalNoticeCard) portalNoticeCard.addEventListener('click', scrollToNotice);
+
+    const dashNewsViewAll = document.getElementById('dashNewsViewAll');
+    if (dashNewsViewAll) dashNewsViewAll.addEventListener('click', scrollToNotice);
+
+    const sidebarSettingsBtn = document.getElementById('sidebarSettingsBtn');
+    if (sidebarSettingsBtn) {
+      sidebarSettingsBtn.addEventListener('click', () => {
+        const prefs = document.getElementById('notifyPrefsBtn');
+        if (prefs) prefs.click();
+      });
+    }
+
+    const footerShareBtn = document.getElementById('footerShareBtn');
+    if (footerShareBtn) {
+      footerShareBtn.addEventListener('click', () => {
+        const shareBtn = document.getElementById('shareSiteBtn');
+        if (shareBtn) shareBtn.click();
+      });
+    }
+
+    function escHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function updateCosmicDashboard() {
+      try {
+        if (typeof siteData === 'undefined' || !siteData) return;
+
+        const subjectsEl = document.getElementById('dashStatSubjects');
+        const booksEl = document.getElementById('dashStatBooks');
+        const lessonsEl = document.getElementById('dashStatLessons');
+        const newsListEl = document.getElementById('dashNewsList');
+
+        if (subjectsEl) {
+          const sc = Array.isArray(siteData.calcSubjects) ? siteData.calcSubjects.length : 12;
+          subjectsEl.textContent = String(sc);
+        }
+
+        if (booksEl) {
+          const bc = Array.isArray(siteData.books) ? siteData.books.length : 0;
+          booksEl.textContent = String(bc);
+        }
+
+        if (lessonsEl) {
+          const totalLessons = Array.isArray(siteData.days)
+            ? siteData.days.reduce((sum, d) => sum + (Array.isArray(d.lessons) ? d.lessons.length : 0), 0)
+            : 0;
+          lessonsEl.textContent = String(totalLessons);
+        }
+
+        if (newsListEl) {
+          const items = [];
+          const noticeStr = String(siteData.notice || '').trim();
+          if (noticeStr) {
+            const shortNotice = noticeStr.length > 74 ? noticeStr.slice(0, 74) + '...' : noticeStr;
+            items.push({ text: shortNotice, action: 'notice' });
+          }
+          const activeDay = Array.isArray(siteData.days)
+            ? (siteData.days.find(d => !d.holiday && Array.isArray(d.lessons) && d.lessons.length) || siteData.days[0])
+            : null;
+          if (activeDay) {
+            items.push({
+              text: `تحاضير ${activeDay.name} (${activeDay.date}): ${(activeDay.lessons || []).length} دروس`,
+              action: 'prep'
+            });
+          }
+          const lu = String(siteData.lastUpdated || '').trim();
+          if (lu) items.push({ text: lu, action: 'prep' });
+
+          newsListEl.innerHTML = items.map(it =>
+            `<li><button type="button" data-news-go="${it.action}" class="text-right w-full hover:text-indigo-300 transition-colors cursor-pointer line-clamp-2">• ${escHtml(it.text)}</button></li>`
+          ).join('');
+
+          newsListEl.querySelectorAll('[data-news-go]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (btn.dataset.newsGo === 'notice') scrollToNotice();
+              else {
+                const p = document.getElementById('prepSection');
+                if (p) p.scrollIntoView({ behavior: 'smooth' });
+              }
+            });
+          });
+        }
+      } catch (e) {}
+    }
+
+    ['renderNotice', 'renderPrep', 'renderBooks', 'renderCalculator', 'renderSchedule'].forEach(fnName => {
+      const orig = window[fnName];
+      if (typeof orig === 'function') {
+        window[fnName] = function () {
+          const res = orig.apply(this, arguments);
+          updateCosmicDashboard();
+          return res;
+        };
+      }
+    });
+
+    updateCosmicDashboard();
+    setTimeout(updateCosmicDashboard, 900);
+    setTimeout(updateCosmicDashboard, 2500);
+
+    // Live global search across real books, lessons, notice, and calculator subjects
+    const searchInput = document.getElementById('globalSearchInput');
+    const resultsBox = document.getElementById('globalSearchResults');
+
+    function runGlobalSearch(q) {
+      if (!resultsBox) return;
+      const term = String(q || '').trim().toLowerCase();
+      if (!term) {
+        resultsBox.classList.add('hidden');
+        resultsBox.innerHTML = '';
+        return;
+      }
+
+      const hits = [];
+      if (typeof siteData !== 'undefined' && siteData) {
+        if (Array.isArray(siteData.books)) {
+          siteData.books.forEach(b => {
+            const title = String(b && b.title || '');
+            if (title.toLowerCase().includes(term)) {
+              hits.push({
+                type: 'book',
+                badge: 'كتاب / ملزمة',
+                title,
+                sub: 'افتح قسم الكتب والملازم',
+                bookTitle: title
+              });
+            }
+          });
+        }
+        if (Array.isArray(siteData.days)) {
+          siteData.days.forEach(d => {
+            if (!Array.isArray(d.lessons)) return;
+            d.lessons.forEach(l => {
+              const subj = String(l.subject || '');
+              const txt = String(l.text || '');
+              if (subj.toLowerCase().includes(term) || txt.toLowerCase().includes(term)) {
+                hits.push({
+                  type: 'lesson',
+                  badge: `تحضير · ${d.name}`,
+                  title: subj,
+                  sub: txt,
+                  dayId: d.id
+                });
+              }
+            });
+          });
+        }
+        if (String(siteData.notice || '').toLowerCase().includes(term)) {
+          hits.push({
+            type: 'notice',
+            badge: 'ملاحظة هامة',
+            title: 'نتيجة مطابقة في الملاحظة الهامة',
+            sub: String(siteData.notice).slice(0, 80)
+          });
+        }
+        if (Array.isArray(siteData.calcSubjects)) {
+          siteData.calcSubjects.forEach(s => {
+            const name = typeof s === 'string' ? s : String(s && s.name || '');
+            if (name.toLowerCase().includes(term)) {
+              hits.push({
+                type: 'calc',
+                badge: 'حاسبة الإعفاء',
+                title: name,
+                sub: 'انتقل لحساب درجة المادة'
+              });
+            }
+          });
+        }
+      }
+
+      if (!hits.length) {
+        resultsBox.innerHTML = `<div class="px-4 py-4 text-center text-xs font-semibold text-slate-400">لا توجد نتائج مطابقة لـ «${escHtml(term)}»</div>`;
+        resultsBox.classList.remove('hidden');
+        return;
+      }
+
+      resultsBox.innerHTML = hits.slice(0, 10).map((h, i) => `
+        <button type="button" data-hit-idx="${i}" class="w-full text-right px-3.5 py-2.5 rounded-xl hover:bg-indigo-500/20 transition-colors flex items-start justify-between gap-3 cursor-pointer">
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-bold truncate">${escHtml(h.title)}</div>
+            <div class="text-[11px] font-medium opacity-75 truncate mt-0.5">${escHtml(h.sub)}</div>
+          </div>
+          <span class="shrink-0 text-[10px] font-bold text-violet-300 mt-0.5">${escHtml(h.badge)}</span>
+        </button>
+      `).join('');
+
+      resultsBox.classList.remove('hidden');
+
+      resultsBox.querySelectorAll('[data-hit-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const hit = hits[Number(btn.dataset.hitIdx)];
+          resultsBox.classList.add('hidden');
+          if (!hit) return;
+          if (hit.type === 'book') {
+            const bInp = document.getElementById('bookSearchInput');
+            if (bInp) {
+              bInp.value = hit.bookTitle || term;
+              bInp.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            const sec = document.getElementById('booksSection');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+          } else if (hit.type === 'lesson') {
+            if (typeof activeDayId !== 'undefined' && typeof renderPrep === 'function') {
+              try { activeDayId = hit.dayId; renderPrep(); } catch (e) {}
+            }
+            const sec = document.getElementById('prepSection');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+          } else if (hit.type === 'notice') {
+            scrollToNotice();
+          } else if (hit.type === 'calc') {
+            const sec = document.getElementById('calculator');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    if (searchInput && resultsBox) {
+      searchInput.addEventListener('input', e => runGlobalSearch(e.target.value));
+      searchInput.addEventListener('focus', e => {
+        if (e.target.value.trim()) runGlobalSearch(e.target.value);
+      });
+      document.addEventListener('click', e => {
+        if (!searchInput.contains(e.target) && !resultsBox.contains(e.target)) {
+          resultsBox.classList.add('hidden');
+        }
+      });
+    }
+
+    // Highlight active sidebar link based on visible section
+    const navLinks = Array.from(document.querySelectorAll('#tcSidebar a.tc-nav-link[data-nav]'));
+    function setActiveNav(id) {
+      navLinks.forEach(a => a.classList.toggle('is-active', a.dataset.nav === id));
+    }
+    navLinks.forEach(a => a.addEventListener('click', () => setActiveNav(a.dataset.nav)));
+
+    if ('IntersectionObserver' in window) {
+      const sections = ['top', 'prepSection', 'calculator', 'scheduleSection', 'booksSection']
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries
+          .filter(en => en.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) setActiveNav(visible[0].target.id);
+      }, { rootMargin: '-25% 0px -55% 0px', threshold: [0.05, 0.25, 0.5] });
+      sections.forEach(sec => observer.observe(sec));
+    }
+  })();
   </script>
 </body>
 </html>
