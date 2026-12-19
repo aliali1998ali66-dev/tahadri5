@@ -1204,16 +1204,165 @@
       word-break: normal;
     }
 
+    /* ===== Soft Theme-Reactive Ambient Background (Layer behind content) ===== */
+    #tcAmbientBg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    body > #top {
+      position: relative;
+      z-index: 2;
+    }
+
+    body > section:not(#top),
+    body > footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Night sky canvas (Dark Mode ONLY) */
+    #tcStarsCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+    }
+    html.dark #tcStarsCanvas {
+      display: block;
+    }
+
+    /* Soft drifting day sky (Light Mode ONLY) */
+    #tcDaySky {
+      position: absolute;
+      inset: 0;
+      display: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 65% 55% at 18% 12%, rgba(254, 240, 199, 0.42), transparent 62%),
+        radial-gradient(ellipse 75% 60% at 85% 22%, rgba(196, 181, 253, 0.24), transparent 60%),
+        radial-gradient(ellipse 70% 55% at 50% 90%, rgba(186, 230, 253, 0.30), transparent 62%);
+    }
+    html:not(.dark) #tcDaySky {
+      display: block;
+    }
+
+    .tc-day-sun {
+      position: absolute;
+      top: -95px;
+      left: -65px;
+      width: 390px;
+      height: 390px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 247, 214, 0.82) 0%, rgba(253, 224, 155, 0.36) 38%, rgba(251, 191, 36, 0.08) 64%, transparent 76%);
+      filter: blur(18px);
+      animation: tcSunPulse 12s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    .tc-day-tint {
+      position: absolute;
+      inset: -12%;
+      background:
+        radial-gradient(ellipse 46% 38% at 74% 30%, rgba(167, 139, 250, 0.16), transparent 65%),
+        radial-gradient(ellipse 52% 40% at 28% 72%, rgba(125, 211, 252, 0.18), transparent 68%);
+      animation: tcSkyWash 28s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .tc-cloud {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.45) 48%, rgba(255, 255, 255, 0) 76%);
+      filter: blur(22px);
+      will-change: transform;
+    }
+
+    .tc-cloud-1 {
+      top: 10%;
+      right: -12%;
+      width: 440px;
+      height: 150px;
+      opacity: 0.72;
+      animation: tcCloudDriftRight 54s linear infinite;
+    }
+
+    .tc-cloud-2 {
+      top: 38%;
+      left: -16%;
+      width: 520px;
+      height: 170px;
+      opacity: 0.58;
+      animation: tcCloudDriftLeft 68s linear infinite;
+    }
+
+    .tc-cloud-3 {
+      bottom: 14%;
+      right: -14%;
+      width: 480px;
+      height: 160px;
+      opacity: 0.52;
+      animation: tcCloudDriftRight 76s linear infinite reverse;
+    }
+
+    @keyframes tcSunPulse {
+      from { transform: scale(0.96); opacity: 0.78; }
+      to { transform: scale(1.06); opacity: 1; }
+    }
+
+    @keyframes tcSkyWash {
+      from { transform: translate3d(-2%, -1%, 0) scale(1); }
+      to { transform: translate3d(2%, 2%, 0) scale(1.04); }
+    }
+
+    @keyframes tcCloudDriftRight {
+      0% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(-18vw, 10px, 0); }
+      100% { transform: translate3d(-36vw, 0, 0); }
+    }
+
+    @keyframes tcCloudDriftLeft {
+      0% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(20vw, -8px, 0); }
+      100% { transform: translate3d(40vw, 0, 0); }
+    }
+
+    @media (max-width: 760px) {
+      .tc-day-sun { width: 250px; height: 250px; top: -65px; left: -55px; }
+      .tc-cloud-1 { width: 280px; height: 100px; }
+      .tc-cloud-2 { width: 320px; height: 115px; }
+      .tc-cloud-3 { width: 290px; height: 105px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
         animation: none !important;
         transition: none !important;
       }
+      .tc-day-sun, .tc-day-tint, .tc-cloud {
+        animation: none !important;
+      }
     }
   </style>
 </head>
 <body class="antialiased selection:bg-indigo-600 selection:text-white">
+  <!-- خلفية متحركة ناعمة متغيرة تلقائياً بين الوضع الليلي والنهاري -->
+  <div id="tcAmbientBg" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <canvas id="tcStarsCanvas"></canvas>
+    <div id="tcDaySky">
+      <div class="tc-day-tint"></div>
+      <div class="tc-day-sun"></div>
+      <div class="tc-cloud tc-cloud-1"></div>
+      <div class="tc-cloud tc-cloud-2"></div>
+      <div class="tc-cloud tc-cloud-3"></div>
+    </div>
+  </div>
+
   <!-- القائمة الجانبية اليمنى (تحضيري) -->
   <aside id="tcSidebar" aria-label="التنقل الرئيسي">
     <a class="tc-brand" href="#top" aria-label="تحضيري - الرئيسية">
@@ -4964,6 +5113,216 @@
       }, { rootMargin: '-25% 0px -55% 0px', threshold: [0.05, 0.25, 0.5] });
       sections.forEach(sec => observer.observe(sec));
     }
+  })();
+  </script>
+  <script id="tahadri-ambient-bg-js">
+  (function () {
+    const canvas = document.getElementById('tcStarsCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const motionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reducedMotion = Boolean(motionQuery && motionQuery.matches);
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let stars = [];
+    let rafId = null;
+    let lastTime = 0;
+    let meteor = null;
+    let nextMeteorAt = 0;
+
+    function isDarkMode() {
+      return document.documentElement.classList.contains('dark');
+    }
+
+    function pickStarCount(w, h) {
+      const area = w * h;
+      if (w < 640) return Math.min(48, Math.max(28, Math.round(area / 12000)));
+      if (w < 1024) return Math.min(72, Math.max(42, Math.round(area / 14500)));
+      return Math.min(105, Math.max(58, Math.round(area / 16000)));
+    }
+
+    function createStar() {
+      const isViolet = Math.random() < 0.34;
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() < 0.78 ? (0.75 + Math.random() * 1.15) : (1.7 + Math.random() * 1.05),
+        baseAlpha: 0.28 + Math.random() * 0.56,
+        twinkleAmp: 0.14 + Math.random() * 0.26,
+        twinkleSpeed: 0.45 + Math.random() * 0.95,
+        phase: Math.random() * Math.PI * 2,
+        vx: (Math.random() - 0.5) * 3.8,
+        vy: -1.6 - Math.random() * 3.4,
+        color: isViolet
+          ? (Math.random() < 0.5 ? '196, 181, 253' : '167, 139, 250')
+          : '248, 250, 255'
+      };
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = pickStarCount(width, height);
+      stars = Array.from({ length: count }, createStar);
+      if (isDarkMode() && reducedMotion) drawFrame(0, 0);
+    }
+
+    function scheduleNextMeteor(now) {
+      nextMeteorAt = now + 9000 + Math.random() * 11000;
+    }
+
+    function spawnMeteor() {
+      const fromRight = Math.random() < 0.72;
+      const startX = fromRight ? (width * (0.45 + Math.random() * 0.55)) : (width * Math.random() * 0.55);
+      const startY = Math.random() * height * 0.32;
+      const speed = 420 + Math.random() * 190;
+      const angle = (fromRight ? 148 : 32) * (Math.PI / 180);
+      meteor = {
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        len: 95 + Math.random() * 55,
+        life: 0,
+        maxLife: 0.75 + Math.random() * 0.35
+      };
+    }
+
+    function drawFrame(now, dt) {
+      ctx.clearRect(0, 0, width, height);
+      const t = now * 0.001;
+
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        if (!reducedMotion && dt > 0) {
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          if (s.y < -6) { s.y = height + 6; s.x = Math.random() * width; }
+          if (s.x < -6) s.x = width + 6;
+          if (s.x > width + 6) s.x = -6;
+        }
+        const twinkle = reducedMotion ? 0 : Math.sin(t * s.twinkleSpeed + s.phase) * s.twinkleAmp;
+        const alpha = Math.max(0.08, Math.min(0.95, s.baseAlpha + twinkle));
+
+        if (s.r >= 1.7) {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * 2.1, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${s.color}, ${(alpha * 0.18).toFixed(3)})`;
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${s.color}, ${alpha.toFixed(3)})`;
+        ctx.fill();
+      }
+
+      if (!reducedMotion) {
+        if (!meteor && now >= nextMeteorAt) {
+          spawnMeteor();
+        }
+        if (meteor) {
+          meteor.life += dt;
+          meteor.x += meteor.vx * dt;
+          meteor.y += meteor.vy * dt;
+          const p = meteor.life / meteor.maxLife;
+          if (p >= 1) {
+            meteor = null;
+            scheduleNextMeteor(now);
+          } else {
+            const fade = Math.sin(p * Math.PI);
+            const mag = Math.hypot(meteor.vx, meteor.vy) || 1;
+            const tailX = meteor.x - (meteor.vx / mag) * meteor.len;
+            const tailY = meteor.y - (meteor.vy / mag) * meteor.len;
+            const grad = ctx.createLinearGradient(meteor.x, meteor.y, tailX, tailY);
+            grad.addColorStop(0, `rgba(255, 255, 255, ${(fade * 0.85).toFixed(3)})`);
+            grad.addColorStop(0.35, `rgba(196, 181, 253, ${(fade * 0.45).toFixed(3)})`);
+            grad.addColorStop(1, 'rgba(167, 139, 250, 0)');
+            ctx.beginPath();
+            ctx.moveTo(meteor.x, meteor.y);
+            ctx.lineTo(tailX, tailY);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 1.6;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(meteor.x, meteor.y, 1.9, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${(fade * 0.92).toFixed(3)})`;
+            ctx.fill();
+          }
+        }
+      }
+    }
+
+    function stopLoop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      lastTime = 0;
+    }
+
+    function loop(now) {
+      if (!isDarkMode() || document.hidden || reducedMotion) {
+        stopLoop();
+        if (isDarkMode() && reducedMotion) drawFrame(now, 0);
+        else if (!isDarkMode()) ctx.clearRect(0, 0, width, height);
+        return;
+      }
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) * 0.001) : 0.016;
+      lastTime = now;
+      drawFrame(now, dt);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function syncState() {
+      if (isDarkMode()) {
+        if (reducedMotion) {
+          stopLoop();
+          drawFrame(performance.now(), 0);
+        } else if (!document.hidden && rafId === null) {
+          scheduleNextMeteor(performance.now());
+          rafId = requestAnimationFrame(loop);
+        }
+      } else {
+        stopLoop();
+        meteor = null;
+        ctx.clearRect(0, 0, width, height);
+      }
+    }
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 150);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', syncState);
+
+    if (motionQuery) {
+      const onMotionChange = (e) => {
+        reducedMotion = Boolean(e.matches);
+        syncState();
+      };
+      if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
+      else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
+    }
+
+    if ('MutationObserver' in window) {
+      const obs = new MutationObserver(syncState);
+      obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    resize();
+    syncState();
   })();
   </script>
 </body>
