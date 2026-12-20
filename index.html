@@ -1746,6 +1746,9 @@
     html.dark .tc-owner-report-meta {
       color: #cbd5e1 !important;
     }
+    html.dark .tc-owner-report-name {
+      color: #f8fafc !important;
+    }
     html.dark .tc-report-badge-error {
       background-color: rgba(244, 63, 94, 0.22) !important;
       color: #fecdd3 !important;
@@ -2713,6 +2716,10 @@
         <button id="closeStudentReportModal" type="button" class="text-slate-500 hover:text-slate-800 font-black text-lg cursor-pointer" aria-label="إغلاق">✕</button>
       </div>
       <form id="studentReportForm" class="space-y-3.5" novalidate>
+        <div>
+          <label for="reportStudentNameInput" class="block text-xs font-extrabold text-slate-700 mb-1.5">اسم الطالب <span class="text-rose-600 font-black">*</span></label>
+          <input id="reportStudentNameInput" type="text" maxlength="120" required autocomplete="name" placeholder="اكتب اسمك الكامل..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:outline-none text-sm font-semibold text-slate-900" />
+        </div>
         <div>
           <label for="reportKindInput" class="block text-xs font-extrabold text-slate-700 mb-1.5">النوع</label>
           <select id="reportKindInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:outline-none text-sm font-bold text-slate-900">
@@ -4873,15 +4880,29 @@
         if (sbClient) {
           let res = await sbClient
             .from('student_reports')
-            .select('id, kind, subject, message, created_at', { count: 'exact' })
+            .select('id, student_name, kind, subject, message, created_at', { count: 'exact' })
             .order('created_at', { ascending: false })
             .limit(50);
+          if (res.error && /student_name/i.test(res.error.message || '')) {
+            res = await sbClient
+              .from('student_reports')
+              .select('id, kind, subject, message, created_at', { count: 'exact' })
+              .order('created_at', { ascending: false })
+              .limit(50);
+          }
           if (res.error && /created_at/i.test(res.error.message || '')) {
             res = await sbClient
               .from('student_reports')
-              .select('id, kind, subject, message', { count: 'exact' })
+              .select('id, student_name, kind, subject, message', { count: 'exact' })
               .order('id', { ascending: false })
               .limit(50);
+            if (res.error && /student_name/i.test(res.error.message || '')) {
+              res = await sbClient
+                .from('student_reports')
+                .select('id, kind, subject, message', { count: 'exact' })
+                .order('id', { ascending: false })
+                .limit(50);
+            }
           }
           if (res.error) queryError = res.error;
           else {
@@ -4889,9 +4910,14 @@
             total = typeof res.count === 'number' ? res.count : rows.length;
           }
         } else {
-          const r = await fetch(`${SUPABASE_URL}/rest/v1/student_reports?select=id,kind,subject,message,created_at&order=created_at.desc&limit=50`, {
+          let r = await fetch(`${SUPABASE_URL}/rest/v1/student_reports?select=id,student_name,kind,subject,message,created_at&order=created_at.desc&limit=50`, {
             headers: { 'apikey': SUPABASE_KEY, 'Prefer': 'count=exact' }
           });
+          if (!r.ok && r.status === 400) {
+            r = await fetch(`${SUPABASE_URL}/rest/v1/student_reports?select=id,kind,subject,message,created_at&order=created_at.desc&limit=50`, {
+              headers: { 'apikey': SUPABASE_KEY, 'Prefer': 'count=exact' }
+            });
+          }
           if (!r.ok) {
             queryError = new Error(`HTTP ${r.status}`);
           } else {
@@ -4919,6 +4945,8 @@
           const badgeClass = isError
             ? 'tc-report-badge-error bg-rose-50 text-rose-700 border border-rose-200'
             : 'tc-report-badge-request bg-indigo-50 text-indigo-700 border border-indigo-200';
+          const rawName = row.student_name != null ? String(row.student_name).trim() : '';
+          const studentNameText = escapeReportHtml(rawName || 'بدون اسم');
           const kindText = escapeReportHtml(row.kind || 'رسالة');
           const subjectText = row.subject && String(row.subject).trim() ? escapeReportHtml(String(row.subject).trim()) : '';
           const msgText = escapeReportHtml(row.message || '');
@@ -4928,6 +4956,10 @@
             <div class="tc-owner-report-item rounded-xl bg-white border border-slate-200 p-3 space-y-2" data-report-card-id="${idAttr}">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                  <span class="tc-owner-report-name inline-flex items-center gap-1 text-xs font-extrabold text-slate-900">
+                    <svg class="w-3.5 h-3.5 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    <span>${studentNameText}</span>
+                  </span>
                   <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${badgeClass}">${kindText}</span>
                   ${subjectText ? `<span class="tc-owner-report-meta text-[11px] font-extrabold text-slate-700">• ${subjectText}</span>` : ''}
                 </div>
@@ -5073,6 +5105,7 @@
       const closeBtn = document.getElementById('closeStudentReportModal');
       const cancelBtn = document.getElementById('cancelStudentReportBtn');
       const form = document.getElementById('studentReportForm');
+      const nameEl = document.getElementById('reportStudentNameInput');
       const kindEl = document.getElementById('reportKindInput');
       const subjectEl = document.getElementById('reportSubjectInput');
       const messageEl = document.getElementById('reportMessageInput');
@@ -5095,7 +5128,7 @@
       function openModal() {
         hideReportError();
         modal.classList.remove('hidden');
-        setTimeout(() => messageEl && messageEl.focus(), 60);
+        setTimeout(() => (nameEl ? nameEl.focus() : (messageEl && messageEl.focus())), 60);
       }
 
       function closeModal() {
@@ -5113,15 +5146,21 @@
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         hideReportError();
+        const student_name = nameEl ? nameEl.value.trim() : '';
         const kind = (kindEl && kindEl.value) ? kindEl.value.trim() : 'بلاغ عن خطأ';
         const subject = subjectEl ? subjectEl.value.trim() : '';
         const message = messageEl ? messageEl.value.trim() : '';
+        if (!student_name) {
+          showReportError('يرجى كتابة اسمك قبل الإرسال');
+          if (nameEl) nameEl.focus();
+          return;
+        }
         if (!message) {
           showReportError('يرجى كتابة رسالتك قبل الإرسال.');
           if (messageEl) messageEl.focus();
           return;
         }
-        const payload = { kind, subject, message };
+        const payload = { student_name, kind, subject, message };
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.textContent = 'جارٍ الإرسال...';
