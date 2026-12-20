@@ -11,23 +11,46 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['IBM Plex Sans Arabic', 'system-ui', 'sans-serif'],
+            sans: ['Cairo', 'sans-serif'],
           }
         }
       }
     }
   </script>
   <style>
+    html,
     body {
-      font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.55;
+    }
+    body {
       background-color: #f8fafc;
       color: #0f172a;
+    }
+    button,
+    input,
+    select,
+    textarea,
+    option {
+      font-family: 'Cairo', sans-serif;
+    }
+    h1, h2, h3, h4,
+    .tc-hero-title,
+    .tc-portal-title {
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.5;
+    }
+    p {
+      line-height: 1.65;
+    }
+    .font-medium {
+      font-weight: 600;
     }
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
@@ -671,12 +694,18 @@
       filter: brightness(1.08);
     }
 
-    /* 5 Glowing Feature Portal Cards */
+    /* Glowing Feature Portal Cards (7 cards: 4 top + 3 bottom evenly balanced) */
     .tc-portal-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 14px;
       margin-top: 18px;
+    }
+    .tc-portal-grid > .tc-portal-card {
+      grid-column: span 3;
+    }
+    .tc-portal-grid > .tc-portal-card:nth-child(n+5) {
+      grid-column: span 4;
     }
 
     .tc-portal-card {
@@ -785,6 +814,32 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), 0 0 22px rgba(139, 92, 246, 0.24);
     }
     .tc-card-violet:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.40), 0 0 32px rgba(139, 92, 246, 0.45); }
+
+    .tc-card-emerald {
+      background: radial-gradient(circle at 50% 0%, rgba(52, 211, 153, 0.42), transparent 65%), linear-gradient(165deg, rgba(6, 95, 70, 0.84), rgba(7, 36, 42, 0.95));
+      border: 1px solid rgba(52, 211, 153, 0.64);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), 0 0 22px rgba(16, 185, 129, 0.26);
+    }
+    .tc-card-emerald:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.40), 0 0 32px rgba(16, 185, 129, 0.46); }
+
+    .tc-card-coral {
+      background: radial-gradient(circle at 50% 0%, rgba(251, 146, 160, 0.40), transparent 62%), linear-gradient(165deg, rgba(157, 23, 77, 0.82), rgba(46, 16, 68, 0.95));
+      border: 1px solid rgba(253, 164, 175, 0.62);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), 0 0 22px rgba(244, 114, 182, 0.26);
+    }
+    .tc-card-coral:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.40), 0 0 32px rgba(244, 114, 182, 0.45); }
+
+    html:not(.dark) .tc-portal-card {
+      color: #ffffff;
+    }
+    html:not(.dark) .tc-portal-desc {
+      color: rgba(255, 255, 255, 0.94);
+    }
+    html:not(.dark) .tc-portal-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+    }
 
     /* Bottom 3-card Showcase Bento Row */
     .tc-bento-grid {
@@ -1012,7 +1067,13 @@
     /* Responsive layout */
     @media (max-width: 1180px) {
       .tc-portal-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .tc-portal-grid > .tc-portal-card {
+        grid-column: span 3;
+      }
+      .tc-portal-grid > .tc-portal-card:nth-child(n+5) {
+        grid-column: span 2;
       }
       .tc-bento-grid {
         grid-template-columns: 1fr 1fr;
@@ -1095,7 +1156,11 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
       }
-      .tc-portal-card:last-child {
+      .tc-portal-grid > .tc-portal-card,
+      .tc-portal-grid > .tc-portal-card:nth-child(n+5) {
+        grid-column: auto;
+      }
+      .tc-portal-grid > .tc-portal-card:last-child {
         grid-column: 1 / -1;
       }
       .tc-bento-grid {
@@ -1964,6 +2029,38 @@
           <div class="tc-portal-desc">نظم أسبوعك بسهولة</div>
           <span class="tc-portal-btn">عرض الآن ←</span>
         </a>
+
+        <!-- ملخص الأسبوع (زمردي/تركوازي ناعم متوهج) -->
+        <button id="portalWeekSummaryCard" type="button" class="tc-portal-card tc-card-emerald">
+          <div class="tc-portal-icon" aria-hidden="true">
+            <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+              <defs><linearGradient id="gWeekClip" x1="12" y1="8" x2="52" y2="56"><stop stop-color="#6ee7b7"/><stop offset="0.55" stop-color="#10b981"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
+              <rect x="13" y="12" width="38" height="44" rx="8" fill="url(#gWeekClip)" stroke="#d1fae5" stroke-width="1.6"/>
+              <rect x="23" y="7" width="18" height="9" rx="4" fill="#a7f3d0" stroke="#ecfdf5" stroke-width="1.2"/>
+              <path d="M21 26h22M21 34h22M21 42h14" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="45" cy="44" r="9.5" fill="#064e3b" stroke="#6ee7b7" stroke-width="1.8"/>
+              <path d="M41.5 44l2.4 2.5 4.8-5" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="tc-portal-title">ملخص الأسبوع</div>
+          <div class="tc-portal-desc">انسخ تحاضير الأسبوع مرتّبة</div>
+          <span class="tc-portal-btn">انسخ الآن ←</span>
+        </button>
+
+        <!-- تواصل معنا (وردي/مرجاني متوهج) -->
+        <button id="portalReportCard" type="button" class="tc-portal-card tc-card-coral">
+          <div class="tc-portal-icon" aria-hidden="true">
+            <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+              <defs><linearGradient id="gReportCard" x1="10" y1="10" x2="54" y2="54"><stop stop-color="#fda4af"/><stop offset="0.5" stop-color="#f43f5e"/><stop offset="1" stop-color="#9333ea"/></linearGradient></defs>
+              <path d="M12 18a8 8 0 018-8h24a8 8 0 018 8v20a8 8 0 01-8 8H28l-11 9v-9h-1a4 4 0 01-4-4V18z" fill="url(#gReportCard)" stroke="#ffe4e6" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M32 20v11" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>
+              <circle cx="32" cy="37.5" r="2.2" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="tc-portal-title">تواصل معنا</div>
+          <div class="tc-portal-desc">بلّغ عن مشكلتك وسيتم مراجعتها وحلها بأقرب وقت</div>
+          <span class="tc-portal-btn">أرسل الآن ←</span>
+        </button>
       </div>
 
       <!-- صف العرض السفلي: إحصائيات حقيقية + بانر تحفيزي + أخبار وملاحظات حية -->
@@ -2413,7 +2510,7 @@
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
           </svg>
-          <span>بلّغ عن خطأ / اطلب ملزمة</span>
+          <span>تواصل معنا</span>
         </button>
         <button id="ownerStatsBtn" type="button" class="hidden px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">إعدادات المالك</button>
       </div>
@@ -2612,7 +2709,7 @@
   <div id="studentReportModal" class="hidden fixed inset-0 z-[95] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="tc-report-card bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md max-h-[90vh] overflow-y-auto p-6 space-y-4">
       <div class="flex items-center justify-between gap-3">
-        <h3 class="text-lg font-black text-slate-900">بلّغ عن خطأ / اطلب ملزمة</h3>
+        <h3 class="text-lg font-black text-slate-900">تواصل معنا</h3>
         <button id="closeStudentReportModal" type="button" class="text-slate-500 hover:text-slate-800 font-black text-lg cursor-pointer" aria-label="إغلاق">✕</button>
       </div>
       <form id="studentReportForm" class="space-y-3.5" novalidate>
@@ -3512,15 +3609,35 @@
         .trim();
     }
 
+    const WEEK_DAY_ORDER = {
+      sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6
+    };
+    function getWeekDayRank(d) {
+      if (!d) return 99;
+      const id = String(d.id || '').trim().toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(WEEK_DAY_ORDER, id)) {
+        return WEEK_DAY_ORDER[id];
+      }
+      const name = String(d.name || '').replace(/[أإآ]/g, 'ا').trim();
+      if (name.includes('احد')) return 0;
+      if (name.includes('اثنين')) return 1;
+      if (name.includes('ثلاثاء')) return 2;
+      if (name.includes('اربعاء')) return 3;
+      if (name.includes('خميس')) return 4;
+      if (name.includes('جمعة')) return 5;
+      if (name.includes('سبت')) return 6;
+      return 99;
+    }
+
     function getDaySortKey(d, fallbackIdx) {
       if (d && d.fullDate && /^\d{4}-\d{2}-\d{2}$/.test(String(d.fullDate).trim())) {
         return String(d.fullDate).trim();
       }
       if (d && d.date) {
         const m = String(d.date).trim().match(/^(\d{1,2})\s*[\/\-]\s*(\d{1,2})$/);
-        if (m) return `9999-${String(m[1]).padStart(2, '0')}-${String(m[2]).padStart(2, '0')}`;
+        if (m) return `0000-${String(m[1]).padStart(2, '0')}-${String(m[2]).padStart(2, '0')}`;
       }
-      return `9999-99-${String(fallbackIdx).padStart(2, '0')}`;
+      return `0000-00-${String(fallbackIdx).padStart(2, '0')}`;
     }
 
     const copyWeekSummaryBtn = document.getElementById('copyWeekSummaryBtn');
@@ -3528,8 +3645,8 @@
       copyWeekSummaryBtn.addEventListener('click', () => {
         const days = Array.isArray(siteData.days) ? siteData.days : [];
         const sortedDays = days
-          .map((d, idx) => ({ d, idx, key: getDaySortKey(d, idx) }))
-          .sort((a, b) => a.key.localeCompare(b.key) || (a.idx - b.idx))
+          .map((d, idx) => ({ d, idx, rank: getWeekDayRank(d), key: getDaySortKey(d, idx) }))
+          .sort((a, b) => (a.rank - b.rank) || b.key.localeCompare(a.key) || (a.idx - b.idx))
           .map(x => x.d);
 
         const sep = '━━━━━━━━━━━━━━━━━━━━';
@@ -3558,6 +3675,21 @@
 
         const summary = `تحضيري | الخامس الأدبي\nملخص تحاضير الأسبوع\n${sep}\n\n${sections.join(`\n\n${subSep}\n\n`)}\n\n${sep}\nبالتوفيق للجميع`;
         copyText(summary, 'تم نسخ ملخص الأسبوع بنجاح');
+      });
+    }
+
+    const portalWeekSummaryCard = document.getElementById('portalWeekSummaryCard');
+    if (portalWeekSummaryCard) {
+      portalWeekSummaryCard.addEventListener('click', () => {
+        const btn = document.getElementById('copyWeekSummaryBtn');
+        if (btn) btn.click();
+      });
+    }
+    const portalReportCard = document.getElementById('portalReportCard');
+    if (portalReportCard) {
+      portalReportCard.addEventListener('click', () => {
+        const btn = document.getElementById('openStudentReportBtn');
+        if (btn) btn.click();
       });
     }
 
@@ -5293,14 +5425,14 @@
 
       let contentH = 220;
       const blocks = lessons.map((l, idx) => {
-        mctx.font = '500 28px "IBM Plex Sans Arabic", sans-serif';
+        mctx.font = '600 28px "Cairo", sans-serif';
         const prepLines = wrapCanvasLines(mctx, l.text || '', innerW - 96);
         let examLines = [];
         if (l.examTopics && l.examTopics.trim()) {
-          mctx.font = '500 25px "IBM Plex Sans Arabic", sans-serif';
+          mctx.font = '600 25px "Cairo", sans-serif';
           examLines = wrapCanvasLines(mctx, l.examTopics.trim(), innerW - 128);
         }
-        const h = 76 + prepLines.length * 42 + (examLines.length ? 68 + examLines.length * 38 : 0) + 28;
+        const h = 76 + prepLines.length * 44 + (examLines.length ? 70 + examLines.length * 40 : 0) + 28;
         contentH += h + 20;
         return { idx: idx + 1, subject: l.subject || '', prepLines, examLines, h, done: !!l.done };
       });
@@ -5327,11 +5459,11 @@
       ctx.fill();
 
       ctx.fillStyle = '#e0e7ff';
-      ctx.font = '600 24px "IBM Plex Sans Arabic", sans-serif';
+      ctx.font = '600 24px "Cairo", sans-serif';
       ctx.fillText('تحضيري — خامس أدبي', W - pad - 34, pad + 52);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = '700 42px "IBM Plex Sans Arabic", sans-serif';
+      ctx.font = '800 42px "Cairo", sans-serif';
       ctx.fillText(`تحاضير يوم ${day.name} — ${day.date}`, W - pad - 34, pad + 106);
 
       let y = pad + 164;
@@ -5344,7 +5476,7 @@
         ctx.fill(); ctx.stroke();
         ctx.fillStyle = textSub;
         ctx.textAlign = 'center';
-        ctx.font = '700 32px "IBM Plex Sans Arabic", sans-serif';
+        ctx.font = '700 32px "Cairo", sans-serif';
         ctx.fillText('لا توجد تحاضير — عطلة رسمية', W / 2, y + 66);
         y += 130;
       } else {
@@ -5362,7 +5494,7 @@
           ctx.fill();
           ctx.fillStyle = isDark ? '#a5b4fc' : '#4338ca';
           ctx.textAlign = 'center';
-          ctx.font = '700 24px "IBM Plex Sans Arabic", sans-serif';
+          ctx.font = '700 24px "Cairo", sans-serif';
           ctx.fillText(String(b.idx), W - pad - 47, y + 54);
 
           const mutedCol = isDark ? '#64748b' : '#94a3b8';
@@ -5389,7 +5521,7 @@
 
           ctx.textAlign = 'right';
           ctx.fillStyle = b.done ? mutedCol : textMain;
-          ctx.font = '700 32px "IBM Plex Sans Arabic", sans-serif';
+          ctx.font = '800 32px "Cairo", sans-serif';
           ctx.fillText(b.subject, W - pad - 88, y + 55);
           if (b.done && b.subject) {
             const sw = ctx.measureText(b.subject).width;
@@ -5403,7 +5535,7 @@
 
           let ly = y + 102;
           ctx.fillStyle = b.done ? mutedCol : textSub;
-          ctx.font = '500 28px "IBM Plex Sans Arabic", sans-serif';
+          ctx.font = '600 28px "Cairo", sans-serif';
           b.prepLines.forEach(line => {
             ctx.fillText(line, W - pad - 34, ly);
             if (b.done && line.trim()) {
@@ -5415,11 +5547,11 @@
               ctx.lineTo(W - pad - 34 - lw, ly - 9);
               ctx.stroke();
             }
-            ly += 42;
+            ly += 44;
           });
 
           if (b.examLines.length) {
-            const eh = 50 + b.examLines.length * 38;
+            const eh = 52 + b.examLines.length * 40;
             ctx.fillStyle = examBg;
             ctx.strokeStyle = examBorder;
             ctx.lineWidth = 1.5;
@@ -5427,14 +5559,14 @@
             ctx.roundRect(pad + 26, ly - 10, innerW - 52, eh, 16);
             ctx.fill(); ctx.stroke();
             ctx.fillStyle = examText;
-            ctx.font = '700 22px "IBM Plex Sans Arabic", sans-serif';
+            ctx.font = '700 22px "Cairo", sans-serif';
             ctx.fillText('المواضيع الداخلة بالامتحان', W - pad - 44, ly + 22);
             let ey = ly + 56;
             ctx.fillStyle = textMain;
-            ctx.font = '500 25px "IBM Plex Sans Arabic", sans-serif';
+            ctx.font = '600 25px "Cairo", sans-serif';
             b.examLines.forEach(line => {
               ctx.fillText(line, W - pad - 44, ey);
-              ey += 38;
+              ey += 40;
             });
           }
           y += b.h + 20;
@@ -5443,7 +5575,7 @@
 
       ctx.textAlign = 'center';
       ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
-      ctx.font = '600 24px "IBM Plex Sans Arabic", sans-serif';
+      ctx.font = '600 24px "Cairo", sans-serif';
       ctx.fillText('بالتوفيق للجميع • تحضيري — خامس أدبي', W / 2, y + 40);
 
       return canvas.toDataURL('image/png');
@@ -5586,9 +5718,25 @@
           : null;
       }
 
-      btn.addEventListener('click', () => {
+      async function ensureCairoFontLoaded() {
+        try {
+          if (document.fonts) {
+            await Promise.all([
+              document.fonts.load('400 16px "Cairo"'),
+              document.fonts.load('600 16px "Cairo"'),
+              document.fonts.load('700 16px "Cairo"'),
+              document.fonts.load('800 16px "Cairo"')
+            ]);
+            if (document.fonts.ready) await document.fonts.ready;
+          }
+        } catch (e) {}
+      }
+
+      btn.addEventListener('click', async () => {
         const day = getCurrentDay();
         if (!day) return;
+
+        await ensureCairoFontLoaded();
 
         // Inside Android in-app browsers (Messenger, Telegram, Instagram, etc.), redirect straight to Chrome to auto-save!
         if (isInAppBrowser() && isAndroidDevice() && /^https?:\/\//i.test(window.location.href)) {
@@ -5649,9 +5797,7 @@
         const targetDayId = params.get('day') || '';
 
         const run = async () => {
-          try {
-            if (document.fonts && document.fonts.ready) await document.fonts.ready;
-          } catch (e) {}
+          await ensureCairoFontLoaded();
           setTimeout(() => {
             const day = (typeof siteData !== 'undefined' && siteData.days)
               ? (siteData.days.find(d => String(d.id) === String(targetDayId)) || siteData.days.find(d => d.id === activeDayId) || siteData.days[0])
