@@ -1769,6 +1769,141 @@
       color: #ffffff !important;
     }
 
+    /* ===== شريط التصحيح الإملائي والترتيب التلقائي والمسودة المحفوظة ===== */
+    #prepSmartToolbar {
+      background-color: #f5f3ff;
+      border: 1px solid #ddd6fe;
+    }
+    #prepQuickPasteInput {
+      background-color: #ffffff;
+      color: #0f172a;
+      border-color: #c4b5fd;
+    }
+    #prepQuickPasteInput:focus {
+      border-color: #4f46e5;
+      outline: none;
+    }
+    #prepDraftBanner,
+    #noteDraftBanner {
+      background-color: #eef2ff;
+      border: 1px solid #a5b4fc;
+      color: #1e1b4b;
+    }
+    #clearPrepDraftBtn,
+    #clearNoteDraftBtn {
+      background-color: #ffffff;
+      color: #be123c;
+      border: 1px solid #fda4af;
+    }
+    #clearPrepDraftBtn:hover,
+    #clearNoteDraftBtn:hover {
+      background-color: #fff1f2;
+    }
+    #spellCheckPrepBtn,
+    #spellCheckNoticeBtn {
+      background-color: #059669;
+      color: #ffffff;
+      border: 1px solid #047857;
+    }
+    #spellCheckPrepBtn:hover,
+    #spellCheckNoticeBtn:hover {
+      background-color: #047857;
+    }
+    #autoFormatPrepBtn {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border: 1px solid #4338ca;
+    }
+    #autoFormatPrepBtn:hover {
+      background-color: #4338ca;
+    }
+    #undoAutoFormatBtn {
+      background-color: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    #undoAutoFormatBtn:hover:not(:disabled) {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    #undoAutoFormatBtn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    #prepDetectedDayBadge {
+      background-color: #ede9fe;
+      color: #4c1d95;
+      border: 1px solid #c4b5fd;
+    }
+
+    html.dark #prepSmartToolbar {
+      background-color: rgba(30, 27, 75, 0.72) !important;
+      border-color: rgba(167, 139, 250, 0.38) !important;
+    }
+    html.dark #prepSmartToolbar .tc-smart-title {
+      color: #f5f3ff !important;
+    }
+    html.dark #prepSmartToolbar .tc-smart-sub {
+      color: #cbd5e1 !important;
+    }
+    html.dark #prepQuickPasteInput {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: rgba(165, 180, 252, 0.4) !important;
+    }
+    html.dark #prepQuickPasteInput:focus {
+      border-color: #818cf8 !important;
+    }
+    html.dark #prepDraftBanner,
+    html.dark #noteDraftBanner {
+      background-color: rgba(79, 70, 229, 0.24) !important;
+      border-color: rgba(165, 180, 252, 0.5) !important;
+      color: #f8fafc !important;
+    }
+    html.dark #clearPrepDraftBtn,
+    html.dark #clearNoteDraftBtn {
+      background-color: rgba(244, 63, 94, 0.2) !important;
+      color: #fecdd3 !important;
+      border-color: rgba(251, 113, 133, 0.48) !important;
+    }
+    html.dark #clearPrepDraftBtn:hover,
+    html.dark #clearNoteDraftBtn:hover {
+      background-color: rgba(244, 63, 94, 0.35) !important;
+      color: #ffffff !important;
+    }
+    html.dark #spellCheckPrepBtn,
+    html.dark #spellCheckNoticeBtn {
+      background-color: #10b981 !important;
+      color: #022c22 !important;
+      border-color: #6ee7b7 !important;
+    }
+    html.dark #spellCheckPrepBtn:hover,
+    html.dark #spellCheckNoticeBtn:hover {
+      background-color: #34d399 !important;
+    }
+    html.dark #autoFormatPrepBtn {
+      background-color: #6366f1 !important;
+      color: #ffffff !important;
+      border-color: #a5b4fc !important;
+    }
+    html.dark #autoFormatPrepBtn:hover {
+      background-color: #4f46e5 !important;
+    }
+    html.dark #undoAutoFormatBtn {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+      border-color: rgba(148, 163, 184, 0.42) !important;
+    }
+    html.dark #undoAutoFormatBtn:hover:not(:disabled) {
+      background-color: #334155 !important;
+      color: #ffffff !important;
+    }
+    html.dark #prepDetectedDayBadge {
+      background-color: rgba(139, 92, 246, 0.28) !important;
+      color: #ede9fe !important;
+      border-color: rgba(196, 181, 253, 0.48) !important;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -2181,6 +2316,10 @@
 
         <!-- محرر الملاحظة المباشر -->
         <div id="noticeEditorWrap" class="hidden space-y-3 mt-2">
+          <div id="noteDraftBanner" class="hidden flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-extrabold">
+            <span id="noteDraftBannerText">تم استرجاع المسودة المحفوظة تلقائياً</span>
+            <button id="clearNoteDraftBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition-colors">مسح المسودة</button>
+          </div>
           <div class="flex items-start gap-2.5">
             <textarea id="noticeTextarea" rows="3" class="flex-1 p-3 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:border-indigo-600 focus:outline-none"></textarea>
             <button id="clearNoticeBtn" type="button" title="مسح الملاحظة" class="p-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-500 border border-rose-200 cursor-pointer">
@@ -2197,7 +2336,8 @@
                 <span>حفظ الرمز لهذا الجهاز وتعبئته تلقائياً</span>
               </label>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="spellCheckNoticeBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer transition-colors">تصحيح إملائي</button>
               <button id="saveNoticeBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">✓ حفظ الملاحظة</button>
               <button id="cancelNoticeBtn" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold cursor-pointer">إلغاء</button>
             </div>
@@ -2224,11 +2364,33 @@
 
         <!-- شريط تعديل التاريخ ورمز التعديل (يظهر فقط في وضع التعديل المباشر) -->
         <div id="prepEditControls" class="hidden space-y-4 mb-5">
+          <div id="prepDraftBanner" class="hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold">
+            <span id="prepDraftBannerText">تم استرجاع المسودة المحفوظة تلقائياً</span>
+            <button id="clearPrepDraftBtn" type="button" class="px-3 py-1 rounded-xl text-[11px] font-extrabold cursor-pointer transition-colors">مسح المسودة</button>
+          </div>
+
           <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
             <div class="text-xs font-extrabold text-slate-700" id="chooseDateLabel">اختر تاريخ اليوم</div>
             <div class="flex items-center gap-2">
               <input id="dayDateInput" type="date" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800" />
               <button id="resetDateBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold cursor-pointer">رجّع التاريخ تلقائي</button>
+            </div>
+          </div>
+
+          <!-- لصق سريع + ترتيب تلقائي + تصحيح إملائي (بدون حركات) -->
+          <div id="prepSmartToolbar" class="p-4 rounded-2xl space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="tc-smart-title text-xs sm:text-sm font-black text-indigo-950">لصق سريع / ترتيب تلقائي</div>
+                <div class="tc-smart-sub text-[11px] font-semibold text-slate-600">الصق التحاضير غير المرتبة ثم اضغط «ترتيب تلقائي»، أو استخدم «تصحيح إملائي» بدون إضافة أي حركات.</div>
+              </div>
+              <span id="prepDetectedDayBadge" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-extrabold"></span>
+            </div>
+            <textarea id="prepQuickPasteInput" rows="3" placeholder="مثال: تحاضير الاحد 1عربي من ص 10 الى ص 15 2انكليزي حفض القطعه خلان الدرس..." class="w-full px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold leading-relaxed resize-y"></textarea>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="autoFormatPrepBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer transition-colors">ترتيب تلقائي</button>
+              <button id="spellCheckPrepBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer transition-colors">تصحيح إملائي</button>
+              <button id="undoAutoFormatBtn" type="button" disabled class="px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer transition-colors">تراجع</button>
             </div>
           </div>
 
@@ -3151,15 +3313,545 @@
             saveCurrentSig();
           }
 
-          if (!isPrepEditMode) {
-            renderNotice();
-            renderPrep();
-            renderSchedule();
-            renderBooks();
+          const hasPrepDraft = isPrepEditMode || hasStoredPrepDraft();
+          const noticeEditorEl = document.getElementById('noticeEditorWrap');
+          const hasNoteDraft = (noticeEditorEl && !noticeEditorEl.classList.contains('hidden')) || hasStoredNoteDraft();
+
+          if (!hasNoteDraft && remote.notice !== undefined) siteData.notice = remote.notice;
+          if (remote.lastUpdated && !hasPrepDraft) siteData.lastUpdated = remote.lastUpdated;
+          if (!hasPrepDraft && Array.isArray(remote.days)) siteData.days = remote.days;
+          if (Array.isArray(remote.schedule)) siteData.schedule = remote.schedule;
+          if (Array.isArray(remote.calcSubjects) && remote.calcSubjects.length > 0) {
+            siteData.calcSubjects = remote.calcSubjects.map(x => String(x || '').trim()).filter(Boolean);
+            if (typeof syncGradesWithSubjects === 'function') syncGradesWithSubjects();
+            if (typeof renderCalculator === 'function') renderCalculator();
           }
+          if (Array.isArray(remote.books)) {
+            const localUrls = new Map(siteData.books.filter(b => b.url).map(b => [b.title.trim(), b]));
+            siteData.books = remote.books.map(rb => {
+              if (!rb.url && localUrls.has(rb.title.trim())) return localUrls.get(rb.title.trim());
+              return rb;
+            });
+          }
+          try { localStorage.setItem(DATA_KEY, JSON.stringify(siteData)); } catch (e) {}
+
+          if (checkNotify && isNotifyEnabled()) {
+            const newSig = computeStateSig(siteData);
+            if (prevSig) {
+              const changes = [];
+              let targetHref = '#prepSection';
+              const prefs = (typeof getNotifyPrefs === 'function') ? getNotifyPrefs() : { prep: true, notice: true, schedule: true, books: true };
+              if (prefs.prep !== false && newSig.prep !== prevSig.prep) changes.push('تحاضير الأسبوع');
+              if (prefs.notice !== false && newSig.notice !== prevSig.notice) changes.push('الملاحظة الهامة');
+              if (prefs.books !== false && newSig.books !== prevSig.books) {
+                changes.push('الكتب والملازم');
+                if (changes.length === 1) targetHref = '#booksSection';
+              }
+              if (changes.length > 0) {
+                showLiveUpdateAlert('تحديث جديد في تحضيري', `تم نشر تحديث جديد في: ${changes.join(' و')}`, targetHref);
+              }
+            }
+            saveCurrentSig();
+          }
+
+          if (!hasNoteDraft) renderNotice();
+          if (!hasPrepDraft) renderPrep();
+          renderSchedule();
+          renderBooks();
         }
       } catch (e) {}
     }
+
+    const PREP_DRAFT_KEY = 'tahadri_prep_draft_v1';
+    const NOTE_DRAFT_KEY = 'tahadri_note_draft_v1';
+    let prepUndoSnapshot = null;
+
+    function stripArabicDiacritics(str) {
+      return String(str == null ? '' : str).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
+    }
+
+    const AR_PHRASE_REPLACEMENTS = [
+      [/(^|[^\u0621-\u064A])ما\s*داخله(?=[^\u0621-\u064A]|$)/g, '$1ما داخلة'],
+      [/(^|[^\u0621-\u064A])مداخله(?=[^\u0621-\u064A]|$)/g, '$1ما داخلة'],
+      [/(^|[^\u0621-\u064A])مداخلة(?=[^\u0621-\u064A]|$)/g, '$1ما داخلة'],
+      [/(^|[^\u0621-\u064A])ماداخله(?=[^\u0621-\u064A]|$)/g, '$1ما داخلة'],
+      [/(^|[^\u0621-\u064A])ماداخلة(?=[^\u0621-\u064A]|$)/g, '$1ما داخلة'],
+      [/(^|[^\u0621-\u064A])غير\s+داخله(?=[^\u0621-\u064A]|$)/g, '$1غير داخلة'],
+      [/(^|[^\u0621-\u064A])غير\s+مطلوبه(?=[^\u0621-\u064A]|$)/g, '$1غير مطلوبة'],
+      [/(^|[^\u0621-\u064A])من\s+صفحه(?=[^\u0621-\u064A]|$)/g, '$1من صفحة'],
+      [/(^|[^\u0621-\u064A])(?:الى|إلى)\s+صفحه(?=[^\u0621-\u064A]|$)/g, '$1إلى صفحة']
+    ];
+
+    const AR_WORD_DICT = {
+      'حفض': 'حفظ',
+      'الحفض': 'الحفظ',
+      'خلان': 'خلال',
+      'الاحد': 'الأحد',
+      'احد': 'أحد',
+      'الاثنين': 'الإثنين',
+      'الإثنین': 'الإثنين',
+      'اثنين': 'إثنين',
+      'الثلاثا': 'الثلاثاء',
+      'الاربعاء': 'الأربعاء',
+      'الاربعا': 'الأربعاء',
+      'اربعاء': 'أربعاء',
+      'الى': 'إلى',
+      'علا': 'على',
+      'انكليزي': 'إنكليزي',
+      'انجليزي': 'إنكليزي',
+      'الانكليزي': 'الإنكليزي',
+      'الانجليزي': 'الإنكليزي',
+      'انكليزيه': 'إنكليزية',
+      'اسئلة': 'أسئلة',
+      'اسئله': 'أسئلة',
+      'الاسئلة': 'الأسئلة',
+      'الاسئله': 'الأسئلة',
+      'سوال': 'سؤال',
+      'السوال': 'السؤال',
+      'اجوبة': 'أجوبة',
+      'اجوبه': 'أجوبة',
+      'الاجوبة': 'الأجوبة',
+      'الاجوبه': 'الأجوبة',
+      'اجابة': 'إجابة',
+      'اجابه': 'إجابة',
+      'الاجابة': 'الإجابة',
+      'الاجابه': 'الإجابة',
+      'ملاحضة': 'ملاحظة',
+      'ملاحضه': 'ملاحظة',
+      'ملاحظه': 'ملاحظة',
+      'الملاحضة': 'الملاحظة',
+      'الملاحضه': 'الملاحظة',
+      'الملاحظه': 'الملاحظة',
+      'ملاحضات': 'ملاحظات',
+      'الملاحضات': 'الملاحظات',
+      'ضرف': 'ظرف',
+      'الضرف': 'الظرف',
+      'ضروف': 'ظروف',
+      'حظور': 'حضور',
+      'الحظور': 'الحضور',
+      'تحظير': 'تحضير',
+      'التحظير': 'التحضير',
+      'تحاظير': 'تحاضير',
+      'التحاظير': 'التحاضير',
+      'نضر': 'نظر',
+      'النضر': 'النظر',
+      'نضري': 'نظري',
+      'نضريه': 'نظرية',
+      'منضمه': 'منظمة',
+      'منضم': 'منظم',
+      'قواعديه': 'قواعدية',
+      'داخله': 'داخلة',
+      'الداخله': 'الداخلة',
+      'صفحه': 'صفحة',
+      'الصفحه': 'الصفحة',
+      'ورقه': 'ورقة',
+      'الورقه': 'الورقة',
+      'قطعه': 'قطعة',
+      'القطعه': 'القطعة',
+      'فلسفه': 'فلسفة',
+      'الفلسفه': 'الفلسفة',
+      'جغرافيه': 'جغرافية',
+      'الجغرافيه': 'الجغرافية',
+      'اسلاميه': 'إسلامية',
+      'إسلاميه': 'إسلامية',
+      'الاسلامية': 'الإسلامية',
+      'الاسلاميه': 'الإسلامية',
+      'كرديه': 'كردية',
+      'الكرديه': 'الكردية',
+      'رياضه': 'رياضة',
+      'الرياضه': 'الرياضة',
+      'فنيه': 'فنية',
+      'الفنيه': 'الفنية',
+      'عربيه': 'عربية',
+      'العربيه': 'العربية',
+      'قراءه': 'قراءة',
+      'مراجعه': 'مراجعة',
+      'المراجعه': 'المراجعة',
+      'ملزمه': 'ملزمة',
+      'الملزمه': 'الملزمة',
+      'ماده': 'مادة',
+      'الماده': 'المادة',
+      'مقدمه': 'مقدمة',
+      'خاتمه': 'خاتمة',
+      'قصيده': 'قصيدة',
+      'انشطه': 'أنشطة',
+      'دراسه': 'دراسة',
+      'فكره': 'فكرة',
+      'فقره': 'فقرة',
+      'صوره': 'صورة',
+      'مشكله': 'مشكلة',
+      'تربيه': 'تربية',
+      'نهايه': 'نهاية',
+      'بدايه': 'بداية',
+      'اضافه': 'إضافة',
+      'اعفاء': 'إعفاء',
+      'اعداد': 'إعداد',
+      'ارقام': 'أرقام',
+      'اهم': 'أهم',
+      'اول': 'أول',
+      'الاول': 'الأول',
+      'الاخير': 'الأخير',
+      'الاخيرة': 'الأخيرة',
+      'الاخيره': 'الأخيرة',
+      'اوراق': 'أوراق',
+      'ابيات': 'أبيات',
+      'ادب': 'أدب',
+      'الادب': 'الأدب',
+      'اسلوب': 'أسلوب',
+      'املاء': 'إملاء',
+      'انشاء': 'إنشاء',
+      'اعراب': 'إعراب',
+      'الاعراب': 'الإعراب',
+      'افعال': 'أفعال',
+      'اسماء': 'أسماء',
+      'امثلة': 'أمثلة',
+      'امثله': 'أمثلة',
+      'ايضا': 'أيضا',
+      'اذا': 'إذا',
+      'الاحصاء': 'الإحصاء',
+      'العامه': 'العامة',
+      'الخاصه': 'الخاصة',
+      'النهائيه': 'النهائية',
+      'التاليه': 'التالية',
+      'المطلوبه': 'المطلوبة',
+      'الموجوده': 'الموجودة',
+      'القادمه': 'القادمة',
+      'السابقه': 'السابقة',
+      'المهمه': 'المهمة',
+      'الهامه': 'الهامة',
+      'مهمه': 'مهمة',
+      'هامه': 'هامة',
+      'الشهاده': 'الشهادة'
+    };
+
+    function autoCorrectArabicPrepText(input) {
+      if (input == null) return '';
+      let text = stripArabicDiacritics(String(input)).replace(/\r\n?/g, '\n');
+
+      text = text.replace(/ي\b/g, 'ي'); // keep Iraqi spelling safe
+      AR_PHRASE_REPLACEMENTS.forEach(([re, rep]) => {
+        text = text.replace(re, rep);
+      });
+
+      // Replace standalone Arabic tokens (using Unicode letter boundaries)
+      const tokenRe = /(^|[^\u0621-\u064A])([\u0621-\u064A]+)(?=[^\u0621-\u064A]|$)/g;
+      text = text.replace(tokenRe, (full, prefix, word) => {
+        if (Object.prototype.hasOwnProperty.call(AR_WORD_DICT, word)) {
+          return prefix + AR_WORD_DICT[word];
+        }
+        // Handle single-letter prefix (و، ف، ب، ل، ك) with safe lookup
+        if (word.length > 3 && 'وفبلك'.includes(word[0])) {
+          const rest = word.slice(1);
+          if (Object.prototype.hasOwnProperty.call(AR_WORD_DICT, rest)) {
+            return prefix + word[0] + AR_WORD_DICT[rest];
+          }
+        }
+        return full;
+      });
+
+      // Clean whitespace & punctuation per line while preserving newlines
+      const lines = text.split('\n').map(line => {
+        let l = line.replace(/[ \t]+/g, ' ').trim();
+        // Remove spaces before punctuation
+        l = l.replace(/\s+([،,؛;:.؟?!])/g, '$1');
+        // Ensure a single space after comma/semicolon/question/exclamation/period when followed by Arabic/Latin letter
+        l = l.replace(/([،,؛;؟?!])([^\s\d،,؛;:.؟?!])/g, '$1 $2');
+        l = l.replace(/(\.)([\u0621-\u064A])/g, '$1 $2');
+        // Collapse repeated punctuation like ،،، or ..
+        l = l.replace(/،{2,}/g, '،').replace(/[ \t]{2,}/g, ' ').trim();
+        return l;
+      });
+
+      return stripArabicDiacritics(lines.join('\n').replace(/\n{3,}/g, '\n\n').trim());
+    }
+
+    const PREP_SUBJECT_ALIASES = [
+      { canon: 'الإسلامية', aliases: ['الإسلامية', 'الاسلامية', 'الاسلاميه', 'إسلامية', 'اسلامية', 'إسلاميه', 'اسلاميه', 'تربية إسلامية', 'تربيه اسلاميه', 'قرآن', 'دين'] },
+      { canon: 'العربي', aliases: ['اللغة العربية', 'اللغه العربيه', 'العربي', 'عربي', 'عربيه', 'عربية'] },
+      { canon: 'الإنكليزي', aliases: ['اللغة الإنكليزية', 'اللغة الانكليزية', 'الإنكليزي', 'الانكليزي', 'الانجليزي', 'إنكليزي', 'انكليزي', 'انجليزي', 'إنجليزي', 'انكليزية', 'انكليزيه', 'english'] },
+      { canon: 'الرياضيات', aliases: ['الرياضيات', 'رياضيات'] },
+      { canon: 'التاريخ', aliases: ['التاريخ', 'تاريخ'] },
+      { canon: 'الجغرافية', aliases: ['الجغرافية', 'الجغرافيه', 'الجغرافيا', 'جغرافية', 'جغرافيه', 'جغرافيا'] },
+      { canon: 'الاقتصاد', aliases: ['الاقتصاد', 'اقتصاد'] },
+      { canon: 'الفلسفة', aliases: ['الفلسفة', 'الفلسفه', 'فلسفة', 'فلسفه'] },
+      { canon: 'الحاسوب', aliases: ['الحاسوب', 'حاسوب'] },
+      { canon: 'الكردية', aliases: ['اللغة الكردية', 'الكردية', 'الكرديه', 'كردية', 'كرديه', 'كردي'] },
+      { canon: 'الرياضة', aliases: ['الرياضة', 'الرياضه', 'رياضة', 'رياضه', 'تربية رياضية'] },
+      { canon: 'الفنية', aliases: ['الفنية', 'الفنيه', 'فنية', 'فنيه', 'تربية فنية'] }
+    ];
+
+    function normalizeForMatch(s) {
+      return stripArabicDiacritics(String(s || ''))
+        .toLowerCase()
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .trim();
+    }
+
+    function matchPrepSubjectToken(text) {
+      const norm = normalizeForMatch(text);
+      for (const entry of PREP_SUBJECT_ALIASES) {
+        for (const alias of entry.aliases) {
+          if (norm === normalizeForMatch(alias)) return entry.canon;
+        }
+      }
+      return '';
+    }
+
+    function buildSubjectAlternation() {
+      const all = [];
+      PREP_SUBJECT_ALIASES.forEach(entry => {
+        entry.aliases.forEach(a => all.push(normalizeForMatch(a)));
+      });
+      all.sort((a, b) => b.length - a.length);
+      return all.map(a => a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    }
+
+    function normalizeArabicDigitsToWestern(str) {
+      return String(str || '').replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+    }
+
+    function parseUnstructuredPrepText(rawInput) {
+      let text = normalizeArabicDigitsToWestern(stripArabicDiacritics(String(rawInput || '')))
+        .replace(/\r\n?/g, '\n')
+        .trim();
+      if (!text) return { detectedDayName: '', lessons: [], formattedText: '' };
+
+      // Extract optional day header (e.g. "تحاضير الاحد" / "يوم الاثنين:")
+      let detectedDayName = '';
+      const dayMatch = text.match(/^(?:تحاضير|تحضير|واجبات|دروس)?\s*(?:يوم\s+)?(الاحد|الأحد|الاثنين|الإثنين|الثلاثاء|الثلاثا|الاربعاء|الأربعاء|الاربعا|الخميس|الجمعة|الجمعه|السبت)\s*[:\-—–]?\s*/);
+      if (dayMatch) {
+        detectedDayName = autoCorrectArabicPrepText(dayMatch[1]);
+        if (detectedDayName === 'الجمعه') detectedDayName = 'الجمعة';
+        text = text.slice(dayMatch[0].length).trim();
+      }
+
+      const subjectAlt = buildSubjectAlternation();
+      const normalizedText = normalizeForMatch(text);
+
+      // Step 1: Try splitting by explicit lesson numbers (supports glued "1عربي", "1. عربي", "2-انكليزي")
+      const numSplitRe = /(?:^|[\s\n])(\d{1,2})\s*(?:[\.\-\)\:\—–]|\s|(?=[ا-يa-zA-Z]))/g;
+      const numPositions = [];
+      let m;
+      while ((m = numSplitRe.exec(text)) !== null) {
+        const startPos = m.index + (m[0].length - m[0].trimStart().length);
+        const afterNum = m.index + m[0].length;
+        const nextChunk = text.slice(afterNum, afterNum + 20);
+        // Avoid splitting on page numbers like "من ص 10 الى 15" or "صفحة 5"
+        const nextNorm = normalizeForMatch(nextChunk);
+        const followedBySubject = new RegExp(`^(?:${subjectAlt})(?:$|\\s|[:\\-—–،,])`).test(nextNorm);
+        const beforeContext = normalizeForMatch(text.slice(Math.max(0, startPos - 14), startPos));
+        const lastCtxWord = beforeContext.split(/\s+/).pop() || '';
+        const rangePrevWords = ['ص', 'صفحه', 'الي', 'من', 'تمرين', 'سؤال', 'فصل', 'وحده', 'درس', 'موضوع', 'رقم', 'نشاط', 'مثال', 'تاريخ', 'يوم', 'ساعه'];
+        const looksLikePageOrRange = rangePrevWords.includes(lastCtxWord) || /\/$/.test(beforeContext);
+        if (looksLikePageOrRange) continue;
+        // Must either be at line start, or immediately followed by a known subject name
+        const atLineStart = startPos === 0 || text[startPos - 1] === '\n';
+        if (followedBySubject || atLineStart) {
+          numPositions.push({ start: startPos, contentStart: afterNum });
+        }
+      }
+
+      let chunks = [];
+      if (numPositions.length >= 2 && numPositions[0].start === 0) {
+        chunks = numPositions.map((pos, i) => {
+          const end = i + 1 < numPositions.length ? numPositions[i + 1].start : text.length;
+          return text.slice(pos.contentStart, end).trim();
+        }).filter(Boolean);
+      } else if (numPositions.length === 1 && numPositions[0].start === 0) {
+        chunks = [text.slice(numPositions[0].contentStart).trim()].filter(Boolean);
+      } else {
+        // Step 2: Split by known subject starts when unnumbered
+        const subjSplitRe = new RegExp(`(?:^|[\\n\\s•\\-—–])(${subjectAlt})(?=$|[\\s:\\-—–،,])`, 'g');
+        const subjHits = [];
+        while ((m = subjSplitRe.exec(normalizedText)) !== null) {
+          const matchStart = m.index + (m[0].length - m[1].length);
+          const beforeWord = normalizedText.slice(Math.max(0, matchStart - 12), matchStart).trim();
+          const lastWord = beforeWord.split(/\s+/).pop() || '';
+          const skipPreps = ['في', 'من', 'عن', 'مع', 'الي', 'علي', 'امتحان', 'درس', 'كتاب', 'ملزمه', 'دفتر', 'ماده', 'اسئله'];
+          if (subjHits.length > 0 && skipPreps.includes(lastWord)) continue;
+          subjHits.push({ start: matchStart, subjLen: m[1].length });
+        }
+        if (subjHits.length >= 2) {
+          chunks = subjHits.map((hit, i) => {
+            const end = i + 1 < subjHits.length ? subjHits[i + 1].start : text.length;
+            return text.slice(hit.start, end).trim();
+          }).filter(Boolean);
+        } else {
+          // Step 3: Fallback line-by-line
+          chunks = text.split('\n').map(l => l.replace(/^\d{1,2}\s*[\.\-\)\:]\s*/, '').trim()).filter(Boolean);
+        }
+      }
+
+      const lessons = [];
+      const leadSubjRe = new RegExp(`^(${subjectAlt})(?=$|[\\s:\\-—–،,])`);
+      chunks.forEach(chunk => {
+        const cleaned = chunk.replace(/^[•\-\*]+\s*/, '').trim();
+        if (!cleaned) return;
+        const normChunk = normalizeForMatch(cleaned);
+        const sm = normChunk.match(leadSubjRe);
+        if (sm) {
+          const matchedSubj = matchPrepSubjectToken(sm[1]) || autoCorrectArabicPrepText(cleaned.slice(0, sm[1].length));
+          const restRaw = cleaned.slice(sm[1].length).replace(/^[\s:\-—–،,]+/, '').trim();
+          lessons.push({
+            subject: matchedSubj,
+            text: autoCorrectArabicPrepText(restRaw),
+            done: false
+          });
+        } else {
+          // Try explicit separator "مادة : تفاصيل" or "مادة - تفاصيل"
+          const sepMatch = cleaned.match(/^([^:\-—–]{2,26})\s*[:\-—–]\s*([\s\S]+)$/);
+          if (sepMatch) {
+            const subjCand = sepMatch[1].trim();
+            lessons.push({
+              subject: matchPrepSubjectToken(subjCand) || autoCorrectArabicPrepText(subjCand),
+              text: autoCorrectArabicPrepText(sepMatch[2]),
+              done: false
+            });
+          } else {
+            lessons.push({
+              subject: '',
+              text: autoCorrectArabicPrepText(cleaned),
+              done: false
+            });
+          }
+        }
+      });
+
+      const headerLine = detectedDayName ? `تحاضير ${detectedDayName}\n` : '';
+      const formattedLines = lessons.map((l, i) => {
+        const label = l.subject ? `${i + 1}. ${l.subject}` : `${i + 1}.`;
+        return l.text ? `${label} — ${l.text.replace(/\n+/g, ' / ')}` : label;
+      });
+      return {
+        detectedDayName,
+        lessons,
+        formattedText: `${headerLine}${formattedLines.join('\n')}`.trim()
+      };
+    }
+
+    function hasStoredPrepDraft() {
+      try { return Boolean(localStorage.getItem(PREP_DRAFT_KEY)); } catch (e) { return false; }
+    }
+    function hasStoredNoteDraft() {
+      try { return Boolean(localStorage.getItem(NOTE_DRAFT_KEY)); } catch (e) { return false; }
+    }
+    function readPrepDraft() {
+      try {
+        const raw = localStorage.getItem(PREP_DRAFT_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? parsed : null;
+      } catch (e) { return null; }
+    }
+    function readNoteDraft() {
+      try {
+        const raw = localStorage.getItem(NOTE_DRAFT_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? parsed : null;
+      } catch (e) { return null; }
+    }
+    function updatePrepDraftBanner(show, msg) {
+      const banner = document.getElementById('prepDraftBanner');
+      const txt = document.getElementById('prepDraftBannerText');
+      if (!banner) return;
+      if (txt && msg) txt.textContent = msg;
+      banner.classList.toggle('hidden', !show);
+    }
+    function updateNoteDraftBanner(show, msg) {
+      const banner = document.getElementById('noteDraftBanner');
+      const txt = document.getElementById('noteDraftBannerText');
+      if (!banner) return;
+      if (txt && msg) txt.textContent = msg;
+      banner.classList.toggle('hidden', !show);
+    }
+    function savePrepDraftNow() {
+      if (!isPrepEditMode) return;
+      try {
+        const dateEl = document.getElementById('dayDateInput');
+        const quickEl = document.getElementById('prepQuickPasteInput');
+        const draft = {
+          activeDayId,
+          dayDate: dateEl ? dateEl.value : '',
+          lessons: JSON.parse(JSON.stringify(draftLessons || [])),
+          quickPaste: quickEl ? quickEl.value : '',
+          isOpen: true,
+          updatedAt: Date.now()
+        };
+        localStorage.setItem(PREP_DRAFT_KEY, JSON.stringify(draft));
+        updatePrepDraftBanner(true, 'يتم حفظ المسودة تلقائياً على هذا الجهاز');
+      } catch (e) {}
+    }
+    function clearPrepDraft() {
+      try { localStorage.removeItem(PREP_DRAFT_KEY); } catch (e) {}
+      updatePrepDraftBanner(false);
+    }
+    function saveNoteDraftNow() {
+      const wrap = document.getElementById('noticeEditorWrap');
+      const ta = document.getElementById('noticeTextarea');
+      if (!wrap || wrap.classList.contains('hidden') || !ta) return;
+      try {
+        const draft = {
+          notice: ta.value,
+          isOpen: true,
+          updatedAt: Date.now()
+        };
+        localStorage.setItem(NOTE_DRAFT_KEY, JSON.stringify(draft));
+        updateNoteDraftBanner(true, 'يتم حفظ المسودة تلقائياً على هذا الجهاز');
+      } catch (e) {}
+    }
+    function clearNoteDraft() {
+      try { localStorage.removeItem(NOTE_DRAFT_KEY); } catch (e) {}
+      updateNoteDraftBanner(false);
+    }
+
+    function restoreSavedDraftsOnBoot() {
+      const prepDraft = readPrepDraft();
+      if (prepDraft && Array.isArray(prepDraft.lessons)) {
+        if (prepDraft.activeDayId && siteData.days.some(d => d.id === prepDraft.activeDayId)) {
+          activeDayId = prepDraft.activeDayId;
+        }
+        draftLessons = prepDraft.lessons.map(l => ({
+          subject: l.subject || '',
+          text: l.text || '',
+          done: Boolean(l.done),
+          showExamBox: Boolean(l.showExamBox),
+          examTopics: l.examTopics || ''
+        }));
+        isPrepEditMode = true;
+        renderPrep();
+        const dateEl = document.getElementById('dayDateInput');
+        if (dateEl && prepDraft.dayDate) dateEl.value = prepDraft.dayDate;
+        const quickEl = document.getElementById('prepQuickPasteInput');
+        if (quickEl && typeof prepDraft.quickPaste === 'string') quickEl.value = prepDraft.quickPaste;
+        updatePrepDraftBanner(true, 'تم استرجاع المسودة المحفوظة تلقائياً');
+      }
+
+      const noteDraft = readNoteDraft();
+      if (noteDraft && typeof noteDraft.notice === 'string') {
+        const box = document.getElementById('noticeBox');
+        const txt = document.getElementById('noticeText');
+        const ta = document.getElementById('noticeTextarea');
+        const pin = document.getElementById('noticePinInput');
+        const wrap = document.getElementById('noticeEditorWrap');
+        if (box) box.classList.remove('hidden');
+        if (txt) txt.classList.add('hidden');
+        if (ta) ta.value = noteDraft.notice;
+        if (pin) pin.value = getSavedPin();
+        if (wrap) wrap.classList.remove('hidden');
+        updateNoteDraftBanner(true, 'تم استرجاع المسودة المحفوظة تلقائياً');
+      }
+    }
+
+    ['visibilitychange', 'pagehide', 'beforeunload'].forEach(evtName => {
+      window.addEventListener(evtName, () => {
+        if (evtName === 'visibilitychange' && document.visibilityState !== 'hidden') return;
+        savePrepDraftNow();
+        saveNoteDraftNow();
+      });
+    });
 
     let siteData = loadSiteData();
     let activeDayId = 'sun';
@@ -3176,14 +3868,40 @@
     });
 
     document.getElementById('startEditNoticeBtn').addEventListener('click', () => {
+      const savedDraft = readNoteDraft();
       document.getElementById('noticeText').classList.add('hidden');
-      document.getElementById('noticeTextarea').value = siteData.notice;
+      if (savedDraft && typeof savedDraft.notice === 'string') {
+        document.getElementById('noticeTextarea').value = savedDraft.notice;
+        updateNoteDraftBanner(true, 'تم استرجاع المسودة المحفوظة تلقائياً');
+      } else {
+        document.getElementById('noticeTextarea').value = siteData.notice;
+        updateNoteDraftBanner(false);
+      }
       document.getElementById('noticePinInput').value = getSavedPin();
       document.getElementById('noticeEditorWrap').classList.remove('hidden');
     });
 
+    document.getElementById('noticeTextarea').addEventListener('input', saveNoteDraftNow);
+    document.getElementById('noticeTextarea').addEventListener('change', saveNoteDraftNow);
+
+    document.getElementById('clearNoteDraftBtn').addEventListener('click', () => {
+      clearNoteDraft();
+      document.getElementById('noticeTextarea').value = siteData.notice || '';
+      showToast('تم مسح مسودة الملاحظة');
+    });
+
+    document.getElementById('spellCheckNoticeBtn').addEventListener('click', () => {
+      const ta = document.getElementById('noticeTextarea');
+      const before = ta.value;
+      const after = autoCorrectArabicPrepText(before);
+      ta.value = after;
+      saveNoteDraftNow();
+      showToast(before !== after ? 'تم التصحيح الإملائي بدون حركات ✓' : 'النص سليم إملائياً ✓');
+    });
+
     document.getElementById('clearNoticeBtn').addEventListener('click', () => {
       document.getElementById('noticeTextarea').value = '';
+      saveNoteDraftNow();
     });
 
     document.getElementById('cancelNoticeBtn').addEventListener('click', () => {
@@ -3199,7 +3917,14 @@
       }
       persistPinIfChecked(pin, document.getElementById('noticeRememberPin').checked);
       siteData.notice = document.getElementById('noticeTextarea').value.trim();
-      saveSiteData(true).then(ok => { if (ok) triggerPushNotification('تم تحديث الملاحظة الهامة', pin); else showToast('حُفظ محلياً (تعذر الاتصال بالسحابة)'); });
+      saveSiteData(true).then(ok => {
+        if (ok) {
+          clearNoteDraft();
+          triggerPushNotification('تم تحديث الملاحظة الهامة', pin);
+        } else {
+          showToast('حُفظ محلياً فقط — تعذر النشر لـ Supabase (المسودة محفوظة)');
+        }
+      });
       renderNotice();
       document.getElementById('noticeEditorWrap').classList.add('hidden');
       document.getElementById('noticeText').classList.remove('hidden');
@@ -3417,20 +4142,30 @@
         });
 
         list.querySelectorAll('[data-draft-subj]').forEach(inp => {
-          inp.addEventListener('input', e => { draftLessons[Number(e.target.dataset.draftSubj)].subject = e.target.value; });
+          inp.addEventListener('input', e => {
+            draftLessons[Number(e.target.dataset.draftSubj)].subject = e.target.value;
+            savePrepDraftNow();
+          });
+          inp.addEventListener('change', savePrepDraftNow);
         });
         list.querySelectorAll('[data-draft-text]').forEach(inp => {
-          inp.addEventListener('input', e => { draftLessons[Number(e.target.dataset.draftText)].text = e.target.value; });
+          inp.addEventListener('input', e => {
+            draftLessons[Number(e.target.dataset.draftText)].text = e.target.value;
+            savePrepDraftNow();
+          });
+          inp.addEventListener('change', savePrepDraftNow);
         });
         list.querySelectorAll('[data-del-lesson]').forEach(btn => {
           btn.addEventListener('click', () => {
             draftLessons.splice(Number(btn.dataset.delLesson), 1);
+            savePrepDraftNow();
             renderPrep();
           });
         });
         list.querySelectorAll('[data-clear-lesson]').forEach(btn => {
           btn.addEventListener('click', () => {
             draftLessons[Number(btn.dataset.clearLesson)].text = '';
+            savePrepDraftNow();
             renderPrep();
           });
         });
@@ -3438,6 +4173,7 @@
           btn.addEventListener('click', () => {
             const i = Number(btn.dataset.draftDone);
             draftLessons[i].done = !draftLessons[i].done;
+            savePrepDraftNow();
             renderPrep();
           });
         });
@@ -3446,6 +4182,7 @@
             const i = Number(btn.dataset.addExam);
             draftLessons[i].showExamBox = true;
             if (draftLessons[i].examTopics === undefined) draftLessons[i].examTopics = '';
+            savePrepDraftNow();
             renderPrep();
           });
         });
@@ -3454,13 +4191,16 @@
             const i = Number(btn.dataset.removeExam);
             draftLessons[i].showExamBox = false;
             draftLessons[i].examTopics = '';
+            savePrepDraftNow();
             renderPrep();
           });
         });
         list.querySelectorAll('[data-draft-exam]').forEach(inp => {
           inp.addEventListener('input', e => {
             draftLessons[Number(e.target.dataset.draftExam)].examTopics = e.target.value;
+            savePrepDraftNow();
           });
+          inp.addEventListener('change', savePrepDraftNow);
         });
         return;
       }
@@ -3512,8 +4252,24 @@
       const day = siteData.days.find(d => d.id === activeDayId);
       if (!isPrepEditMode) {
         isPrepEditMode = true;
-        draftLessons = JSON.parse(JSON.stringify(day.lessons));
-        renderPrep();
+        const savedDraft = readPrepDraft();
+        if (savedDraft && savedDraft.activeDayId === activeDayId && Array.isArray(savedDraft.lessons)) {
+          draftLessons = savedDraft.lessons.map(l => ({
+            subject: l.subject || '',
+            text: l.text || '',
+            done: Boolean(l.done),
+            showExamBox: Boolean(l.showExamBox),
+            examTopics: l.examTopics || ''
+          }));
+          renderPrep();
+          if (savedDraft.dayDate) document.getElementById('dayDateInput').value = savedDraft.dayDate;
+          if (typeof savedDraft.quickPaste === 'string') document.getElementById('prepQuickPasteInput').value = savedDraft.quickPaste;
+          updatePrepDraftBanner(true, 'تم استرجاع المسودة المحفوظة تلقائياً');
+        } else {
+          draftLessons = JSON.parse(JSON.stringify(day.lessons));
+          renderPrep();
+          updatePrepDraftBanner(false);
+        }
       } else {
         const pin = document.getElementById('prepPinInput').value;
         if (!isValidPin(pin)) {
@@ -3537,25 +4293,158 @@
           });
         day.holiday = day.lessons.length === 0;
         siteData.lastUpdated = 'آخر تحديث: ' + new Date().toLocaleDateString('ar-IQ');
-        saveSiteData(true).then(ok => { if (ok) { showToast('تم الحفظ والنشر لجميع الطلاب ✓'); triggerPushNotification(`تم نشر تحاضير يوم ${day.name} (${day.date})`, pin); } });
+        saveSiteData(true).then(ok => {
+          if (ok) {
+            clearPrepDraft();
+            prepUndoSnapshot = null;
+            const undoBtn = document.getElementById('undoAutoFormatBtn');
+            if (undoBtn) undoBtn.disabled = true;
+            const quickEl = document.getElementById('prepQuickPasteInput');
+            if (quickEl) quickEl.value = '';
+            const badge = document.getElementById('prepDetectedDayBadge');
+            if (badge) badge.classList.add('hidden');
+            showToast('تم الحفظ والنشر لجميع الطلاب ✓');
+            triggerPushNotification(`تم نشر تحاضير يوم ${day.name} (${day.date})`, pin);
+          } else {
+            showToast('تعذر الحفظ في Supabase — المسودة لا تزال محفوظة محلياً');
+          }
+        });
         isPrepEditMode = false;
         renderPrep();
-        showToast('تم حفظ التحاضير والتاريخ بنجاح');
+        showToast('جارٍ حفظ ونشر التحاضير...');
       }
+    });
+
+    document.getElementById('dayDateInput').addEventListener('change', savePrepDraftNow);
+    document.getElementById('prepQuickPasteInput').addEventListener('input', savePrepDraftNow);
+    document.getElementById('prepQuickPasteInput').addEventListener('change', savePrepDraftNow);
+
+    document.getElementById('clearPrepDraftBtn').addEventListener('click', () => {
+      const day = siteData.days.find(d => d.id === activeDayId);
+      clearPrepDraft();
+      prepUndoSnapshot = null;
+      const undoBtn = document.getElementById('undoAutoFormatBtn');
+      if (undoBtn) undoBtn.disabled = true;
+      const quickEl = document.getElementById('prepQuickPasteInput');
+      if (quickEl) quickEl.value = '';
+      const badge = document.getElementById('prepDetectedDayBadge');
+      if (badge) badge.classList.add('hidden');
+      if (day) draftLessons = JSON.parse(JSON.stringify(day.lessons));
+      renderPrep();
+      showToast('تم مسح المسودة المحفوظة');
+    });
+
+    document.getElementById('spellCheckPrepBtn').addEventListener('click', () => {
+      const quickEl = document.getElementById('prepQuickPasteInput');
+      const undoBtn = document.getElementById('undoAutoFormatBtn');
+      prepUndoSnapshot = {
+        lessons: JSON.parse(JSON.stringify(draftLessons)),
+        quickPaste: quickEl ? quickEl.value : '',
+        dateVal: document.getElementById('dayDateInput').value
+      };
+      let changed = false;
+      draftLessons.forEach(l => {
+        const sAfter = autoCorrectArabicPrepText(l.subject || '');
+        const tAfter = autoCorrectArabicPrepText(l.text || '');
+        const eAfter = l.examTopics ? autoCorrectArabicPrepText(l.examTopics) : '';
+        if (sAfter !== (l.subject || '') || tAfter !== (l.text || '') || (l.examTopics && eAfter !== l.examTopics)) {
+          changed = true;
+        }
+        l.subject = sAfter;
+        l.text = tAfter;
+        if (l.examTopics !== undefined) l.examTopics = eAfter;
+      });
+      if (quickEl && quickEl.value.trim()) {
+        const qAfter = autoCorrectArabicPrepText(quickEl.value);
+        if (qAfter !== quickEl.value) changed = true;
+        quickEl.value = qAfter;
+      }
+      if (undoBtn) undoBtn.disabled = false;
+      savePrepDraftNow();
+      renderPrep();
+      showToast(changed ? 'تم التصحيح الإملائي بدون حركات ✓' : 'جميع الحقول سليمة إملائياً ✓');
+    });
+
+    document.getElementById('autoFormatPrepBtn').addEventListener('click', () => {
+      const quickEl = document.getElementById('prepQuickPasteInput');
+      const undoBtn = document.getElementById('undoAutoFormatBtn');
+      const badge = document.getElementById('prepDetectedDayBadge');
+      const raw = quickEl ? quickEl.value.trim() : '';
+
+      prepUndoSnapshot = {
+        lessons: JSON.parse(JSON.stringify(draftLessons)),
+        quickPaste: quickEl ? quickEl.value : '',
+        dateVal: document.getElementById('dayDateInput').value
+      };
+
+      if (raw) {
+        const parsed = parseUnstructuredPrepText(raw);
+        if (!parsed.lessons.length) {
+          showToast('اكتب أو الصق تحاضير اليوم أولاً للترتيب');
+          return;
+        }
+        draftLessons = parsed.lessons;
+        if (quickEl) quickEl.value = parsed.formattedText;
+        if (badge) {
+          if (parsed.detectedDayName) {
+            badge.textContent = `تحاضير ${parsed.detectedDayName}`;
+            badge.classList.remove('hidden');
+          } else {
+            badge.classList.add('hidden');
+          }
+        }
+        if (undoBtn) undoBtn.disabled = false;
+        savePrepDraftNow();
+        renderPrep();
+        showToast(`تم ترتيب ${parsed.lessons.length} دروس وتصحيحها إملائياً ✓`);
+      } else {
+        // Format & spell-check existing draftLessons when quick paste box is empty
+        const cleaned = draftLessons.map(l => {
+          const s = matchPrepSubjectToken(l.subject) || autoCorrectArabicPrepText(l.subject || '');
+          const t = autoCorrectArabicPrepText(l.text || '');
+          const ex = l.examTopics ? autoCorrectArabicPrepText(l.examTopics) : undefined;
+          const out = { subject: s, text: t, done: Boolean(l.done) };
+          if (l.showExamBox) out.showExamBox = true;
+          if (ex !== undefined) out.examTopics = ex;
+          return out;
+        });
+        draftLessons = cleaned;
+        if (undoBtn) undoBtn.disabled = false;
+        savePrepDraftNow();
+        renderPrep();
+        showToast('تم تنسيق الدروس وتصحيحها إملائياً ✓');
+      }
+    });
+
+    document.getElementById('undoAutoFormatBtn').addEventListener('click', () => {
+      if (!prepUndoSnapshot) return;
+      draftLessons = JSON.parse(JSON.stringify(prepUndoSnapshot.lessons));
+      const quickEl = document.getElementById('prepQuickPasteInput');
+      if (quickEl) quickEl.value = prepUndoSnapshot.quickPaste || '';
+      if (prepUndoSnapshot.dateVal) document.getElementById('dayDateInput').value = prepUndoSnapshot.dateVal;
+      prepUndoSnapshot = null;
+      const undoBtn = document.getElementById('undoAutoFormatBtn');
+      if (undoBtn) undoBtn.disabled = true;
+      savePrepDraftNow();
+      renderPrep();
+      showToast('تم التراجع وإرجاع النص السابق');
     });
 
     document.getElementById('addLessonBtn').addEventListener('click', () => {
       draftLessons.push({ subject: '', text: '', done: false });
+      savePrepDraftNow();
       renderPrep();
     });
 
     document.getElementById('markAllDraftDoneBtn').addEventListener('click', () => {
       draftLessons.forEach(l => { l.done = true; });
+      savePrepDraftNow();
       renderPrep();
     });
 
     document.getElementById('unmarkAllDraftDoneBtn').addEventListener('click', () => {
       draftLessons.forEach(l => { l.done = false; });
+      savePrepDraftNow();
       renderPrep();
     });
 
@@ -3568,6 +4457,7 @@
       const orig = defaultSiteData.days.find(d => d.id === activeDayId);
       if (orig) {
         document.getElementById('dayDateInput').value = orig.fullDate;
+        savePrepDraftNow();
         showToast('تم إرجاع التاريخ التلقائي');
       }
     });
@@ -5209,6 +6099,7 @@
     renderCalculator();
     renderSchedule();
     renderBooks();
+    restoreSavedDraftsOnBoot();
     syncFromSupabase(true);
   </script>
   <script>
