@@ -9412,7 +9412,217 @@
         }));
     }
 
+    // ===== البحث المرتّب في book_knowledge وبناء bookContext (مع قفل الخصوصية الكامل) =====
+    const BOOK_KNOWLEDGE_CACHE_TTL = 5 * 60 * 1000;
+    const BOOK_KNOWLEDGE_MAX_SNIPPETS = 8;
+    const BOOK_KNOWLEDGE_MAX_CHARS = 6000;
+    const BOOK_SUBJECT_RULES = [
+      { label: 'الحاسوب', aliases: ['حاسوب', 'كمبيوتر', 'الحاسوب'] },
+      { label: 'العربي', aliases: ['عربي', 'عربيه', 'لغه عربيه', 'قواعد', 'نعت', 'ادب', 'بلاغه', 'انشاء'] },
+      { label: 'التاريخ', aliases: ['تاريخ'] },
+      { label: 'الجغرافية', aliases: ['جغرافيه', 'جغرافيا'] },
+      { label: 'الإسلامية', aliases: ['اسلاميه', 'تربيه اسلاميه', 'دين', 'قران', 'تفسير', 'حديث'] },
+      { label: 'الإنكليزي', aliases: ['انكليزي', 'انجليزي', 'انكلش', 'english'] },
+      { label: 'الاقتصاد', aliases: ['اقتصاد'] },
+      { label: 'الفلسفة', aliases: ['فلسفه', 'علم نفس', 'منطق'] },
+      { label: 'الكردية', aliases: ['كردي', 'كرديه', 'لغه كرديه'] },
+      { label: 'الرياضيات', aliases: ['رياضيات'] }
+    ];
+    const BOOK_STOP_WORDS = new Set([
+      'في', 'من', 'الي', 'علي', 'عن', 'مع', 'هذا', 'هذه', 'ذلك', 'تلك', 'ما', 'هو', 'هي',
+      'هم', 'هل', 'كيف', 'لماذا', 'متي', 'اين', 'كم', 'لي', 'لك', 'لنا', 'او', 'ثم', 'ان',
+      'انه', 'انها', 'كان', 'كانت', 'يكون', 'اريد', 'اشرح', 'اشرحلي', 'وضح', 'لخص', 'اعطني',
+      'سؤال', 'اسئله', 'موضوع', 'درس', 'ماده', 'كتاب', 'ملزمه', 'صفحه', 'وحده', 'فصل'
+    ]);
+
+    let bookKnowledgeCache = null;
+    let bookKnowledgeCacheAt = 0;
+    let bookKnowledgeUnavailable = false;
+
+    function normalizeBookText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[\u0617-\u061A\u064B-\u0652\u0640]/g, '')
+        .replace(/[إأآٱ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي')
+        .replace(/[^\u0600-\u06FFa-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function stripArabicAl(token) {
+      return token.length > 3 && token.startsWith('ال') ? token.slice(2) : token;
+    }
+
+    function tokenizeBookQuery(str) {
+      const norm = normalizeBookText(str);
+      if (!norm) return [];
+      const tokens = [];
+      const seen = new Set();
+      norm.split(' ').forEach(raw => {
+        const cleaned = stripArabicAl(raw.replace(/^(و|ف|ب|ل|ك)(?=ال|\S{3,})/, ''));
+        if (cleaned.length < 2 || BOOK_STOP_WORDS.has(cleaned) || seen.has(cleaned)) return;
+        seen.add(cleaned);
+        tokens.push(cleaned);
+      });
+      return tokens;
+    }
+
+    function detectSubjectsInText(str) {
+      const norm = normalizeBookText(str);
+      if (!norm) return [];
+      const baseTokens = new Set(
+        norm.split(' ').flatMap(t => [t, stripArabicAl(t), stripArabicAl(t.replace(/^(و|ف|ب|ل|ك)(?=ال|\S{3,})/, ''))])
+      );
+      const matched = [];
+      BOOK_SUBJECT_RULES.forEach(rule => {
+        const hit = rule.aliases.some(alias => {
+          const normAlias = normalizeBookText(alias);
+          if (!normAlias) return false;
+          if (normAlias.includes(' ')) {
+            return (` ${norm} `).includes(` ${normAlias} `) || norm.includes(normAlias);
+          }
+          return baseTokens.has(normAlias) || baseTokens.has(stripArabicAl(normAlias));
+        });
+        if (hit) matched.push(rule.label);
+      });
+      return matched;
+    }
+
+    function isStudyGuideTitle(title) {
+      const raw = String(title || '');
+      if (raw.includes('ملزمة') || raw.includes('ملزمه')) return true;
+      return normalizeBookText(raw).includes('ملزمه');
+    }
+
+    function sanitizeBookKnowledgeRow(row) {
+      // قفل الخصوصية: استخراج حقول المحتوى التعليمي فقط وتجاهل أي حقول أخرى
+      if (!row || typeof row !== 'object') return null;
+      const title = String(row.title ?? row.book_title ?? row.name ?? '').trim();
+      const rawSubject = String(row.subject ?? '').trim();
+      const content = String(row.content ?? row.chunk ?? row.text ?? row.snippet ?? row.body ?? '').trim();
+      if (!content && !title) return null;
+      const pageRaw = row.page ?? row.page_number ?? '';
+      const page = (pageRaw !== null && pageRaw !== undefined && String(pageRaw).trim() !== '') ? String(pageRaw).trim() : '';
+      const isGuide = isStudyGuideTitle(title);
+      const inferredSubjects = detectSubjectsInText(rawSubject ? `${rawSubject} ${title}` : title);
+      const subjectLabel = rawSubject || inferredSubjects[0] || 'عام';
+      const displayTitle = title || `${isGuide ? 'ملزمة' : 'كتاب'} ${subjectLabel}`;
+      return {
+        title: displayTitle,
+        docType: isGuide ? 'ملزمة' : 'كتاب',
+        isStudyGuide: isGuide,
+        subjectLabel,
+        subjects: inferredSubjects,
+        content,
+        page,
+        normTitle: normalizeBookText(displayTitle),
+        normContent: normalizeBookText(content)
+      };
+    }
+
+    async function fetchBookKnowledgeRows(signal) {
+      if (bookKnowledgeUnavailable) return [];
+      const now = Date.now();
+      if (bookKnowledgeCache && (now - bookKnowledgeCacheAt) < BOOK_KNOWLEDGE_CACHE_TTL) {
+        return bookKnowledgeCache;
+      }
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/book_knowledge?select=*&limit=300`, {
+          method: 'GET',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`
+          },
+          signal
+        });
+        if (res.status === 404 || res.status === 401 || res.status === 403) {
+          bookKnowledgeUnavailable = true;
+          return [];
+        }
+        if (!res.ok) return [];
+        const rows = await res.json().catch(() => null);
+        if (!Array.isArray(rows)) return [];
+        bookKnowledgeCache = rows.map(sanitizeBookKnowledgeRow).filter(Boolean);
+        bookKnowledgeCacheAt = now;
+        return bookKnowledgeCache;
+      } catch (err) {
+        if (err && err.name === 'AbortError') throw err;
+        return [];
+      }
+    }
+
+    function rankBookKnowledgeEntries(rows, question) {
+      if (!Array.isArray(rows) || rows.length === 0) return [];
+      const querySubjects = detectSubjectsInText(question);
+      const queryTokens = tokenizeBookQuery(question);
+      const normQuestion = normalizeBookText(question);
+
+      const scored = [];
+      for (const item of rows) {
+        const matchesQuerySubject = querySubjects.length > 0 && (
+          item.subjects.some(s => querySubjects.includes(s)) ||
+          querySubjects.some(s => normalizeBookText(item.subjectLabel) === normalizeBookText(s))
+        );
+
+        let tokenScore = 0;
+        if (normQuestion.length >= 4 && item.normContent.includes(normQuestion)) {
+          tokenScore += 12;
+        }
+        for (const tok of queryTokens) {
+          if (item.normTitle.includes(tok)) tokenScore += 3;
+          if (item.normContent.includes(tok)) tokenScore += 2;
+        }
+
+        if (tokenScore === 0 && !matchesQuerySubject) continue;
+
+        scored.push({
+          item,
+          matchesQuerySubject,
+          isStudyGuide: item.isStudyGuide,
+          tokenScore
+        });
+      }
+
+      // الأولوية: نفس المادة المذكورة أولاً -> الملزمة قبل الكتاب -> أعلى تطابق
+      scored.sort((a, b) => {
+        if (a.matchesQuerySubject !== b.matchesQuerySubject) return a.matchesQuerySubject ? -1 : 1;
+        if (a.isStudyGuide !== b.isStudyGuide) return a.isStudyGuide ? -1 : 1;
+        return b.tokenScore - a.tokenScore;
+      });
+
+      return scored.slice(0, BOOK_KNOWLEDGE_MAX_SNIPPETS).map(entry => entry.item);
+    }
+
+    function formatBookContextFromEntries(entries) {
+      if (!Array.isArray(entries) || entries.length === 0) return '';
+      const blocks = [];
+      let totalLen = 0;
+      for (const item of entries) {
+        const header = `[${item.docType} | ${item.subjectLabel} | ${item.title}]${item.page ? ` (صفحة ${item.page})` : ''}`;
+        const body = item.content.slice(0, 1200);
+        const block = body ? `${header}\n${body}` : header;
+        if (totalLen + block.length > BOOK_KNOWLEDGE_MAX_CHARS && blocks.length > 0) break;
+        blocks.push(block);
+        totalLen += block.length + 2;
+      }
+      return blocks.join('\n\n');
+    }
+
+    async function buildBookContext(question, signal) {
+      const q = String(question || '').trim();
+      if (!q) return '';
+      const rows = await fetchBookKnowledgeRows(signal);
+      if (!rows.length) return '';
+      const ranked = rankBookKnowledgeEntries(rows, q);
+      return formatBookContextFromEntries(ranked);
+    }
+
     async function callAiBackend({ question, model, fileObj, history, chatId }) {
+      // قفل الخصوصية: لا تُرسل أي بيانات خاصة بالمالك أو الرمز السري أو الإحصائيات أو البلاغات أو محادثات الطلاب الآخرين
       const bodyPayload = {
         question,
         model,
@@ -9434,6 +9644,11 @@
       setLoadingState(true);
 
       try {
+        const bookContext = await buildBookContext(question, controller ? controller.signal : undefined);
+        if (activeController !== controller) return;
+        if (bookContext) {
+          bodyPayload.bookContext = bookContext;
+        }
         const res = await fetch(AI_ENDPOINT, {
           method: 'POST',
           headers: {
