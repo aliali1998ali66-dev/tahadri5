@@ -492,8 +492,8 @@
 
     .tc-search-wrap {
       flex: 1;
-      max-width: 480px;
-      min-width: 140px;
+      max-width: 520px;
+      min-width: 230px;
       position: relative;
     }
 
@@ -1066,6 +1066,27 @@
 
     /* Responsive layout */
     @media (max-width: 1180px) {
+      .tc-topbar {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        gap: 10px;
+      }
+      .tc-search-wrap {
+        order: 3;
+        max-width: 100%;
+        min-width: 0;
+        flex: 1 1 100%;
+      }
+      .tc-pill-btn {
+        height: 38px;
+        padding: 0 12px;
+        font-size: 12px;
+        gap: 6px;
+      }
+      .tc-pill-btn-icon {
+        width: 38px;
+        padding: 0;
+      }
       .tc-portal-grid {
         grid-template-columns: repeat(6, minmax(0, 1fr));
       }
@@ -1141,12 +1162,22 @@
       .tc-topbar {
         flex-wrap: wrap;
         padding: 10px 12px;
-        gap: 10px;
+        gap: 8px;
+      }
+      .tc-pill-btn {
+        height: 36px;
+        padding: 0 10px;
+        font-size: 11.5px;
+      }
+      .tc-pill-btn-icon {
+        width: 36px;
+        padding: 0;
       }
       .tc-search-wrap {
         order: 3;
         max-width: 100%;
-        flex-basis: 100%;
+        min-width: 0;
+        flex: 1 1 100%;
       }
       .tc-hero {
         min-height: 290px;
@@ -1904,6 +1935,108 @@
       border-color: rgba(196, 181, 253, 0.48) !important;
     }
 
+    /* ===== بطاقة العدّاد التنازلي لأقرب امتحان + إدارة الامتحانات للمالك ===== */
+    #nextExamCountdownCard.tc-exam-normal {
+      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+      border: 1px solid #c7d2fe;
+      color: #1e1b4b;
+    }
+    #nextExamCountdownCard.tc-exam-normal .tc-exam-kicker { color: #4338ca; }
+    #nextExamCountdownCard.tc-exam-normal .tc-exam-sub { color: #475569; }
+    #nextExamCountdownCard.tc-exam-normal .tc-exam-pill {
+      background-color: #4f46e5;
+      color: #ffffff;
+    }
+
+    #nextExamCountdownCard.tc-exam-soon {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      color: #451a03;
+    }
+    #nextExamCountdownCard.tc-exam-soon .tc-exam-kicker { color: #b45309; }
+    #nextExamCountdownCard.tc-exam-soon .tc-exam-sub { color: #78350f; }
+    #nextExamCountdownCard.tc-exam-soon .tc-exam-pill {
+      background-color: #d97706;
+      color: #ffffff;
+    }
+
+    #nextExamCountdownCard.tc-exam-urgent {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+      border: 1px solid #fda4af;
+      color: #4c0519;
+    }
+    #nextExamCountdownCard.tc-exam-urgent .tc-exam-kicker { color: #be123c; }
+    #nextExamCountdownCard.tc-exam-urgent .tc-exam-sub { color: #881337; }
+    #nextExamCountdownCard.tc-exam-urgent .tc-exam-pill {
+      background-color: #e11d48;
+      color: #ffffff;
+    }
+
+    html.dark #nextExamCountdownCard.tc-exam-normal {
+      background: linear-gradient(135deg, rgba(49, 46, 129, 0.56) 0%, rgba(76, 29, 149, 0.44) 100%) !important;
+      border-color: rgba(165, 180, 252, 0.42) !important;
+      color: #f8fafc !important;
+    }
+    html.dark #nextExamCountdownCard.tc-exam-normal .tc-exam-kicker { color: #c7d2fe !important; }
+    html.dark #nextExamCountdownCard.tc-exam-normal .tc-exam-sub { color: #e2e8f0 !important; }
+    html.dark #nextExamCountdownCard.tc-exam-normal .tc-exam-pill {
+      background-color: #6366f1 !important;
+      color: #ffffff !important;
+    }
+
+    html.dark #nextExamCountdownCard.tc-exam-soon {
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.58) 0%, rgba(146, 64, 14, 0.46) 100%) !important;
+      border-color: rgba(252, 211, 77, 0.5) !important;
+      color: #fffbeb !important;
+    }
+    html.dark #nextExamCountdownCard.tc-exam-soon .tc-exam-kicker { color: #fde68a !important; }
+    html.dark #nextExamCountdownCard.tc-exam-soon .tc-exam-sub { color: #fef3c7 !important; }
+    html.dark #nextExamCountdownCard.tc-exam-soon .tc-exam-pill {
+      background-color: #f59e0b !important;
+      color: #1c1917 !important;
+    }
+
+    html.dark #nextExamCountdownCard.tc-exam-urgent {
+      background: linear-gradient(135deg, rgba(136, 19, 55, 0.62) 0%, rgba(159, 18, 57, 0.46) 100%) !important;
+      border-color: rgba(253, 164, 175, 0.52) !important;
+      color: #fff1f2 !important;
+    }
+    html.dark #nextExamCountdownCard.tc-exam-urgent .tc-exam-kicker { color: #fecdd3 !important; }
+    html.dark #nextExamCountdownCard.tc-exam-urgent .tc-exam-sub { color: #ffe4e6 !important; }
+    html.dark #nextExamCountdownCard.tc-exam-urgent .tc-exam-pill {
+      background-color: #f43f5e !important;
+      color: #ffffff !important;
+    }
+
+    html.dark #ownerExamsSection {
+      background-color: #0f172a !important;
+      border-color: rgba(148, 163, 184, 0.3) !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark #ownerExamsSection input {
+      background-color: #131c31 !important;
+      border-color: rgba(148, 163, 184, 0.38) !important;
+      color: #f8fafc !important;
+    }
+    html.dark .tc-owner-exam-item {
+      background-color: #131c31 !important;
+      border-color: rgba(148, 163, 184, 0.28) !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark .tc-owner-exam-meta {
+      color: #cbd5e1 !important;
+    }
+    html.dark .tc-edit-exam-btn {
+      background-color: rgba(99, 102, 241, 0.24) !important;
+      color: #e0e7ff !important;
+      border-color: rgba(165, 180, 252, 0.45) !important;
+    }
+    html.dark .tc-delete-exam-btn {
+      background-color: rgba(244, 63, 94, 0.2) !important;
+      color: #fecdd3 !important;
+      border-color: rgba(251, 113, 133, 0.45) !important;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -2273,6 +2406,23 @@
   <!-- 2. قسم تحاضير الأسبوع -->
   <section id="prepSection" class="py-12 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- بطاقة العدّاد التنازلي لأقرب امتحان قادم (تظهر فقط عند وجود امتحان قادم) -->
+      <div id="nextExamCountdownCard" class="hidden tc-exam-normal rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 mb-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="tc-exam-kicker text-[11px] font-extrabold">أقرب امتحان قادم</div>
+            <div id="nextExamTitle" class="text-sm sm:text-base font-black truncate"></div>
+            <div id="nextExamMeta" class="tc-exam-sub text-xs font-bold mt-0.5"></div>
+          </div>
+        </div>
+        <div id="nextExamCountdownPill" class="tc-exam-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap shrink-0"></div>
+      </div>
+
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <div class="text-xs font-extrabold text-indigo-600 mb-1">جدول الصف</div>
@@ -2850,6 +3000,28 @@
           <div id="statLastPushText" class="text-xs font-black text-amber-950">لم يتم إرسال إشعار بعد من هذا الجهاز</div>
         </div>
 
+        <!-- قسم إدارة مواعيد الامتحانات القادمة (للمالك فقط) -->
+        <div id="ownerExamsSection" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-black text-slate-900">مواعيد الامتحانات القادمة</h4>
+            <span id="ownerExamsCountBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-black">0</span>
+          </div>
+          <form id="ownerExamForm" class="space-y-2.5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="ownerExamSubjectInput" type="text" maxlength="80" placeholder="اسم المادة (مثلاً: العربي)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-indigo-600 focus:outline-none" />
+              <input id="ownerExamTypeInput" type="text" maxlength="60" placeholder="نوع الامتحان (شهري، يومي...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-indigo-600 focus:outline-none" />
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="ownerExamDateInput" type="date" class="flex-1 min-w-[140px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-indigo-600 focus:outline-none" />
+              <button id="saveOwnerExamBtn" type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">إضافة موعد</button>
+              <button id="cancelEditOwnerExamBtn" type="button" class="hidden px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer">إلغاء</button>
+            </div>
+          </form>
+          <div id="ownerExamsList" class="space-y-2 max-h-52 overflow-y-auto pr-0.5">
+            <div class="text-xs font-bold text-slate-500 text-center py-2">لا توجد مواعيد امتحانات مضافة حالياً.</div>
+          </div>
+        </div>
+
         <!-- قسم بلاغات وطلبات الطلاب (للمالك فقط) -->
         <div id="ownerReportsSection" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
@@ -3333,6 +3505,9 @@
               return rb;
             });
           }
+          if (Array.isArray(remote.upcomingExams)) {
+            siteData.upcomingExams = remote.upcomingExams;
+          }
           try { localStorage.setItem(DATA_KEY, JSON.stringify(siteData)); } catch (e) {}
 
           if (checkNotify && isNotifyEnabled()) {
@@ -3356,6 +3531,7 @@
 
           if (!hasNoteDraft) renderNotice();
           if (!hasPrepDraft) renderPrep();
+          renderExamCountdown();
           renderSchedule();
           renderBooks();
         }
@@ -3999,9 +4175,9 @@
           : 'p-2.5 sm:p-3 rounded-2xl bg-white hover:bg-indigo-50/70 text-slate-700 border border-slate-200 text-right cursor-pointer transition-all') + ' relative overflow-visible';
         btn.innerHTML = `
           <div class="text-[11px] font-bold ${isActive ? 'text-indigo-100' : 'text-slate-400'}">${d.date}</div>
-          <div class="text-xs sm:text-sm font-black mt-0.5 flex items-center justify-between">
+          <div class="text-xs sm:text-sm font-black mt-0.5 flex items-center justify-between gap-1.5">
             <span>${d.name}</span>
-            ${d.holiday ? `<span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-amber-300' : 'bg-amber-500'}"></span>` : ''}
+            ${d.holiday ? `<span class="w-1.5 h-1.5 rounded-full ms-1.5 shrink-0 ${isActive ? 'bg-amber-300' : 'bg-amber-500'}"></span>` : ''}
           </div>
         `;
         if (hasUndone) {
@@ -5933,6 +6109,7 @@
       if (vEl) vEl.textContent = '...';
       if (pEl) pEl.textContent = '...';
       if (sEl) sEl.textContent = '...';
+      loadOwnerExams();
       loadOwnerReports();
       try {
         if (sbClient) {
@@ -6090,11 +6267,181 @@
       });
     })();
 
+    // --- العدّاد التنازلي لأقرب امتحان وإدارته من نافذة المالك ---
+    let editingOwnerExamId = null;
+
+    function getUpcomingExamsList() {
+      if (!Array.isArray(siteData.upcomingExams)) siteData.upcomingExams = [];
+      return siteData.upcomingExams.filter(x => x && x.subject && x.date);
+    }
+
+    function parseLocalDateOnly(isoDate) {
+      const m = String(isoDate || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return null;
+      return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    }
+
+    function getExamDaysRemaining(isoDate) {
+      const target = parseLocalDateOnly(isoDate);
+      if (!target) return null;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((target.getTime() - today.getTime()) / 86400000);
+    }
+
+    function formatExamCountdownLabel(diffDays) {
+      if (diffDays === 0) return 'الامتحان اليوم بالتوفيق!';
+      if (diffDays === 1) return 'متبقي يوم واحد';
+      if (diffDays === 2) return 'متبقي يومان';
+      if (diffDays >= 3 && diffDays <= 10) return `متبقي ${diffDays} أيام`;
+      return `متبقي ${diffDays} يوماً`;
+    }
+
+    function formatExamShortDate(isoDate) {
+      const d = parseLocalDateOnly(isoDate);
+      if (!d) return String(isoDate || '');
+      return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function renderExamCountdown() {
+      const card = document.getElementById('nextExamCountdownCard');
+      const titleEl = document.getElementById('nextExamTitle');
+      const metaEl = document.getElementById('nextExamMeta');
+      const pillEl = document.getElementById('nextExamCountdownPill');
+      if (!card || !titleEl || !metaEl || !pillEl) return;
+
+      const upcoming = getUpcomingExamsList()
+        .map(ex => ({ ex, diff: getExamDaysRemaining(ex.date) }))
+        .filter(item => item.diff !== null && item.diff >= 0)
+        .sort((a, b) => a.diff - b.diff || String(a.ex.date).localeCompare(String(b.ex.date)));
+
+      if (!upcoming.length) {
+        card.classList.add('hidden');
+        return;
+      }
+
+      const { ex, diff } = upcoming[0];
+      card.classList.remove('hidden', 'tc-exam-normal', 'tc-exam-soon', 'tc-exam-urgent');
+      if (diff <= 1) card.classList.add('tc-exam-urgent');
+      else if (diff === 2) card.classList.add('tc-exam-soon');
+      else card.classList.add('tc-exam-normal');
+
+      const examType = (ex.type && String(ex.type).trim()) ? String(ex.type).trim() : 'امتحان';
+      titleEl.textContent = `${ex.subject} — ${examType}`;
+      metaEl.textContent = `الموعد: ${formatExamShortDate(ex.date)}`;
+      pillEl.textContent = formatExamCountdownLabel(diff);
+    }
+
+    function loadOwnerExams() {
+      const listEl = document.getElementById('ownerExamsList');
+      const badgeEl = document.getElementById('ownerExamsCountBadge');
+      if (!listEl) return;
+      const items = getUpcomingExamsList()
+        .slice()
+        .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+      if (badgeEl) badgeEl.textContent = String(items.length);
+      if (!items.length) {
+        listEl.innerHTML = '<div class="text-xs font-bold text-slate-500 text-center py-2">لا توجد مواعيد امتحانات مضافة حالياً.</div>';
+        return;
+      }
+
+      listEl.innerHTML = items.map(ex => {
+        const diff = getExamDaysRemaining(ex.date);
+        const statusTxt = diff === null ? '' : (diff < 0 ? 'منتهي' : (diff === 0 ? 'اليوم' : formatExamCountdownLabel(diff)));
+        const idAttr = escapeReportHtml(ex.id);
+        const subjTxt = escapeReportHtml(ex.subject);
+        const typeTxt = escapeReportHtml(ex.type || 'امتحان');
+        const dateTxt = escapeReportHtml(formatExamShortDate(ex.date));
+        return `
+          <div class="tc-owner-exam-item rounded-xl bg-white border border-slate-200 p-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold">${subjTxt} <span class="tc-owner-exam-meta font-bold text-slate-600">• ${typeTxt}</span></div>
+              <div class="tc-owner-exam-meta text-[11px] font-bold text-slate-500 mt-0.5">${dateTxt}${statusTxt ? ` — ${escapeReportHtml(statusTxt)}` : ''}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-edit-exam-id="${idAttr}" class="tc-edit-exam-btn px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold cursor-pointer">تعديل</button>
+              <button type="button" data-delete-exam-id="${idAttr}" class="tc-delete-exam-btn px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-extrabold cursor-pointer">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-edit-exam-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ex = getUpcomingExamsList().find(x => String(x.id) === btn.getAttribute('data-edit-exam-id'));
+          if (!ex) return;
+          editingOwnerExamId = String(ex.id);
+          document.getElementById('ownerExamSubjectInput').value = ex.subject || '';
+          document.getElementById('ownerExamTypeInput').value = ex.type || '';
+          document.getElementById('ownerExamDateInput').value = ex.date || '';
+          document.getElementById('saveOwnerExamBtn').textContent = 'حفظ التعديل';
+          document.getElementById('cancelEditOwnerExamBtn').classList.remove('hidden');
+        });
+      });
+
+      listEl.querySelectorAll('[data-delete-exam-id]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const targetId = btn.getAttribute('data-delete-exam-id');
+          siteData.upcomingExams = getUpcomingExamsList().filter(x => String(x.id) !== targetId);
+          if (editingOwnerExamId === targetId) resetOwnerExamForm();
+          loadOwnerExams();
+          renderExamCountdown();
+          const ok = await saveSiteData(true);
+          showToast(ok ? 'تم حذف موعد الامتحان ومزامنته للجميع ✓' : 'تم الحذف محلياً فقط (تعذر الاتصال بـ Supabase)');
+        });
+      });
+    }
+
+    function resetOwnerExamForm() {
+      editingOwnerExamId = null;
+      const form = document.getElementById('ownerExamForm');
+      if (form) form.reset();
+      const saveBtn = document.getElementById('saveOwnerExamBtn');
+      if (saveBtn) saveBtn.textContent = 'إضافة موعد';
+      const cancelBtn = document.getElementById('cancelEditOwnerExamBtn');
+      if (cancelBtn) cancelBtn.classList.add('hidden');
+    }
+
+    (function initOwnerExamForm() {
+      const form = document.getElementById('ownerExamForm');
+      const cancelBtn = document.getElementById('cancelEditOwnerExamBtn');
+      if (!form) return;
+      if (cancelBtn) cancelBtn.addEventListener('click', resetOwnerExamForm);
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const subject = (document.getElementById('ownerExamSubjectInput').value || '').trim();
+        const type = (document.getElementById('ownerExamTypeInput').value || '').trim() || 'امتحان';
+        const date = (document.getElementById('ownerExamDateInput').value || '').trim();
+        if (!subject || !date) {
+          showToast('يرجى إدخال اسم المادة وتاريخ الامتحان');
+          return;
+        }
+        const list = getUpcomingExamsList();
+        if (editingOwnerExamId) {
+          const idx = list.findIndex(x => String(x.id) === editingOwnerExamId);
+          if (idx >= 0) {
+            list[idx] = { id: editingOwnerExamId, subject, type, date };
+          }
+          siteData.upcomingExams = list;
+        } else {
+          list.push({ id: `ex_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, subject, type, date });
+          siteData.upcomingExams = list;
+        }
+        resetOwnerExamForm();
+        loadOwnerExams();
+        renderExamCountdown();
+        const ok = await saveSiteData(true);
+        showToast(ok ? 'تم حفظ موعد الامتحان ونشره للطلاب ✓' : 'حُفظ محلياً فقط (تعذر الاتصال بـ Supabase)');
+      });
+    })();
+
     // التشغيل الأولي
     updateOwnerStatsButtonVisibility();
     trackUniqueVisit();
     renderNotifyButton();
     renderNotice();
+    renderExamCountdown();
     renderPrep();
     renderCalculator();
     renderSchedule();
