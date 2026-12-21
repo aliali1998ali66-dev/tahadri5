@@ -2488,16 +2488,6 @@
       opacity: 0.55;
       cursor: not-allowed;
     }
-    @keyframes aiMicPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
-      50% { box-shadow: 0 0 0 7px rgba(225, 29, 72, 0); }
-    }
-    #aiMicBtn.is-listening {
-      background-color: #e11d48 !important;
-      color: #ffffff !important;
-      border-color: #fb7185 !important;
-      animation: aiMicPulse 1.3s infinite ease-in-out;
-    }
     #aiQuestionInput {
       background-color: #f8fafc;
       color: #0f172a;
@@ -2796,9 +2786,6 @@
       .tc-tab-bird, .tc-active-bird,
       .tc-bird-head, .tc-bird-wing, .tc-bird-eye, .tc-bird-tail,
       .ai-thinking-dot {
-        animation: none !important;
-      }
-      #aiMicBtn.is-listening {
         animation: none !important;
       }
       .tc-tab-bird-leaving, .tc-active-bird-leaving {
@@ -3969,15 +3956,7 @@
             <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
           </svg>
         </button>
-        <button id="aiMicBtn" type="button" title="إملاء صوتي" aria-label="إملاء صوتي" class="ai-tool-btn w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
-            <path d="M19 10v2a7 7 0 01-14 0v-2"/>
-            <line x1="12" y1="19" x2="12" y2="23"/>
-            <line x1="8" y1="23" x2="16" y2="23"/>
-          </svg>
-        </button>
-        <textarea id="aiQuestionInput" rows="1" maxlength="3000" placeholder="اكتب سؤالك أو تكلّم بالمايك..." class="flex-1 min-w-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-semibold resize-none"></textarea>
+        <textarea id="aiQuestionInput" rows="1" maxlength="3000" placeholder="اكتب سؤالك هنا..." class="flex-1 min-w-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-semibold resize-none"></textarea>
         <button id="aiStopBtn" type="button" class="hidden px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm shrink-0">إيقاف</button>
         <button id="aiSendBtn" type="submit" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed shrink-0 transition-colors">إرسال</button>
       </form>
@@ -8525,7 +8504,6 @@
     const messagesList = document.getElementById('aiMessagesList');
     const attachmentPreview = document.getElementById('aiAttachmentPreview');
     const attachBtn = document.getElementById('aiAttachBtn');
-    const micBtn = document.getElementById('aiMicBtn');
     const fileInput = document.getElementById('aiFileInput');
     const form = document.getElementById('aiChatForm');
     const input = document.getElementById('aiQuestionInput');
@@ -8543,7 +8521,7 @@
     const MEMORY_ENABLED_KEY = 'tahadri_ai_memory_enabled_v1';
     const MAX_MEMORIES = 35;
     const MAX_HISTORY_SEND = 12;
-    const WELCOME_TEXT = 'أهلاً بك! أنا الذكاء الاصطناعي لطلاب الخامس الأدبي. اسألني أي سؤال عن دروسك، أو تكلّم بالمايك، أو أرفق صورة/PDF/TXT، ومحادثاتك محفوظة تلقائياً على جهازك.';
+    const WELCOME_TEXT = 'أهلاً بك! أنا الذكاء الاصطناعي لطلاب الخامس الأدبي. اسألني أي سؤال عن دروسك، أو أرفق صورة/PDF/TXT، ومحادثاتك محفوظة تلقائياً على جهازك.';
 
     let chats = loadJsonStorage(CHATS_STORAGE_KEY, []);
     if (!Array.isArray(chats)) chats = [];
@@ -8559,13 +8537,6 @@
     let editingMsgId = null;
     let confirmDeleteChatId = null;
     let confirmClearAllMemory = false;
-
-    // Speech Recognition state
-    let recognition = null;
-    let isListening = false;
-    let speechTriedFallback = false;
-    let speechBaseText = '';
-    let speechSessionId = 0;
 
     function loadJsonStorage(key, fallback) {
       try {
@@ -9192,116 +9163,6 @@
       return out.join('');
     }
 
-    // ===== الصوت: إملاء صوتي لحظي ومستمر (STT: ar-IQ ثم ar-SA) =====
-    function resetMicButtonUI() {
-      isListening = false;
-      if (micBtn) {
-        micBtn.classList.remove('is-listening');
-        micBtn.title = 'إملاء صوتي';
-        micBtn.setAttribute('aria-label', 'إملاء صوتي');
-      }
-    }
-
-    function stopListening() {
-      speechSessionId += 1;
-      resetMicButtonUI();
-      const prevRec = recognition;
-      recognition = null;
-      if (prevRec) {
-        try { prevRec.onresult = null; prevRec.onerror = null; prevRec.onend = null; } catch (_) {}
-        try { prevRec.stop(); } catch (_) {}
-      }
-    }
-
-    function startSpeechRecognition(langCode, isFallback = false) {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        if (typeof showToast === 'function') showToast('المتصفح لا يدعم الإملاء الصوتي.');
-        return;
-      }
-
-      if (!isFallback) {
-        speechBaseText = String(input.value || '').trim();
-      }
-      const mySessionId = ++speechSessionId;
-      let localFinal = '';
-
-      try {
-        const rec = new SR();
-        recognition = rec;
-        rec.lang = langCode;
-        rec.interimResults = true;
-        rec.continuous = true;
-        rec.maxAlternatives = 1;
-
-        rec.onstart = () => {
-          if (mySessionId !== speechSessionId) return;
-          isListening = true;
-          if (micBtn) {
-            micBtn.classList.add('is-listening');
-            micBtn.title = 'جاري الاستماع... اضغط للإيقاف';
-            micBtn.setAttribute('aria-label', 'جاري الاستماع... اضغط للإيقاف');
-          }
-        };
-
-        rec.onresult = (event) => {
-          if (mySessionId !== speechSessionId) return;
-          let finalChunk = '';
-          let interimChunk = '';
-          const results = event && event.results;
-          if (results) {
-            for (let i = 0; i < results.length; i++) {
-              const res = results[i];
-              const part = res && res[0] ? String(res[0].transcript || '').trim() : '';
-              if (!part) continue;
-              if (res.isFinal) {
-                finalChunk = finalChunk ? `${finalChunk} ${part}` : part;
-              } else {
-                interimChunk = interimChunk ? `${interimChunk} ${part}` : part;
-              }
-            }
-          }
-          localFinal = finalChunk;
-          const combined = [speechBaseText, localFinal, interimChunk].filter(Boolean).join(' ');
-          input.value = combined;
-          input.style.height = 'auto';
-          input.style.height = Math.min(input.scrollHeight, 112) + 'px';
-          input.scrollTop = input.scrollHeight;
-        };
-
-        rec.onerror = (event) => {
-          if (mySessionId !== speechSessionId) return;
-          const code = event && event.error;
-          if ((code === 'language-not-supported' || code === 'language-unavailable') && langCode === 'ar-IQ' && !speechTriedFallback) {
-            speechTriedFallback = true;
-            try { rec.onresult = null; rec.onerror = null; rec.onend = null; rec.stop(); } catch (_) {}
-            recognition = null;
-            startSpeechRecognition('ar-SA', true);
-            return;
-          }
-          if (code === 'not-allowed' || code === 'service-not-allowed') {
-            if (typeof showToast === 'function') showToast('تم رفض إذن المايكروفون. اسمح به من إعدادات المتصفح.');
-          } else if (code === 'audio-capture') {
-            if (typeof showToast === 'function') showToast('لم يتم العثور على مايكروفون متاح.');
-          } else if (code !== 'no-speech' && code !== 'aborted') {
-            if (typeof showToast === 'function') showToast('تعذر التقاط الصوت، حاول مرة أخرى.');
-          }
-          stopListening();
-        };
-
-        rec.onend = () => {
-          if (mySessionId !== speechSessionId) return;
-          recognition = null;
-          resetMicButtonUI();
-        };
-
-        rec.start();
-      } catch (_) {
-        stopListening();
-        if (typeof showToast === 'function') showToast('تعذر تشغيل المايكروفون.');
-      }
-    }
-
     // ===== رسم الرسائل وأزرار التحكم =====
     function scrollMessagesToBottom() {
       messagesList.scrollTop = messagesList.scrollHeight;
@@ -9472,7 +9333,6 @@
       sendBtn.classList.toggle('hidden', loading);
       if (stopBtn) stopBtn.classList.toggle('hidden', !loading);
       if (attachBtn) attachBtn.disabled = loading;
-      if (micBtn) micBtn.disabled = loading;
       if (modelSelect) modelSelect.disabled = loading;
       quickButtons.forEach(btn => { btn.disabled = loading; });
 
@@ -9525,7 +9385,6 @@
     }
 
     function closeModal() {
-      stopListening();
       modal.classList.add('hidden');
       fab.setAttribute('aria-expanded', 'false');
     }
@@ -9655,7 +9514,6 @@
       const fileToSend = pendingFile;
       if ((!trimmed && !fileToSend) || isLoading) return;
 
-      if (isListening) stopListening();
       editingMsgId = null;
       togglePanel(null);
 
@@ -9739,17 +9597,6 @@
       fileInput.addEventListener('change', () => {
         const file = fileInput.files && fileInput.files[0];
         if (file) handleSelectedFile(file);
-      });
-    }
-
-    if (micBtn) {
-      micBtn.addEventListener('click', () => {
-        if (isListening) {
-          stopListening();
-        } else {
-          speechTriedFallback = false;
-          startSpeechRecognition('ar-IQ');
-        }
       });
     }
 
