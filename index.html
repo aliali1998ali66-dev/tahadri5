@@ -2606,6 +2606,51 @@
     html.dark #aiMemoryFooter {
       border-top-color: rgba(148, 163, 184, 0.22) !important;
     }
+    .ai-switch {
+      position: relative;
+      display: inline-flex;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .ai-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+    .ai-switch-slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #cbd5e1;
+      transition: background-color 0.18s ease;
+    }
+    .ai-switch-slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      top: 3px;
+      right: 3px;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      transition: transform 0.18s ease;
+    }
+    .ai-switch input:checked + .ai-switch-slider {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    .ai-switch input:checked + .ai-switch-slider::before {
+      transform: translateX(-20px);
+    }
+    html.dark .ai-switch-slider {
+      background-color: #334155 !important;
+    }
+    html.dark .ai-switch input:checked + .ai-switch-slider {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+    }
     html.dark .ai-messages-area {
       background-color: #0b1120 !important;
     }
@@ -3885,21 +3930,29 @@
           <div id="aiHistoryList" class="flex-1 overflow-y-auto px-3 pb-3 space-y-2"></div>
         </div>
 
-        <!-- لوحة الذاكرة الشخصية -->
+        <!-- لوحة الذاكرة الشخصية (تلقائية مثل Gemini) -->
         <div id="aiMemoryPanel" class="hidden ai-side-panel absolute inset-0 z-20 flex flex-col">
           <div class="ai-panel-header px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
-            <h4 class="text-xs sm:text-sm font-extrabold">الذاكرة الشخصية (على جهازك فقط)</h4>
+            <h4 class="text-xs sm:text-sm font-extrabold">الذاكرة</h4>
             <button id="closeAiMemoryPanel" type="button" class="ai-panel-icon-btn px-2.5 py-1 rounded-xl text-xs font-extrabold cursor-pointer">رجوع</button>
           </div>
-          <form id="aiMemoryAddForm" class="p-3 pb-2 flex items-center gap-2 shrink-0" novalidate>
-            <input id="aiMemoryInput" type="text" maxlength="200" placeholder="أضف معلومة (مثال: اسمي علي، أفضل الشرح المختصر)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none" />
-            <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer shrink-0">إضافة</button>
-          </form>
-          <div id="aiMemoryList" class="flex-1 overflow-y-auto px-3 pb-2 space-y-2"></div>
-          <div id="aiMemoryFooter" class="px-3 py-2.5 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 shrink-0">
+          <div class="p-3.5 pb-2 shrink-0">
+            <div class="ai-panel-item rounded-2xl p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <label for="aiMemoryToggle" class="block text-xs sm:text-sm font-extrabold cursor-pointer">تفعيل الذاكرة</label>
+                <p class="ai-panel-meta text-[11px] font-semibold leading-relaxed mt-1">يتذكر الذكاء الاصطناعي معلوماتك وتفضيلاتك تلقائياً أثناء الدردشة فقط (محفوظة على جهازك) لتقديم إجابات أدق حتى في المحادثات الجديدة.</p>
+              </div>
+              <label class="ai-switch" aria-label="تفعيل الذاكرة">
+                <input id="aiMemoryToggle" type="checkbox" checked />
+                <span class="ai-switch-slider"></span>
+              </label>
+            </div>
+          </div>
+          <div id="aiMemoryList" class="flex-1 overflow-y-auto px-3.5 pb-2 space-y-2"></div>
+          <div id="aiMemoryFooter" class="px-3.5 py-2.5 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
             <span id="aiMemoryStatusText" class="ai-panel-meta text-[11px] font-bold"></span>
             <div id="aiClearMemoryWrap" class="flex items-center gap-1.5">
-              <button id="aiClearMemoryBtn" type="button" class="ai-panel-danger-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer">مسح الكل</button>
+              <button id="aiClearMemoryBtn" type="button" class="ai-panel-danger-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer">مسح الذاكرة</button>
             </div>
           </div>
         </div>
@@ -8464,8 +8517,7 @@
     const historyList = document.getElementById('aiHistoryList');
     const memoryPanel = document.getElementById('aiMemoryPanel');
     const closeMemoryBtn = document.getElementById('closeAiMemoryPanel');
-    const memoryAddForm = document.getElementById('aiMemoryAddForm');
-    const memoryInput = document.getElementById('aiMemoryInput');
+    const memoryToggle = document.getElementById('aiMemoryToggle');
     const memoryList = document.getElementById('aiMemoryList');
     const memoryStatusText = document.getElementById('aiMemoryStatusText');
     const clearMemoryWrap = document.getElementById('aiClearMemoryWrap');
@@ -8488,6 +8540,7 @@
     const CHATS_STORAGE_KEY = 'tahadri_ai_chats_v1';
     const ACTIVE_CHAT_KEY = 'tahadri_ai_active_chat_v1';
     const MEMORY_STORAGE_KEY = 'tahadri_ai_memory_v1';
+    const MEMORY_ENABLED_KEY = 'tahadri_ai_memory_enabled_v1';
     const MAX_MEMORIES = 35;
     const MAX_HISTORY_SEND = 12;
     const WELCOME_TEXT = 'أهلاً بك! أنا الذكاء الاصطناعي لطلاب الخامس الأدبي. اسألني أي سؤال عن دروسك، أو تكلّم بالمايك، أو أرفق صورة/PDF/TXT، ومحادثاتك محفوظة تلقائياً على جهازك.';
@@ -8496,6 +8549,7 @@
     if (!Array.isArray(chats)) chats = [];
     let memories = loadJsonStorage(MEMORY_STORAGE_KEY, []);
     if (!Array.isArray(memories)) memories = [];
+    let memoryEnabled = loadStringStorage(MEMORY_ENABLED_KEY, 'true') !== 'false';
     let activeChatId = loadStringStorage(ACTIVE_CHAT_KEY, '');
 
     let isLoading = false;
@@ -8505,10 +8559,6 @@
     let editingMsgId = null;
     let confirmDeleteChatId = null;
     let confirmClearAllMemory = false;
-
-    // Speech Synthesis state
-    let speakingMsgId = null;
-    let activeSpeechBtn = null;
 
     // Speech Recognition state
     let recognition = null;
@@ -8612,12 +8662,17 @@
       }
     }
 
-    // ===== الذاكرة الشخصية (التقاط تلقائي + يدوي) =====
+    // ===== الذاكرة التلقائية (مثل Gemini — بدون إدخال يدوي) =====
+    function saveMemoryEnabled() {
+      try { localStorage.setItem(MEMORY_ENABLED_KEY, memoryEnabled ? 'true' : 'false'); } catch (_) {}
+    }
+
     function normalizeMemKey(text) {
       return String(text || '').replace(/\s+/g, ' ').trim().toLowerCase();
     }
 
-    function addMemoryFact(rawText, silent = false) {
+    function addMemoryFact(rawText) {
+      if (!memoryEnabled) return false;
       const text = String(rawText || '').replace(/\s+/g, ' ').trim().slice(0, 200);
       if (!text || text.length < 3) return false;
       const key = normalizeMemKey(text);
@@ -8626,37 +8681,40 @@
       if (memories.length > MAX_MEMORIES) memories = memories.slice(0, MAX_MEMORIES);
       saveMemories();
       renderMemoryPanel();
-      if (!silent && typeof showToast === 'function') showToast('تم حفظ معلومة في الذاكرة الشخصية ✓');
       return true;
     }
 
     function extractAutoMemories(messageText) {
+      if (!memoryEnabled) return;
       const text = String(messageText || '').trim();
       if (!text) return;
       const triggers = [
         /(?:^|[\s،,.])((?:اسمي|أسمي)\s+[^.!؟\n،,]{2,60})/i,
-        /(?:^|[\s،,.])((?:أحب|احب|أفضل\s+الشرح|افضل\s+الشرح|أفضل\s+طريقة|افضل\s+طريقة)\s+[^.!؟\n]{3,90})/i,
-        /(?:^|[\s،,.])((?:أدرس|ادرس)\s+[^.!؟\n]{3,90})/i,
-        /(?:^|[\s،,.])(?:احفظ\s+(?:أن|ان)|تذكر\s+(?:أن|ان)|تذكّر\s+(?:أن|ان))\s+([^.!؟\n]{3,140})/i,
-        /(?:^|[\s،,.])((?:أنا\s+أدرس|انا\s+ادرس|أنا\s+طالب|انا\s+طالب|أنا\s+طالبة|انا\s+طالبة)\s+[^.!؟\n]{3,90})/i
+        /(?:^|[\s،,.])((?:أنا\s+في|انا\s+في|صفي|بصف|الصف|أدرس\s+في|ادرس\s+في|أدرس|ادرس)\s+[^.!؟\n]{2,90})/i,
+        /(?:^|[\s،,.])((?:أنا\s+طالب|انا\s+طالب|أنا\s+طالبة|انا\s+طالبة)\s+[^.!؟\n]{2,90})/i,
+        /(?:^|[\s،,.])((?:أحب|احب|أعشق|اعشق|مادتي\s+المفضلة|أفضل\s+مادة|افضل\s+مادة)\s+[^.!؟\n]{3,90})/i,
+        /(?:^|[\s،,.])((?:أستصعب|استصعب|أواجه\s+صعوبة\s+في|اواجه\s+صعوبة\s+في|أجد\s+صعوبة\s+في|اجد\s+صعوبة\s+في|ضعيف\s+في|صعب\s+علي)\s+[^.!؟\n]{2,90})/i,
+        /(?:^|[\s،,.])((?:أفضل\s+الشرح|افضل\s+الشرح|أحب\s+الشرح|احب\s+الشرح|أفضل\s+طريقة|افضل\s+طريقة|أسلوب\s+الشرح|اشرح\s+لي\s+دائما|اشرح\s+لي\s+دائماً)\s+[^.!؟\n]{3,95})/i,
+        /(?:^|[\s،,.])(?:احفظ\s+(?:أن|ان)|تذكر\s+(?:أن|ان)|تذكّر\s+(?:أن|ان)|لا\s+تنس\s+(?:أن|ان)|لا\s+تنسى\s+(?:أن|ان))\s+([^.!؟\n]{3,140})/i
       ];
-      let savedAny = false;
       triggers.forEach((rx) => {
         const m = text.match(rx);
         if (m && m[1]) {
-          const added = addMemoryFact(m[1].trim(), true);
-          if (added) savedAny = true;
+          addMemoryFact(m[1].trim());
         }
       });
-      if (savedAny && typeof showToast === 'function') {
-        showToast('تم تذكّر معلومتك وحفظها في الذاكرة ✨');
-      }
     }
 
     function renderMemoryPanel() {
-      if (!memoryList) return;
+      if (memoryToggle) memoryToggle.checked = memoryEnabled;
       if (memoryStatusText) {
-        memoryStatusText.textContent = `${memories.length} معلومة محفوظة محلياً`;
+        if (!memoryEnabled) {
+          memoryStatusText.textContent = 'الذاكرة متوقفة حالياً';
+        } else {
+          memoryStatusText.textContent = memories.length > 0
+            ? `${memories.length} معلومة محفوظة تلقائياً`
+            : 'الذاكرة مفعّلة';
+        }
       }
       if (clearMemoryWrap) {
         clearMemoryWrap.innerHTML = '';
@@ -8674,7 +8732,7 @@
               confirmClearAllMemory = false;
               saveMemories();
               renderMemoryPanel();
-              if (typeof showToast === 'function') showToast('تم مسح الذاكرة الشخصية');
+              if (typeof showToast === 'function') showToast('تم مسح الذاكرة ✓');
             });
             const noBtn = document.createElement('button');
             noBtn.type = 'button';
@@ -8691,7 +8749,7 @@
             const clrBtn = document.createElement('button');
             clrBtn.type = 'button';
             clrBtn.className = 'ai-panel-danger-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer';
-            clrBtn.textContent = 'مسح الكل';
+            clrBtn.textContent = 'مسح الذاكرة';
             clrBtn.addEventListener('click', () => {
               confirmClearAllMemory = true;
               renderMemoryPanel();
@@ -8701,11 +8759,14 @@
         }
       }
 
+      if (!memoryList) return;
       memoryList.innerHTML = '';
       if (memories.length === 0) {
         const empty = document.createElement('div');
-        empty.className = 'ai-panel-meta text-xs font-bold text-center py-8 px-4 leading-relaxed';
-        empty.textContent = 'لا توجد معلومات محفوظة بعد. اكتب مثلاً «اسمي علي» أو «أفضل الشرح بالنقاط» أو «تذكر أنني أمتحن الأحد» وسيتم حفظها تلقائياً.';
+        empty.className = 'ai-panel-meta text-xs font-bold text-center py-6 px-4 leading-relaxed';
+        empty.textContent = memoryEnabled
+          ? 'لا توجد معلومات محفوظة بعد.'
+          : 'الذاكرة متوقفة — لن يتم حفظ أو إرسال أي معلومات.';
         memoryList.appendChild(empty);
         return;
       }
@@ -8853,7 +8914,6 @@
 
         item.addEventListener('click', () => {
           stopActiveRequest(false);
-          stopSpeech();
           editingMsgId = null;
           activeChatId = chat.id;
           saveActiveChatId();
@@ -9130,63 +9190,6 @@
       return out.join('');
     }
 
-    function stripMarkdownForSpeech(rawText) {
-      return String(rawText || '')
-        .replace(/```[\s\S]*?```/g, ' ')
-        .replace(/[#*_`>|~]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    // ===== الصوت: استماع (TTS) =====
-    function stopSpeech() {
-      try {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      } catch (_) {}
-      if (activeSpeechBtn) {
-        activeSpeechBtn.classList.remove('is-active');
-        activeSpeechBtn.textContent = 'استماع';
-        activeSpeechBtn = null;
-      }
-      speakingMsgId = null;
-    }
-
-    function toggleSpeech(msgId, text, btn) {
-      if (!('speechSynthesis' in window)) {
-        if (typeof showToast === 'function') showToast('المتصفح لا يدعم ميزة القراءة الصوتية');
-        return;
-      }
-      if (speakingMsgId === msgId) {
-        stopSpeech();
-        return;
-      }
-      stopSpeech();
-      const plain = stripMarkdownForSpeech(text);
-      if (!plain) return;
-      try {
-        const utter = new SpeechSynthesisUtterance(plain);
-        utter.lang = 'ar-IQ';
-        utter.rate = 0.98;
-        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-        const arVoice = voices.find(v => /ar[-_]?iq/i.test(v.lang))
-          || voices.find(v => /ar[-_]?sa/i.test(v.lang))
-          || voices.find(v => /^ar/i.test(v.lang));
-        if (arVoice) {
-          utter.voice = arVoice;
-          utter.lang = arVoice.lang;
-        }
-        speakingMsgId = msgId;
-        activeSpeechBtn = btn;
-        btn.classList.add('is-active');
-        btn.textContent = 'إيقاف الصوت';
-        utter.onend = () => { if (speakingMsgId === msgId) stopSpeech(); };
-        utter.onerror = () => { if (speakingMsgId === msgId) stopSpeech(); };
-        window.speechSynthesis.speak(utter);
-      } catch (_) {
-        stopSpeech();
-      }
-    }
-
     // ===== الصوت: إملاء صوتي (STT: ar-IQ ثم ar-SA) =====
     function stopListening() {
       isListening = false;
@@ -9395,16 +9398,9 @@
           bindCodeCopyButtons(bubble);
           row.appendChild(bubble);
 
-          // أزرار التحكم تحت كل رد (استماع، نسخ، إعادة المحاولة، مشاركة)
+          // زر نسخ فقط تحت كل رد
           const actions = document.createElement('div');
           actions.className = 'ai-msg-actions';
-
-          const listenBtn = document.createElement('button');
-          listenBtn.type = 'button';
-          listenBtn.className = 'ai-action-btn' + (speakingMsgId === msg.id ? ' is-active' : '');
-          listenBtn.textContent = speakingMsgId === msg.id ? 'إيقاف الصوت' : 'استماع';
-          if (speakingMsgId === msg.id) activeSpeechBtn = listenBtn;
-          listenBtn.addEventListener('click', () => toggleSpeech(msg.id, msg.text, listenBtn));
 
           const copyBtn = document.createElement('button');
           copyBtn.type = 'button';
@@ -9417,30 +9413,7 @@
             });
           });
 
-          const retryBtn = document.createElement('button');
-          retryBtn.type = 'button';
-          retryBtn.className = 'ai-action-btn';
-          retryBtn.textContent = 'إعادة المحاولة';
-          retryBtn.disabled = isLoading;
-          retryBtn.addEventListener('click', () => retryAssistantMessage(idx));
-
-          const shareBtn = document.createElement('button');
-          shareBtn.type = 'button';
-          shareBtn.className = 'ai-action-btn';
-          shareBtn.textContent = 'مشاركة';
-          shareBtn.addEventListener('click', () => {
-            const shareText = String(msg.text || '');
-            if (navigator.share) {
-              navigator.share({ title: 'الذكاء الاصطناعي — الخامس الأدبي', text: shareText }).catch(() => {});
-            } else {
-              safeCopy(shareText, 'تم نسخ الرد للمشاركة ✓');
-            }
-          });
-
-          actions.appendChild(listenBtn);
           actions.appendChild(copyBtn);
-          actions.appendChild(retryBtn);
-          actions.appendChild(shareBtn);
           row.appendChild(actions);
         }
 
@@ -9493,7 +9466,6 @@
 
     function startNewChat() {
       stopActiveRequest(false);
-      stopSpeech();
       clearPendingFile();
       editingMsgId = null;
       activeChatId = '';
@@ -9513,7 +9485,6 @@
     }
 
     function closeModal() {
-      stopSpeech();
       stopListening();
       modal.classList.add('hidden');
       fab.setAttribute('aria-expanded', 'false');
@@ -9546,9 +9517,11 @@
       const bodyPayload = {
         question,
         model,
-        history,
-        memory: memories.map(m => m.text)
+        history
       };
+      if (memoryEnabled && memories.length > 0) {
+        bodyPayload.memory = memories.map(m => m.text);
+      }
       if (fileObj) {
         bodyPayload.file = {
           name: fileObj.name,
@@ -9642,7 +9615,6 @@
       const fileToSend = pendingFile;
       if ((!trimmed && !fileToSend) || isLoading) return;
 
-      stopSpeech();
       if (isListening) stopListening();
       editingMsgId = null;
       togglePanel(null);
@@ -9681,42 +9653,6 @@
       });
     }
 
-    async function retryAssistantMessage(botMsgIndex) {
-      if (isLoading) return;
-      const chat = getActiveChat();
-      if (!chat || !Array.isArray(chat.messages)) return;
-      let userIdx = -1;
-      for (let j = botMsgIndex - 1; j >= 0; j--) {
-        if (chat.messages[j].role === 'user') { userIdx = j; break; }
-      }
-      if (userIdx < 0) return;
-
-      const userMsg = chat.messages[userIdx];
-      const question = String(userMsg.rawText || userMsg.text || '').trim();
-      if (!question) return;
-
-      stopSpeech();
-      const model = modelSelect && modelSelect.value ? modelSelect.value : DEFAULT_MODEL;
-      const historyBefore = chat.messages
-        .slice(0, userIdx)
-        .filter(m => m.role === 'user' || m.role === 'assistant')
-        .slice(-MAX_HISTORY_SEND)
-        .map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', text: String(m.text || '') }));
-
-      chat.messages = chat.messages.slice(0, userIdx + 1);
-      chat.updatedAt = Date.now();
-      saveChats();
-      renderActiveChat();
-
-      await callAiBackend({
-        question,
-        model,
-        fileObj: null,
-        history: historyBefore,
-        chatId: chat.id
-      });
-    }
-
     // ===== ربط الأحداث =====
     fab.addEventListener('click', () => {
       if (modal.classList.contains('hidden')) openModal();
@@ -9744,14 +9680,15 @@
       togglePanel(opening ? 'memory' : null);
     });
     if (closeMemoryBtn) closeMemoryBtn.addEventListener('click', () => togglePanel(null));
-    if (memoryAddForm && memoryInput) {
-      memoryAddForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const val = memoryInput.value.trim();
-        if (!val) return;
-        const added = addMemoryFact(val, false);
-        if (added) memoryInput.value = '';
-        else if (typeof showToast === 'function') showToast('هذه المعلومة محفوظة مسبقاً');
+    if (memoryToggle) {
+      memoryToggle.checked = memoryEnabled;
+      memoryToggle.addEventListener('change', () => {
+        memoryEnabled = Boolean(memoryToggle.checked);
+        saveMemoryEnabled();
+        renderMemoryPanel();
+        if (typeof showToast === 'function') {
+          showToast(memoryEnabled ? 'تم تفعيل الذاكرة التلقائية ✓' : 'تم إيقاف الذاكرة');
+        }
       });
     }
 
