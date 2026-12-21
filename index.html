@@ -2065,6 +2065,36 @@
       color: #fda4af !important;
     }
 
+    #ownerExamDateInput {
+      color-scheme: light;
+    }
+    html.dark #ownerExamDateInput {
+      color-scheme: dark;
+    }
+    #ownerExamDateInput.tc-date-empty,
+    #ownerExamDateInput.tc-date-empty::-webkit-datetime-edit,
+    #ownerExamDateInput.tc-date-empty::-webkit-datetime-edit-fields-wrapper,
+    #ownerExamDateInput.tc-date-empty::-webkit-datetime-edit-text,
+    #ownerExamDateInput.tc-date-empty::-webkit-datetime-edit-month-field,
+    #ownerExamDateInput.tc-date-empty::-webkit-datetime-edit-day-field,
+    #ownerExamDateInput.tc-date-empty::-webkit-datetime-edit-year-field,
+    html.dark #ownerExamsSection #ownerExamDateInput.tc-date-empty,
+    html.dark #ownerExamsSection #ownerExamDateInput.tc-date-empty::-webkit-datetime-edit,
+    html.dark #ownerExamsSection #ownerExamDateInput.tc-date-empty::-webkit-datetime-edit-fields-wrapper,
+    html.dark #ownerExamsSection #ownerExamDateInput.tc-date-empty::-webkit-datetime-edit-text,
+    html.dark #ownerExamsSection #ownerExamDateInput.tc-date-empty::-webkit-datetime-edit-month-field,
+    html.dark #ownerExamsSection #ownerExamDateInput.tc-date-empty::-webkit-datetime-edit-day-field,
+    html.dark #ownerExamsSection #ownerExamDateInput.tc-date-empty::-webkit-datetime-edit-year-field {
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+    }
+    #ownerExamDatePlaceholder {
+      color: #475569;
+    }
+    html.dark #ownerExamDatePlaceholder {
+      color: #cbd5e1 !important;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -3040,7 +3070,10 @@
               <input id="ownerExamTypeInput" type="text" maxlength="60" placeholder="نوع الامتحان (شهري، يومي...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-indigo-600 focus:outline-none" />
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <input id="ownerExamDateInput" type="date" dir="ltr" class="flex-1 min-w-[140px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-indigo-600 focus:outline-none" />
+              <div id="ownerExamDateWrap" class="relative flex-1 min-w-[160px]">
+                <input id="ownerExamDateInput" type="date" dir="ltr" lang="en-GB" style="direction: ltr; unicode-bidi: isolate; text-align: right;" class="tc-date-empty w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-indigo-600 focus:outline-none cursor-pointer" />
+                <span id="ownerExamDatePlaceholder" class="pointer-events-none absolute inset-y-0 right-9 left-3 flex items-center justify-start text-xs font-bold truncate">اختر تاريخ الامتحان</span>
+              </div>
               <button id="saveOwnerExamBtn" type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">إضافة موعد</button>
               <button id="cancelEditOwnerExamBtn" type="button" class="hidden px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer">إلغاء</button>
             </div>
@@ -6403,6 +6436,7 @@
           document.getElementById('ownerExamSubjectInput').value = ex.subject || '';
           document.getElementById('ownerExamTypeInput').value = ex.type || '';
           document.getElementById('ownerExamDateInput').value = ex.date || '';
+          syncOwnerExamDateUI();
           document.getElementById('saveOwnerExamBtn').textContent = 'حفظ التعديل';
           document.getElementById('cancelEditOwnerExamBtn').classList.remove('hidden');
         });
@@ -6421,10 +6455,20 @@
       });
     }
 
+    function syncOwnerExamDateUI() {
+      const dateInput = document.getElementById('ownerExamDateInput');
+      const placeholder = document.getElementById('ownerExamDatePlaceholder');
+      if (!dateInput) return;
+      const hasValue = Boolean((dateInput.value || '').trim());
+      dateInput.classList.toggle('tc-date-empty', !hasValue);
+      if (placeholder) placeholder.classList.toggle('hidden', hasValue);
+    }
+
     function resetOwnerExamForm() {
       editingOwnerExamId = null;
       const form = document.getElementById('ownerExamForm');
       if (form) form.reset();
+      syncOwnerExamDateUI();
       const saveBtn = document.getElementById('saveOwnerExamBtn');
       if (saveBtn) saveBtn.textContent = 'إضافة موعد';
       const cancelBtn = document.getElementById('cancelEditOwnerExamBtn');
@@ -6434,7 +6478,20 @@
     (function initOwnerExamForm() {
       const form = document.getElementById('ownerExamForm');
       const cancelBtn = document.getElementById('cancelEditOwnerExamBtn');
+      const dateInput = document.getElementById('ownerExamDateInput');
       if (!form) return;
+      if (dateInput) {
+        syncOwnerExamDateUI();
+        dateInput.addEventListener('input', syncOwnerExamDateUI);
+        dateInput.addEventListener('change', syncOwnerExamDateUI);
+        dateInput.addEventListener('click', () => {
+          try {
+            if (typeof dateInput.showPicker === 'function') {
+              dateInput.showPicker();
+            }
+          } catch (_) {}
+        });
+      }
       if (cancelBtn) cancelBtn.addEventListener('click', resetOwnerExamForm);
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
