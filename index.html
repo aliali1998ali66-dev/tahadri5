@@ -694,18 +694,16 @@
       filter: brightness(1.08);
     }
 
-    /* Glowing Feature Portal Cards (7 cards: 4 top + 3 bottom evenly balanced) */
+    /* Glowing Feature Portal Cards (8 cards: 4 top + 4 bottom evenly balanced) */
     .tc-portal-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 14px;
       margin-top: 18px;
     }
-    .tc-portal-grid > .tc-portal-card {
-      grid-column: span 3;
-    }
+    .tc-portal-grid > .tc-portal-card,
     .tc-portal-grid > .tc-portal-card:nth-child(n+5) {
-      grid-column: span 4;
+      grid-column: span 3;
     }
 
     .tc-portal-card {
@@ -828,6 +826,13 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), 0 0 22px rgba(244, 114, 182, 0.26);
     }
     .tc-card-coral:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.40), 0 0 32px rgba(244, 114, 182, 0.45); }
+
+    .tc-card-ai {
+      background: radial-gradient(circle at 50% 0%, rgba(129, 140, 248, 0.48), transparent 65%), linear-gradient(165deg, rgba(67, 56, 202, 0.86), rgba(30, 27, 75, 0.96));
+      border: 1px solid rgba(165, 180, 252, 0.68);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34), 0 0 24px rgba(99, 102, 241, 0.30);
+    }
+    .tc-card-ai:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), 0 0 34px rgba(129, 140, 248, 0.52); }
 
     html:not(.dark) .tc-portal-card {
       color: #ffffff;
@@ -1090,11 +1095,9 @@
       .tc-portal-grid {
         grid-template-columns: repeat(6, minmax(0, 1fr));
       }
-      .tc-portal-grid > .tc-portal-card {
-        grid-column: span 3;
-      }
+      .tc-portal-grid > .tc-portal-card,
       .tc-portal-grid > .tc-portal-card:nth-child(n+5) {
-        grid-column: span 2;
+        grid-column: span 3;
       }
       .tc-bento-grid {
         grid-template-columns: 1fr 1fr;
@@ -1188,11 +1191,9 @@
         gap: 10px;
       }
       .tc-portal-grid > .tc-portal-card,
-      .tc-portal-grid > .tc-portal-card:nth-child(n+5) {
-        grid-column: auto;
-      }
+      .tc-portal-grid > .tc-portal-card:nth-child(n+5),
       .tc-portal-grid > .tc-portal-card:last-child {
-        grid-column: 1 / -1;
+        grid-column: auto;
       }
       .tc-bento-grid {
         grid-template-columns: 1fr;
@@ -2095,7 +2096,7 @@
       color: #cbd5e1 !important;
     }
 
-    /* ===== المساعد الذكي (زر عائم + نافذة محادثة) ===== */
+    /* ===== الذكاء الاصطناعي (زر عائم + نافذة محادثة متكاملة) ===== */
     #aiAssistantFab {
       position: fixed;
       bottom: max(1.1rem, env(safe-area-inset-bottom));
@@ -2141,6 +2142,7 @@
     }
 
     #aiAssistantDialog {
+      position: relative;
       background-color: #ffffff;
       border: 1px solid #e2e8f0;
       color: #0f172a;
@@ -2153,11 +2155,15 @@
     .ai-header-btn {
       background-color: rgba(255, 255, 255, 0.16);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       transition: background-color 0.15s ease;
     }
     .ai-header-btn:hover {
       background-color: rgba(255, 255, 255, 0.28);
+    }
+    .ai-header-btn.is-active {
+      background-color: rgba(255, 255, 255, 0.34);
+      border-color: rgba(255, 255, 255, 0.62);
     }
     .ai-model-bar {
       background-color: #f1f5f9;
@@ -2184,6 +2190,7 @@
     .ai-quick-bar {
       background-color: #f8fafc;
       border-bottom: 1px solid #e2e8f0;
+      scrollbar-width: thin;
     }
     .ai-quick-chip {
       background-color: #eef2ff;
@@ -2199,6 +2206,62 @@
       opacity: 0.55;
       cursor: not-allowed;
     }
+
+    /* لوحتا السجل والذاكرة */
+    .ai-side-panel {
+      background-color: #ffffff;
+      color: #0f172a;
+      border-top: 1px solid #e2e8f0;
+    }
+    .ai-panel-header {
+      background-color: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .ai-panel-item {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .ai-panel-item:hover {
+      background-color: #eef2ff;
+      border-color: #c7d2fe;
+    }
+    .ai-panel-item.is-current {
+      background-color: #eef2ff;
+      border-color: #6366f1;
+    }
+    .ai-panel-item.is-pinned {
+      border-color: #f59e0b;
+    }
+    .ai-panel-meta {
+      color: #64748b;
+    }
+    .ai-panel-icon-btn {
+      background-color: #ffffff;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .ai-panel-icon-btn:hover {
+      background-color: #eef2ff;
+      color: #4f46e5;
+    }
+    .ai-panel-icon-btn.is-pinned {
+      background-color: #fef3c7;
+      color: #b45309;
+      border-color: #fcd34d;
+    }
+    .ai-panel-danger-btn {
+      background-color: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+    }
+    .ai-panel-danger-btn:hover {
+      background-color: #ffe4e6;
+    }
+
+    /* منطقة الرسائل + Markdown */
     .ai-messages-area {
       background-color: #f8fafc;
     }
@@ -2213,19 +2276,173 @@
       border: 1px solid #e2e8f0;
       border-bottom-right-radius: 0.375rem;
     }
-    .ai-msg-bot code {
-      background-color: #f1f5f9;
-      color: #3730a3;
-      padding: 0.1rem 0.35rem;
-      border-radius: 0.35rem;
-      font-size: 0.9em;
-    }
     .ai-msg-error {
       background-color: #fff1f2;
       color: #9f1239;
       border: 1px solid #fecdd3;
       border-bottom-right-radius: 0.375rem;
     }
+    .ai-md {
+      font-size: 0.85rem;
+      line-height: 1.72;
+    }
+    .ai-md > *:first-child { margin-top: 0; }
+    .ai-md > *:last-child { margin-bottom: 0; }
+    .ai-md p { margin: 0.45rem 0; }
+    .ai-md h1, .ai-md h2, .ai-md h3, .ai-md h4 {
+      font-weight: 800;
+      line-height: 1.45;
+      margin: 0.7rem 0 0.3rem;
+      color: #1e1b4b;
+    }
+    .ai-md h1 { font-size: 1.08rem; }
+    .ai-md h2 { font-size: 1rem; }
+    .ai-md h3 { font-size: 0.94rem; }
+    .ai-md h4 { font-size: 0.88rem; }
+    .ai-md ul, .ai-md ol {
+      margin: 0.4rem 0;
+      padding-right: 1.25rem;
+      padding-left: 0;
+    }
+    .ai-md ul { list-style: disc; }
+    .ai-md ol { list-style: decimal; }
+    .ai-md li { margin: 0.22rem 0; }
+    .ai-md blockquote {
+      margin: 0.55rem 0;
+      padding: 0.45rem 0.8rem;
+      border-right: 3px solid #6366f1;
+      background-color: #eef2ff;
+      color: #312e81;
+      border-radius: 0.5rem;
+    }
+    .ai-md hr {
+      border: 0;
+      border-top: 1px solid #cbd5e1;
+      margin: 0.7rem 0;
+    }
+    .ai-md code {
+      background-color: #f1f5f9;
+      color: #3730a3;
+      padding: 0.1rem 0.38rem;
+      border-radius: 0.35rem;
+      font-size: 0.88em;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    .ai-code-block {
+      margin: 0.55rem 0;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      direction: ltr;
+      text-align: left;
+    }
+    .ai-code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.35rem 0.7rem;
+      background-color: #1e293b;
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .ai-code-copy-btn {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 0.45rem;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ai-code-copy-btn:hover { background-color: rgba(255, 255, 255, 0.22); }
+    .ai-code-block pre {
+      margin: 0;
+      padding: 0.75rem;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      white-space: pre;
+    }
+    .ai-code-block pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      display: inline;
+      font-size: inherit;
+    }
+    .ai-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 0.55rem 0;
+      border-radius: 0.75rem;
+      border: 1px solid #cbd5e1;
+    }
+    .ai-table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 280px;
+    }
+    .ai-table-wrap th {
+      background-color: #eef2ff;
+      color: #1e1b4b;
+      font-weight: 800;
+      padding: 0.48rem 0.65rem;
+      border-bottom: 1px solid #cbd5e1;
+      text-align: right;
+    }
+    .ai-table-wrap td {
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: right;
+      vertical-align: top;
+    }
+    .ai-table-wrap tr:last-child td { border-bottom: 0; }
+    .ai-table-wrap tr:nth-child(even) td { background-color: #f8fafc; }
+
+    /* أزرار التحكم تحت الرسائل */
+    .ai-msg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.35rem;
+    }
+    .ai-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 0.6rem;
+      font-size: 0.69rem;
+      font-weight: 700;
+      background-color: #ffffff;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .ai-action-btn:hover:not(:disabled) {
+      background-color: #eef2ff;
+      color: #4338ca;
+      border-color: #a5b4fc;
+    }
+    .ai-action-btn.is-active {
+      background-color: #e0e7ff;
+      color: #3730a3;
+      border-color: #818cf8;
+    }
+    .ai-action-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
     .ai-attachment-bar {
       background-color: #f8fafc;
       border-top: 1px solid #e2e8f0;
@@ -2256,20 +2473,30 @@
       background-color: #ffffff;
       border-top: 1px solid #e2e8f0;
     }
-    #aiAttachBtn {
+    .ai-tool-btn {
       background-color: #f1f5f9;
       color: #334155;
       border: 1px solid #cbd5e1;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    #aiAttachBtn:hover:not(:disabled) {
+    .ai-tool-btn:hover:not(:disabled) {
       background-color: #eef2ff;
       color: #4f46e5;
       border-color: #a5b4fc;
     }
-    #aiAttachBtn:disabled {
+    .ai-tool-btn:disabled {
       opacity: 0.55;
       cursor: not-allowed;
+    }
+    @keyframes aiMicPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(225, 29, 72, 0); }
+    }
+    #aiMicBtn.is-listening {
+      background-color: #e11d48 !important;
+      color: #ffffff !important;
+      border-color: #fb7185 !important;
+      animation: aiMicPulse 1.3s infinite ease-in-out;
     }
     #aiQuestionInput {
       background-color: #f8fafc;
@@ -2287,6 +2514,7 @@
       color: #64748b;
     }
 
+    /* الوضع الليلي */
     html.dark #aiAssistantDialog {
       background-color: #0f172a !important;
       border-color: rgba(148, 163, 184, 0.28) !important;
@@ -2325,6 +2553,59 @@
     html.dark .ai-quick-chip:hover:not(:disabled) {
       background-color: rgba(99, 102, 241, 0.34) !important;
     }
+    html.dark .ai-side-panel {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-top-color: rgba(148, 163, 184, 0.22) !important;
+    }
+    html.dark .ai-panel-header {
+      background-color: #1e293b !important;
+      border-bottom-color: rgba(148, 163, 184, 0.24) !important;
+    }
+    html.dark .ai-panel-item {
+      background-color: #1e293b !important;
+      border-color: rgba(148, 163, 184, 0.26) !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark .ai-panel-item:hover {
+      background-color: rgba(99, 102, 241, 0.18) !important;
+      border-color: rgba(129, 140, 248, 0.45) !important;
+    }
+    html.dark .ai-panel-item.is-current {
+      background-color: rgba(99, 102, 241, 0.24) !important;
+      border-color: #818cf8 !important;
+    }
+    html.dark .ai-panel-item.is-pinned {
+      border-color: rgba(251, 191, 36, 0.6) !important;
+    }
+    html.dark .ai-panel-meta {
+      color: #94a3b8 !important;
+    }
+    html.dark .ai-panel-icon-btn {
+      background-color: #0f172a !important;
+      color: #cbd5e1 !important;
+      border-color: rgba(148, 163, 184, 0.3) !important;
+    }
+    html.dark .ai-panel-icon-btn:hover {
+      background-color: rgba(99, 102, 241, 0.25) !important;
+      color: #e0e7ff !important;
+    }
+    html.dark .ai-panel-icon-btn.is-pinned {
+      background-color: rgba(245, 158, 11, 0.24) !important;
+      color: #fde68a !important;
+      border-color: rgba(251, 191, 36, 0.5) !important;
+    }
+    html.dark .ai-panel-danger-btn {
+      background-color: rgba(244, 63, 94, 0.18) !important;
+      color: #fecdd3 !important;
+      border-color: rgba(251, 113, 133, 0.4) !important;
+    }
+    html.dark .ai-panel-danger-btn:hover {
+      background-color: rgba(244, 63, 94, 0.32) !important;
+    }
+    html.dark #aiMemoryFooter {
+      border-top-color: rgba(148, 163, 184, 0.22) !important;
+    }
     html.dark .ai-messages-area {
       background-color: #0b1120 !important;
     }
@@ -2333,14 +2614,62 @@
       color: #f1f5f9 !important;
       border-color: rgba(148, 163, 184, 0.26) !important;
     }
-    html.dark .ai-msg-bot code {
+    html.dark .ai-md h1,
+    html.dark .ai-md h2,
+    html.dark .ai-md h3,
+    html.dark .ai-md h4 {
+      color: #e0e7ff !important;
+    }
+    html.dark .ai-md blockquote {
+      background-color: rgba(99, 102, 241, 0.18) !important;
+      color: #e0e7ff !important;
+      border-right-color: #818cf8 !important;
+    }
+    html.dark .ai-md hr {
+      border-top-color: rgba(148, 163, 184, 0.3) !important;
+    }
+    html.dark .ai-md code {
       background-color: #0f172a !important;
       color: #c7d2fe !important;
+    }
+    html.dark .ai-code-block {
+      border-color: rgba(148, 163, 184, 0.3) !important;
+      background-color: #020617 !important;
+    }
+    html.dark .ai-table-wrap {
+      border-color: rgba(148, 163, 184, 0.3) !important;
+    }
+    html.dark .ai-table-wrap th {
+      background-color: #0f172a !important;
+      color: #e0e7ff !important;
+      border-bottom-color: rgba(148, 163, 184, 0.3) !important;
+    }
+    html.dark .ai-table-wrap td {
+      border-bottom-color: rgba(148, 163, 184, 0.18) !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark .ai-table-wrap tr:nth-child(even) td {
+      background-color: rgba(15, 23, 42, 0.45) !important;
     }
     html.dark .ai-msg-error {
       background-color: rgba(136, 19, 55, 0.42) !important;
       color: #fecdd3 !important;
       border-color: rgba(251, 113, 133, 0.45) !important;
+    }
+    html.dark .ai-action-btn {
+      background-color: #1e293b !important;
+      color: #cbd5e1 !important;
+      border-color: rgba(148, 163, 184, 0.3) !important;
+    }
+    html.dark .ai-action-btn:hover:not(:disabled) {
+      background-color: rgba(99, 102, 241, 0.25) !important;
+      color: #e0e7ff !important;
+      border-color: #818cf8 !important;
+    }
+    html.dark .ai-action-btn.is-active {
+      background-color: rgba(99, 102, 241, 0.36) !important;
+      color: #ffffff !important;
+      border-color: #a5b4fc !important;
     }
     html.dark .ai-attachment-bar {
       background-color: #0b1120 !important;
@@ -2371,12 +2700,12 @@
       background-color: #0f172a !important;
       border-top-color: rgba(148, 163, 184, 0.22) !important;
     }
-    html.dark #aiAttachBtn {
+    html.dark .ai-tool-btn {
       background-color: #1e293b !important;
       color: #e2e8f0 !important;
       border-color: rgba(148, 163, 184, 0.35) !important;
     }
-    html.dark #aiAttachBtn:hover:not(:disabled) {
+    html.dark .ai-tool-btn:hover:not(:disabled) {
       background-color: rgba(99, 102, 241, 0.26) !important;
       color: #e0e7ff !important;
       border-color: #818cf8 !important;
@@ -2422,6 +2751,9 @@
       .tc-tab-bird, .tc-active-bird,
       .tc-bird-head, .tc-bird-wing, .tc-bird-eye, .tc-bird-tail,
       .ai-thinking-dot {
+        animation: none !important;
+      }
+      #aiMicBtn.is-listening {
         animation: none !important;
       }
       .tc-tab-bird-leaving, .tc-active-bird-leaving {
@@ -2707,6 +3039,31 @@
           <div class="tc-portal-title">تواصل معنا</div>
           <div class="tc-portal-desc">بلّغ عن مشكلتك وسيتم مراجعتها وحلها بأقرب وقت</div>
           <span class="tc-portal-btn">أرسل الآن ←</span>
+        </button>
+
+        <!-- الذكاء الاصطناعي (بنفسجي-أزرق لامع متوهج) -->
+        <button id="portalAiAssistantCard" type="button" class="tc-portal-card tc-card-ai">
+          <div class="tc-portal-icon" aria-hidden="true">
+            <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="gAiCard" x1="10" y1="8" x2="54" y2="56">
+                  <stop stop-color="#93c5fd"/>
+                  <stop offset="0.48" stop-color="#818cf8"/>
+                  <stop offset="1" stop-color="#c084fc"/>
+                </linearGradient>
+                <linearGradient id="gAiSparkSmall" x1="38" y1="10" x2="56" y2="28">
+                  <stop stop-color="#e0f2fe"/>
+                  <stop offset="1" stop-color="#f0abfc"/>
+                </linearGradient>
+              </defs>
+              <path d="M27 11l4.4 13.6L45 29l-13.6 4.4L27 47l-4.4-13.6L9 29l13.6-4.4L27 11z" fill="url(#gAiCard)" stroke="#eef2ff" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M47 11l2.2 6.8L56 20l-6.8 2.2L47 29l-2.2-6.8L38 20l6.8-2.2L47 11z" fill="url(#gAiSparkSmall)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M45 41l1.5 4.5L51 47l-4.5 1.5L45 53l-1.5-4.5L39 47l4.5-1.5L45 41z" fill="#e0e7ff" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="tc-portal-title">الذكاء الاصطناعي</div>
+          <div class="tc-portal-desc">اسأل عن دروسك، لخّص، وارفع صورة سؤالك</div>
+          <span class="tc-portal-btn">اسأل الآن ←</span>
         </button>
       </div>
 
@@ -3457,20 +3814,20 @@
     </div>
   </div>
 
-  <!-- زر المساعد الذكي العائم (لا يظهر في حفظ كصورة) -->
-  <button id="aiAssistantFab" type="button" data-html2canvas-ignore="true" aria-label="افتح المساعد الذكي" aria-expanded="false" aria-controls="aiAssistantModal">
+  <!-- زر الذكاء الاصطناعي العائم (لا يظهر في حفظ كصورة) -->
+  <button id="aiAssistantFab" type="button" data-html2canvas-ignore="true" aria-label="افتح الذكاء الاصطناعي" aria-expanded="false" aria-controls="aiAssistantModal">
     <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/>
       <path d="M19 15l.9 2.4L22.3 18l-2.4.9L19 21.3l-.9-2.4L15.7 18l2.4-.9L19 15z"/>
     </svg>
-    <span>المساعد الذكي</span>
+    <span>الذكاء الاصطناعي</span>
   </button>
 
-  <!-- نافذة محادثة المساعد الذكي -->
-  <div id="aiAssistantModal" data-html2canvas-ignore="true" class="hidden fixed inset-0 z-[98] bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-2.5 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="aiAssistantTitle">
-    <div id="aiAssistantDialog" class="w-full max-w-2xl h-[86dvh] sm:h-[640px] max-h-[92vh] rounded-3xl overflow-hidden flex flex-col">
+  <!-- نافذة محادثة الذكاء الاصطناعي -->
+  <div id="aiAssistantModal" data-html2canvas-ignore="true" class="hidden fixed inset-0 z-[98] bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="aiAssistantTitle">
+    <div id="aiAssistantDialog" class="w-full max-w-2xl h-[90dvh] sm:h-[680px] max-h-[94vh] rounded-3xl overflow-hidden flex flex-col">
       <!-- ترويسة المحادثة -->
-      <div class="ai-chat-header px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2 shrink-0">
+      <div class="ai-chat-header px-3.5 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-2xl bg-white/20 border border-white/25 flex items-center justify-center shrink-0">
             <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3479,12 +3836,14 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <h3 id="aiAssistantTitle" class="text-sm sm:text-base font-extrabold leading-snug truncate">المساعد الذكي — الخامس الأدبي</h3>
-            <p class="text-[11px] font-semibold text-white/85 truncate">اسأل عن الدروس، التلخيص، أو أسئلة الامتحان</p>
+            <h3 id="aiAssistantTitle" class="text-sm sm:text-base font-extrabold leading-snug truncate">الذكاء الاصطناعي — الخامس الأدبي</h3>
+            <p class="text-[11px] font-semibold text-white/85 truncate">محفوظ تلقائياً على جهازك • اسأل، لخّص، وتدرّب</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="aiNewChatBtn" type="button" class="ai-header-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold cursor-pointer whitespace-nowrap">محادثة جديدة</button>
+          <button id="aiMemoryBtn" type="button" class="ai-header-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap" aria-expanded="false">الذاكرة</button>
+          <button id="aiHistoryBtn" type="button" class="ai-header-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap" aria-expanded="false">السجل</button>
+          <button id="aiNewChatBtn" type="button" class="ai-header-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap">محادثة جديدة</button>
           <button id="closeAiAssistantModal" type="button" class="ai-header-btn w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black cursor-pointer" aria-label="إغلاق">✕</button>
         </div>
       </div>
@@ -3500,29 +3859,74 @@
         </select>
       </div>
 
-      <!-- أزرار الأسئلة السريعة -->
-      <div class="ai-quick-bar px-3.5 sm:px-4 py-2.5 flex items-center gap-2 overflow-x-auto shrink-0" aria-label="أسئلة سريعة">
-        <button type="button" class="ai-quick-chip px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="اشرحلي موضوع النعت">اشرحلي موضوع النعت</button>
-        <button type="button" class="ai-quick-chip px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="لخّص لي تحاضير اليوم">لخّص لي تحاضير اليوم</button>
-        <button type="button" class="ai-quick-chip px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="أعطني أسئلة امتحان تجريبية">أعطني أسئلة امتحان تجريبية</button>
+      <!-- أزرار الدراسة السريعة -->
+      <div class="ai-quick-bar px-3.5 sm:px-4 py-2 flex items-center gap-1.5 overflow-x-auto shrink-0" aria-label="أزرار دراسية سريعة">
+        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="اشرح لي ببساطة">اشرح لي ببساطة</button>
+        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="لخّص كنقاط">لخّص كنقاط</button>
+        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="اختبرني (MCQ)">اختبرني (MCQ)</button>
+        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="بطاقات مراجعة">بطاقات مراجعة</button>
+        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="أسئلة امتحان متوقعة">أسئلة امتحان متوقعة</button>
       </div>
 
-      <!-- منطقة الرسائل -->
-      <div id="aiMessagesList" class="ai-messages-area flex-1 overflow-y-auto px-3.5 sm:px-5 py-4 space-y-3" aria-live="polite"></div>
+      <!-- منطقة العمل (الرسائل + لوحات السجل والذاكرة المدمجة) -->
+      <div class="relative flex-1 min-h-0 flex flex-col">
+        <!-- منطقة الرسائل -->
+        <div id="aiMessagesList" class="ai-messages-area flex-1 overflow-y-auto px-3 sm:px-5 py-4 space-y-3.5" aria-live="polite"></div>
+
+        <!-- لوحة سجل المحادثات -->
+        <div id="aiHistoryPanel" class="hidden ai-side-panel absolute inset-0 z-20 flex flex-col">
+          <div class="ai-panel-header px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
+            <h4 class="text-xs sm:text-sm font-extrabold">سجل المحادثات المحفوظة</h4>
+            <button id="closeAiHistoryPanel" type="button" class="ai-panel-icon-btn px-2.5 py-1 rounded-xl text-xs font-extrabold cursor-pointer">رجوع</button>
+          </div>
+          <div class="p-3 pb-2 shrink-0">
+            <input id="aiHistorySearchInput" type="search" placeholder="بحث في السجل..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none" />
+          </div>
+          <div id="aiHistoryList" class="flex-1 overflow-y-auto px-3 pb-3 space-y-2"></div>
+        </div>
+
+        <!-- لوحة الذاكرة الشخصية -->
+        <div id="aiMemoryPanel" class="hidden ai-side-panel absolute inset-0 z-20 flex flex-col">
+          <div class="ai-panel-header px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
+            <h4 class="text-xs sm:text-sm font-extrabold">الذاكرة الشخصية (على جهازك فقط)</h4>
+            <button id="closeAiMemoryPanel" type="button" class="ai-panel-icon-btn px-2.5 py-1 rounded-xl text-xs font-extrabold cursor-pointer">رجوع</button>
+          </div>
+          <form id="aiMemoryAddForm" class="p-3 pb-2 flex items-center gap-2 shrink-0" novalidate>
+            <input id="aiMemoryInput" type="text" maxlength="200" placeholder="أضف معلومة (مثال: اسمي علي، أفضل الشرح المختصر)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none" />
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer shrink-0">إضافة</button>
+          </form>
+          <div id="aiMemoryList" class="flex-1 overflow-y-auto px-3 pb-2 space-y-2"></div>
+          <div id="aiMemoryFooter" class="px-3 py-2.5 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 shrink-0">
+            <span id="aiMemoryStatusText" class="ai-panel-meta text-[11px] font-bold"></span>
+            <div id="aiClearMemoryWrap" class="flex items-center gap-1.5">
+              <button id="aiClearMemoryBtn" type="button" class="ai-panel-danger-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer">مسح الكل</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- معاينة المرفق قبل الإرسال -->
       <div id="aiAttachmentPreview" class="hidden ai-attachment-bar px-3.5 sm:px-4 py-2 shrink-0"></div>
 
       <!-- شريط الإدخال -->
-      <form id="aiChatForm" class="ai-input-bar px-3 sm:px-4 py-3 flex items-end gap-2 shrink-0" novalidate>
+      <form id="aiChatForm" class="ai-input-bar px-2.5 sm:px-4 py-2.5 sm:py-3 flex items-end gap-1.5 sm:gap-2 shrink-0" novalidate>
         <input id="aiFileInput" type="file" accept="image/*,application/pdf,.pdf,text/plain,.txt" class="hidden" />
-        <button id="aiAttachBtn" type="button" title="إرفاق صورة أو ملف PDF أو TXT" aria-label="إرفاق صورة أو ملف PDF أو TXT" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="aiAttachBtn" type="button" title="إرفاق صورة أو ملف PDF أو TXT" aria-label="إرفاق صورة أو ملف PDF أو TXT" class="ai-tool-btn w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
           </svg>
         </button>
-        <textarea id="aiQuestionInput" rows="1" maxlength="2000" placeholder="اكتب سؤالك هنا..." class="flex-1 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold resize-none"></textarea>
-        <button id="aiSendBtn" type="submit" class="px-4 sm:px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed shrink-0 transition-colors">إرسال</button>
+        <button id="aiMicBtn" type="button" title="إملاء صوتي" aria-label="إملاء صوتي" class="ai-tool-btn w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+            <path d="M19 10v2a7 7 0 01-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </button>
+        <textarea id="aiQuestionInput" rows="1" maxlength="3000" placeholder="اكتب سؤالك أو تكلّم بالمايك..." class="flex-1 min-w-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-semibold resize-none"></textarea>
+        <button id="aiStopBtn" type="button" class="hidden px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm shrink-0">إيقاف</button>
+        <button id="aiSendBtn" type="submit" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed shrink-0 transition-colors">إرسال</button>
       </form>
     </div>
   </div>
@@ -8045,31 +8449,446 @@
     syncState();
   })();
 
-  // ===== المساعد الذكي — متصل بدالة Supabase الخلفية فقط =====
+  // ===== الذكاء الاصطناعي — الخامس الأدبي (متصل بدالة Supabase فقط، دون أي مفتاح Gemini بالواجهة) =====
   (function initAiAssistant() {
     const fab = document.getElementById('aiAssistantFab');
+    const portalAiCard = document.getElementById('portalAiAssistantCard');
     const modal = document.getElementById('aiAssistantModal');
     const closeBtn = document.getElementById('closeAiAssistantModal');
     const newChatBtn = document.getElementById('aiNewChatBtn');
+    const historyBtn = document.getElementById('aiHistoryBtn');
+    const memoryBtn = document.getElementById('aiMemoryBtn');
+    const historyPanel = document.getElementById('aiHistoryPanel');
+    const closeHistoryBtn = document.getElementById('closeAiHistoryPanel');
+    const historySearchInput = document.getElementById('aiHistorySearchInput');
+    const historyList = document.getElementById('aiHistoryList');
+    const memoryPanel = document.getElementById('aiMemoryPanel');
+    const closeMemoryBtn = document.getElementById('closeAiMemoryPanel');
+    const memoryAddForm = document.getElementById('aiMemoryAddForm');
+    const memoryInput = document.getElementById('aiMemoryInput');
+    const memoryList = document.getElementById('aiMemoryList');
+    const memoryStatusText = document.getElementById('aiMemoryStatusText');
+    const clearMemoryWrap = document.getElementById('aiClearMemoryWrap');
     const modelSelect = document.getElementById('aiModelSelect');
     const messagesList = document.getElementById('aiMessagesList');
     const attachmentPreview = document.getElementById('aiAttachmentPreview');
     const attachBtn = document.getElementById('aiAttachBtn');
+    const micBtn = document.getElementById('aiMicBtn');
     const fileInput = document.getElementById('aiFileInput');
     const form = document.getElementById('aiChatForm');
     const input = document.getElementById('aiQuestionInput');
     const sendBtn = document.getElementById('aiSendBtn');
+    const stopBtn = document.getElementById('aiStopBtn');
     const quickButtons = Array.from(document.querySelectorAll('[data-ai-prompt]'));
     if (!fab || !modal || !messagesList || !form || !input || !sendBtn) return;
 
     const AI_ENDPOINT = `${SUPABASE_URL}/functions/v1/ai-assistant`;
     const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
-    const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB
+    const MAX_FILE_BYTES = 10 * 1024 * 1024;
+    const CHATS_STORAGE_KEY = 'tahadri_ai_chats_v1';
+    const ACTIVE_CHAT_KEY = 'tahadri_ai_active_chat_v1';
+    const MEMORY_STORAGE_KEY = 'tahadri_ai_memory_v1';
+    const MAX_MEMORIES = 35;
+    const MAX_HISTORY_SEND = 12;
+    const WELCOME_TEXT = 'أهلاً بك! أنا الذكاء الاصطناعي لطلاب الخامس الأدبي. اسألني أي سؤال عن دروسك، أو تكلّم بالمايك، أو أرفق صورة/PDF/TXT، ومحادثاتك محفوظة تلقائياً على جهازك.';
+
+    let chats = loadJsonStorage(CHATS_STORAGE_KEY, []);
+    if (!Array.isArray(chats)) chats = [];
+    let memories = loadJsonStorage(MEMORY_STORAGE_KEY, []);
+    if (!Array.isArray(memories)) memories = [];
+    let activeChatId = loadStringStorage(ACTIVE_CHAT_KEY, '');
+
     let isLoading = false;
     let activeController = null;
     let thinkingEl = null;
     let pendingFile = null; // { name, mimeType, data, size, isImage, previewDataUrl }
+    let editingMsgId = null;
+    let confirmDeleteChatId = null;
+    let confirmClearAllMemory = false;
 
+    // Speech Synthesis state
+    let speakingMsgId = null;
+    let activeSpeechBtn = null;
+
+    // Speech Recognition state
+    let recognition = null;
+    let isListening = false;
+    let speechTriedFallback = false;
+
+    function loadJsonStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+    function loadStringStorage(key, fallback) {
+      try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; }
+    }
+    function saveChats() {
+      try { localStorage.setItem(CHATS_STORAGE_KEY, JSON.stringify(chats)); } catch (_) {}
+    }
+    function saveActiveChatId() {
+      try {
+        if (activeChatId) localStorage.setItem(ACTIVE_CHAT_KEY, activeChatId);
+        else localStorage.removeItem(ACTIVE_CHAT_KEY);
+      } catch (_) {}
+    }
+    function saveMemories() {
+      try { localStorage.setItem(MEMORY_STORAGE_KEY, JSON.stringify(memories)); } catch (_) {}
+    }
+
+    function makeId(prefix) {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function getActiveChat() {
+      return chats.find(c => c.id === activeChatId) || null;
+    }
+
+    function ensureChatExists(initialTitleText) {
+      let chat = getActiveChat();
+      if (!chat) {
+        chat = {
+          id: makeId('chat'),
+          title: buildChatTitle(initialTitleText),
+          pinned: false,
+          model: (modelSelect && modelSelect.value) || DEFAULT_MODEL,
+          updatedAt: Date.now(),
+          messages: []
+        };
+        chats.unshift(chat);
+        activeChatId = chat.id;
+        saveActiveChatId();
+        saveChats();
+      }
+      return chat;
+    }
+
+    function buildChatTitle(text) {
+      const clean = String(text || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return 'محادثة جديدة';
+      return clean.length > 42 ? clean.slice(0, 42) + '…' : clean;
+    }
+
+    function formatShortTime(ts) {
+      if (!ts) return '';
+      try {
+        const d = new Date(ts);
+        return d.toLocaleDateString('ar-IQ', { month: 'short', day: 'numeric' }) + ' ' +
+          d.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function safeCopy(text, okMsg = 'تم النسخ ✓') {
+      const str = String(text || '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(str).then(() => {
+          if (typeof showToast === 'function' && okMsg) showToast(okMsg);
+          return true;
+        }).catch(() => fallbackCopy(str, okMsg));
+      }
+      return Promise.resolve(fallbackCopy(str, okMsg));
+    }
+
+    function fallbackCopy(str, okMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok && typeof showToast === 'function' && okMsg) showToast(okMsg);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    // ===== الذاكرة الشخصية (التقاط تلقائي + يدوي) =====
+    function normalizeMemKey(text) {
+      return String(text || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    }
+
+    function addMemoryFact(rawText, silent = false) {
+      const text = String(rawText || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+      if (!text || text.length < 3) return false;
+      const key = normalizeMemKey(text);
+      if (memories.some(m => normalizeMemKey(m.text) === key)) return false;
+      memories.unshift({ id: makeId('mem'), text, createdAt: Date.now() });
+      if (memories.length > MAX_MEMORIES) memories = memories.slice(0, MAX_MEMORIES);
+      saveMemories();
+      renderMemoryPanel();
+      if (!silent && typeof showToast === 'function') showToast('تم حفظ معلومة في الذاكرة الشخصية ✓');
+      return true;
+    }
+
+    function extractAutoMemories(messageText) {
+      const text = String(messageText || '').trim();
+      if (!text) return;
+      const triggers = [
+        /(?:^|[\s،,.])((?:اسمي|أسمي)\s+[^.!؟\n،,]{2,60})/i,
+        /(?:^|[\s،,.])((?:أحب|احب|أفضل\s+الشرح|افضل\s+الشرح|أفضل\s+طريقة|افضل\s+طريقة)\s+[^.!؟\n]{3,90})/i,
+        /(?:^|[\s،,.])((?:أدرس|ادرس)\s+[^.!؟\n]{3,90})/i,
+        /(?:^|[\s،,.])(?:احفظ\s+(?:أن|ان)|تذكر\s+(?:أن|ان)|تذكّر\s+(?:أن|ان))\s+([^.!؟\n]{3,140})/i,
+        /(?:^|[\s،,.])((?:أنا\s+أدرس|انا\s+ادرس|أنا\s+طالب|انا\s+طالب|أنا\s+طالبة|انا\s+طالبة)\s+[^.!؟\n]{3,90})/i
+      ];
+      let savedAny = false;
+      triggers.forEach((rx) => {
+        const m = text.match(rx);
+        if (m && m[1]) {
+          const added = addMemoryFact(m[1].trim(), true);
+          if (added) savedAny = true;
+        }
+      });
+      if (savedAny && typeof showToast === 'function') {
+        showToast('تم تذكّر معلومتك وحفظها في الذاكرة ✨');
+      }
+    }
+
+    function renderMemoryPanel() {
+      if (!memoryList) return;
+      if (memoryStatusText) {
+        memoryStatusText.textContent = `${memories.length} معلومة محفوظة محلياً`;
+      }
+      if (clearMemoryWrap) {
+        clearMemoryWrap.innerHTML = '';
+        if (memories.length > 0) {
+          if (confirmClearAllMemory) {
+            const label = document.createElement('span');
+            label.className = 'text-[11px] font-extrabold text-rose-600';
+            label.textContent = 'تأكيد المسح؟';
+            const yesBtn = document.createElement('button');
+            yesBtn.type = 'button';
+            yesBtn.className = 'px-2.5 py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold cursor-pointer';
+            yesBtn.textContent = 'نعم';
+            yesBtn.addEventListener('click', () => {
+              memories = [];
+              confirmClearAllMemory = false;
+              saveMemories();
+              renderMemoryPanel();
+              if (typeof showToast === 'function') showToast('تم مسح الذاكرة الشخصية');
+            });
+            const noBtn = document.createElement('button');
+            noBtn.type = 'button';
+            noBtn.className = 'ai-panel-icon-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold cursor-pointer';
+            noBtn.textContent = 'إلغاء';
+            noBtn.addEventListener('click', () => {
+              confirmClearAllMemory = false;
+              renderMemoryPanel();
+            });
+            clearMemoryWrap.appendChild(label);
+            clearMemoryWrap.appendChild(yesBtn);
+            clearMemoryWrap.appendChild(noBtn);
+          } else {
+            const clrBtn = document.createElement('button');
+            clrBtn.type = 'button';
+            clrBtn.className = 'ai-panel-danger-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer';
+            clrBtn.textContent = 'مسح الكل';
+            clrBtn.addEventListener('click', () => {
+              confirmClearAllMemory = true;
+              renderMemoryPanel();
+            });
+            clearMemoryWrap.appendChild(clrBtn);
+          }
+        }
+      }
+
+      memoryList.innerHTML = '';
+      if (memories.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'ai-panel-meta text-xs font-bold text-center py-8 px-4 leading-relaxed';
+        empty.textContent = 'لا توجد معلومات محفوظة بعد. اكتب مثلاً «اسمي علي» أو «أفضل الشرح بالنقاط» أو «تذكر أنني أمتحن الأحد» وسيتم حفظها تلقائياً.';
+        memoryList.appendChild(empty);
+        return;
+      }
+
+      memories.forEach(mem => {
+        const item = document.createElement('div');
+        item.className = 'ai-panel-item rounded-2xl px-3.5 py-2.5 flex items-start justify-between gap-2.5';
+        const txt = document.createElement('div');
+        txt.className = 'text-xs font-bold leading-relaxed break-words flex-1';
+        txt.textContent = mem.text;
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'ai-panel-danger-btn w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 cursor-pointer';
+        delBtn.setAttribute('aria-label', 'حذف المعلومة');
+        delBtn.textContent = '×';
+        delBtn.addEventListener('click', () => {
+          memories = memories.filter(x => x.id !== mem.id);
+          saveMemories();
+          renderMemoryPanel();
+        });
+        item.appendChild(txt);
+        item.appendChild(delBtn);
+        memoryList.appendChild(item);
+      });
+    }
+
+    // ===== سجل المحادثات =====
+    function renderHistoryPanel() {
+      if (!historyList) return;
+      const q = historySearchInput ? historySearchInput.value.trim().toLowerCase() : '';
+      const sorted = [...chats].sort((a, b) => {
+        if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+      const filtered = q
+        ? sorted.filter(c => {
+            if ((c.title || '').toLowerCase().includes(q)) return true;
+            return Array.isArray(c.messages) && c.messages.some(m => (m.text || '').toLowerCase().includes(q));
+          })
+        : sorted;
+
+      historyList.innerHTML = '';
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'ai-panel-meta text-xs font-bold text-center py-8 px-4';
+        empty.textContent = q ? 'لا توجد محادثات مطابقة للبحث.' : 'لا توجد محادثات محفوظة بعد.';
+        historyList.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(chat => {
+        const item = document.createElement('div');
+        item.className = 'ai-panel-item rounded-2xl p-3 flex flex-col gap-2 cursor-pointer' +
+          (chat.id === activeChatId ? ' is-current' : '') +
+          (chat.pinned ? ' is-pinned' : '');
+
+        const top = document.createElement('div');
+        top.className = 'flex items-start justify-between gap-2';
+
+        const info = document.createElement('div');
+        info.className = 'min-w-0 flex-1';
+        const titleEl = document.createElement('div');
+        titleEl.className = 'text-xs font-extrabold truncate';
+        titleEl.textContent = (chat.pinned ? '★ ' : '') + (chat.title || 'محادثة بدون عنوان');
+        const metaEl = document.createElement('div');
+        metaEl.className = 'ai-panel-meta text-[10px] font-bold mt-0.5 flex flex-wrap items-center gap-1.5';
+        const count = Array.isArray(chat.messages) ? chat.messages.length : 0;
+        metaEl.textContent = `${count} رسالة${chat.updatedAt ? ' • ' + formatShortTime(chat.updatedAt) : ''}`;
+        info.appendChild(titleEl);
+        info.appendChild(metaEl);
+
+        const controls = document.createElement('div');
+        controls.className = 'flex items-center gap-1 shrink-0';
+
+        const pinBtn = document.createElement('button');
+        pinBtn.type = 'button';
+        pinBtn.className = 'ai-panel-icon-btn w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black cursor-pointer' + (chat.pinned ? ' is-pinned' : '');
+        pinBtn.title = chat.pinned ? 'إلغاء التثبيت' : 'تثبيت المحادثة';
+        pinBtn.setAttribute('aria-label', pinBtn.title);
+        pinBtn.textContent = chat.pinned ? '★' : '☆';
+        pinBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          chat.pinned = !chat.pinned;
+          saveChats();
+          renderHistoryPanel();
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'ai-panel-danger-btn w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black cursor-pointer';
+        delBtn.title = 'حذف المحادثة';
+        delBtn.setAttribute('aria-label', 'حذف المحادثة');
+        delBtn.textContent = '×';
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          confirmDeleteChatId = confirmDeleteChatId === chat.id ? null : chat.id;
+          renderHistoryPanel();
+        });
+
+        controls.appendChild(pinBtn);
+        controls.appendChild(delBtn);
+        top.appendChild(info);
+        top.appendChild(controls);
+        item.appendChild(top);
+
+        if (confirmDeleteChatId === chat.id) {
+          const confirmRow = document.createElement('div');
+          confirmRow.className = 'flex items-center justify-between gap-2 pt-2 border-t border-rose-300/40';
+          const ask = document.createElement('span');
+          ask.className = 'text-[11px] font-extrabold text-rose-600';
+          ask.textContent = 'حذف هذه المحادثة؟';
+          const btns = document.createElement('div');
+          btns.className = 'flex items-center gap-1.5';
+          const yes = document.createElement('button');
+          yes.type = 'button';
+          yes.className = 'px-2.5 py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold cursor-pointer';
+          yes.textContent = 'نعم، حذف';
+          yes.addEventListener('click', (e) => {
+            e.stopPropagation();
+            chats = chats.filter(x => x.id !== chat.id);
+            confirmDeleteChatId = null;
+            if (activeChatId === chat.id) {
+              activeChatId = '';
+              saveActiveChatId();
+              renderActiveChat();
+            }
+            saveChats();
+            renderHistoryPanel();
+          });
+          const no = document.createElement('button');
+          no.type = 'button';
+          no.className = 'ai-panel-icon-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold cursor-pointer';
+          no.textContent = 'إلغاء';
+          no.addEventListener('click', (e) => {
+            e.stopPropagation();
+            confirmDeleteChatId = null;
+            renderHistoryPanel();
+          });
+          btns.appendChild(yes);
+          btns.appendChild(no);
+          confirmRow.appendChild(ask);
+          confirmRow.appendChild(btns);
+          item.appendChild(confirmRow);
+        }
+
+        item.addEventListener('click', () => {
+          stopActiveRequest(false);
+          stopSpeech();
+          editingMsgId = null;
+          activeChatId = chat.id;
+          saveActiveChatId();
+          if (modelSelect && chat.model) {
+            const hasOpt = Array.from(modelSelect.options).some(o => o.value === chat.model);
+            if (hasOpt) modelSelect.value = chat.model;
+          }
+          togglePanel(null);
+          renderActiveChat();
+        });
+
+        historyList.appendChild(item);
+      });
+    }
+
+    function togglePanel(which) {
+      confirmDeleteChatId = null;
+      confirmClearAllMemory = false;
+      const showHistory = which === 'history';
+      const showMemory = which === 'memory';
+      if (historyPanel) historyPanel.classList.toggle('hidden', !showHistory);
+      if (memoryPanel) memoryPanel.classList.toggle('hidden', !showMemory);
+      if (historyBtn) {
+        historyBtn.classList.toggle('is-active', showHistory);
+        historyBtn.setAttribute('aria-expanded', showHistory ? 'true' : 'false');
+      }
+      if (memoryBtn) {
+        memoryBtn.classList.toggle('is-active', showMemory);
+        memoryBtn.setAttribute('aria-expanded', showMemory ? 'true' : 'false');
+      }
+      if (showHistory) renderHistoryPanel();
+      if (showMemory) renderMemoryPanel();
+    }
+
+    // ===== الملفات المرفقة =====
     function formatFileSize(bytes) {
       if (!bytes || bytes < 1024) return `${bytes || 0} B`;
       if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -8101,11 +8920,9 @@
         attachmentPreview.classList.add('hidden');
         return;
       }
-
       attachmentPreview.innerHTML = '';
       const chip = document.createElement('div');
       chip.className = 'ai-attachment-chip inline-flex items-center gap-2.5 max-w-full rounded-2xl p-2 pr-2.5 pl-2';
-
       if (pendingFile.isImage && pendingFile.previewDataUrl) {
         const thumb = document.createElement('img');
         thumb.src = pendingFile.previewDataUrl;
@@ -8118,7 +8935,6 @@
         badge.textContent = pendingFile.mimeType === 'application/pdf' ? 'PDF' : 'TXT';
         chip.appendChild(badge);
       }
-
       const info = document.createElement('div');
       info.className = 'min-w-0 flex-1';
       const nameEl = document.createElement('div');
@@ -8147,23 +8963,22 @@
       if (!file) return;
       const mimeType = detectSupportedMime(file);
       if (!mimeType) {
-        appendMessage('error', 'نوع الملف غير مدعوم. يمكنك إرفاق صورة أو ملف PDF أو ملف نصي TXT فقط.');
+        appendTempError('نوع الملف غير مدعوم. يمكنك إرفاق صورة أو ملف PDF أو ملف نصي TXT فقط.');
         if (fileInput) fileInput.value = '';
         return;
       }
       if (file.size > MAX_FILE_BYTES) {
-        appendMessage('error', 'حجم الملف كبير جداً. الحد الأقصى المسموح به هو 10 ميغابايت.');
+        appendTempError('حجم الملف كبير جداً. الحد الأقصى المسموح به هو 10 ميغابايت.');
         if (fileInput) fileInput.value = '';
         return;
       }
-
       const reader = new FileReader();
       reader.onload = () => {
         const resultStr = String(reader.result || '');
         const commaIdx = resultStr.indexOf(',');
         const base64Data = commaIdx >= 0 ? resultStr.slice(commaIdx + 1) : resultStr;
         if (!base64Data) {
-          appendMessage('error', 'تعذر قراءة الملف المرفق. يرجى اختيار ملف آخر.');
+          appendTempError('تعذر قراءة الملف المرفق. يرجى اختيار ملف آخر.');
           return;
         }
         const isImage = mimeType.startsWith('image/');
@@ -8177,80 +8992,474 @@
         };
         renderAttachmentPreview();
       };
-      reader.onerror = () => {
-        appendMessage('error', 'تعذر قراءة الملف المرفق. حاول مرة أخرى.');
-      };
+      reader.onerror = () => appendTempError('تعذر قراءة الملف المرفق. حاول مرة أخرى.');
       reader.readAsDataURL(file);
     }
 
-    function formatAiTextSafe(rawText) {
-      let safe = escapeReportHtml(String(rawText || ''));
-      safe = safe.replace(/\*\*([^*\n]+)\*\*/g, '<strong class="font-extrabold">$1</strong>');
-      safe = safe.replace(/`([^`\n]+)`/g, '<code>$1</code>');
-      safe = safe.replace(/\r?\n/g, '<br>');
-      return safe;
+    // ===== تنسيق Markdown آمن بالكامل (XSS-Safe) =====
+    function formatInlineMarkdown(escapedLine) {
+      const codeSpans = [];
+      let s = escapedLine.replace(/`([^`\n]+)`/g, (_, c) => {
+        const idx = codeSpans.push(`<code>${c}</code>`) - 1;
+        return `\x00C${idx}\x00`;
+      });
+      s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong class="font-extrabold">$1</strong>');
+      s = s.replace(/__([^_\n]+)__/g, '<strong class="font-extrabold">$1</strong>');
+      s = s.replace(/(^|[^\w*])\*([^*\n]+)\*(?!\w)/g, '$1<em>$2</em>');
+      s = s.replace(/\x00C(\d+)\x00/g, (_, i) => codeSpans[Number(i)] || '');
+      return s;
     }
 
+    function renderAiMarkdownSafe(rawText) {
+      const codeBlocks = [];
+      let text = String(rawText || '').replace(/\r\n/g, '\n');
+
+      // Extract fenced code blocks before escaping
+      text = text.replace(/```([a-zA-Z0-9_+-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+        const safeLang = escapeReportHtml(lang || 'code');
+        const safeCode = escapeReportHtml(code.replace(/\n$/, ''));
+        const idx = codeBlocks.push(
+          `<div class="ai-code-block"><div class="ai-code-head"><span>${safeLang}</span><button type="button" class="ai-code-copy-btn">نسخ</button></div><pre><code>${safeCode}</code></pre></div>`
+        ) - 1;
+        return `\n\x00BLOCK_${idx}\x00\n`;
+      });
+
+      const escaped = escapeReportHtml(text);
+      const lines = escaped.split('\n');
+      const out = [];
+      let i = 0;
+
+      const isTableSeparator = (line) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(line);
+      const splitTableRow = (line) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => formatInlineMarkdown(c.trim()));
+
+      while (i < lines.length) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        if (!trimmed) { i++; continue; }
+
+        const blockMatch = trimmed.match(/^\x00BLOCK_(\d+)\x00$/);
+        if (blockMatch) {
+          out.push(codeBlocks[Number(blockMatch[1])] || '');
+          i++;
+          continue;
+        }
+
+        if (/^---+$/.test(trimmed) || /^\*\*\*+$/.test(trimmed)) {
+          out.push('<hr>');
+          i++;
+          continue;
+        }
+
+        const headingMatch = trimmed.match(/^(#{1,4})\s+(.*)$/);
+        if (headingMatch) {
+          const lvl = headingMatch[1].length;
+          out.push(`<h${lvl}>${formatInlineMarkdown(headingMatch[2])}</h${lvl}>`);
+          i++;
+          continue;
+        }
+
+        // Responsive GFM Table
+        if (trimmed.includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+          const headers = splitTableRow(trimmed);
+          i += 2;
+          const rows = [];
+          while (i < lines.length && lines[i].trim() && lines[i].includes('|')) {
+            rows.push(splitTableRow(lines[i]));
+            i++;
+          }
+          const thead = `<thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>`;
+          const tbody = rows.length
+            ? `<tbody>${rows.map(r => `<tr>${headers.map((_, ci) => `<td>${r[ci] !== undefined ? r[ci] : ''}</td>`).join('')}</tr>`).join('')}</tbody>`
+            : '';
+          out.push(`<div class="ai-table-wrap"><table>${thead}${tbody}</table></div>`);
+          continue;
+        }
+
+        // Blockquote
+        if (trimmed.startsWith('&gt;')) {
+          const qLines = [];
+          while (i < lines.length && lines[i].trim().startsWith('&gt;')) {
+            qLines.push(formatInlineMarkdown(lines[i].trim().replace(/^&gt;\s?/, '')));
+            i++;
+          }
+          out.push(`<blockquote>${qLines.join('<br>')}</blockquote>`);
+          continue;
+        }
+
+        // Unordered list
+        if (/^[-*•]\s+/.test(trimmed)) {
+          const items = [];
+          while (i < lines.length && /^[-*•]\s+/.test(lines[i].trim())) {
+            items.push(`<li>${formatInlineMarkdown(lines[i].trim().replace(/^[-*•]\s+/, ''))}</li>`);
+            i++;
+          }
+          out.push(`<ul>${items.join('')}</ul>`);
+          continue;
+        }
+
+        // Ordered list
+        if (/^\d+[.)]\s+/.test(trimmed)) {
+          const items = [];
+          while (i < lines.length && /^\d+[.)]\s+/.test(lines[i].trim())) {
+            items.push(`<li>${formatInlineMarkdown(lines[i].trim().replace(/^\d+[.)]\s+/, ''))}</li>`);
+            i++;
+          }
+          out.push(`<ol>${items.join('')}</ol>`);
+          continue;
+        }
+
+        // Paragraph
+        const pLines = [];
+        while (
+          i < lines.length &&
+          lines[i].trim() &&
+          !/^\x00BLOCK_\d+\x00$/.test(lines[i].trim()) &&
+          !/^(#{1,4})\s+/.test(lines[i].trim()) &&
+          !/^[-*•]\s+/.test(lines[i].trim()) &&
+          !/^\d+[.)]\s+/.test(lines[i].trim()) &&
+          !lines[i].trim().startsWith('&gt;') &&
+          !(lines[i].includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1]))
+        ) {
+          pLines.push(formatInlineMarkdown(lines[i].trim()));
+          i++;
+        }
+        out.push(`<p>${pLines.join('<br>')}</p>`);
+      }
+
+      return out.join('');
+    }
+
+    function stripMarkdownForSpeech(rawText) {
+      return String(rawText || '')
+        .replace(/```[\s\S]*?```/g, ' ')
+        .replace(/[#*_`>|~]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // ===== الصوت: استماع (TTS) =====
+    function stopSpeech() {
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (_) {}
+      if (activeSpeechBtn) {
+        activeSpeechBtn.classList.remove('is-active');
+        activeSpeechBtn.textContent = 'استماع';
+        activeSpeechBtn = null;
+      }
+      speakingMsgId = null;
+    }
+
+    function toggleSpeech(msgId, text, btn) {
+      if (!('speechSynthesis' in window)) {
+        if (typeof showToast === 'function') showToast('المتصفح لا يدعم ميزة القراءة الصوتية');
+        return;
+      }
+      if (speakingMsgId === msgId) {
+        stopSpeech();
+        return;
+      }
+      stopSpeech();
+      const plain = stripMarkdownForSpeech(text);
+      if (!plain) return;
+      try {
+        const utter = new SpeechSynthesisUtterance(plain);
+        utter.lang = 'ar-IQ';
+        utter.rate = 0.98;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const arVoice = voices.find(v => /ar[-_]?iq/i.test(v.lang))
+          || voices.find(v => /ar[-_]?sa/i.test(v.lang))
+          || voices.find(v => /^ar/i.test(v.lang));
+        if (arVoice) {
+          utter.voice = arVoice;
+          utter.lang = arVoice.lang;
+        }
+        speakingMsgId = msgId;
+        activeSpeechBtn = btn;
+        btn.classList.add('is-active');
+        btn.textContent = 'إيقاف الصوت';
+        utter.onend = () => { if (speakingMsgId === msgId) stopSpeech(); };
+        utter.onerror = () => { if (speakingMsgId === msgId) stopSpeech(); };
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        stopSpeech();
+      }
+    }
+
+    // ===== الصوت: إملاء صوتي (STT: ar-IQ ثم ar-SA) =====
+    function stopListening() {
+      isListening = false;
+      if (micBtn) {
+        micBtn.classList.remove('is-listening');
+        micBtn.setAttribute('aria-label', 'إملاء صوتي');
+      }
+      if (recognition) {
+        try { recognition.stop(); } catch (_) {}
+      }
+    }
+
+    function startSpeechRecognition(langCode) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        if (typeof showToast === 'function') showToast('المتصفح لا يدعم الإملاء الصوتي');
+        return;
+      }
+      try {
+        recognition = new SR();
+        recognition.lang = langCode;
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        recognition.onstart = () => {
+          isListening = true;
+          if (micBtn) {
+            micBtn.classList.add('is-listening');
+            micBtn.setAttribute('aria-label', 'إيقاف الاستماع');
+          }
+        };
+        recognition.onresult = (event) => {
+          const transcript = event.results && event.results[0] && event.results[0][0]
+            ? String(event.results[0][0].transcript || '').trim()
+            : '';
+          if (transcript) {
+            const cur = input.value.trim();
+            input.value = cur ? `${cur} ${transcript}` : transcript;
+            input.style.height = 'auto';
+            input.style.height = Math.min(input.scrollHeight, 112) + 'px';
+            input.focus();
+          }
+        };
+        recognition.onerror = (event) => {
+          const code = event && event.error;
+          if (code === 'language-not-supported' && langCode === 'ar-IQ' && !speechTriedFallback) {
+            speechTriedFallback = true;
+            stopListening();
+            startSpeechRecognition('ar-SA');
+            return;
+          }
+          if (code === 'not-allowed' || code === 'service-not-allowed') {
+            if (typeof showToast === 'function') showToast('يرجى السماح بصلاحية الميكروفون في المتصفح');
+          } else if (code !== 'no-speech' && code !== 'aborted') {
+            if (typeof showToast === 'function') showToast('تعذر التقاط الصوت، حاول مرة أخرى');
+          }
+          stopListening();
+        };
+        recognition.onend = () => {
+          isListening = false;
+          if (micBtn) {
+            micBtn.classList.remove('is-listening');
+            micBtn.setAttribute('aria-label', 'إملاء صوتي');
+          }
+        };
+        recognition.start();
+      } catch (_) {
+        stopListening();
+        if (typeof showToast === 'function') showToast('تعذر تشغيل الميكروفون');
+      }
+    }
+
+    // ===== رسم الرسائل وأزرار التحكم =====
     function scrollMessagesToBottom() {
       messagesList.scrollTop = messagesList.scrollHeight;
     }
 
-    function appendMessage(role, text, attachedMeta = null) {
+    function bindCodeCopyButtons(container) {
+      container.querySelectorAll('.ai-code-copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const codeEl = btn.closest('.ai-code-block') && btn.closest('.ai-code-block').querySelector('pre code');
+          if (!codeEl) return;
+          safeCopy(codeEl.textContent || '', 'تم نسخ الكود ✓').then(() => {
+            btn.textContent = 'تم النسخ';
+            setTimeout(() => { btn.textContent = 'نسخ'; }, 1400);
+          });
+        });
+      });
+    }
+
+    function appendTempError(text) {
       const row = document.createElement('div');
-      row.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
-
+      row.className = 'flex justify-start';
       const bubble = document.createElement('div');
-      if (role === 'user') {
-        bubble.className = 'ai-msg-user max-w-[88%] sm:max-w-[78%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold leading-relaxed shadow-sm break-words space-y-2';
-        if (attachedMeta) {
-          const attWrap = document.createElement('div');
-          attWrap.className = 'flex items-center gap-2 rounded-xl bg-white/15 px-2.5 py-1.5 border border-white/20';
-          if (attachedMeta.isImage && attachedMeta.previewDataUrl) {
-            const img = document.createElement('img');
-            img.src = attachedMeta.previewDataUrl;
-            img.alt = attachedMeta.name;
-            img.className = 'w-10 h-10 rounded-lg object-cover shrink-0';
-            attWrap.appendChild(img);
-          } else {
-            const icon = document.createElement('span');
-            icon.className = 'px-1.5 py-0.5 rounded-md bg-white/20 text-[10px] font-black shrink-0';
-            icon.textContent = attachedMeta.mimeType === 'application/pdf' ? 'PDF' : 'TXT';
-            attWrap.appendChild(icon);
-          }
-          const fileNameSpan = document.createElement('span');
-          fileNameSpan.className = 'text-[11px] font-bold truncate';
-          fileNameSpan.textContent = attachedMeta.name;
-          attWrap.appendChild(fileNameSpan);
-          bubble.appendChild(attWrap);
-        }
-        if (text) {
-          const txtEl = document.createElement('div');
-          txtEl.textContent = String(text);
-          bubble.appendChild(txtEl);
-        }
-      } else if (role === 'error') {
-        bubble.className = 'ai-msg-error max-w-[92%] sm:max-w-[84%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold leading-relaxed break-words';
-        bubble.textContent = String(text || '');
-      } else {
-        bubble.className = 'ai-msg-bot max-w-[92%] sm:max-w-[84%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold leading-relaxed shadow-sm break-words';
-        bubble.innerHTML = formatAiTextSafe(text);
-      }
-
+      bubble.className = 'ai-msg-error max-w-[92%] sm:max-w-[84%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold leading-relaxed break-words';
+      bubble.textContent = String(text || '');
       row.appendChild(bubble);
       messagesList.appendChild(row);
       scrollMessagesToBottom();
     }
 
-    function renderWelcomeMessage() {
+    function renderActiveChat() {
       messagesList.innerHTML = '';
-      appendMessage('bot', 'أهلاً بك! أنا المساعد الذكي لطلاب الخامس الأدبي. اسألني أي سؤال عن دروسك أو أرفق صورة/PDF/TXT وسأساعدك فوراً.');
+      const chat = getActiveChat();
+      const msgs = chat && Array.isArray(chat.messages) ? chat.messages : [];
+
+      if (msgs.length === 0) {
+        const row = document.createElement('div');
+        row.className = 'flex justify-start';
+        const bubble = document.createElement('div');
+        bubble.className = 'ai-msg-bot ai-md max-w-[92%] sm:max-w-[84%] rounded-2xl px-4 py-3 font-semibold shadow-sm break-words';
+        bubble.innerHTML = renderAiMarkdownSafe(WELCOME_TEXT);
+        row.appendChild(bubble);
+        messagesList.appendChild(row);
+        return;
+      }
+
+      let lastUserIndex = -1;
+      for (let k = msgs.length - 1; k >= 0; k--) {
+        if (msgs[k].role === 'user') { lastUserIndex = k; break; }
+      }
+
+      msgs.forEach((msg, idx) => {
+        const row = document.createElement('div');
+        row.className = msg.role === 'user' ? 'flex flex-col items-end' : 'flex flex-col items-start';
+
+        if (msg.role === 'user') {
+          if (editingMsgId === msg.id) {
+            const editWrap = document.createElement('div');
+            editWrap.className = 'w-full max-w-[92%] sm:max-w-[82%] rounded-2xl p-2.5 bg-indigo-50 border border-indigo-300 space-y-2';
+            const editInput = document.createElement('textarea');
+            editInput.rows = 2;
+            editInput.className = 'w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs sm:text-sm font-semibold focus:outline-none focus:border-indigo-600';
+            editInput.value = msg.rawText !== undefined ? msg.rawText : msg.text.replace(/\s*\[مرفق:[^\]]+\]\s*/g, '').trim();
+            const btns = document.createElement('div');
+            btns.className = 'flex items-center justify-end gap-1.5';
+            const saveBtn = document.createElement('button');
+            saveBtn.type = 'button';
+            saveBtn.className = 'px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer';
+            saveBtn.textContent = 'حفظ وإعادة الإرسال';
+            saveBtn.addEventListener('click', () => {
+              const updatedText = editInput.value.trim();
+              if (!updatedText || isLoading) return;
+              const targetChat = getActiveChat();
+              if (!targetChat) return;
+              targetChat.messages = targetChat.messages.slice(0, idx);
+              targetChat.updatedAt = Date.now();
+              saveChats();
+              editingMsgId = null;
+              sendQuestion(updatedText);
+            });
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'ai-action-btn px-3 py-1.5 text-xs';
+            cancelBtn.textContent = 'إلغاء';
+            cancelBtn.addEventListener('click', () => {
+              editingMsgId = null;
+              renderActiveChat();
+            });
+            btns.appendChild(cancelBtn);
+            btns.appendChild(saveBtn);
+            editWrap.appendChild(editInput);
+            editWrap.appendChild(btns);
+            row.appendChild(editWrap);
+          } else {
+            const bubble = document.createElement('div');
+            bubble.className = 'ai-msg-user max-w-[88%] sm:max-w-[78%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold leading-relaxed shadow-sm break-words space-y-1.5';
+            if (msg.attachmentName) {
+              const attChip = document.createElement('div');
+              attChip.className = 'inline-flex items-center gap-1.5 rounded-lg bg-white/15 border border-white/25 px-2 py-0.5 text-[11px] font-bold';
+              attChip.textContent = `[مرفق: ${msg.attachmentName}]`;
+              bubble.appendChild(attChip);
+            }
+            const displayTxt = msg.rawText !== undefined ? msg.rawText : msg.text;
+            if (displayTxt) {
+              const txtEl = document.createElement('div');
+              txtEl.textContent = displayTxt;
+              bubble.appendChild(txtEl);
+            }
+            row.appendChild(bubble);
+
+            if (idx === lastUserIndex && !isLoading) {
+              const actions = document.createElement('div');
+              actions.className = 'ai-msg-actions';
+              const editBtn = document.createElement('button');
+              editBtn.type = 'button';
+              editBtn.className = 'ai-action-btn';
+              editBtn.textContent = 'تعديل';
+              editBtn.addEventListener('click', () => {
+                editingMsgId = msg.id;
+                renderActiveChat();
+              });
+              actions.appendChild(editBtn);
+              row.appendChild(actions);
+            }
+          }
+        } else if (msg.role === 'error') {
+          const bubble = document.createElement('div');
+          bubble.className = 'ai-msg-error max-w-[92%] sm:max-w-[84%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold leading-relaxed break-words';
+          bubble.textContent = String(msg.text || '');
+          row.appendChild(bubble);
+        } else {
+          const bubble = document.createElement('div');
+          bubble.className = 'ai-msg-bot ai-md max-w-[94%] sm:max-w-[86%] rounded-2xl px-4 py-3 font-semibold shadow-sm break-words';
+          bubble.innerHTML = renderAiMarkdownSafe(msg.text);
+          bindCodeCopyButtons(bubble);
+          row.appendChild(bubble);
+
+          // أزرار التحكم تحت كل رد (استماع، نسخ، إعادة المحاولة، مشاركة)
+          const actions = document.createElement('div');
+          actions.className = 'ai-msg-actions';
+
+          const listenBtn = document.createElement('button');
+          listenBtn.type = 'button';
+          listenBtn.className = 'ai-action-btn' + (speakingMsgId === msg.id ? ' is-active' : '');
+          listenBtn.textContent = speakingMsgId === msg.id ? 'إيقاف الصوت' : 'استماع';
+          if (speakingMsgId === msg.id) activeSpeechBtn = listenBtn;
+          listenBtn.addEventListener('click', () => toggleSpeech(msg.id, msg.text, listenBtn));
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'ai-action-btn';
+          copyBtn.textContent = 'نسخ';
+          copyBtn.addEventListener('click', () => {
+            safeCopy(msg.text, 'تم نسخ الرد ✓').then(() => {
+              copyBtn.textContent = 'تم النسخ ✓';
+              setTimeout(() => { copyBtn.textContent = 'نسخ'; }, 1400);
+            });
+          });
+
+          const retryBtn = document.createElement('button');
+          retryBtn.type = 'button';
+          retryBtn.className = 'ai-action-btn';
+          retryBtn.textContent = 'إعادة المحاولة';
+          retryBtn.disabled = isLoading;
+          retryBtn.addEventListener('click', () => retryAssistantMessage(idx));
+
+          const shareBtn = document.createElement('button');
+          shareBtn.type = 'button';
+          shareBtn.className = 'ai-action-btn';
+          shareBtn.textContent = 'مشاركة';
+          shareBtn.addEventListener('click', () => {
+            const shareText = String(msg.text || '');
+            if (navigator.share) {
+              navigator.share({ title: 'الذكاء الاصطناعي — الخامس الأدبي', text: shareText }).catch(() => {});
+            } else {
+              safeCopy(shareText, 'تم نسخ الرد للمشاركة ✓');
+            }
+          });
+
+          actions.appendChild(listenBtn);
+          actions.appendChild(copyBtn);
+          actions.appendChild(retryBtn);
+          actions.appendChild(shareBtn);
+          row.appendChild(actions);
+        }
+
+        messagesList.appendChild(row);
+      });
+
+      if (isLoading && thinkingEl) {
+        messagesList.appendChild(thinkingEl);
+      }
+      scrollMessagesToBottom();
     }
 
     function setLoadingState(loading) {
       isLoading = loading;
       sendBtn.disabled = loading;
-      sendBtn.textContent = loading ? 'جارٍ الإرسال...' : 'إرسال';
+      sendBtn.classList.toggle('hidden', loading);
+      if (stopBtn) stopBtn.classList.toggle('hidden', !loading);
       if (attachBtn) attachBtn.disabled = loading;
+      if (micBtn) micBtn.disabled = loading;
       if (modelSelect) modelSelect.disabled = loading;
       quickButtons.forEach(btn => { btn.disabled = loading; });
 
@@ -8264,31 +9473,48 @@
         thinkingEl = row;
         messagesList.appendChild(row);
         scrollMessagesToBottom();
-      } else if (thinkingEl && thinkingEl.parentNode) {
-        thinkingEl.parentNode.removeChild(thinkingEl);
+      } else if (thinkingEl) {
+        if (thinkingEl.parentNode) thinkingEl.parentNode.removeChild(thinkingEl);
         thinkingEl = null;
       }
     }
 
-    function resetChat() {
+    function stopActiveRequest(showStoppedNote = true) {
       if (activeController) {
         try { activeController.abort(); } catch (_) {}
         activeController = null;
       }
+      const wasLoading = isLoading;
       setLoadingState(false);
+      if (wasLoading && showStoppedNote) {
+        appendTempError('تم إيقاف انتظار الإجابة.');
+      }
+    }
+
+    function startNewChat() {
+      stopActiveRequest(false);
+      stopSpeech();
       clearPendingFile();
+      editingMsgId = null;
+      activeChatId = '';
+      saveActiveChatId();
       input.value = '';
       input.style.height = 'auto';
-      renderWelcomeMessage();
+      togglePanel(null);
+      renderActiveChat();
+      setTimeout(() => { try { input.focus(); } catch (_) {} }, 40);
     }
 
     function openModal() {
       modal.classList.remove('hidden');
       fab.setAttribute('aria-expanded', 'true');
+      renderActiveChat();
       setTimeout(() => { try { input.focus(); } catch (_) {} }, 60);
     }
 
     function closeModal() {
+      stopSpeech();
+      stopListening();
       modal.classList.add('hidden');
       fab.setAttribute('aria-expanded', 'false');
     }
@@ -8303,30 +9529,37 @@
       return '';
     }
 
-    async function sendQuestion(rawQuestion) {
-      const trimmed = String(rawQuestion || '').trim();
-      const fileToSend = pendingFile;
-      if ((!trimmed && !fileToSend) || isLoading) return;
+    function buildHistoryPayload(chat, excludeTailCount = 0) {
+      const msgs = chat && Array.isArray(chat.messages) ? chat.messages : [];
+      const sliceEnd = excludeTailCount > 0 ? Math.max(0, msgs.length - excludeTailCount) : msgs.length;
+      return msgs
+        .slice(0, sliceEnd)
+        .filter(m => m.role === 'user' || m.role === 'assistant')
+        .slice(-MAX_HISTORY_SEND)
+        .map(m => ({
+          role: m.role === 'user' ? 'user' : 'assistant',
+          text: String(m.text || '')
+        }));
+    }
 
-      const question = trimmed || 'اشرح لي محتوى هذا الملف بالتفصيل.';
-      const model = modelSelect && modelSelect.value ? modelSelect.value : DEFAULT_MODEL;
-      const bodyPayload = { question, model };
-      if (fileToSend) {
+    async function callAiBackend({ question, model, fileObj, history, chatId }) {
+      const bodyPayload = {
+        question,
+        model,
+        history,
+        memory: memories.map(m => m.text)
+      };
+      if (fileObj) {
         bodyPayload.file = {
-          name: fileToSend.name,
-          mimeType: fileToSend.mimeType,
-          data: fileToSend.data
+          name: fileObj.name,
+          mimeType: fileObj.mimeType,
+          data: fileObj.data
         };
       }
 
-      appendMessage('user', trimmed, fileToSend);
-      clearPendingFile();
-      input.value = '';
-      input.style.height = 'auto';
-      setLoadingState(true);
-
       const controller = typeof AbortController === 'function' ? new AbortController() : null;
       activeController = controller;
+      setLoadingState(true);
 
       try {
         const res = await fetch(AI_ENDPOINT, {
@@ -8349,36 +9582,147 @@
         }
 
         if (activeController !== controller) return;
-        setLoadingState(false);
         activeController = null;
+        setLoadingState(false);
 
+        const targetChat = chats.find(c => c.id === chatId);
         if (!res.ok) {
           const serverErr = data && typeof data === 'object' ? (data.error || data.message || '') : '';
-          appendMessage('error', serverErr ? `حدث خطأ: ${String(serverErr)}` : 'تعذر الحصول على إجابة حالياً. يرجى المحاولة مرة أخرى بعد قليل.');
+          const errMsg = serverErr ? `حدث خطأ: ${String(serverErr)}` : 'تعذر الحصول على إجابة حالياً. يرجى المحاولة مرة أخرى بعد قليل.';
+          if (targetChat) {
+            targetChat.messages.push({ id: makeId('err'), role: 'error', text: errMsg });
+            targetChat.updatedAt = Date.now();
+            saveChats();
+          }
+          renderActiveChat();
           return;
         }
 
         const answer = extractAnswerText(data);
         if (answer) {
-          appendMessage('bot', answer);
+          if (targetChat) {
+            targetChat.messages.push({ id: makeId('bot'), role: 'assistant', text: answer });
+            targetChat.model = model;
+            targetChat.updatedAt = Date.now();
+            saveChats();
+          }
+          renderActiveChat();
         } else if (data && typeof data === 'object' && data.error) {
-          appendMessage('error', `حدث خطأ: ${String(data.error)}`);
+          const errMsg = `حدث خطأ: ${String(data.error)}`;
+          if (targetChat) {
+            targetChat.messages.push({ id: makeId('err'), role: 'error', text: errMsg });
+            saveChats();
+          }
+          renderActiveChat();
         } else {
-          appendMessage('error', 'لم تصل إجابة من المساعد الذكي. يرجى المحاولة مرة أخرى.');
+          const errMsg = 'لم تصل إجابة من الذكاء الاصطناعي. يرجى المحاولة مرة أخرى.';
+          if (targetChat) {
+            targetChat.messages.push({ id: makeId('err'), role: 'error', text: errMsg });
+            saveChats();
+          }
+          renderActiveChat();
         }
       } catch (err) {
         if (err && err.name === 'AbortError') return;
         if (activeController !== controller) return;
-        setLoadingState(false);
         activeController = null;
-        appendMessage('error', 'تعذر الاتصال بالمساعد الذكي. تأكد من اتصال الإنترنت وحاول مرة أخرى.');
+        setLoadingState(false);
+        const errMsg = 'تعذر الاتصال بالذكاء الاصطناعي. تأكد من اتصال الإنترنت وحاول مرة أخرى.';
+        const targetChat = chats.find(c => c.id === chatId);
+        if (targetChat) {
+          targetChat.messages.push({ id: makeId('err'), role: 'error', text: errMsg });
+          saveChats();
+        }
+        renderActiveChat();
       }
     }
 
+    async function sendQuestion(rawQuestion) {
+      const trimmed = String(rawQuestion || '').trim();
+      const fileToSend = pendingFile;
+      if ((!trimmed && !fileToSend) || isLoading) return;
+
+      stopSpeech();
+      if (isListening) stopListening();
+      editingMsgId = null;
+      togglePanel(null);
+
+      const question = trimmed || 'اشرح لي محتوى هذا الملف بالتفصيل.';
+      const model = modelSelect && modelSelect.value ? modelSelect.value : DEFAULT_MODEL;
+      const savedText = fileToSend ? `${trimmed ? trimmed + ' ' : ''}[مرفق: ${fileToSend.name}]` : trimmed;
+
+      const chat = ensureChatExists(savedText);
+      const historyBefore = buildHistoryPayload(chat, 0);
+
+      chat.messages.push({
+        id: makeId('usr'),
+        role: 'user',
+        text: savedText,
+        rawText: trimmed,
+        attachmentName: fileToSend ? fileToSend.name : ''
+      });
+      chat.model = model;
+      chat.updatedAt = Date.now();
+      saveChats();
+
+      if (trimmed) extractAutoMemories(trimmed);
+
+      clearPendingFile();
+      input.value = '';
+      input.style.height = 'auto';
+      renderActiveChat();
+
+      await callAiBackend({
+        question,
+        model,
+        fileObj: fileToSend,
+        history: historyBefore,
+        chatId: chat.id
+      });
+    }
+
+    async function retryAssistantMessage(botMsgIndex) {
+      if (isLoading) return;
+      const chat = getActiveChat();
+      if (!chat || !Array.isArray(chat.messages)) return;
+      let userIdx = -1;
+      for (let j = botMsgIndex - 1; j >= 0; j--) {
+        if (chat.messages[j].role === 'user') { userIdx = j; break; }
+      }
+      if (userIdx < 0) return;
+
+      const userMsg = chat.messages[userIdx];
+      const question = String(userMsg.rawText || userMsg.text || '').trim();
+      if (!question) return;
+
+      stopSpeech();
+      const model = modelSelect && modelSelect.value ? modelSelect.value : DEFAULT_MODEL;
+      const historyBefore = chat.messages
+        .slice(0, userIdx)
+        .filter(m => m.role === 'user' || m.role === 'assistant')
+        .slice(-MAX_HISTORY_SEND)
+        .map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', text: String(m.text || '') }));
+
+      chat.messages = chat.messages.slice(0, userIdx + 1);
+      chat.updatedAt = Date.now();
+      saveChats();
+      renderActiveChat();
+
+      await callAiBackend({
+        question,
+        model,
+        fileObj: null,
+        history: historyBefore,
+        chatId: chat.id
+      });
+    }
+
+    // ===== ربط الأحداث =====
     fab.addEventListener('click', () => {
       if (modal.classList.contains('hidden')) openModal();
       else closeModal();
     });
+    if (portalAiCard) portalAiCard.addEventListener('click', openModal);
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeModal();
@@ -8387,7 +9731,29 @@
       if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
     });
 
-    if (newChatBtn) newChatBtn.addEventListener('click', resetChat);
+    if (newChatBtn) newChatBtn.addEventListener('click', startNewChat);
+    if (historyBtn) historyBtn.addEventListener('click', () => {
+      const opening = historyPanel && historyPanel.classList.contains('hidden');
+      togglePanel(opening ? 'history' : null);
+    });
+    if (closeHistoryBtn) closeHistoryBtn.addEventListener('click', () => togglePanel(null));
+    if (historySearchInput) historySearchInput.addEventListener('input', renderHistoryPanel);
+
+    if (memoryBtn) memoryBtn.addEventListener('click', () => {
+      const opening = memoryPanel && memoryPanel.classList.contains('hidden');
+      togglePanel(opening ? 'memory' : null);
+    });
+    if (closeMemoryBtn) closeMemoryBtn.addEventListener('click', () => togglePanel(null));
+    if (memoryAddForm && memoryInput) {
+      memoryAddForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = memoryInput.value.trim();
+        if (!val) return;
+        const added = addMemoryFact(val, false);
+        if (added) memoryInput.value = '';
+        else if (typeof showToast === 'function') showToast('هذه المعلومة محفوظة مسبقاً');
+      });
+    }
 
     if (attachBtn && fileInput) {
       attachBtn.addEventListener('click', () => {
@@ -8399,10 +9765,27 @@
       });
     }
 
+    if (micBtn) {
+      micBtn.addEventListener('click', () => {
+        if (isListening) {
+          stopListening();
+        } else {
+          speechTriedFallback = false;
+          startSpeechRecognition('ar-IQ');
+        }
+      });
+    }
+
+    if (stopBtn) {
+      stopBtn.addEventListener('click', () => stopActiveRequest(true));
+    }
+
     quickButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        const promptText = btn.getAttribute('data-ai-prompt') || '';
-        sendQuestion(promptText);
+        const basePrompt = btn.getAttribute('data-ai-prompt') || '';
+        const typedTopic = input.value.trim();
+        const finalPrompt = typedTopic ? `${basePrompt}: ${typedTopic}` : basePrompt;
+        sendQuestion(finalPrompt);
       });
     });
 
@@ -8422,7 +9805,12 @@
       sendQuestion(input.value);
     });
 
-    renderWelcomeMessage();
+    // تحميل آخر محادثة نشطة عند الفتح
+    if (activeChatId && !chats.some(c => c.id === activeChatId)) {
+      activeChatId = '';
+      saveActiveChatId();
+    }
+    renderActiveChat();
   })();
   </script>
 </body>
