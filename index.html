@@ -2095,6 +2095,209 @@
       color: #cbd5e1 !important;
     }
 
+    /* ===== المساعد الذكي (زر عائم + نافذة محادثة) ===== */
+    #aiAssistantFab {
+      position: fixed;
+      bottom: max(1.1rem, env(safe-area-inset-bottom));
+      left: max(1.1rem, env(safe-area-inset-left));
+      z-index: 88;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 28px rgba(79, 70, 229, 0.38), 0 2px 8px rgba(15, 23, 42, 0.16);
+      font-weight: 800;
+      font-size: 0.84rem;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    #aiAssistantFab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(79, 70, 229, 0.48), 0 4px 12px rgba(15, 23, 42, 0.2);
+      filter: brightness(1.05);
+    }
+    #aiAssistantFab:active {
+      transform: translateY(0);
+    }
+    #aiAssistantFab:focus-visible {
+      outline: 3px solid rgba(129, 140, 248, 0.7);
+      outline-offset: 2px;
+    }
+    html.dark #aiAssistantFab {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      border-color: rgba(224, 231, 255, 0.35);
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.42), 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+    @media (max-width: 640px) {
+      #aiAssistantFab {
+        padding: 0.62rem 0.85rem;
+        font-size: 0.78rem;
+      }
+    }
+
+    #aiAssistantDialog {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    }
+    .ai-chat-header {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: #ffffff;
+    }
+    .ai-header-btn {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      transition: background-color 0.15s ease;
+    }
+    .ai-header-btn:hover {
+      background-color: rgba(255, 255, 255, 0.28);
+    }
+    .ai-quick-bar {
+      background-color: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .ai-quick-chip {
+      background-color: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .ai-quick-chip:hover:not(:disabled) {
+      background-color: #e0e7ff;
+      transform: translateY(-1px);
+    }
+    .ai-quick-chip:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .ai-messages-area {
+      background-color: #f8fafc;
+    }
+    .ai-msg-user {
+      background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%);
+      color: #ffffff;
+      border-bottom-left-radius: 0.375rem;
+    }
+    .ai-msg-bot {
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      border-bottom-right-radius: 0.375rem;
+    }
+    .ai-msg-bot code {
+      background-color: #f1f5f9;
+      color: #3730a3;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.35rem;
+      font-size: 0.9em;
+    }
+    .ai-msg-error {
+      background-color: #fff1f2;
+      color: #9f1239;
+      border: 1px solid #fecdd3;
+      border-bottom-right-radius: 0.375rem;
+    }
+    .ai-input-bar {
+      background-color: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+    #aiQuestionInput {
+      background-color: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      max-height: 112px;
+      line-height: 1.5;
+    }
+    #aiQuestionInput:focus {
+      background-color: #ffffff;
+      border-color: #4f46e5;
+      outline: none;
+    }
+    #aiQuestionInput::placeholder {
+      color: #64748b;
+    }
+
+    html.dark #aiAssistantDialog {
+      background-color: #0f172a !important;
+      border-color: rgba(148, 163, 184, 0.28) !important;
+      color: #f8fafc !important;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65) !important;
+    }
+    html.dark .ai-chat-header {
+      background: linear-gradient(135deg, #3730a3 0%, #5b21b6 100%) !important;
+      color: #ffffff !important;
+    }
+    html.dark .ai-quick-bar {
+      background-color: #0b1120 !important;
+      border-bottom-color: rgba(148, 163, 184, 0.22) !important;
+    }
+    html.dark .ai-quick-chip {
+      background-color: rgba(99, 102, 241, 0.2) !important;
+      color: #e0e7ff !important;
+      border-color: rgba(165, 180, 252, 0.38) !important;
+    }
+    html.dark .ai-quick-chip:hover:not(:disabled) {
+      background-color: rgba(99, 102, 241, 0.34) !important;
+    }
+    html.dark .ai-messages-area {
+      background-color: #0b1120 !important;
+    }
+    html.dark .ai-msg-bot {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+      border-color: rgba(148, 163, 184, 0.26) !important;
+    }
+    html.dark .ai-msg-bot code {
+      background-color: #0f172a !important;
+      color: #c7d2fe !important;
+    }
+    html.dark .ai-msg-error {
+      background-color: rgba(136, 19, 55, 0.42) !important;
+      color: #fecdd3 !important;
+      border-color: rgba(251, 113, 133, 0.45) !important;
+    }
+    html.dark .ai-input-bar {
+      background-color: #0f172a !important;
+      border-top-color: rgba(148, 163, 184, 0.22) !important;
+    }
+    html.dark #aiQuestionInput {
+      background-color: #1e293b !important;
+      color: #f8fafc !important;
+      border-color: rgba(148, 163, 184, 0.35) !important;
+    }
+    html.dark #aiQuestionInput:focus {
+      background-color: #1e293b !important;
+      border-color: #818cf8 !important;
+    }
+    html.dark #aiQuestionInput::placeholder {
+      color: #94a3b8 !important;
+    }
+
+    @keyframes aiDotBounce {
+      0%, 80%, 100% { transform: scale(0.65); opacity: 0.45; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .ai-thinking-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #6366f1;
+      animation: aiDotBounce 1.2s infinite ease-in-out;
+    }
+    html.dark .ai-thinking-dot {
+      background-color: #a5b4fc;
+    }
+    .ai-thinking-dot:nth-child(2) { animation-delay: 0.16s; }
+    .ai-thinking-dot:nth-child(3) { animation-delay: 0.32s; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -2103,7 +2306,8 @@
       }
       .tc-day-sun, .tc-day-tint, .tc-cloud,
       .tc-tab-bird, .tc-active-bird,
-      .tc-bird-head, .tc-bird-wing, .tc-bird-eye, .tc-bird-tail {
+      .tc-bird-head, .tc-bird-wing, .tc-bird-eye, .tc-bird-tail,
+      .ai-thinking-dot {
         animation: none !important;
       }
       .tc-tab-bird-leaving, .tc-active-bird-leaving {
@@ -3135,6 +3339,56 @@
           <button id="cancelStudentReportBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold cursor-pointer">إلغاء</button>
           <button id="submitStudentReportBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm disabled:opacity-60">إرسال</button>
         </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- زر المساعد الذكي العائم (لا يظهر في حفظ كصورة) -->
+  <button id="aiAssistantFab" type="button" data-html2canvas-ignore="true" aria-label="افتح المساعد الذكي" aria-expanded="false" aria-controls="aiAssistantModal">
+    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/>
+      <path d="M19 15l.9 2.4L22.3 18l-2.4.9L19 21.3l-.9-2.4L15.7 18l2.4-.9L19 15z"/>
+    </svg>
+    <span>المساعد الذكي</span>
+  </button>
+
+  <!-- نافذة محادثة المساعد الذكي -->
+  <div id="aiAssistantModal" data-html2canvas-ignore="true" class="hidden fixed inset-0 z-[98] bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-2.5 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="aiAssistantTitle">
+    <div id="aiAssistantDialog" class="w-full max-w-2xl h-[86dvh] sm:h-[640px] max-h-[92vh] rounded-3xl overflow-hidden flex flex-col">
+      <!-- ترويسة المحادثة -->
+      <div class="ai-chat-header px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-white/20 border border-white/25 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/>
+              <path d="M5 17l.8 2.1L8 20l-2.2.8L5 23l-.8-2.2L2 20l2.2-.9L5 17z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 id="aiAssistantTitle" class="text-sm sm:text-base font-extrabold leading-snug truncate">المساعد الذكي — الخامس الأدبي</h3>
+            <p class="text-[11px] font-semibold text-white/85 truncate">اسأل عن الدروس، التلخيص، أو أسئلة الامتحان</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="aiNewChatBtn" type="button" class="ai-header-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold cursor-pointer whitespace-nowrap">محادثة جديدة</button>
+          <button id="closeAiAssistantModal" type="button" class="ai-header-btn w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black cursor-pointer" aria-label="إغلاق">✕</button>
+        </div>
+      </div>
+
+      <!-- أزرار الأسئلة السريعة -->
+      <div class="ai-quick-bar px-3.5 sm:px-4 py-2.5 flex items-center gap-2 overflow-x-auto shrink-0" aria-label="أسئلة سريعة">
+        <button type="button" class="ai-quick-chip px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="اشرحلي موضوع النعت">اشرحلي موضوع النعت</button>
+        <button type="button" class="ai-quick-chip px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="لخّص لي تحاضير اليوم">لخّص لي تحاضير اليوم</button>
+        <button type="button" class="ai-quick-chip px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="أعطني أسئلة امتحان تجريبية">أعطني أسئلة امتحان تجريبية</button>
+      </div>
+
+      <!-- منطقة الرسائل -->
+      <div id="aiMessagesList" class="ai-messages-area flex-1 overflow-y-auto px-3.5 sm:px-5 py-4 space-y-3" aria-live="polite"></div>
+
+      <!-- شريط الإدخال -->
+      <form id="aiChatForm" class="ai-input-bar px-3 sm:px-4 py-3 flex items-end gap-2 shrink-0" novalidate>
+        <textarea id="aiQuestionInput" rows="1" maxlength="2000" placeholder="اكتب سؤالك هنا..." class="flex-1 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold resize-none"></textarea>
+        <button id="aiSendBtn" type="submit" class="px-4 sm:px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed shrink-0 transition-colors">إرسال</button>
       </form>
     </div>
   </div>
@@ -7655,6 +7909,215 @@
 
     resize();
     syncState();
+  })();
+
+  // ===== المساعد الذكي — متصل بدالة Supabase الخلفية فقط =====
+  (function initAiAssistant() {
+    const fab = document.getElementById('aiAssistantFab');
+    const modal = document.getElementById('aiAssistantModal');
+    const closeBtn = document.getElementById('closeAiAssistantModal');
+    const newChatBtn = document.getElementById('aiNewChatBtn');
+    const messagesList = document.getElementById('aiMessagesList');
+    const form = document.getElementById('aiChatForm');
+    const input = document.getElementById('aiQuestionInput');
+    const sendBtn = document.getElementById('aiSendBtn');
+    const quickButtons = Array.from(document.querySelectorAll('[data-ai-prompt]'));
+    if (!fab || !modal || !messagesList || !form || !input || !sendBtn) return;
+
+    const AI_ENDPOINT = `${SUPABASE_URL}/functions/v1/ai-assistant`;
+    let isLoading = false;
+    let activeController = null;
+    let thinkingEl = null;
+
+    function formatAiTextSafe(rawText) {
+      let safe = escapeReportHtml(String(rawText || ''));
+      safe = safe.replace(/\*\*([^*\n]+)\*\*/g, '<strong class="font-extrabold">$1</strong>');
+      safe = safe.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+      safe = safe.replace(/\r?\n/g, '<br>');
+      return safe;
+    }
+
+    function scrollMessagesToBottom() {
+      messagesList.scrollTop = messagesList.scrollHeight;
+    }
+
+    function appendMessage(role, text) {
+      const row = document.createElement('div');
+      row.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+
+      const bubble = document.createElement('div');
+      if (role === 'user') {
+        bubble.className = 'ai-msg-user max-w-[88%] sm:max-w-[78%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold leading-relaxed shadow-sm break-words';
+        bubble.textContent = String(text || '');
+      } else if (role === 'error') {
+        bubble.className = 'ai-msg-error max-w-[92%] sm:max-w-[84%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold leading-relaxed break-words';
+        bubble.textContent = String(text || '');
+      } else {
+        bubble.className = 'ai-msg-bot max-w-[92%] sm:max-w-[84%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold leading-relaxed shadow-sm break-words';
+        bubble.innerHTML = formatAiTextSafe(text);
+      }
+
+      row.appendChild(bubble);
+      messagesList.appendChild(row);
+      scrollMessagesToBottom();
+    }
+
+    function renderWelcomeMessage() {
+      messagesList.innerHTML = '';
+      appendMessage('bot', 'أهلاً بك! أنا المساعد الذكي لطلاب الخامس الأدبي. اسألني أي سؤال عن دروسك أو اختر أحد الأسئلة السريعة أعلاه.');
+    }
+
+    function setLoadingState(loading) {
+      isLoading = loading;
+      sendBtn.disabled = loading;
+      sendBtn.textContent = loading ? 'جارٍ الإرسال...' : 'إرسال';
+      quickButtons.forEach(btn => { btn.disabled = loading; });
+
+      if (loading) {
+        const row = document.createElement('div');
+        row.className = 'flex justify-start';
+        const bubble = document.createElement('div');
+        bubble.className = 'ai-msg-bot rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center gap-2.5 shadow-sm';
+        bubble.innerHTML = '<span>جاري التفكير...</span><span class="flex items-center gap-1" aria-hidden="true"><span class="ai-thinking-dot"></span><span class="ai-thinking-dot"></span><span class="ai-thinking-dot"></span></span>';
+        row.appendChild(bubble);
+        thinkingEl = row;
+        messagesList.appendChild(row);
+        scrollMessagesToBottom();
+      } else if (thinkingEl && thinkingEl.parentNode) {
+        thinkingEl.parentNode.removeChild(thinkingEl);
+        thinkingEl = null;
+      }
+    }
+
+    function resetChat() {
+      if (activeController) {
+        try { activeController.abort(); } catch (_) {}
+        activeController = null;
+      }
+      setLoadingState(false);
+      input.value = '';
+      input.style.height = 'auto';
+      renderWelcomeMessage();
+    }
+
+    function openModal() {
+      modal.classList.remove('hidden');
+      fab.setAttribute('aria-expanded', 'true');
+      setTimeout(() => { try { input.focus(); } catch (_) {} }, 60);
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      fab.setAttribute('aria-expanded', 'false');
+    }
+
+    function extractAnswerText(payload) {
+      if (!payload) return '';
+      if (typeof payload === 'string') return payload.trim();
+      if (typeof payload === 'object') {
+        const candidate = payload.answer ?? payload.reply ?? payload.response ?? payload.text ?? payload.message ?? payload.result;
+        if (typeof candidate === 'string') return candidate.trim();
+      }
+      return '';
+    }
+
+    async function sendQuestion(rawQuestion) {
+      const question = String(rawQuestion || '').trim();
+      if (!question || isLoading) return;
+
+      appendMessage('user', question);
+      input.value = '';
+      input.style.height = 'auto';
+      setLoadingState(true);
+
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      activeController = controller;
+
+      try {
+        const res = await fetch(AI_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY
+          },
+          body: JSON.stringify({ question }),
+          signal: controller ? controller.signal : undefined
+        });
+
+        const contentType = res.headers.get('content-type') || '';
+        let data = null;
+        if (contentType.includes('application/json')) {
+          data = await res.json().catch(() => null);
+        } else {
+          const textBody = await res.text().catch(() => '');
+          data = textBody ? { answer: textBody } : null;
+        }
+
+        if (activeController !== controller) return;
+        setLoadingState(false);
+        activeController = null;
+
+        if (!res.ok) {
+          const serverErr = data && typeof data === 'object' ? (data.error || data.message || '') : '';
+          appendMessage('error', serverErr ? `حدث خطأ: ${String(serverErr)}` : 'تعذر الحصول على إجابة حالياً. يرجى المحاولة مرة أخرى بعد قليل.');
+          return;
+        }
+
+        const answer = extractAnswerText(data);
+        if (answer) {
+          appendMessage('bot', answer);
+        } else if (data && typeof data === 'object' && data.error) {
+          appendMessage('error', `حدث خطأ: ${String(data.error)}`);
+        } else {
+          appendMessage('error', 'لم تصل إجابة من المساعد الذكي. يرجى المحاولة مرة أخرى.');
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        if (activeController !== controller) return;
+        setLoadingState(false);
+        activeController = null;
+        appendMessage('error', 'تعذر الاتصال بالمساعد الذكي. تأكد من اتصال الإنترنت وحاول مرة أخرى.');
+      }
+    }
+
+    fab.addEventListener('click', () => {
+      if (modal.classList.contains('hidden')) openModal();
+      else closeModal();
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    if (newChatBtn) newChatBtn.addEventListener('click', resetChat);
+
+    quickButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const promptText = btn.getAttribute('data-ai-prompt') || '';
+        sendQuestion(promptText);
+      });
+    });
+
+    input.addEventListener('input', () => {
+      input.style.height = 'auto';
+      input.style.height = Math.min(input.scrollHeight, 112) + 'px';
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        sendQuestion(input.value);
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      sendQuestion(input.value);
+    });
+
+    renderWelcomeMessage();
   })();
   </script>
 </body>
