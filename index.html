@@ -2159,6 +2159,28 @@
     .ai-header-btn:hover {
       background-color: rgba(255, 255, 255, 0.28);
     }
+    .ai-model-bar {
+      background-color: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .ai-model-label {
+      color: #475569;
+    }
+    #aiModelSelect {
+      color-scheme: light;
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      transition: border-color 0.15s ease;
+    }
+    #aiModelSelect:focus {
+      border-color: #4f46e5;
+      outline: none;
+    }
+    #aiModelSelect:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
     .ai-quick-bar {
       background-color: #f8fafc;
       border-bottom: 1px solid #e2e8f0;
@@ -2204,9 +2226,50 @@
       border: 1px solid #fecdd3;
       border-bottom-right-radius: 0.375rem;
     }
+    .ai-attachment-bar {
+      background-color: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    .ai-attachment-chip {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+    }
+    .ai-attachment-badge {
+      background-color: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+    }
+    .ai-attachment-meta {
+      color: #64748b;
+    }
+    .ai-attachment-remove {
+      background-color: #fee2e2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      transition: background-color 0.15s ease;
+    }
+    .ai-attachment-remove:hover {
+      background-color: #fecdd3;
+    }
     .ai-input-bar {
       background-color: #ffffff;
       border-top: 1px solid #e2e8f0;
+    }
+    #aiAttachBtn {
+      background-color: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    #aiAttachBtn:hover:not(:disabled) {
+      background-color: #eef2ff;
+      color: #4f46e5;
+      border-color: #a5b4fc;
+    }
+    #aiAttachBtn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
     #aiQuestionInput {
       background-color: #f8fafc;
@@ -2233,6 +2296,22 @@
     html.dark .ai-chat-header {
       background: linear-gradient(135deg, #3730a3 0%, #5b21b6 100%) !important;
       color: #ffffff !important;
+    }
+    html.dark .ai-model-bar {
+      background-color: #0f172a !important;
+      border-bottom-color: rgba(148, 163, 184, 0.22) !important;
+    }
+    html.dark .ai-model-label {
+      color: #cbd5e1 !important;
+    }
+    html.dark #aiModelSelect {
+      color-scheme: dark !important;
+      background-color: #1e293b !important;
+      color: #f8fafc !important;
+      border-color: rgba(148, 163, 184, 0.38) !important;
+    }
+    html.dark #aiModelSelect:focus {
+      border-color: #818cf8 !important;
     }
     html.dark .ai-quick-bar {
       background-color: #0b1120 !important;
@@ -2263,9 +2342,44 @@
       color: #fecdd3 !important;
       border-color: rgba(251, 113, 133, 0.45) !important;
     }
+    html.dark .ai-attachment-bar {
+      background-color: #0b1120 !important;
+      border-top-color: rgba(148, 163, 184, 0.22) !important;
+    }
+    html.dark .ai-attachment-chip {
+      background-color: #1e293b !important;
+      border-color: rgba(148, 163, 184, 0.35) !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark .ai-attachment-badge {
+      background-color: rgba(99, 102, 241, 0.24) !important;
+      color: #e0e7ff !important;
+      border-color: rgba(165, 180, 252, 0.38) !important;
+    }
+    html.dark .ai-attachment-meta {
+      color: #cbd5e1 !important;
+    }
+    html.dark .ai-attachment-remove {
+      background-color: rgba(244, 63, 94, 0.22) !important;
+      color: #fecdd3 !important;
+      border-color: rgba(251, 113, 133, 0.42) !important;
+    }
+    html.dark .ai-attachment-remove:hover {
+      background-color: rgba(244, 63, 94, 0.36) !important;
+    }
     html.dark .ai-input-bar {
       background-color: #0f172a !important;
       border-top-color: rgba(148, 163, 184, 0.22) !important;
+    }
+    html.dark #aiAttachBtn {
+      background-color: #1e293b !important;
+      color: #e2e8f0 !important;
+      border-color: rgba(148, 163, 184, 0.35) !important;
+    }
+    html.dark #aiAttachBtn:hover:not(:disabled) {
+      background-color: rgba(99, 102, 241, 0.26) !important;
+      color: #e0e7ff !important;
+      border-color: #818cf8 !important;
     }
     html.dark #aiQuestionInput {
       background-color: #1e293b !important;
@@ -3375,6 +3489,17 @@
         </div>
       </div>
 
+      <!-- شريط اختيار الموديل -->
+      <div class="ai-model-bar px-3.5 sm:px-4 py-2 flex items-center justify-between gap-2.5 shrink-0">
+        <label for="aiModelSelect" class="ai-model-label text-[11px] sm:text-xs font-extrabold whitespace-nowrap">الموديل:</label>
+        <select id="aiModelSelect" dir="rtl" class="flex-1 min-w-0 max-w-md px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold cursor-pointer">
+          <option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite — سريع وموصى به</option>
+          <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite — خفيف وسريع</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash — ذكي ومتوازن</option>
+          <option value="gemini-helium">gemini-helium — أقوى موديل</option>
+        </select>
+      </div>
+
       <!-- أزرار الأسئلة السريعة -->
       <div class="ai-quick-bar px-3.5 sm:px-4 py-2.5 flex items-center gap-2 overflow-x-auto shrink-0" aria-label="أسئلة سريعة">
         <button type="button" class="ai-quick-chip px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="اشرحلي موضوع النعت">اشرحلي موضوع النعت</button>
@@ -3385,8 +3510,17 @@
       <!-- منطقة الرسائل -->
       <div id="aiMessagesList" class="ai-messages-area flex-1 overflow-y-auto px-3.5 sm:px-5 py-4 space-y-3" aria-live="polite"></div>
 
+      <!-- معاينة المرفق قبل الإرسال -->
+      <div id="aiAttachmentPreview" class="hidden ai-attachment-bar px-3.5 sm:px-4 py-2 shrink-0"></div>
+
       <!-- شريط الإدخال -->
       <form id="aiChatForm" class="ai-input-bar px-3 sm:px-4 py-3 flex items-end gap-2 shrink-0" novalidate>
+        <input id="aiFileInput" type="file" accept="image/*,application/pdf,.pdf,text/plain,.txt" class="hidden" />
+        <button id="aiAttachBtn" type="button" title="إرفاق صورة أو ملف PDF أو TXT" aria-label="إرفاق صورة أو ملف PDF أو TXT" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
+          </svg>
+        </button>
         <textarea id="aiQuestionInput" rows="1" maxlength="2000" placeholder="اكتب سؤالك هنا..." class="flex-1 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold resize-none"></textarea>
         <button id="aiSendBtn" type="submit" class="px-4 sm:px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed shrink-0 transition-colors">إرسال</button>
       </form>
@@ -7917,7 +8051,11 @@
     const modal = document.getElementById('aiAssistantModal');
     const closeBtn = document.getElementById('closeAiAssistantModal');
     const newChatBtn = document.getElementById('aiNewChatBtn');
+    const modelSelect = document.getElementById('aiModelSelect');
     const messagesList = document.getElementById('aiMessagesList');
+    const attachmentPreview = document.getElementById('aiAttachmentPreview');
+    const attachBtn = document.getElementById('aiAttachBtn');
+    const fileInput = document.getElementById('aiFileInput');
     const form = document.getElementById('aiChatForm');
     const input = document.getElementById('aiQuestionInput');
     const sendBtn = document.getElementById('aiSendBtn');
@@ -7925,9 +8063,125 @@
     if (!fab || !modal || !messagesList || !form || !input || !sendBtn) return;
 
     const AI_ENDPOINT = `${SUPABASE_URL}/functions/v1/ai-assistant`;
+    const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+    const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB
     let isLoading = false;
     let activeController = null;
     let thinkingEl = null;
+    let pendingFile = null; // { name, mimeType, data, size, isImage, previewDataUrl }
+
+    function formatFileSize(bytes) {
+      if (!bytes || bytes < 1024) return `${bytes || 0} B`;
+      if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function detectSupportedMime(file) {
+      const type = String(file.type || '').toLowerCase();
+      const lowerName = String(file.name || '').toLowerCase();
+      if (type.startsWith('image/')) return type;
+      if (type === 'application/pdf' || lowerName.endsWith('.pdf')) return 'application/pdf';
+      if (type === 'text/plain' || lowerName.endsWith('.txt')) return 'text/plain';
+      return '';
+    }
+
+    function clearPendingFile() {
+      pendingFile = null;
+      if (fileInput) fileInput.value = '';
+      if (attachmentPreview) {
+        attachmentPreview.innerHTML = '';
+        attachmentPreview.classList.add('hidden');
+      }
+    }
+
+    function renderAttachmentPreview() {
+      if (!attachmentPreview) return;
+      if (!pendingFile) {
+        attachmentPreview.innerHTML = '';
+        attachmentPreview.classList.add('hidden');
+        return;
+      }
+
+      attachmentPreview.innerHTML = '';
+      const chip = document.createElement('div');
+      chip.className = 'ai-attachment-chip inline-flex items-center gap-2.5 max-w-full rounded-2xl p-2 pr-2.5 pl-2';
+
+      if (pendingFile.isImage && pendingFile.previewDataUrl) {
+        const thumb = document.createElement('img');
+        thumb.src = pendingFile.previewDataUrl;
+        thumb.alt = pendingFile.name;
+        thumb.className = 'w-11 h-11 rounded-xl object-cover shrink-0 border border-slate-300/60';
+        chip.appendChild(thumb);
+      } else {
+        const badge = document.createElement('div');
+        badge.className = 'ai-attachment-badge w-11 h-11 rounded-xl flex items-center justify-center text-[10px] font-black shrink-0';
+        badge.textContent = pendingFile.mimeType === 'application/pdf' ? 'PDF' : 'TXT';
+        chip.appendChild(badge);
+      }
+
+      const info = document.createElement('div');
+      info.className = 'min-w-0 flex-1';
+      const nameEl = document.createElement('div');
+      nameEl.className = 'text-xs font-extrabold truncate';
+      nameEl.textContent = pendingFile.name;
+      const metaEl = document.createElement('div');
+      metaEl.className = 'ai-attachment-meta text-[10px] font-bold';
+      metaEl.textContent = formatFileSize(pendingFile.size);
+      info.appendChild(nameEl);
+      info.appendChild(metaEl);
+      chip.appendChild(info);
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'ai-attachment-remove w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 cursor-pointer';
+      removeBtn.setAttribute('aria-label', 'إزالة المرفق');
+      removeBtn.textContent = '×';
+      removeBtn.addEventListener('click', clearPendingFile);
+      chip.appendChild(removeBtn);
+
+      attachmentPreview.appendChild(chip);
+      attachmentPreview.classList.remove('hidden');
+    }
+
+    function handleSelectedFile(file) {
+      if (!file) return;
+      const mimeType = detectSupportedMime(file);
+      if (!mimeType) {
+        appendMessage('error', 'نوع الملف غير مدعوم. يمكنك إرفاق صورة أو ملف PDF أو ملف نصي TXT فقط.');
+        if (fileInput) fileInput.value = '';
+        return;
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        appendMessage('error', 'حجم الملف كبير جداً. الحد الأقصى المسموح به هو 10 ميغابايت.');
+        if (fileInput) fileInput.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const resultStr = String(reader.result || '');
+        const commaIdx = resultStr.indexOf(',');
+        const base64Data = commaIdx >= 0 ? resultStr.slice(commaIdx + 1) : resultStr;
+        if (!base64Data) {
+          appendMessage('error', 'تعذر قراءة الملف المرفق. يرجى اختيار ملف آخر.');
+          return;
+        }
+        const isImage = mimeType.startsWith('image/');
+        pendingFile = {
+          name: file.name || (isImage ? 'image' : 'document'),
+          mimeType,
+          data: base64Data,
+          size: file.size || 0,
+          isImage,
+          previewDataUrl: isImage ? resultStr : ''
+        };
+        renderAttachmentPreview();
+      };
+      reader.onerror = () => {
+        appendMessage('error', 'تعذر قراءة الملف المرفق. حاول مرة أخرى.');
+      };
+      reader.readAsDataURL(file);
+    }
 
     function formatAiTextSafe(rawText) {
       let safe = escapeReportHtml(String(rawText || ''));
@@ -7941,14 +8195,39 @@
       messagesList.scrollTop = messagesList.scrollHeight;
     }
 
-    function appendMessage(role, text) {
+    function appendMessage(role, text, attachedMeta = null) {
       const row = document.createElement('div');
       row.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
 
       const bubble = document.createElement('div');
       if (role === 'user') {
-        bubble.className = 'ai-msg-user max-w-[88%] sm:max-w-[78%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold leading-relaxed shadow-sm break-words';
-        bubble.textContent = String(text || '');
+        bubble.className = 'ai-msg-user max-w-[88%] sm:max-w-[78%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold leading-relaxed shadow-sm break-words space-y-2';
+        if (attachedMeta) {
+          const attWrap = document.createElement('div');
+          attWrap.className = 'flex items-center gap-2 rounded-xl bg-white/15 px-2.5 py-1.5 border border-white/20';
+          if (attachedMeta.isImage && attachedMeta.previewDataUrl) {
+            const img = document.createElement('img');
+            img.src = attachedMeta.previewDataUrl;
+            img.alt = attachedMeta.name;
+            img.className = 'w-10 h-10 rounded-lg object-cover shrink-0';
+            attWrap.appendChild(img);
+          } else {
+            const icon = document.createElement('span');
+            icon.className = 'px-1.5 py-0.5 rounded-md bg-white/20 text-[10px] font-black shrink-0';
+            icon.textContent = attachedMeta.mimeType === 'application/pdf' ? 'PDF' : 'TXT';
+            attWrap.appendChild(icon);
+          }
+          const fileNameSpan = document.createElement('span');
+          fileNameSpan.className = 'text-[11px] font-bold truncate';
+          fileNameSpan.textContent = attachedMeta.name;
+          attWrap.appendChild(fileNameSpan);
+          bubble.appendChild(attWrap);
+        }
+        if (text) {
+          const txtEl = document.createElement('div');
+          txtEl.textContent = String(text);
+          bubble.appendChild(txtEl);
+        }
       } else if (role === 'error') {
         bubble.className = 'ai-msg-error max-w-[92%] sm:max-w-[84%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold leading-relaxed break-words';
         bubble.textContent = String(text || '');
@@ -7964,13 +8243,15 @@
 
     function renderWelcomeMessage() {
       messagesList.innerHTML = '';
-      appendMessage('bot', 'أهلاً بك! أنا المساعد الذكي لطلاب الخامس الأدبي. اسألني أي سؤال عن دروسك أو اختر أحد الأسئلة السريعة أعلاه.');
+      appendMessage('bot', 'أهلاً بك! أنا المساعد الذكي لطلاب الخامس الأدبي. اسألني أي سؤال عن دروسك أو أرفق صورة/PDF/TXT وسأساعدك فوراً.');
     }
 
     function setLoadingState(loading) {
       isLoading = loading;
       sendBtn.disabled = loading;
       sendBtn.textContent = loading ? 'جارٍ الإرسال...' : 'إرسال';
+      if (attachBtn) attachBtn.disabled = loading;
+      if (modelSelect) modelSelect.disabled = loading;
       quickButtons.forEach(btn => { btn.disabled = loading; });
 
       if (loading) {
@@ -7995,6 +8276,7 @@
         activeController = null;
       }
       setLoadingState(false);
+      clearPendingFile();
       input.value = '';
       input.style.height = 'auto';
       renderWelcomeMessage();
@@ -8022,10 +8304,23 @@
     }
 
     async function sendQuestion(rawQuestion) {
-      const question = String(rawQuestion || '').trim();
-      if (!question || isLoading) return;
+      const trimmed = String(rawQuestion || '').trim();
+      const fileToSend = pendingFile;
+      if ((!trimmed && !fileToSend) || isLoading) return;
 
-      appendMessage('user', question);
+      const question = trimmed || 'اشرح لي محتوى هذا الملف بالتفصيل.';
+      const model = modelSelect && modelSelect.value ? modelSelect.value : DEFAULT_MODEL;
+      const bodyPayload = { question, model };
+      if (fileToSend) {
+        bodyPayload.file = {
+          name: fileToSend.name,
+          mimeType: fileToSend.mimeType,
+          data: fileToSend.data
+        };
+      }
+
+      appendMessage('user', trimmed, fileToSend);
+      clearPendingFile();
       input.value = '';
       input.style.height = 'auto';
       setLoadingState(true);
@@ -8040,7 +8335,7 @@
             'Content-Type': 'application/json',
             'apikey': SUPABASE_KEY
           },
-          body: JSON.stringify({ question }),
+          body: JSON.stringify(bodyPayload),
           signal: controller ? controller.signal : undefined
         });
 
@@ -8093,6 +8388,16 @@
     });
 
     if (newChatBtn) newChatBtn.addEventListener('click', resetChat);
+
+    if (attachBtn && fileInput) {
+      attachBtn.addEventListener('click', () => {
+        if (!isLoading) fileInput.click();
+      });
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (file) handleSelectedFile(file);
+      });
+    }
 
     quickButtons.forEach(btn => {
       btn.addEventListener('click', () => {
