@@ -8564,6 +8564,8 @@
     let recognition = null;
     let isListening = false;
     let speechTriedFallback = false;
+    let speechBaseText = '';
+    let speechSessionId = 0;
 
     function loadJsonStorage(key, fallback) {
       try {
@@ -9190,75 +9192,113 @@
       return out.join('');
     }
 
-    // ===== الصوت: إملاء صوتي (STT: ar-IQ ثم ar-SA) =====
-    function stopListening() {
+    // ===== الصوت: إملاء صوتي لحظي ومستمر (STT: ar-IQ ثم ar-SA) =====
+    function resetMicButtonUI() {
       isListening = false;
       if (micBtn) {
         micBtn.classList.remove('is-listening');
+        micBtn.title = 'إملاء صوتي';
         micBtn.setAttribute('aria-label', 'إملاء صوتي');
-      }
-      if (recognition) {
-        try { recognition.stop(); } catch (_) {}
       }
     }
 
-    function startSpeechRecognition(langCode) {
+    function stopListening() {
+      speechSessionId += 1;
+      resetMicButtonUI();
+      const prevRec = recognition;
+      recognition = null;
+      if (prevRec) {
+        try { prevRec.onresult = null; prevRec.onerror = null; prevRec.onend = null; } catch (_) {}
+        try { prevRec.stop(); } catch (_) {}
+      }
+    }
+
+    function startSpeechRecognition(langCode, isFallback = false) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        if (typeof showToast === 'function') showToast('المتصفح لا يدعم الإملاء الصوتي');
+        if (typeof showToast === 'function') showToast('المتصفح لا يدعم الإملاء الصوتي.');
         return;
       }
-      try {
-        recognition = new SR();
-        recognition.lang = langCode;
-        recognition.interimResults = false;
-        recognition.maxAlternatives = 1;
 
-        recognition.onstart = () => {
+      if (!isFallback) {
+        speechBaseText = String(input.value || '').trim();
+      }
+      const mySessionId = ++speechSessionId;
+      let localFinal = '';
+
+      try {
+        const rec = new SR();
+        recognition = rec;
+        rec.lang = langCode;
+        rec.interimResults = true;
+        rec.continuous = true;
+        rec.maxAlternatives = 1;
+
+        rec.onstart = () => {
+          if (mySessionId !== speechSessionId) return;
           isListening = true;
           if (micBtn) {
             micBtn.classList.add('is-listening');
-            micBtn.setAttribute('aria-label', 'إيقاف الاستماع');
+            micBtn.title = 'جاري الاستماع... اضغط للإيقاف';
+            micBtn.setAttribute('aria-label', 'جاري الاستماع... اضغط للإيقاف');
           }
         };
-        recognition.onresult = (event) => {
-          const transcript = event.results && event.results[0] && event.results[0][0]
-            ? String(event.results[0][0].transcript || '').trim()
-            : '';
-          if (transcript) {
-            const cur = input.value.trim();
-            input.value = cur ? `${cur} ${transcript}` : transcript;
-            input.style.height = 'auto';
-            input.style.height = Math.min(input.scrollHeight, 112) + 'px';
-            input.focus();
+
+        rec.onresult = (event) => {
+          if (mySessionId !== speechSessionId) return;
+          let finalChunk = '';
+          let interimChunk = '';
+          const results = event && event.results;
+          if (results) {
+            for (let i = 0; i < results.length; i++) {
+              const res = results[i];
+              const part = res && res[0] ? String(res[0].transcript || '').trim() : '';
+              if (!part) continue;
+              if (res.isFinal) {
+                finalChunk = finalChunk ? `${finalChunk} ${part}` : part;
+              } else {
+                interimChunk = interimChunk ? `${interimChunk} ${part}` : part;
+              }
+            }
           }
+          localFinal = finalChunk;
+          const combined = [speechBaseText, localFinal, interimChunk].filter(Boolean).join(' ');
+          input.value = combined;
+          input.style.height = 'auto';
+          input.style.height = Math.min(input.scrollHeight, 112) + 'px';
+          input.scrollTop = input.scrollHeight;
         };
-        recognition.onerror = (event) => {
+
+        rec.onerror = (event) => {
+          if (mySessionId !== speechSessionId) return;
           const code = event && event.error;
-          if (code === 'language-not-supported' && langCode === 'ar-IQ' && !speechTriedFallback) {
+          if ((code === 'language-not-supported' || code === 'language-unavailable') && langCode === 'ar-IQ' && !speechTriedFallback) {
             speechTriedFallback = true;
-            stopListening();
-            startSpeechRecognition('ar-SA');
+            try { rec.onresult = null; rec.onerror = null; rec.onend = null; rec.stop(); } catch (_) {}
+            recognition = null;
+            startSpeechRecognition('ar-SA', true);
             return;
           }
           if (code === 'not-allowed' || code === 'service-not-allowed') {
-            if (typeof showToast === 'function') showToast('يرجى السماح بصلاحية الميكروفون في المتصفح');
+            if (typeof showToast === 'function') showToast('تم رفض إذن المايكروفون. اسمح به من إعدادات المتصفح.');
+          } else if (code === 'audio-capture') {
+            if (typeof showToast === 'function') showToast('لم يتم العثور على مايكروفون متاح.');
           } else if (code !== 'no-speech' && code !== 'aborted') {
-            if (typeof showToast === 'function') showToast('تعذر التقاط الصوت، حاول مرة أخرى');
+            if (typeof showToast === 'function') showToast('تعذر التقاط الصوت، حاول مرة أخرى.');
           }
           stopListening();
         };
-        recognition.onend = () => {
-          isListening = false;
-          if (micBtn) {
-            micBtn.classList.remove('is-listening');
-            micBtn.setAttribute('aria-label', 'إملاء صوتي');
-          }
+
+        rec.onend = () => {
+          if (mySessionId !== speechSessionId) return;
+          recognition = null;
+          resetMicButtonUI();
         };
-        recognition.start();
+
+        rec.start();
       } catch (_) {
         stopListening();
-        if (typeof showToast === 'function') showToast('تعذر تشغيل الميكروفون');
+        if (typeof showToast === 'function') showToast('تعذر تشغيل المايكروفون.');
       }
     }
 
