@@ -2474,6 +2474,11 @@
     .ai-attachment-remove:hover {
       background-color: #fecdd3;
     }
+    .ai-active-file-bar {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border-top: 1px solid #a7f3d0;
+    }
     .ai-input-bar {
       background-color: #ffffff;
       border-top: 1px solid #e2e8f0;
@@ -2740,6 +2745,11 @@
     }
     html.dark .ai-attachment-remove:hover {
       background-color: rgba(244, 63, 94, 0.36) !important;
+    }
+    html.dark .ai-active-file-bar {
+      background-color: rgba(16, 185, 129, 0.14) !important;
+      color: #d1fae5 !important;
+      border-top-color: rgba(52, 211, 153, 0.32) !important;
     }
     html.dark .ai-input-bar {
       background-color: #0f172a !important;
@@ -3963,6 +3973,9 @@
           </div>
         </div>
       </div>
+
+      <!-- شريط الملف/الكتاب النشط طوال نفس المحادثة (بالذاكرة المؤقتة فقط) -->
+      <div id="aiActiveFileBar" class="hidden ai-active-file-bar px-3.5 sm:px-4 py-1.5 flex items-center justify-between gap-2 shrink-0"></div>
 
       <!-- معاينة المرفق قبل الإرسال -->
       <div id="aiAttachmentPreview" class="hidden ai-attachment-bar px-3.5 sm:px-4 py-2 shrink-0"></div>
@@ -8521,6 +8534,7 @@
     const clearMemoryWrap = document.getElementById('aiClearMemoryWrap');
     const modelSelect = document.getElementById('aiModelSelect');
     const messagesList = document.getElementById('aiMessagesList');
+    const activeFileBar = document.getElementById('aiActiveFileBar');
     const attachmentPreview = document.getElementById('aiAttachmentPreview');
     const attachBtn = document.getElementById('aiAttachBtn');
     const fileInput = document.getElementById('aiFileInput');
@@ -8553,6 +8567,7 @@
     let activeController = null;
     let thinkingEl = null;
     let pendingFile = null; // { name, mimeType, data, size, isImage, previewDataUrl }
+    let activeSessionFile = null; // الملف النشط في الذاكرة المؤقتة لنفس المحادثة (لا يُحفظ في localStorage)
     let editingMsgId = null;
     let confirmDeleteChatId = null;
     let confirmClearAllMemory = false;
@@ -8963,6 +8978,43 @@
         attachmentPreview.innerHTML = '';
         attachmentPreview.classList.add('hidden');
       }
+    }
+
+    function clearActiveSessionFile() {
+      activeSessionFile = null;
+      renderActiveFileBar();
+    }
+
+    function renderActiveFileBar() {
+      if (!activeFileBar) return;
+      if (!activeSessionFile) {
+        activeFileBar.innerHTML = '';
+        activeFileBar.classList.add('hidden');
+        return;
+      }
+      activeFileBar.innerHTML = '';
+      const labelWrap = document.createElement('div');
+      labelWrap.className = 'min-w-0 flex-1 flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold';
+      const prefix = document.createElement('span');
+      prefix.className = 'shrink-0';
+      prefix.textContent = '📎 الكتاب/الملف النشط:';
+      const fileNameEl = document.createElement('span');
+      fileNameEl.className = 'truncate';
+      fileNameEl.title = activeSessionFile.name;
+      fileNameEl.textContent = activeSessionFile.name;
+      labelWrap.appendChild(prefix);
+      labelWrap.appendChild(fileNameEl);
+
+      const removeActiveBtn = document.createElement('button');
+      removeActiveBtn.type = 'button';
+      removeActiveBtn.className = 'ai-attachment-remove px-2.5 py-1 rounded-xl text-[10.5px] sm:text-[11px] font-extrabold shrink-0 cursor-pointer whitespace-nowrap';
+      removeActiveBtn.setAttribute('aria-label', 'إزالة الملف النشط');
+      removeActiveBtn.textContent = '× إزالة';
+      removeActiveBtn.addEventListener('click', clearActiveSessionFile);
+
+      activeFileBar.appendChild(labelWrap);
+      activeFileBar.appendChild(removeActiveBtn);
+      activeFileBar.classList.remove('hidden');
     }
 
     function renderAttachmentPreview() {
@@ -9386,6 +9438,7 @@
     function startNewChat() {
       stopActiveRequest(false);
       clearPendingFile();
+      clearActiveSessionFile();
       editingMsgId = null;
       activeChatId = '';
       saveActiveChatId();
@@ -9745,15 +9798,20 @@
 
     async function sendQuestion(rawQuestion) {
       const trimmed = String(rawQuestion || '').trim();
-      const fileToSend = pendingFile;
+      const newlyAttachedFile = pendingFile;
+      const fileToSend = newlyAttachedFile || activeSessionFile;
       if ((!trimmed && !fileToSend) || isLoading) return;
+
+      if (newlyAttachedFile) {
+        activeSessionFile = newlyAttachedFile;
+      }
 
       editingMsgId = null;
       togglePanel(null);
 
       const question = trimmed || 'اشرح لي محتوى هذا الملف بالتفصيل.';
       const model = modelSelect && modelSelect.value ? modelSelect.value : DEFAULT_MODEL;
-      const savedText = fileToSend ? `${trimmed ? trimmed + ' ' : ''}[مرفق: ${fileToSend.name}]` : trimmed;
+      const savedText = newlyAttachedFile ? `${trimmed ? trimmed + ' ' : ''}[مرفق: ${newlyAttachedFile.name}]` : trimmed;
 
       const chat = ensureChatExists(savedText);
       const historyBefore = buildHistoryPayload(chat, 0);
@@ -9763,7 +9821,7 @@
         role: 'user',
         text: savedText,
         rawText: trimmed,
-        attachmentName: fileToSend ? fileToSend.name : ''
+        attachmentName: newlyAttachedFile ? newlyAttachedFile.name : ''
       });
       chat.model = model;
       chat.updatedAt = Date.now();
@@ -9772,6 +9830,7 @@
       if (trimmed) extractAutoMemories(trimmed);
 
       clearPendingFile();
+      renderActiveFileBar();
       input.value = '';
       input.style.height = 'auto';
       renderActiveChat();
