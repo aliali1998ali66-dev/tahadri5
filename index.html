@@ -333,10 +333,11 @@
     .tc-brand-name {
       font-size: 24px;
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.38;
       color: #ffffff;
       margin-top: 4px;
-      letter-spacing: -0.02em;
+      padding-bottom: 0.08em;
+      letter-spacing: 0;
     }
 
     html:not(.dark) .tc-brand-name {
@@ -633,16 +634,18 @@
     }
 
     .tc-hero-title {
+      display: inline-block;
       font-size: clamp(3rem, 6.2vw, 5.2rem);
       font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      background: linear-gradient(180deg, #ffffff 18%, #e9d5ff 58%, #c084fc 100%);
+      line-height: 1.42;
+      letter-spacing: 0;
+      padding: 0.06em 0.08em 0.26em;
+      background: linear-gradient(180deg, #ffffff 18%, #e9d5ff 54%, #c084fc 86%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       filter: drop-shadow(0 6px 26px rgba(124, 58, 237, 0.65));
-      margin-bottom: 10px;
+      margin-bottom: 0;
     }
 
     .tc-hero-sub {
