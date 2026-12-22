@@ -2206,6 +2206,11 @@
       opacity: 0.55;
       cursor: not-allowed;
     }
+    .ai-tip-banner {
+      background-color: #eef2ff;
+      color: #312e81;
+      border-bottom: 1px solid #c7d2fe;
+    }
 
     /* لوحتا السجل والذاكرة */
     .ai-side-panel {
@@ -2542,6 +2547,11 @@
     }
     html.dark .ai-quick-chip:hover:not(:disabled) {
       background-color: rgba(99, 102, 241, 0.34) !important;
+    }
+    html.dark .ai-tip-banner {
+      background-color: rgba(99, 102, 241, 0.14) !important;
+      color: #e0e7ff !important;
+      border-bottom-color: rgba(165, 180, 252, 0.26) !important;
     }
     html.dark .ai-side-panel {
       background-color: #0f172a !important;
@@ -3893,11 +3903,20 @@
 
       <!-- أزرار الدراسة السريعة -->
       <div class="ai-quick-bar px-3.5 sm:px-4 py-2 flex items-center gap-1.5 overflow-x-auto shrink-0" aria-label="أزرار دراسية سريعة">
-        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="اشرح لي ببساطة">اشرح لي ببساطة</button>
-        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="لخّص كنقاط">لخّص كنقاط</button>
-        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="اختبرني (MCQ)">اختبرني (MCQ)</button>
-        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="بطاقات مراجعة">بطاقات مراجعة</button>
-        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap" data-ai-prompt="أسئلة امتحان متوقعة">أسئلة امتحان متوقعة</button>
+        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap shrink-0" data-ai-prompt="اشرح لي ببساطة">اشرح لي ببساطة</button>
+        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap shrink-0" data-ai-prompt="لخّص كنقاط">لخّص كنقاط</button>
+        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap shrink-0" data-ai-prompt="استخرج تعريفاً مرتباً مع مثال إن وجد">استخرج تعريف</button>
+        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap shrink-0" data-ai-prompt="أعطني أسئلة علّل (تعاليل) مع أجوبتها النموذجية">علّل (تعاليل)</button>
+        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap shrink-0" data-ai-prompt="أعطني أسئلة اختيارات متعددة (MCQ) مع الإجابة الصحيحة">اختيارات (MCQ)</button>
+        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap shrink-0" data-ai-prompt="أعطني أسئلة فراغات امتحانية مع الحلول">فراغات</button>
+        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap shrink-0" data-ai-prompt="أعطني أسئلة صح وخطأ مع تصحيح الخطأ">صح وخطأ مع التصحيح</button>
+        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap shrink-0" data-ai-prompt="أسئلة امتحان متوقعة">أسئلة امتحان متوقعة</button>
+        <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap shrink-0" data-ai-prompt="بطاقات مراجعة">بطاقات مراجعة</button>
+      </div>
+
+      <!-- شريط إرشادي لرفع الكتاب أو الملزمة أو صورة الصفحة -->
+      <div class="ai-tip-banner px-3.5 sm:px-4 py-1.5 text-[10.5px] sm:text-[11px] font-bold leading-relaxed shrink-0">
+        📎 تريد تعريفاً، تعليلاً، اختيارات، فراغات، صح وخطأ مع التصحيح، أو أي سؤال؟ ارفع الكتاب/الملزمة (PDF) أو صورة الصفحة بالأسفل وإن شاء الله يستخرج لك الذكاء الاصطناعي الجواب المرتب فوراً!
       </div>
 
       <!-- منطقة العمل (الرسائل + لوحات السجل والذاكرة المدمجة) -->
