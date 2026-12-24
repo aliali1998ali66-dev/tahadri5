@@ -2965,17 +2965,85 @@
       color: #a7f3d0 !important;
       border-color: rgba(52, 211, 153, 0.5) !important;
     }
+    .ai-active-file-bar.is-preparing {
+      background-color: #eef2ff;
+      color: #3730a3;
+      border-top-color: #c7d2fe;
+    }
+    html.dark .ai-active-file-bar.is-preparing {
+      background-color: rgba(99, 102, 241, 0.16) !important;
+      color: #e0e7ff !important;
+      border-top-color: rgba(129, 140, 248, 0.36) !important;
+    }
+    .ai-active-file-bar.is-error {
+      background-color: #fff1f2;
+      color: #be123c;
+      border-top-color: #fecdd3;
+    }
+    html.dark .ai-active-file-bar.is-error {
+      background-color: rgba(244, 63, 94, 0.16) !important;
+      color: #fecdd3 !important;
+      border-top-color: rgba(251, 113, 133, 0.38) !important;
+    }
     .ai-tool-btn.is-img-active {
-      background-color: #f5f3ff;
-      color: #6d28d9;
-      border-color: #a78bfa;
-      box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.16);
+      background-color: #7c3aed;
+      color: #ffffff;
+      border-color: #6d28d9;
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.22);
+    }
+    .ai-tool-btn.is-img-active:hover:not(:disabled) {
+      background-color: #6d28d9;
+      color: #ffffff;
+      border-color: #5b21b6;
     }
     html.dark .ai-tool-btn.is-img-active {
-      background-color: rgba(139, 92, 246, 0.24) !important;
-      color: #ddd6fe !important;
+      background-color: #7c3aed !important;
+      color: #ffffff !important;
       border-color: #a78bfa !important;
-      box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.22);
+      box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.28);
+    }
+    html.dark .ai-tool-btn.is-img-active:hover:not(:disabled) {
+      background-color: #6d28d9 !important;
+      color: #ffffff !important;
+    }
+    .ai-img-cancel-btn {
+      background-color: #fee2e2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      transition: background-color 0.15s ease;
+    }
+    .ai-img-cancel-btn:hover:not(:disabled) {
+      background-color: #fecdd3;
+    }
+    .ai-img-cancel-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    html.dark .ai-img-cancel-btn {
+      background-color: rgba(244, 63, 94, 0.22) !important;
+      color: #fecdd3 !important;
+      border-color: rgba(251, 113, 133, 0.45) !important;
+    }
+    html.dark .ai-img-cancel-btn:hover:not(:disabled) {
+      background-color: rgba(244, 63, 94, 0.34) !important;
+    }
+    .ai-action-btn.ai-retry-btn {
+      background-color: #fff1f2;
+      color: #be123c;
+      border-color: #fda4af;
+    }
+    .ai-action-btn.ai-retry-btn:hover:not(:disabled) {
+      background-color: #ffe4e6;
+      color: #9f1239;
+      border-color: #fb7185;
+    }
+    html.dark .ai-action-btn.ai-retry-btn {
+      background-color: rgba(244, 63, 94, 0.18) !important;
+      color: #fecdd3 !important;
+      border-color: rgba(251, 113, 133, 0.45) !important;
+    }
+    html.dark .ai-action-btn.ai-retry-btn:hover:not(:disabled) {
+      background-color: rgba(244, 63, 94, 0.3) !important;
     }
     #aiImageModelSelect {
       background-color: #f5f3ff;
@@ -4332,10 +4400,13 @@
             </svg>
             <span>اختر كتاب من الموقع</span>
           </button>
-          <button id="aiImageModeBtn" type="button" aria-pressed="false" title="تبديل وضع توليد صورة مجانية" class="ai-tool-btn h-9 sm:h-10 px-3 rounded-2xl inline-flex items-center gap-1.5 text-xs font-extrabold whitespace-nowrap shrink-0 cursor-pointer">
-            <span aria-hidden="true">🎨</span>
-            <span>توليد صورة</span>
-          </button>
+          <div class="inline-flex items-center gap-1 shrink-0">
+            <button id="aiImageModeBtn" type="button" aria-pressed="false" title="تبديل وضع توليد صورة مجانية" class="ai-tool-btn h-9 sm:h-10 px-3 rounded-2xl inline-flex items-center gap-1.5 text-xs font-extrabold whitespace-nowrap shrink-0 cursor-pointer">
+              <span id="aiImageModeIcon" aria-hidden="true">🎨</span>
+              <span id="aiImageModeLabel">توليد صورة</span>
+            </button>
+            <button id="aiImageModeCancelBtn" type="button" aria-label="إلغاء وضع توليد صورة" title="إلغاء وضع توليد صورة والرجوع للدردشة العادية" class="hidden ai-img-cancel-btn h-9 sm:h-10 w-8 sm:w-9 rounded-2xl inline-flex items-center justify-center text-sm font-black cursor-pointer shrink-0">×</button>
+          </div>
           <select id="aiImageModelSelect" aria-label="نموذج توليد الصور" class="hidden h-9 sm:h-10 px-2.5 rounded-2xl text-xs font-extrabold cursor-pointer shrink-0 max-w-full">
             <option value="flux" selected>FLUX السريع ⚡</option>
             <option value="flux2">FLUX 2 دقة عالية ✨</option>
@@ -9209,6 +9280,9 @@
     const attachBtn = document.getElementById('aiAttachBtn');
     const pickSiteBookBtn = document.getElementById('aiPickSiteBookBtn');
     const imageModeBtn = document.getElementById('aiImageModeBtn');
+    const imageModeIcon = document.getElementById('aiImageModeIcon');
+    const imageModeLabel = document.getElementById('aiImageModeLabel');
+    const imageModeCancelBtn = document.getElementById('aiImageModeCancelBtn');
     const imageModelSelect = document.getElementById('aiImageModelSelect');
     const siteBookModal = document.getElementById('aiSiteBookModal');
     const closeSiteBookModalBtn = document.getElementById('closeAiSiteBookModal');
@@ -9248,10 +9322,13 @@
     let activeSessionFile = null; // الملف النشط في الذاكرة المؤقتة لنفس المحادثة (لا يُحفظ في localStorage)
     let activeSiteBook = null; // { id, title, url, size } — كتاب مختار من الموقع دون تنزيله
     let isPreparingFile = false;
+    let preparingFileLabel = '';
+    let activeFileBarError = null; // { text }
     let pendingFilePromise = null;
     let fileSelectionToken = 0;
     let isImageGenMode = false; // وضع توليد الصور المجانية
     const sessionGeneratedImages = new Map(); // تخزين مؤقت في الذاكرة فقط (لا تُحفظ Base64 في localStorage)
+    const sessionRetryPayloads = new Map(); // طلبات إعادة المحاولة بالذاكرة المؤقتة فقط (لا تُحفظ Base64 في localStorage)
     let editingMsgId = null;
     let confirmDeleteChatId = null;
     let confirmClearAllMemory = false;
@@ -9754,7 +9831,7 @@
       spinner.setAttribute('aria-hidden', 'true');
       const info = document.createElement('div');
       info.className = 'min-w-0 flex-1 text-xs font-extrabold truncate';
-      info.textContent = `جاري تجهيز المرفق: ${String(fileName || '')}...`;
+      info.textContent = `جاري التجهيز... ${String(fileName || '')}`;
       chip.appendChild(spinner);
       chip.appendChild(info);
       attachmentPreview.appendChild(chip);
@@ -9764,6 +9841,7 @@
     function clearPendingFile() {
       fileSelectionToken++;
       isPreparingFile = false;
+      preparingFileLabel = '';
       pendingFilePromise = null;
       pendingFile = null;
       if (fileInput) fileInput.value = '';
@@ -9772,16 +9850,29 @@
         attachmentPreview.innerHTML = '';
         attachmentPreview.classList.add('hidden');
       }
+      renderActiveFileBar();
     }
 
     function clearActiveSessionFile() {
       activeSessionFile = null;
+      activeFileBarError = null;
       renderActiveFileBar();
     }
 
     function clearActiveSiteBook() {
       activeSiteBook = null;
+      activeFileBarError = null;
       if (pickSiteBookBtn) pickSiteBookBtn.classList.remove('is-active');
+      renderActiveFileBar();
+    }
+
+    function clearActiveFileBarError() {
+      activeFileBarError = null;
+      renderActiveFileBar();
+    }
+
+    function showActiveFileBarError(reasonText) {
+      activeFileBarError = { text: String(reasonText || 'تعذر تجهيز الملف.') };
       renderActiveFileBar();
     }
 
@@ -9803,11 +9894,16 @@
     }
 
     function selectSiteBook(bookObj) {
-      if (!bookObj || !bookObj.url) return;
+      if (!bookObj || !bookObj.url) {
+        showActiveFileBarError('هذا الكتاب غير مرفوع أو رابط التحميل غير متوفر حالياً.');
+        closeAiSiteBookModal();
+        return;
+      }
       const sizesMap = getCachedBookSizesMap();
       const cachedSize = Number(sizesMap[bookObj.url] || bookObj.size || 0);
       clearPendingFile();
       activeSessionFile = null;
+      activeFileBarError = null;
       activeSiteBook = {
         id: String(bookObj.id || bookObj.url || bookObj.title || ''),
         title: String(bookObj.title || 'كتاب'),
@@ -9938,7 +10034,9 @@
 
     function renderActiveFileBar() {
       if (!activeFileBar) return;
-      if (!activeSiteBook && !activeSessionFile) {
+      activeFileBar.classList.remove('is-preparing', 'is-error');
+      const readyFileObj = pendingFile || activeSessionFile;
+      if (!isPreparingFile && !activeFileBarError && !activeSiteBook && !readyFileObj) {
         activeFileBar.innerHTML = '';
         activeFileBar.classList.add('hidden');
         return;
@@ -9946,30 +10044,78 @@
       activeFileBar.innerHTML = '';
       const labelWrap = document.createElement('div');
       labelWrap.className = 'min-w-0 flex-1 flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold';
-      const prefix = document.createElement('span');
-      prefix.className = 'shrink-0';
-      const fileNameEl = document.createElement('span');
-      fileNameEl.className = 'truncate';
+
+      if (isPreparingFile) {
+        activeFileBar.classList.add('is-preparing');
+        const spinner = document.createElement('span');
+        spinner.className = 'w-3.5 h-3.5 rounded-full border-2 border-indigo-500 border-t-transparent animate-spin shrink-0';
+        spinner.setAttribute('aria-hidden', 'true');
+        const prefix = document.createElement('span');
+        prefix.className = 'shrink-0';
+        prefix.textContent = 'جاري التجهيز...';
+        const fileNameEl = document.createElement('span');
+        fileNameEl.className = 'truncate';
+        fileNameEl.title = preparingFileLabel;
+        fileNameEl.textContent = preparingFileLabel;
+        labelWrap.appendChild(spinner);
+        labelWrap.appendChild(prefix);
+        labelWrap.appendChild(fileNameEl);
+        activeFileBar.appendChild(labelWrap);
+        activeFileBar.classList.remove('hidden');
+        return;
+      }
 
       const removeActiveBtn = document.createElement('button');
       removeActiveBtn.type = 'button';
       removeActiveBtn.className = 'ai-attachment-remove px-2.5 py-1 rounded-xl text-[10.5px] sm:text-[11px] font-extrabold shrink-0 cursor-pointer whitespace-nowrap';
       removeActiveBtn.textContent = '× إزالة';
 
+      if (activeFileBarError) {
+        activeFileBar.classList.add('is-error');
+        const errIcon = document.createElement('span');
+        errIcon.className = 'shrink-0 font-black';
+        errIcon.setAttribute('aria-hidden', 'true');
+        errIcon.textContent = '✕';
+        const errTextEl = document.createElement('span');
+        errTextEl.className = 'min-w-0 break-words';
+        errTextEl.textContent = activeFileBarError.text;
+        labelWrap.appendChild(errIcon);
+        labelWrap.appendChild(errTextEl);
+        removeActiveBtn.setAttribute('aria-label', 'إغلاق تنبيه الملف');
+        removeActiveBtn.addEventListener('click', clearActiveFileBarError);
+        activeFileBar.appendChild(labelWrap);
+        activeFileBar.appendChild(removeActiveBtn);
+        activeFileBar.classList.remove('hidden');
+        return;
+      }
+
+      const checkIcon = document.createElement('span');
+      checkIcon.className = 'inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-600 text-white text-[10px] font-black shrink-0';
+      checkIcon.setAttribute('aria-hidden', 'true');
+      checkIcon.textContent = '✓';
+      const prefix = document.createElement('span');
+      prefix.className = 'shrink-0';
+      const fileNameEl = document.createElement('span');
+      fileNameEl.className = 'truncate';
+
       if (activeSiteBook) {
-        prefix.textContent = '📚 الكتاب النشط:';
+        prefix.textContent = 'جاهز للإرسال:';
         fileNameEl.title = activeSiteBook.title;
         fileNameEl.textContent = activeSiteBook.title;
         removeActiveBtn.setAttribute('aria-label', 'إزالة الكتاب النشط');
         removeActiveBtn.addEventListener('click', clearActiveSiteBook);
       } else {
-        prefix.textContent = '📎 الكتاب/الملف النشط:';
-        fileNameEl.title = activeSessionFile.name;
-        fileNameEl.textContent = activeSessionFile.name;
+        prefix.textContent = 'جاهز للإرسال:';
+        fileNameEl.title = readyFileObj.name;
+        fileNameEl.textContent = readyFileObj.name;
         removeActiveBtn.setAttribute('aria-label', 'إزالة الملف النشط');
-        removeActiveBtn.addEventListener('click', clearActiveSessionFile);
+        removeActiveBtn.addEventListener('click', () => {
+          clearPendingFile();
+          clearActiveSessionFile();
+        });
       }
 
+      labelWrap.appendChild(checkIcon);
       labelWrap.appendChild(prefix);
       labelWrap.appendChild(fileNameEl);
       activeFileBar.appendChild(labelWrap);
@@ -10005,8 +10151,14 @@
       nameEl.className = 'text-xs font-extrabold truncate';
       nameEl.textContent = pendingFile.name;
       const metaEl = document.createElement('div');
-      metaEl.className = 'ai-attachment-meta text-[10px] font-bold';
-      metaEl.textContent = formatFileSize(pendingFile.size);
+      metaEl.className = 'ai-attachment-meta text-[10px] font-bold flex items-center gap-1.5';
+      const sizeSpan = document.createElement('span');
+      sizeSpan.textContent = formatFileSize(pendingFile.size);
+      const readySpan = document.createElement('span');
+      readySpan.className = 'text-emerald-600 font-extrabold';
+      readySpan.textContent = '✓ جاهز';
+      metaEl.appendChild(sizeSpan);
+      metaEl.appendChild(readySpan);
       info.appendChild(nameEl);
       info.appendChild(metaEl);
       chip.appendChild(info);
@@ -10027,20 +10179,27 @@
       if (!file) return;
       const mimeType = detectSupportedMime(file);
       if (!mimeType) {
-        appendTempError('نوع الملف غير مدعوم. يمكنك إرفاق صورة أو ملف PDF أو ملف نصي TXT فقط.');
+        const msg = 'نوع الملف غير مدعوم. يمكنك إرفاق صورة أو ملف PDF أو ملف نصي TXT فقط.';
+        showActiveFileBarError(msg);
+        appendTempError(msg);
         if (fileInput) fileInput.value = '';
         return;
       }
       if (file.size > MAX_FILE_BYTES) {
-        appendTempError('حجم الملف كبير جداً. الحد الأقصى المسموح به هو 50 ميغابايت.');
+        const msg = 'حجم الملف كبير جداً. الحد الأقصى المسموح به هو 50 ميغابايت.';
+        showActiveFileBarError(msg);
+        appendTempError(msg);
         if (fileInput) fileInput.value = '';
         return;
       }
 
       const myToken = ++fileSelectionToken;
       isPreparingFile = true;
+      preparingFileLabel = String(file.name || 'ملف');
+      activeFileBarError = null;
       sendBtn.disabled = true;
-      renderPreparingFilePreview(file.name || 'ملف');
+      renderPreparingFilePreview(preparingFileLabel);
+      renderActiveFileBar();
 
       const task = (async () => {
         try {
@@ -10058,16 +10217,21 @@
           const base64Data = stripBase64Prefix(finalDataUrl);
           if (!base64Data) {
             isPreparingFile = false;
+            preparingFileLabel = '';
             pendingFilePromise = null;
             if (!isLoading) sendBtn.disabled = false;
             if (attachmentPreview) {
               attachmentPreview.innerHTML = '';
               attachmentPreview.classList.add('hidden');
             }
-            appendTempError('تعذر قراءة الملف المرفق. يرجى اختيار ملف آخر.');
+            const msg = 'تعذر قراءة الملف المرفق. يرجى اختيار ملف آخر.';
+            showActiveFileBarError(msg);
+            appendTempError(msg);
             return;
           }
-          clearActiveSiteBook();
+          activeSiteBook = null;
+          if (pickSiteBookBtn) pickSiteBookBtn.classList.remove('is-active');
+          activeFileBarError = null;
           const finalSize = isImage ? estimateBase64Bytes(base64Data) : (file.size || estimateBase64Bytes(base64Data));
           pendingFile = {
             name: file.name || (isImage ? 'image.jpg' : (finalMime === 'application/pdf' ? 'document.pdf' : 'document.txt')),
@@ -10078,19 +10242,24 @@
             previewDataUrl: isImage ? finalDataUrl : ''
           };
           isPreparingFile = false;
+          preparingFileLabel = '';
           pendingFilePromise = null;
           if (!isLoading) sendBtn.disabled = false;
           renderAttachmentPreview();
+          renderActiveFileBar();
         } catch (_) {
           if (myToken !== fileSelectionToken) return;
           isPreparingFile = false;
+          preparingFileLabel = '';
           pendingFilePromise = null;
           if (!isLoading) sendBtn.disabled = false;
           if (attachmentPreview) {
             attachmentPreview.innerHTML = '';
             attachmentPreview.classList.add('hidden');
           }
-          appendTempError('تعذر قراءة الملف المرفق. حاول مرة أخرى.');
+          const msg = 'تعذر قراءة الملف المرفق. تأكد من سلامة الملف وحاول مرة أخرى.';
+          showActiveFileBarError(msg);
+          appendTempError(msg);
         }
       })();
       pendingFilePromise = task;
@@ -10359,6 +10528,19 @@
           bubble.className = 'ai-msg-error max-w-[90%] lg:max-w-[82%] rounded-2xl px-4 py-2.5 text-sm font-bold leading-relaxed break-words';
           bubble.textContent = String(msg.text || '');
           row.appendChild(bubble);
+
+          const retrySpec = sessionRetryPayloads.get(msg.id);
+          if (retrySpec && !isLoading) {
+            const actions = document.createElement('div');
+            actions.className = 'ai-msg-actions';
+            const retryBtn = document.createElement('button');
+            retryBtn.type = 'button';
+            retryBtn.className = 'ai-action-btn ai-retry-btn';
+            retryBtn.textContent = '🔄 إعادة المحاولة';
+            retryBtn.addEventListener('click', () => retryFailedMessage(msg.id));
+            actions.appendChild(retryBtn);
+            row.appendChild(actions);
+          }
         } else if (msg.kind === 'generated-image') {
           const liveImgSrc = sessionGeneratedImages.get(msg.id) || '';
           const bubble = document.createElement('div');
@@ -10429,6 +10611,7 @@
       if (attachBtn) attachBtn.disabled = loading;
       if (pickSiteBookBtn) pickSiteBookBtn.disabled = loading;
       if (imageModeBtn) imageModeBtn.disabled = loading;
+      if (imageModeCancelBtn) imageModeCancelBtn.disabled = loading;
       if (imageModelSelect) imageModelSelect.disabled = loading;
       if (modelSelect) modelSelect.disabled = loading;
       quickButtons.forEach(btn => { btn.disabled = loading; });
@@ -11089,17 +11272,27 @@
         }
 
         const targetChat = chats.find(c => c.id === chatId);
+        const chatRetrySpec = {
+          kind: 'chat',
+          question,
+          model,
+          fileObj: fileObj ? {
+            name: fileObj.name,
+            mimeType: fileObj.mimeType,
+            data: fileObj.data,
+            size: fileObj.size,
+            isImage: fileObj.isImage
+          } : null,
+          siteBookObj: siteBookObj ? { ...siteBookObj } : null,
+          history: Array.isArray(history) ? history.slice() : [],
+          chatId
+        };
         if (!res.ok) {
           const serverErr = data && typeof data === 'object' ? (data.error || data.message || '') : '';
           const errMsg = res.status === 413
             ? 'حجم الملف المرفق كبير جداً على الخادم. جرّب ضغط ملف الـ PDF أو إرسال صور الصفحات بدلاً منه.'
             : (serverErr ? `حدث خطأ: ${String(serverErr)}` : 'تعذر الحصول على إجابة حالياً. يرجى المحاولة مرة أخرى بعد قليل.');
-          if (targetChat) {
-            targetChat.messages.push({ id: makeId('err'), role: 'error', text: errMsg });
-            targetChat.updatedAt = Date.now();
-            saveChats();
-          }
-          renderActiveChat();
+          pushRetryableError(chatId, errMsg, chatRetrySpec);
           return;
         }
 
@@ -11107,19 +11300,9 @@
         if (answer) {
           pushAssistantReply(chatId, answer, model);
         } else if (data && typeof data === 'object' && data.error) {
-          const errMsg = `حدث خطأ: ${String(data.error)}`;
-          if (targetChat) {
-            targetChat.messages.push({ id: makeId('err'), role: 'error', text: errMsg });
-            saveChats();
-          }
-          renderActiveChat();
+          pushRetryableError(chatId, `حدث خطأ: ${String(data.error)}`, chatRetrySpec);
         } else {
-          const errMsg = 'لم تصل إجابة من الذكاء الاصطناعي. يرجى المحاولة مرة أخرى.';
-          if (targetChat) {
-            targetChat.messages.push({ id: makeId('err'), role: 'error', text: errMsg });
-            saveChats();
-          }
-          renderActiveChat();
+          pushRetryableError(chatId, 'لم تصل إجابة من الذكاء الاصطناعي. يرجى المحاولة مرة أخرى.', chatRetrySpec);
         }
       } catch (err) {
         if (err && err.name === 'AbortError') return;
@@ -11127,12 +11310,66 @@
         activeController = null;
         setLoadingState(false);
         const errMsg = 'تعذر الاتصال بالذكاء الاصطناعي. تأكد من اتصال الإنترنت وحاول مرة أخرى.';
-        const targetChat = chats.find(c => c.id === chatId);
-        if (targetChat) {
-          targetChat.messages.push({ id: makeId('err'), role: 'error', text: errMsg });
-          saveChats();
-        }
-        renderActiveChat();
+        pushRetryableError(chatId, errMsg, {
+          kind: 'chat',
+          question,
+          model,
+          fileObj: fileObj ? {
+            name: fileObj.name,
+            mimeType: fileObj.mimeType,
+            data: fileObj.data,
+            size: fileObj.size,
+            isImage: fileObj.isImage
+          } : null,
+          siteBookObj: siteBookObj ? { ...siteBookObj } : null,
+          history: Array.isArray(history) ? history.slice() : [],
+          chatId
+        });
+      }
+    }
+
+    function pushRetryableError(chatId, message, retrySpec) {
+      const targetChat = chats.find(c => c.id === chatId);
+      const errId = makeId('err');
+      if (retrySpec) {
+        // يُحفظ في الذاكرة المؤقتة فقط ولا يُخزّن Base64 في localStorage
+        sessionRetryPayloads.set(errId, retrySpec);
+      }
+      if (targetChat) {
+        targetChat.messages.push({ id: errId, role: 'error', text: String(message || '') });
+        targetChat.updatedAt = Date.now();
+        saveChats();
+      }
+      renderActiveChat();
+    }
+
+    async function retryFailedMessage(errMsgId) {
+      if (isLoading) return;
+      const spec = sessionRetryPayloads.get(errMsgId);
+      if (!spec) return;
+      sessionRetryPayloads.delete(errMsgId);
+      const targetChat = chats.find(c => c.id === spec.chatId);
+      if (targetChat) {
+        targetChat.messages = targetChat.messages.filter(m => m.id !== errMsgId);
+        targetChat.updatedAt = Date.now();
+        saveChats();
+      }
+      renderActiveChat();
+      if (spec.kind === 'image') {
+        await generateAiImage(spec.prompt, {
+          overrideModel: spec.imageModel,
+          skipUserMessage: true,
+          targetChatId: spec.chatId
+        });
+      } else {
+        await callAiBackend({
+          question: spec.question,
+          model: spec.model,
+          fileObj: spec.fileObj,
+          siteBookObj: spec.siteBookObj,
+          history: spec.history,
+          chatId: spec.chatId
+        });
       }
     }
 
@@ -11141,6 +11378,15 @@
       if (imageModeBtn) {
         imageModeBtn.classList.toggle('is-img-active', isImageGenMode);
         imageModeBtn.setAttribute('aria-pressed', isImageGenMode ? 'true' : 'false');
+      }
+      if (imageModeIcon) {
+        imageModeIcon.textContent = isImageGenMode ? '✓' : '🎨';
+      }
+      if (imageModeLabel) {
+        imageModeLabel.textContent = 'توليد صورة';
+      }
+      if (imageModeCancelBtn) {
+        imageModeCancelBtn.classList.toggle('hidden', !isImageGenMode);
       }
       if (imageModelSelect) {
         imageModelSelect.classList.toggle('hidden', !isImageGenMode);
@@ -11204,17 +11450,11 @@
         });
     }
 
-    function pushImageGenError(chatId, message) {
-      const targetChat = chats.find(c => c.id === chatId);
-      if (targetChat) {
-        targetChat.messages.push({ id: makeId('err'), role: 'error', text: String(message || '') });
-        targetChat.updatedAt = Date.now();
-        saveChats();
-      }
-      renderActiveChat();
+    function pushImageGenError(chatId, message, retrySpec) {
+      pushRetryableError(chatId, message, retrySpec);
     }
 
-    async function generateAiImage(rawPrompt) {
+    async function generateAiImage(rawPrompt, opts = {}) {
       const prompt = String(rawPrompt || '').trim();
       if (!prompt) {
         try { input.focus(); } catch (_) {}
@@ -11222,25 +11462,41 @@
       }
       if (isLoading) return;
 
+      const skipUserMessage = Boolean(opts && opts.skipUserMessage);
+      const selectedImageModel = (opts && opts.overrideModel)
+        ? String(opts.overrideModel)
+        : ((imageModelSelect && imageModelSelect.value) ? imageModelSelect.value : 'flux');
+
       editingMsgId = null;
       togglePanel(null);
 
-      const chat = ensureChatExists(`🎨 ${prompt}`);
-      chat.messages.push({
-        id: makeId('usr'),
-        role: 'user',
-        text: prompt,
-        rawText: prompt
-      });
-      chat.updatedAt = Date.now();
-      saveChats();
-
-      input.value = '';
-      input.style.height = 'auto';
+      let chat = (opts && opts.targetChatId)
+        ? chats.find(c => c.id === opts.targetChatId)
+        : null;
+      if (!chat) {
+        chat = ensureChatExists(`🎨 ${prompt}`);
+      }
+      if (!skipUserMessage) {
+        chat.messages.push({
+          id: makeId('usr'),
+          role: 'user',
+          text: prompt,
+          rawText: prompt
+        });
+        chat.updatedAt = Date.now();
+        saveChats();
+        input.value = '';
+        input.style.height = 'auto';
+      }
       renderActiveChat();
 
-      const selectedImageModel = (imageModelSelect && imageModelSelect.value) ? imageModelSelect.value : 'flux';
       const loadingMsg = 'جاري رسم الصورة...';
+      const imgRetrySpec = {
+        kind: 'image',
+        prompt,
+        imageModel: selectedImageModel,
+        chatId: chat.id
+      };
 
       const controller = typeof AbortController === 'function' ? new AbortController() : null;
       activeController = controller;
@@ -11274,7 +11530,7 @@
         if (!res.ok) {
           const serverErr = data && typeof data === 'object' ? String(data.error || data.message || '').trim() : '';
           const errMsg = serverErr || 'تعذر توليد الصورة حالياً. يرجى المحاولة مرة أخرى بعد قليل.';
-          pushImageGenError(chat.id, errMsg);
+          pushImageGenError(chat.id, errMsg, imgRetrySpec);
           return;
         }
 
@@ -11282,7 +11538,7 @@
         if (!imgSrc) {
           const serverErr = data && typeof data === 'object' ? String(data.error || data.message || '').trim() : '';
           const errMsg = serverErr || 'لم تصل صورة من الخدمة. يرجى المحاولة مرة أخرى بوصف أوضح.';
-          pushImageGenError(chat.id, errMsg);
+          pushImageGenError(chat.id, errMsg, imgRetrySpec);
           return;
         }
 
@@ -11307,7 +11563,7 @@
         if (activeController !== controller) return;
         activeController = null;
         setLoadingState(false);
-        pushImageGenError(chat.id, 'تعذر الاتصال بخدمة توليد الصور. تأكد من اتصال الإنترنت وحاول مرة أخرى.');
+        pushImageGenError(chat.id, 'تعذر الاتصال بخدمة توليد الصور. تأكد من اتصال الإنترنت وحاول مرة أخرى.', imgRetrySpec);
       }
     }
 
@@ -11471,6 +11727,13 @@
       imageModeBtn.addEventListener('click', () => {
         if (isLoading) return;
         setImageGenMode(!isImageGenMode);
+        try { input.focus(); } catch (_) {}
+      });
+    }
+    if (imageModeCancelBtn) {
+      imageModeCancelBtn.addEventListener('click', () => {
+        if (isLoading) return;
+        setImageGenMode(false);
         try { input.focus(); } catch (_) {}
       });
     }
