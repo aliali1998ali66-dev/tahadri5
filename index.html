@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <title>تحضيري — خامس أدبي</title>
   <meta name="theme-color" content="#4f46e5" />
   <link rel="icon" type="image/png" href="/icon-192.png" />
@@ -38,10 +38,14 @@
     body {
       font-family: 'Cairo', sans-serif;
       line-height: 1.55;
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
     }
     body {
       background-color: #f8fafc;
       color: #0f172a;
+      width: 100%;
     }
     button,
     input,
@@ -2341,6 +2345,12 @@
       background-color: #f8fafc;
       border-bottom: 1px solid #e2e8f0;
       scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    .ai-quick-bar::after {
+      content: '';
+      flex: 0 0 0.75rem;
     }
     .ai-quick-chip {
       background-color: #eef2ff;
@@ -2424,18 +2434,24 @@
       background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%);
       color: #ffffff;
       border-bottom-left-radius: 0.375rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
     .ai-msg-bot {
       background-color: #ffffff;
       color: #0f172a;
       border: 1px solid #e2e8f0;
       border-bottom-right-radius: 0.375rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
     .ai-msg-error {
       background-color: #fff1f2;
       color: #9f1239;
       border: 1px solid #fecdd3;
       border-bottom-right-radius: 0.375rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
     .ai-md {
       font-size: 0.85rem;
@@ -2632,11 +2648,13 @@
     .ai-input-bar {
       background-color: #ffffff;
       border-top: 1px solid #e2e8f0;
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
     .ai-tool-btn {
       background-color: #f1f5f9;
       color: #334155;
       border: 1px solid #cbd5e1;
+      white-space: nowrap;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     .ai-tool-btn:hover:not(:disabled) {
@@ -2648,12 +2666,34 @@
       opacity: 0.55;
       cursor: not-allowed;
     }
+    #aiAssistantDialog .ai-header-btn,
+    #aiAssistantDialog .ai-quick-chip,
+    #aiAssistantDialog .ai-action-btn,
+    #aiAssistantDialog #aiSendBtn,
+    #aiAssistantDialog #aiStopBtn,
+    #aiAssistantDialog #aiModelSelect,
+    #aiAssistantDialog #aiImageModelSelect {
+      white-space: nowrap;
+    }
+    #aiSiteBookList .ai-panel-item {
+      white-space: normal;
+    }
     #aiQuestionInput {
       background-color: #f8fafc;
       color: #0f172a;
       border: 1px solid #cbd5e1;
-      max-height: 112px;
-      line-height: 1.5;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      max-height: 140px;
+      line-height: 1.55;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    @media (max-width: 639px) {
+      #aiQuestionInput {
+        font-size: 16px;
+      }
     }
     #aiQuestionInput:focus {
       background-color: #ffffff;
@@ -3429,7 +3469,7 @@
 
   <!-- 2. قسم تحاضير الأسبوع -->
   <section id="prepSection" class="py-12 sm:py-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
       <!-- بطاقة العدّاد التنازلي لأقرب امتحان قادم (تظهر فقط عند وجود امتحان قادم) -->
       <div id="nextExamCountdownCard" class="hidden tc-exam-normal rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 mb-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -3653,7 +3693,7 @@
 
   <!-- 3. قسم حاسبة الإعفاء — الخامس الأدبي (المطورة) -->
   <section id="calculator" class="py-12 sm:py-16 bg-slate-100/70 border-y border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <div class="text-xs font-extrabold text-indigo-600 mb-1">احسب درجاتك</div>
@@ -3787,7 +3827,7 @@
 
   <!-- 4. قسم جدول الدروس الأسبوعي -->
   <section id="scheduleSection" class="py-12 sm:py-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <div class="text-xs font-extrabold text-indigo-600 mb-1">جدول الحصص</div>
@@ -3807,8 +3847,8 @@
 
   <!-- 5. قسم كتب الخامس الأدبي -->
   <section id="booksSection" class="py-12 sm:py-16 bg-slate-100/70 border-t border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-start justify-between gap-4 mb-6">
+    <div class="w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-6">
         <div>
           <div class="text-xs font-extrabold text-indigo-600 mb-1">مكتبة الصف</div>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900">كتب وملازم الخامس الأدبي</h2>
@@ -4172,33 +4212,33 @@
   </button>
 
   <!-- نافذة محادثة الذكاء الاصطناعي -->
-  <div id="aiAssistantModal" data-html2canvas-ignore="true" class="hidden fixed inset-0 z-[98] bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="aiAssistantTitle">
-    <div id="aiAssistantDialog" class="w-full max-w-2xl h-[90dvh] sm:h-[680px] max-h-[94vh] rounded-3xl overflow-hidden flex flex-col">
+  <div id="aiAssistantModal" data-html2canvas-ignore="true" class="hidden fixed inset-0 z-[98] bg-slate-950/70 backdrop-blur-sm flex items-end lg:items-center justify-center p-0 lg:p-4" role="dialog" aria-modal="true" aria-labelledby="aiAssistantTitle">
+    <div id="aiAssistantDialog" class="w-full max-w-none lg:max-w-4xl xl:max-w-5xl h-[100dvh] lg:h-[90vh] max-h-[100dvh] lg:max-h-[90vh] rounded-none lg:rounded-2xl overflow-hidden flex flex-col">
       <!-- ترويسة المحادثة -->
-      <div class="ai-chat-header px-3.5 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
+      <div class="ai-chat-header px-3 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
           <div class="w-9 h-9 rounded-2xl bg-white/20 border border-white/25 flex items-center justify-center shrink-0">
             <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/>
               <path d="M5 17l.8 2.1L8 20l-2.2.8L5 23l-.8-2.2L2 20l2.2-.9L5 17z"/>
             </svg>
           </div>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <h3 id="aiAssistantTitle" class="text-sm sm:text-base font-extrabold leading-snug truncate">الذكاء الاصطناعي — الخامس الأدبي</h3>
             <p class="text-[11px] font-semibold text-white/85 truncate">محفوظ تلقائياً على جهازك • اسأل، لخّص، وتدرّب</p>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="aiMemoryBtn" type="button" class="ai-header-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap" aria-expanded="false">الذاكرة</button>
-          <button id="aiHistoryBtn" type="button" class="ai-header-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap" aria-expanded="false">السجل</button>
-          <button id="aiNewChatBtn" type="button" class="ai-header-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap">محادثة جديدة</button>
-          <button id="closeAiAssistantModal" type="button" class="ai-header-btn w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black cursor-pointer" aria-label="إغلاق">✕</button>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0 max-w-full">
+          <button id="aiMemoryBtn" type="button" class="ai-header-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap shrink-0" aria-expanded="false">الذاكرة</button>
+          <button id="aiHistoryBtn" type="button" class="ai-header-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap shrink-0" aria-expanded="false">السجل</button>
+          <button id="aiNewChatBtn" type="button" class="ai-header-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap shrink-0">محادثة جديدة</button>
+          <button id="closeAiAssistantModal" type="button" class="ai-header-btn w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black cursor-pointer shrink-0" aria-label="إغلاق">✕</button>
         </div>
       </div>
 
       <!-- شريط اختيار الموديل -->
-      <div class="ai-model-bar px-3.5 sm:px-4 py-2 flex items-center justify-between gap-2.5 shrink-0">
-        <label for="aiModelSelect" class="ai-model-label text-[11px] sm:text-xs font-extrabold whitespace-nowrap">الموديل:</label>
+      <div class="ai-model-bar px-3 sm:px-4 py-2 flex items-center justify-between gap-2 shrink-0">
+        <label for="aiModelSelect" class="ai-model-label text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0">الموديل:</label>
         <select id="aiModelSelect" dir="rtl" class="flex-1 min-w-0 max-w-md px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold cursor-pointer">
           <option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite — سريع وموصى به</option>
           <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite — خفيف وسريع</option>
@@ -4208,7 +4248,7 @@
       </div>
 
       <!-- أزرار الدراسة السريعة -->
-      <div class="ai-quick-bar px-3.5 sm:px-4 py-2 flex items-center gap-1.5 overflow-x-auto shrink-0" aria-label="أزرار دراسية سريعة">
+      <div class="ai-quick-bar px-3 sm:px-4 py-2 flex items-center flex-nowrap gap-2 overflow-x-auto shrink-0" aria-label="أزرار دراسية سريعة">
         <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap shrink-0" data-ai-prompt="اشرح لي ببساطة">اشرح لي ببساطة</button>
         <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap shrink-0" data-ai-prompt="لخّص كنقاط">لخّص كنقاط</button>
         <button type="button" class="ai-quick-chip px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer whitespace-nowrap shrink-0" data-ai-prompt="استخرج تعريفاً مرتباً مع مثال إن وجد">استخرج تعريف</button>
@@ -4221,14 +4261,14 @@
       </div>
 
       <!-- شريط إرشادي لرفع الكتاب أو الملزمة أو صورة الصفحة -->
-      <div class="ai-tip-banner px-3.5 sm:px-4 py-1.5 text-[10.5px] sm:text-[11px] font-bold leading-relaxed shrink-0">
+      <div class="ai-tip-banner px-3 sm:px-4 py-1.5 text-[10.5px] sm:text-[11px] font-bold leading-relaxed shrink-0">
         📎 تريد تعريفاً، تعليلاً، اختيارات، فراغات، صح وخطأ مع التصحيح، أو أي سؤال؟ ارفع الكتاب/الملزمة (PDF) أو صورة الصفحة بالأسفل وإن شاء الله يستخرج لك الذكاء الاصطناعي الجواب المرتب فوراً!
       </div>
 
       <!-- منطقة العمل (الرسائل + لوحات السجل والذاكرة المدمجة) -->
-      <div class="relative flex-1 min-h-0 flex flex-col">
+      <div class="relative flex-1 min-h-0 flex flex-col overflow-hidden">
         <!-- منطقة الرسائل -->
-        <div id="aiMessagesList" class="ai-messages-area flex-1 overflow-y-auto px-3 sm:px-5 py-4 space-y-3.5" aria-live="polite"></div>
+        <div id="aiMessagesList" class="ai-messages-area flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-3 sm:px-5 py-3.5 sm:py-4 space-y-3.5" aria-live="polite"></div>
 
         <!-- لوحة سجل المحادثات -->
         <div id="aiHistoryPanel" class="hidden ai-side-panel absolute inset-0 z-20 flex flex-col">
@@ -4276,36 +4316,36 @@
       <!-- معاينة المرفق قبل الإرسال -->
       <div id="aiAttachmentPreview" class="hidden ai-attachment-bar px-3.5 sm:px-4 py-2 shrink-0"></div>
 
-      <!-- شريط الإدخال -->
-      <form id="aiChatForm" class="ai-input-bar px-2.5 sm:px-4 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-end gap-2 shrink-0" novalidate>
+      <!-- شريط الإدخال (صفّان مرنان: أدوات + مربع كتابة بعرض كامل) -->
+      <form id="aiChatForm" class="ai-input-bar px-3 sm:px-4 pt-2.5 flex flex-col gap-2 w-full shrink-0" novalidate>
         <input id="aiFileInput" type="file" accept="image/*,application/pdf,.pdf,text/plain,.txt" class="hidden" />
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
-          <button id="aiAttachBtn" type="button" title="إرفاق صورة أو ملف PDF أو TXT" aria-label="إرفاق صورة أو ملف PDF أو TXT" class="ai-tool-btn w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer">
+        <div class="flex flex-wrap items-center gap-2 w-full min-w-0">
+          <button id="aiAttachBtn" type="button" title="إرفاق صورة أو ملف PDF أو TXT" aria-label="إرفاق صورة أو ملف PDF أو TXT" class="ai-tool-btn h-9 sm:h-10 w-9 sm:w-10 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
             </svg>
           </button>
-          <button id="aiPickSiteBookBtn" type="button" aria-haspopup="dialog" aria-controls="aiSiteBookModal" aria-expanded="false" class="ai-tool-btn h-9 sm:h-10 px-3 rounded-2xl inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0 cursor-pointer">
+          <button id="aiPickSiteBookBtn" type="button" aria-haspopup="dialog" aria-controls="aiSiteBookModal" aria-expanded="false" class="ai-tool-btn h-9 sm:h-10 px-3 rounded-2xl inline-flex items-center gap-1.5 text-xs font-extrabold whitespace-nowrap shrink-0 cursor-pointer">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
             </svg>
             <span>اختر كتاب من الموقع</span>
           </button>
-          <button id="aiImageModeBtn" type="button" aria-pressed="false" title="تبديل وضع توليد صورة مجانية" class="ai-tool-btn h-9 sm:h-10 px-2.5 sm:px-3 rounded-2xl inline-flex items-center gap-1 text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0 cursor-pointer">
+          <button id="aiImageModeBtn" type="button" aria-pressed="false" title="تبديل وضع توليد صورة مجانية" class="ai-tool-btn h-9 sm:h-10 px-3 rounded-2xl inline-flex items-center gap-1.5 text-xs font-extrabold whitespace-nowrap shrink-0 cursor-pointer">
             <span aria-hidden="true">🎨</span>
             <span>توليد صورة</span>
           </button>
-          <select id="aiImageModelSelect" aria-label="نموذج توليد الصور" class="hidden h-9 sm:h-10 px-2.5 rounded-2xl text-[11px] sm:text-xs font-extrabold cursor-pointer shrink-0 max-w-[205px]">
+          <select id="aiImageModelSelect" aria-label="نموذج توليد الصور" class="hidden h-9 sm:h-10 px-2.5 rounded-2xl text-xs font-extrabold cursor-pointer shrink-0 max-w-full">
             <option value="flux" selected>FLUX السريع ⚡</option>
             <option value="dreamshaper">DreamShaper فني 🎨</option>
             <option value="horde">AI Horde غير محدود ♾️ (أبطأ)</option>
           </select>
         </div>
-        <div class="flex items-end gap-1.5 sm:gap-2 flex-1 min-w-0">
-          <textarea id="aiQuestionInput" rows="1" maxlength="3000" placeholder="اكتب سؤالك هنا..." class="flex-1 min-w-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-semibold resize-none"></textarea>
-          <button id="aiStopBtn" type="button" class="hidden px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm shrink-0">إيقاف</button>
-          <button id="aiSendBtn" type="submit" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed shrink-0 transition-colors">إرسال</button>
+        <div class="flex items-end gap-2 w-full min-w-0">
+          <textarea id="aiQuestionInput" rows="1" maxlength="3000" placeholder="اكتب سؤالك هنا..." class="flex-1 w-full min-w-0 px-3.5 py-2.5 rounded-2xl text-sm font-semibold resize-none"></textarea>
+          <button id="aiStopBtn" type="button" class="hidden min-h-[44px] px-4 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold cursor-pointer shadow-sm whitespace-nowrap shrink-0">إيقاف</button>
+          <button id="aiSendBtn" type="submit" class="min-h-[44px] px-4 sm:px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap shrink-0 transition-colors">إرسال</button>
         </div>
       </form>
     </div>
@@ -10136,7 +10176,7 @@
             row.appendChild(editWrap);
           } else {
             const bubble = document.createElement('div');
-            bubble.className = 'ai-msg-user max-w-[88%] sm:max-w-[78%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold leading-relaxed shadow-sm break-words space-y-1.5';
+            bubble.className = 'ai-msg-user max-w-[90%] lg:max-w-[80%] rounded-2xl px-4 py-2.5 text-sm font-semibold leading-relaxed shadow-sm break-words space-y-1.5';
             if (msg.attachmentName) {
               const attChip = document.createElement('div');
               attChip.className = 'inline-flex items-center gap-1.5 rounded-lg bg-white/15 border border-white/25 px-2 py-0.5 text-[11px] font-bold';
@@ -10168,18 +10208,18 @@
           }
         } else if (msg.role === 'error') {
           const bubble = document.createElement('div');
-          bubble.className = 'ai-msg-error max-w-[92%] sm:max-w-[84%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold leading-relaxed break-words';
+          bubble.className = 'ai-msg-error max-w-[90%] lg:max-w-[82%] rounded-2xl px-4 py-2.5 text-sm font-bold leading-relaxed break-words';
           bubble.textContent = String(msg.text || '');
           row.appendChild(bubble);
         } else if (msg.kind === 'generated-image') {
           const liveImgSrc = sessionGeneratedImages.get(msg.id) || '';
           const bubble = document.createElement('div');
-          bubble.className = 'ai-msg-bot max-w-[94%] sm:max-w-[86%] rounded-2xl p-2.5 sm:p-3 font-semibold shadow-sm break-words';
+          bubble.className = 'ai-msg-bot max-w-[90%] lg:max-w-[82%] rounded-2xl p-2.5 sm:p-3 font-semibold shadow-sm break-words';
           if (liveImgSrc) {
             const imgEl = document.createElement('img');
             imgEl.src = liveImgSrc;
             imgEl.alt = String(msg.imagePrompt || 'صورة مولّدة بالذكاء الاصطناعي');
-            imgEl.className = 'w-full max-w-[360px] rounded-xl object-contain block border border-slate-200/60';
+            imgEl.className = 'w-full max-w-full sm:max-w-[420px] rounded-xl object-contain block border border-slate-200/60';
             bubble.appendChild(imgEl);
             row.appendChild(bubble);
 
@@ -10194,13 +10234,13 @@
             actions.appendChild(dlBtn);
             row.appendChild(actions);
           } else {
-            bubble.className = 'ai-msg-bot max-w-[94%] sm:max-w-[86%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-sm break-words';
+            bubble.className = 'ai-msg-bot max-w-[90%] lg:max-w-[82%] rounded-2xl px-4 py-3 text-sm font-semibold shadow-sm break-words';
             bubble.textContent = String(msg.text || '');
             row.appendChild(bubble);
           }
         } else {
           const bubble = document.createElement('div');
-          bubble.className = 'ai-msg-bot ai-md max-w-[94%] sm:max-w-[86%] rounded-2xl px-4 py-3 font-semibold shadow-sm break-words';
+          bubble.className = 'ai-msg-bot ai-md max-w-[90%] lg:max-w-[84%] rounded-2xl px-4 py-3 font-semibold shadow-sm break-words';
           bubble.innerHTML = renderAiMarkdownSafe(msg.text);
           bindCodeCopyButtons(bubble);
           row.appendChild(bubble);
@@ -11287,7 +11327,7 @@
 
     input.addEventListener('input', () => {
       input.style.height = 'auto';
-      input.style.height = Math.min(input.scrollHeight, 112) + 'px';
+      input.style.height = Math.min(input.scrollHeight, 140) + 'px';
     });
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
