@@ -2925,6 +2925,18 @@
       color: #a7f3d0 !important;
       border-color: rgba(52, 211, 153, 0.5) !important;
     }
+    .ai-tool-btn.is-img-active {
+      background-color: #f5f3ff;
+      color: #6d28d9;
+      border-color: #a78bfa;
+      box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.16);
+    }
+    html.dark .ai-tool-btn.is-img-active {
+      background-color: rgba(139, 92, 246, 0.24) !important;
+      color: #ddd6fe !important;
+      border-color: #a78bfa !important;
+      box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.22);
+    }
     #aiSiteBookSearchInput {
       background-color: #f8fafc;
       color: #0f172a;
@@ -4245,7 +4257,7 @@
       <!-- شريط الإدخال -->
       <form id="aiChatForm" class="ai-input-bar px-2.5 sm:px-4 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-end gap-2 shrink-0" novalidate>
         <input id="aiFileInput" type="file" accept="image/*,application/pdf,.pdf,text/plain,.txt" class="hidden" />
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
           <button id="aiAttachBtn" type="button" title="إرفاق صورة أو ملف PDF أو TXT" aria-label="إرفاق صورة أو ملف PDF أو TXT" class="ai-tool-btn w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
@@ -4257,6 +4269,10 @@
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
             </svg>
             <span>اختر كتاب من الموقع</span>
+          </button>
+          <button id="aiImageModeBtn" type="button" aria-pressed="false" title="تبديل وضع توليد صورة مجانية" class="ai-tool-btn h-9 sm:h-10 px-2.5 sm:px-3 rounded-2xl inline-flex items-center gap-1 text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0 cursor-pointer">
+            <span aria-hidden="true">🎨</span>
+            <span>توليد صورة</span>
           </button>
         </div>
         <div class="flex items-end gap-1.5 sm:gap-2 flex-1 min-w-0">
@@ -9125,6 +9141,7 @@
     const attachmentPreview = document.getElementById('aiAttachmentPreview');
     const attachBtn = document.getElementById('aiAttachBtn');
     const pickSiteBookBtn = document.getElementById('aiPickSiteBookBtn');
+    const imageModeBtn = document.getElementById('aiImageModeBtn');
     const siteBookModal = document.getElementById('aiSiteBookModal');
     const closeSiteBookModalBtn = document.getElementById('closeAiSiteBookModal');
     const siteBookSearchInput = document.getElementById('aiSiteBookSearchInput');
@@ -9138,6 +9155,7 @@
     if (!fab || !modal || !messagesList || !form || !input || !sendBtn) return;
 
     const AI_ENDPOINT = `${SUPABASE_URL}/functions/v1/ai-assistant`;
+    const IMAGE_GEN_ENDPOINT = `${SUPABASE_URL}/functions/v1/generate-image`;
     const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
     const MAX_FILE_BYTES = 50 * 1024 * 1024;
     const CHATS_STORAGE_KEY = 'tahadri_ai_chats_v1';
@@ -9161,6 +9179,8 @@
     let pendingFile = null; // { name, mimeType, data, size, isImage, previewDataUrl }
     let activeSessionFile = null; // الملف النشط في الذاكرة المؤقتة لنفس المحادثة (لا يُحفظ في localStorage)
     let activeSiteBook = null; // { id, title, url, size } — كتاب مختار من الموقع دون تنزيله
+    let isImageGenMode = false; // وضع توليد الصور المجانية
+    const sessionGeneratedImages = new Map(); // تخزين مؤقت في الذاكرة فقط (لا تُحفظ Base64 في localStorage)
     let editingMsgId = null;
     let confirmDeleteChatId = null;
     let confirmClearAllMemory = false;
@@ -10123,6 +10143,33 @@
           bubble.className = 'ai-msg-error max-w-[92%] sm:max-w-[84%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold leading-relaxed break-words';
           bubble.textContent = String(msg.text || '');
           row.appendChild(bubble);
+        } else if (msg.kind === 'generated-image') {
+          const liveImgSrc = sessionGeneratedImages.get(msg.id) || '';
+          const bubble = document.createElement('div');
+          bubble.className = 'ai-msg-bot max-w-[94%] sm:max-w-[86%] rounded-2xl p-2.5 sm:p-3 font-semibold shadow-sm break-words';
+          if (liveImgSrc) {
+            const imgEl = document.createElement('img');
+            imgEl.src = liveImgSrc;
+            imgEl.alt = String(msg.imagePrompt || 'صورة مولّدة بالذكاء الاصطناعي');
+            imgEl.className = 'w-full max-w-[360px] rounded-xl object-contain block border border-slate-200/60';
+            bubble.appendChild(imgEl);
+            row.appendChild(bubble);
+
+            // زر تحميل الصورة فقط تحت الصورة المولّدة
+            const actions = document.createElement('div');
+            actions.className = 'ai-msg-actions';
+            const dlBtn = document.createElement('button');
+            dlBtn.type = 'button';
+            dlBtn.className = 'ai-action-btn';
+            dlBtn.textContent = 'تحميل الصورة';
+            dlBtn.addEventListener('click', () => triggerGeneratedImageDownload(liveImgSrc, msg.imagePrompt));
+            actions.appendChild(dlBtn);
+            row.appendChild(actions);
+          } else {
+            bubble.className = 'ai-msg-bot max-w-[94%] sm:max-w-[86%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-sm break-words';
+            bubble.textContent = String(msg.text || '');
+            row.appendChild(bubble);
+          }
         } else {
           const bubble = document.createElement('div');
           bubble.className = 'ai-msg-bot ai-md max-w-[94%] sm:max-w-[86%] rounded-2xl px-4 py-3 font-semibold shadow-sm break-words';
@@ -10158,21 +10205,31 @@
       scrollMessagesToBottom();
     }
 
-    function setLoadingState(loading) {
+    function setLoadingState(loading, labelText) {
       isLoading = loading;
       sendBtn.disabled = loading;
       sendBtn.classList.toggle('hidden', loading);
       if (stopBtn) stopBtn.classList.toggle('hidden', !loading);
       if (attachBtn) attachBtn.disabled = loading;
+      if (pickSiteBookBtn) pickSiteBookBtn.disabled = loading;
+      if (imageModeBtn) imageModeBtn.disabled = loading;
       if (modelSelect) modelSelect.disabled = loading;
       quickButtons.forEach(btn => { btn.disabled = loading; });
 
       if (loading) {
+        if (thinkingEl && thinkingEl.parentNode) thinkingEl.parentNode.removeChild(thinkingEl);
         const row = document.createElement('div');
         row.className = 'flex justify-start';
         const bubble = document.createElement('div');
         bubble.className = 'ai-msg-bot rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center gap-2.5 shadow-sm';
-        bubble.innerHTML = '<span>جاري التفكير...</span><span class="flex items-center gap-1" aria-hidden="true"><span class="ai-thinking-dot"></span><span class="ai-thinking-dot"></span><span class="ai-thinking-dot"></span></span>';
+        const spanLabel = document.createElement('span');
+        spanLabel.textContent = String(labelText || 'جاري التفكير...');
+        const dotsWrap = document.createElement('span');
+        dotsWrap.className = 'flex items-center gap-1';
+        dotsWrap.setAttribute('aria-hidden', 'true');
+        dotsWrap.innerHTML = '<span class="ai-thinking-dot"></span><span class="ai-thinking-dot"></span><span class="ai-thinking-dot"></span>';
+        bubble.appendChild(spanLabel);
+        bubble.appendChild(dotsWrap);
         row.appendChild(bubble);
         thinkingEl = row;
         messagesList.appendChild(row);
@@ -10200,6 +10257,7 @@
       clearPendingFile();
       clearActiveSessionFile();
       clearActiveSiteBook();
+      setImageGenMode(false);
       editingMsgId = null;
       activeChatId = '';
       saveActiveChatId();
@@ -10853,8 +10911,191 @@
       }
     }
 
+    function setImageGenMode(enabled) {
+      isImageGenMode = Boolean(enabled);
+      if (imageModeBtn) {
+        imageModeBtn.classList.toggle('is-img-active', isImageGenMode);
+        imageModeBtn.setAttribute('aria-pressed', isImageGenMode ? 'true' : 'false');
+      }
+      if (input) {
+        input.placeholder = isImageGenMode
+          ? 'اكتب وصف الصورة التي تريد رسمها...'
+          : 'اكتب سؤالك هنا...';
+      }
+    }
+
+    function normalizeGeneratedImageSrc(rawImage) {
+      const s = String(rawImage || '').trim();
+      if (!s) return '';
+      if (/^data:image\//i.test(s) || /^https?:\/\//i.test(s)) return s;
+      return `data:image/png;base64,${s}`;
+    }
+
+    function buildGeneratedImageFilename(imgSrc) {
+      let ext = 'png';
+      const mimeMatch = String(imgSrc || '').match(/^data:image\/([a-zA-Z0-9+.-]+);/i);
+      if (mimeMatch && mimeMatch[1]) {
+        const sub = mimeMatch[1].toLowerCase();
+        if (sub === 'jpeg' || sub === 'jpg') ext = 'jpg';
+        else if (sub === 'webp') ext = 'webp';
+        else if (sub === 'png') ext = 'png';
+      }
+      return `tahadri-ai-image-${Date.now()}.${ext}`;
+    }
+
+    function triggerGeneratedImageDownload(imgSrc, promptText) {
+      if (!imgSrc) return;
+      const filename = buildGeneratedImageFilename(imgSrc);
+      const clickDownloadHref = (href) => {
+        const a = document.createElement('a');
+        a.href = href;
+        a.download = filename;
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+      if (/^data:image\//i.test(imgSrc)) {
+        clickDownloadHref(imgSrc);
+        if (typeof showToast === 'function') showToast('تم بدء تحميل الصورة ✓');
+        return;
+      }
+      fetch(imgSrc)
+        .then(r => {
+          if (!r.ok) throw new Error('download-failed');
+          return r.blob();
+        })
+        .then(blob => {
+          const objUrl = URL.createObjectURL(blob);
+          clickDownloadHref(objUrl);
+          setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+          if (typeof showToast === 'function') showToast('تم بدء تحميل الصورة ✓');
+        })
+        .catch(() => {
+          clickDownloadHref(imgSrc);
+        });
+    }
+
+    function pushImageGenError(chatId, message) {
+      const targetChat = chats.find(c => c.id === chatId);
+      if (targetChat) {
+        targetChat.messages.push({ id: makeId('err'), role: 'error', text: String(message || '') });
+        targetChat.updatedAt = Date.now();
+        saveChats();
+      }
+      renderActiveChat();
+    }
+
+    async function generateAiImage(rawPrompt) {
+      const prompt = String(rawPrompt || '').trim();
+      if (!prompt) {
+        try { input.focus(); } catch (_) {}
+        return;
+      }
+      if (isLoading) return;
+
+      editingMsgId = null;
+      togglePanel(null);
+
+      const chat = ensureChatExists(`🎨 ${prompt}`);
+      chat.messages.push({
+        id: makeId('usr'),
+        role: 'user',
+        text: prompt,
+        rawText: prompt
+      });
+      chat.updatedAt = Date.now();
+      saveChats();
+
+      input.value = '';
+      input.style.height = 'auto';
+      renderActiveChat();
+
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      activeController = controller;
+      setLoadingState(true, 'جاري رسم الصورة...');
+
+      try {
+        const res = await fetch(IMAGE_GEN_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`
+          },
+          body: JSON.stringify({ prompt }),
+          signal: controller ? controller.signal : undefined
+        });
+
+        const contentType = res.headers.get('content-type') || '';
+        let data = null;
+        if (contentType.includes('application/json')) {
+          data = await res.json().catch(() => null);
+        } else {
+          const txt = await res.text().catch(() => '');
+          data = txt ? { error: txt } : null;
+        }
+
+        if (activeController !== controller) return;
+        activeController = null;
+        setLoadingState(false);
+
+        if (!res.ok) {
+          const rawErr = data && typeof data === 'object' ? String(data.error || data.message || '') : '';
+          const isQuotaErr = res.status === 429 || /quota|limit|rate|daily|exceed|حصة|الحد|نفدت|انتهت/i.test(rawErr);
+          const errMsg = isQuotaErr
+            ? 'انتهت الحصة اليومية لتوليد الصور المجانية حالياً. يرجى المحاولة غداً أو بعد قليل.'
+            : (rawErr ? `تعذر توليد الصورة: ${rawErr}` : 'تعذر توليد الصورة حالياً. يرجى المحاولة مرة أخرى بعد قليل.');
+          pushImageGenError(chat.id, errMsg);
+          return;
+        }
+
+        const imgSrc = data && typeof data === 'object' ? normalizeGeneratedImageSrc(data.image) : '';
+        if (!imgSrc) {
+          const rawErr = data && typeof data === 'object' ? String(data.error || data.message || '') : '';
+          const isQuotaErr = /quota|limit|rate|daily|exceed|حصة|الحد|نفدت|انتهت/i.test(rawErr);
+          const errMsg = isQuotaErr
+            ? 'انتهت الحصة اليومية لتوليد الصور المجانية حالياً. يرجى المحاولة غداً أو بعد قليل.'
+            : (rawErr ? `تعذر توليد الصورة: ${rawErr}` : 'لم تصل صورة من الخدمة. يرجى المحاولة مرة أخرى بوصف أوضح.');
+          pushImageGenError(chat.id, errMsg);
+          return;
+        }
+
+        const msgId = makeId('img');
+        sessionGeneratedImages.set(msgId, imgSrc);
+        const targetChat = chats.find(c => c.id === chat.id);
+        if (targetChat) {
+          // نحفظ النص فقط في localStorage بدون حفظ بيانات Base64 حتى لا يمتلئ التخزين
+          targetChat.messages.push({
+            id: msgId,
+            role: 'assistant',
+            kind: 'generated-image',
+            text: `[صورة مولّدة: ${prompt}]`,
+            imagePrompt: prompt
+          });
+          targetChat.updatedAt = Date.now();
+          saveChats();
+        }
+        renderActiveChat();
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        if (activeController !== controller) return;
+        activeController = null;
+        setLoadingState(false);
+        pushImageGenError(chat.id, 'تعذر الاتصال بخدمة توليد الصور. تأكد من اتصال الإنترنت وحاول مرة أخرى.');
+      }
+    }
+
     async function sendQuestion(rawQuestion) {
       const trimmed = String(rawQuestion || '').trim();
+      if (isImageGenMode) {
+        if (!trimmed) {
+          try { input.focus(); } catch (_) {}
+          return;
+        }
+        await generateAiImage(trimmed);
+        return;
+      }
       const newlyAttachedFile = pendingFile;
       if (newlyAttachedFile && activeSiteBook) {
         activeSiteBook = null;
@@ -10991,12 +11232,21 @@
       });
     }
 
+    if (imageModeBtn) {
+      imageModeBtn.addEventListener('click', () => {
+        if (isLoading) return;
+        setImageGenMode(!isImageGenMode);
+        try { input.focus(); } catch (_) {}
+      });
+    }
+
     if (stopBtn) {
       stopBtn.addEventListener('click', () => stopActiveRequest(true));
     }
 
     quickButtons.forEach(btn => {
       btn.addEventListener('click', () => {
+        if (isImageGenMode) setImageGenMode(false);
         const basePrompt = btn.getAttribute('data-ai-prompt') || '';
         const typedTopic = input.value.trim();
         const finalPrompt = typedTopic ? `${basePrompt}: ${typedTopic}` : basePrompt;
