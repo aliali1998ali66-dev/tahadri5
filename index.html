@@ -4339,7 +4339,6 @@
           <select id="aiImageModelSelect" aria-label="نموذج توليد الصور" class="hidden h-9 sm:h-10 px-2.5 rounded-2xl text-xs font-extrabold cursor-pointer shrink-0 max-w-full">
             <option value="flux" selected>FLUX السريع ⚡</option>
             <option value="dreamshaper">DreamShaper فني 🎨</option>
-            <option value="horde">AI Horde غير محدود ♾️ (أبطأ)</option>
           </select>
         </div>
         <div class="flex items-end gap-2 w-full min-w-0">
@@ -11084,9 +11083,7 @@
       renderActiveChat();
 
       const selectedImageModel = (imageModelSelect && imageModelSelect.value) ? imageModelSelect.value : 'flux';
-      const loadingMsg = selectedImageModel === 'horde'
-        ? 'جاري الرسم عبر AI Horde — قد يستغرق 30-60 ثانية...'
-        : 'جاري رسم الصورة...';
+      const loadingMsg = 'جاري رسم الصورة...';
 
       const controller = typeof AbortController === 'function' ? new AbortController() : null;
       activeController = controller;
