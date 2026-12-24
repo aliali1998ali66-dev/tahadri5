@@ -1441,6 +1441,77 @@
       border-color: rgba(251, 113, 133, 0.42) !important;
     }
 
+    /* Animated green download progress bar inside Books & Study Guides cards */
+    @keyframes bookDlShimmer {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .book-dl-wrap {
+      background-color: #f8fafc;
+      border: 1px solid #d1fae5;
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+    html.dark .book-dl-wrap {
+      background-color: rgba(15, 23, 42, 0.78) !important;
+      border-color: rgba(52, 211, 153, 0.28) !important;
+    }
+    .book-dl-label {
+      color: #334155;
+      transition: color 0.2s ease;
+    }
+    html.dark .book-dl-label {
+      color: #e2e8f0 !important;
+    }
+    .book-dl-label.is-done {
+      color: #047857 !important;
+    }
+    html.dark .book-dl-label.is-done {
+      color: #6ee7b7 !important;
+    }
+    .book-dl-pct {
+      color: #047857;
+    }
+    html.dark .book-dl-pct {
+      color: #6ee7b7 !important;
+    }
+    .book-dl-track {
+      position: relative;
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+    html.dark .book-dl-track {
+      background-color: rgba(51, 65, 85, 0.85) !important;
+    }
+    .book-dl-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #10b981 0%, #22c55e 55%, #059669 100%);
+      transition: width 0.18s ease-out;
+      overflow: hidden;
+    }
+    .book-dl-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      animation: bookDlShimmer 1.35s infinite linear;
+    }
+    .book-dl-fill.is-done::after {
+      animation: none;
+      opacity: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .book-dl-fill::after {
+        animation: none !important;
+      }
+    }
+
     /* ===== Soft Theme-Reactive Ambient Background (Layer behind content) ===== */
     #tcAmbientBg {
       position: fixed;
@@ -6687,7 +6758,7 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0 pt-3 border-t border-slate-100">
-            <button type="button" data-dl-book="${idx}" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap">
+            <button type="button" data-dl-book="${idx}" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed">
               <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
               <span>تنزيل</span>
             </button>
@@ -6699,6 +6770,15 @@
               <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
               <span>تعديل</span>
             </button>
+          </div>
+          <div data-dl-bar-idx="${idx}" class="hidden book-dl-wrap space-y-1.5" aria-live="polite">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-extrabold">
+              <span data-dl-label-idx="${idx}" class="book-dl-label">جارٍ التنزيل...</span>
+              <span data-dl-pct-idx="${idx}" class="book-dl-pct tabular-nums">0%</span>
+            </div>
+            <div class="book-dl-track">
+              <div data-dl-fill-idx="${idx}" class="book-dl-fill"></div>
+            </div>
           </div>
         `;
         grid.appendChild(card);
@@ -6747,10 +6827,12 @@
       });
 
       grid.querySelectorAll('[data-dl-book]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const b = siteData.books[Number(btn.dataset.dlBook)];
-          if (!b.url) {
-            showToast(`لم يتم رفع ملف ${b.title} بعد — ارفعه من «إضافة كتاب أو ملزمة جديدة»`);
+        btn.addEventListener('click', async () => {
+          if (btn.disabled || btn.dataset.downloading === '1') return;
+          const idx = Number(btn.dataset.dlBook);
+          const b = siteData.books[idx];
+          if (!b || !b.url) {
+            showToast(`لم يتم رفع ملف ${b ? b.title : 'الكتاب'} بعد — ارفعه من «إضافة كتاب أو ملزمة جديدة»`);
             return;
           }
           const cleanTitle = (b.title || 'book').trim().replace(/[\\/:*?"<>|]/g, '-');
@@ -6773,14 +6855,119 @@
             return;
           }
 
-          const a = document.createElement('a');
-          a.href = dlUrl;
-          a.download = dlFilename;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
+          const triggerDirectDownload = (href, isBlob = false) => {
+            const a = document.createElement('a');
+            a.href = href;
+            a.download = dlFilename;
+            if (!isBlob) {
+              a.target = '_blank';
+              a.rel = 'noopener';
+            }
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          };
+
+          const barWrap = grid.querySelector(`[data-dl-bar-idx="${idx}"]`);
+          const labelEl = grid.querySelector(`[data-dl-label-idx="${idx}"]`);
+          const pctEl = grid.querySelector(`[data-dl-pct-idx="${idx}"]`);
+          const fillEl = grid.querySelector(`[data-dl-fill-idx="${idx}"]`);
+
+          btn.disabled = true;
+          btn.dataset.downloading = '1';
+
+          const setPct = (val) => {
+            const clamped = Math.max(0, Math.min(100, Math.round(val)));
+            if (fillEl) fillEl.style.width = `${clamped}%`;
+            if (pctEl) pctEl.textContent = `${clamped}%`;
+          };
+
+          if (barWrap) barWrap.classList.remove('hidden');
+          if (labelEl) {
+            labelEl.textContent = 'جارٍ التنزيل...';
+            labelEl.classList.remove('is-done');
+          }
+          if (fillEl) fillEl.classList.remove('is-done');
+          setPct(0);
+
+          const finishBar = () => {
+            setPct(100);
+            if (labelEl) {
+              labelEl.textContent = 'تم بدء التنزيل ✓';
+              labelEl.classList.add('is-done');
+            }
+            if (fillEl) fillEl.classList.add('is-done');
+            setTimeout(() => {
+              if (barWrap) barWrap.classList.add('hidden');
+              if (labelEl) {
+                labelEl.textContent = 'جارٍ التنزيل...';
+                labelEl.classList.remove('is-done');
+              }
+              if (fillEl) {
+                fillEl.classList.remove('is-done');
+                fillEl.style.width = '0%';
+              }
+              if (pctEl) pctEl.textContent = '0%';
+              btn.disabled = false;
+              delete btn.dataset.downloading;
+            }, 2000);
+          };
+
+          const animateFallbackProgress = (durationMs = 2500) => {
+            const startAt = performance.now();
+            const step = (now) => {
+              const t = Math.min(1, (now - startAt) / durationMs);
+              const eased = 1 - Math.pow(1 - t, 2.2);
+              setPct(eased * 100);
+              if (t < 1) requestAnimationFrame(step);
+              else finishBar();
+            };
+            requestAnimationFrame(step);
+          };
+
+          const isExternalDrive = /drive\.google\.com|docs\.google\.com/i.test(dlUrl);
+          if (isExternalDrive || typeof window.fetch !== 'function' || typeof ReadableStream === 'undefined') {
+            triggerDirectDownload(dlUrl, false);
+            animateFallbackProgress(2500);
+            return;
+          }
+
+          try {
+            const res = await fetch(dlUrl, { mode: 'cors' });
+            if (!res.ok || !res.body || typeof res.body.getReader !== 'function') {
+              throw new Error('stream unavailable');
+            }
+            const headerLen = parseInt(res.headers.get('content-length') || '0', 10);
+            const cachedLen = (window.__tahadriBookSizes && window.__tahadriBookSizes[b.url]) || 0;
+            const total = headerLen > 0 ? headerLen : cachedLen;
+            const reader = res.body.getReader();
+            const chunks = [];
+            let received = 0;
+
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              if (value) {
+                chunks.push(value);
+                received += value.byteLength;
+                if (total > 0) {
+                  setPct(Math.min(99, (received / total) * 100));
+                } else {
+                  const approx = Math.min(92, (received / (received + 512 * 1024)) * 100);
+                  setPct(approx);
+                }
+              }
+            }
+
+            const blob = new Blob(chunks, { type: res.headers.get('content-type') || 'application/pdf' });
+            const blobUrl = URL.createObjectURL(blob);
+            triggerDirectDownload(blobUrl, true);
+            setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch (_) {} }, 15000);
+            finishBar();
+          } catch (_) {
+            triggerDirectDownload(dlUrl, false);
+            animateFallbackProgress(2500);
+          }
         });
       });
 
