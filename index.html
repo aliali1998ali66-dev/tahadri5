@@ -2937,6 +2937,28 @@
       border-color: #a78bfa !important;
       box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.22);
     }
+    #aiImageModelSelect {
+      background-color: #f5f3ff;
+      color: #5b21b6;
+      border: 1px solid #c4b5fd;
+    }
+    #aiImageModelSelect:focus {
+      outline: none;
+      border-color: #7c3aed;
+    }
+    #aiImageModelSelect:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    html.dark #aiImageModelSelect {
+      background-color: #1e1b4b !important;
+      color: #ede9fe !important;
+      border-color: rgba(167, 139, 250, 0.55) !important;
+    }
+    html.dark #aiImageModelSelect option {
+      background-color: #1e293b;
+      color: #f8fafc;
+    }
     #aiSiteBookSearchInput {
       background-color: #f8fafc;
       color: #0f172a;
@@ -4274,6 +4296,11 @@
             <span aria-hidden="true">🎨</span>
             <span>توليد صورة</span>
           </button>
+          <select id="aiImageModelSelect" aria-label="نموذج توليد الصور" class="hidden h-9 sm:h-10 px-2.5 rounded-2xl text-[11px] sm:text-xs font-extrabold cursor-pointer shrink-0 max-w-[205px]">
+            <option value="flux" selected>FLUX السريع ⚡</option>
+            <option value="dreamshaper">DreamShaper فني 🎨</option>
+            <option value="horde">AI Horde غير محدود ♾️ (أبطأ)</option>
+          </select>
         </div>
         <div class="flex items-end gap-1.5 sm:gap-2 flex-1 min-w-0">
           <textarea id="aiQuestionInput" rows="1" maxlength="3000" placeholder="اكتب سؤالك هنا..." class="flex-1 min-w-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-semibold resize-none"></textarea>
@@ -9142,6 +9169,7 @@
     const attachBtn = document.getElementById('aiAttachBtn');
     const pickSiteBookBtn = document.getElementById('aiPickSiteBookBtn');
     const imageModeBtn = document.getElementById('aiImageModeBtn');
+    const imageModelSelect = document.getElementById('aiImageModelSelect');
     const siteBookModal = document.getElementById('aiSiteBookModal');
     const closeSiteBookModalBtn = document.getElementById('closeAiSiteBookModal');
     const siteBookSearchInput = document.getElementById('aiSiteBookSearchInput');
@@ -10213,6 +10241,7 @@
       if (attachBtn) attachBtn.disabled = loading;
       if (pickSiteBookBtn) pickSiteBookBtn.disabled = loading;
       if (imageModeBtn) imageModeBtn.disabled = loading;
+      if (imageModelSelect) imageModelSelect.disabled = loading;
       if (modelSelect) modelSelect.disabled = loading;
       quickButtons.forEach(btn => { btn.disabled = loading; });
 
@@ -10917,6 +10946,9 @@
         imageModeBtn.classList.toggle('is-img-active', isImageGenMode);
         imageModeBtn.setAttribute('aria-pressed', isImageGenMode ? 'true' : 'false');
       }
+      if (imageModelSelect) {
+        imageModelSelect.classList.toggle('hidden', !isImageGenMode);
+      }
       if (input) {
         input.placeholder = isImageGenMode
           ? 'اكتب وصف الصورة التي تريد رسمها...'
@@ -11011,9 +11043,14 @@
       input.style.height = 'auto';
       renderActiveChat();
 
+      const selectedImageModel = (imageModelSelect && imageModelSelect.value) ? imageModelSelect.value : 'flux';
+      const loadingMsg = selectedImageModel === 'horde'
+        ? 'جاري الرسم عبر AI Horde — قد يستغرق 30-60 ثانية...'
+        : 'جاري رسم الصورة...';
+
       const controller = typeof AbortController === 'function' ? new AbortController() : null;
       activeController = controller;
-      setLoadingState(true, 'جاري رسم الصورة...');
+      setLoadingState(true, loadingMsg);
 
       try {
         const res = await fetch(IMAGE_GEN_ENDPOINT, {
@@ -11023,7 +11060,7 @@
             'apikey': SUPABASE_KEY,
             'Authorization': `Bearer ${SUPABASE_KEY}`
           },
-          body: JSON.stringify({ prompt }),
+          body: JSON.stringify({ prompt, model: selectedImageModel }),
           signal: controller ? controller.signal : undefined
         });
 
@@ -11041,22 +11078,16 @@
         setLoadingState(false);
 
         if (!res.ok) {
-          const rawErr = data && typeof data === 'object' ? String(data.error || data.message || '') : '';
-          const isQuotaErr = res.status === 429 || /quota|limit|rate|daily|exceed|حصة|الحد|نفدت|انتهت/i.test(rawErr);
-          const errMsg = isQuotaErr
-            ? 'انتهت الحصة اليومية لتوليد الصور المجانية حالياً. يرجى المحاولة غداً أو بعد قليل.'
-            : (rawErr ? `تعذر توليد الصورة: ${rawErr}` : 'تعذر توليد الصورة حالياً. يرجى المحاولة مرة أخرى بعد قليل.');
+          const serverErr = data && typeof data === 'object' ? String(data.error || data.message || '').trim() : '';
+          const errMsg = serverErr || 'تعذر توليد الصورة حالياً. يرجى المحاولة مرة أخرى بعد قليل.';
           pushImageGenError(chat.id, errMsg);
           return;
         }
 
         const imgSrc = data && typeof data === 'object' ? normalizeGeneratedImageSrc(data.image) : '';
         if (!imgSrc) {
-          const rawErr = data && typeof data === 'object' ? String(data.error || data.message || '') : '';
-          const isQuotaErr = /quota|limit|rate|daily|exceed|حصة|الحد|نفدت|انتهت/i.test(rawErr);
-          const errMsg = isQuotaErr
-            ? 'انتهت الحصة اليومية لتوليد الصور المجانية حالياً. يرجى المحاولة غداً أو بعد قليل.'
-            : (rawErr ? `تعذر توليد الصورة: ${rawErr}` : 'لم تصل صورة من الخدمة. يرجى المحاولة مرة أخرى بوصف أوضح.');
+          const serverErr = data && typeof data === 'object' ? String(data.error || data.message || '').trim() : '';
+          const errMsg = serverErr || 'لم تصل صورة من الخدمة. يرجى المحاولة مرة أخرى بوصف أوضح.';
           pushImageGenError(chat.id, errMsg);
           return;
         }
