@@ -41,12 +41,26 @@ self.addEventListener('notificationclick', (event) => {
   );
 });
 
-const BOOK_BG_CACHE = 'tahadri-bg-books-v1';
+const BOOK_BG_CACHE = 'tahadri-books-downloads-v1';
+
+function getCachedBookKey(jobId) {
+  return `/__tahadri_cached_book__/${encodeURIComponent(String(jobId || ''))}`;
+}
+
+async function notifyAllBookClients(payload) {
+  try {
+    const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const client of clientList) {
+      try { client.postMessage(payload); } catch (err) {}
+    }
+  } catch (err) {}
+}
 
 self.addEventListener('backgroundfetchsuccess', (event) => {
   const bgFetch = event.registration;
   event.waitUntil((async () => {
     const savedUrls = [];
+    const cacheKey = getCachedBookKey(bgFetch.id);
     try {
       const cache = await caches.open(BOOK_BG_CACHE);
       const records = await bgFetch.matchAll();
@@ -54,28 +68,27 @@ self.addEventListener('backgroundfetchsuccess', (event) => {
         try {
           const response = await record.responseReady;
           if (response && (response.ok || response.type === 'opaque')) {
-            await cache.put(record.request, response.clone());
+            // حفظ فوري بمفتاح ثابت مرتبط بـ jobId + بالرابط الأصلي لضمان عدم ضياع الكتاب
+            await cache.put(cacheKey, response.clone());
+            try { await cache.put(record.request, response.clone()); } catch (err) {}
             savedUrls.push(record.request.url);
+            break;
           }
         } catch (err) {}
       }
     } catch (err) {}
 
     try {
-      await event.updateUI({ title: 'تم تنزيل الكتاب ✓' });
+      await event.updateUI({ title: 'اكتمل تنزيل الكتاب ✓ — اضغط للحفظ' });
     } catch (err) {}
 
-    try {
-      const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-      for (const client of clientList) {
-        client.postMessage({
-          type: 'TAHADRI_BG_FETCH_SUCCESS',
-          id: bgFetch.id,
-          urls: savedUrls,
-          cacheName: BOOK_BG_CACHE
-        });
-      }
-    } catch (err) {}
+    await notifyAllBookClients({
+      type: 'TAHADRI_BG_FETCH_SUCCESS',
+      id: bgFetch.id,
+      cacheKey,
+      urls: savedUrls,
+      cacheName: BOOK_BG_CACHE
+    });
   })());
 });
 
@@ -83,20 +96,15 @@ self.addEventListener('backgroundfetchfail', (event) => {
   const bgFetch = event.registration;
   event.waitUntil((async () => {
     try {
-      await event.updateUI({ title: 'تعذّر إكمال تنزيل الكتاب' });
+      await event.updateUI({ title: 'تعذّر إكمال تنزيل الكتاب — اضغط لإعادة المحاولة' });
     } catch (err) {}
 
-    try {
-      const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-      for (const client of clientList) {
-        client.postMessage({
-          type: 'TAHADRI_BG_FETCH_FAIL',
-          id: bgFetch.id,
-          result: bgFetch.result || 'failure',
-          failureReason: bgFetch.failureReason || ''
-        });
-      }
-    } catch (err) {}
+    await notifyAllBookClients({
+      type: 'TAHADRI_BG_FETCH_FAIL',
+      id: bgFetch.id,
+      result: bgFetch.result || 'failure',
+      failureReason: bgFetch.failureReason || 'failure'
+    });
   })());
 });
 
@@ -104,22 +112,23 @@ self.addEventListener('backgroundfetchabort', (event) => {
   const bgFetch = event.registration;
   event.waitUntil((async () => {
     try {
-      const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-      for (const client of clientList) {
-        client.postMessage({
-          type: 'TAHADRI_BG_FETCH_FAIL',
-          id: bgFetch.id,
-          result: 'aborted',
-          failureReason: 'aborted'
-        });
-      }
+      await event.updateUI({ title: 'تم إلغاء تنزيل الكتاب' });
     } catch (err) {}
+
+    await notifyAllBookClients({
+      type: 'TAHADRI_BG_FETCH_FAIL',
+      id: bgFetch.id,
+      result: 'aborted',
+      failureReason: 'aborted'
+    });
   })());
 });
 
 self.addEventListener('backgroundfetchclick', (event) => {
   const bgFetch = event.registration;
   event.waitUntil((async () => {
+    const cacheKey = getCachedBookKey(bgFetch.id);
+    const isSuccess = bgFetch.result === 'success';
     const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const client of clientList) {
       if ('focus' in client) {
@@ -128,18 +137,22 @@ self.addEventListener('backgroundfetchclick', (event) => {
           client.postMessage({
             type: 'TAHADRI_BG_FETCH_CLICK',
             id: bgFetch.id,
-            result: bgFetch.result || ''
+            cacheKey,
+            cacheName: BOOK_BG_CACHE,
+            result: bgFetch.result || '',
+            failureReason: bgFetch.failureReason || ''
           });
         } catch (err) {}
         return;
       }
     }
     if (self.clients.openWindow) {
-      const target = bgFetch.result === 'success'
-        ? `/?bgfetch=${encodeURIComponent(bgFetch.id)}#booksSection`
+      const target = isSuccess
+        ? `/?save_cached_book=${encodeURIComponent(bgFetch.id)}#booksSection`
         : '/#booksSection';
       await self.clients.openWindow(target);
     }
   })());
 });
+
 
