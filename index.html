@@ -2260,6 +2260,10 @@
       border-color: rgba(148, 163, 184, 0.35) !important;
       color: #f8fafc !important;
     }
+    html.dark #ownerChatProfileSection .tc-owner-avatar-box {
+      background-color: #131c31 !important;
+      border-color: rgba(148, 163, 184, 0.3) !important;
+    }
     html.dark .tc-tg-switch-track {
       background-color: #475569;
     }
@@ -4530,6 +4534,14 @@
             <span id="ownerChatCurrentBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-black" dir="ltr">@hdr009</span>
           </div>
           <form id="ownerChatProfileForm" class="space-y-2.5" novalidate>
+            <div class="tc-owner-avatar-box flex flex-wrap items-center gap-3 p-2.5 rounded-xl bg-white/80 border border-slate-200">
+              <div id="ownerChatAvatarPreview" class="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-base overflow-hidden shrink-0 shadow-sm">ح</div>
+              <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
+                <input id="ownerChatAvatarInput" type="file" accept="image/*" class="hidden" />
+                <button id="ownerChangeAvatarBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-extrabold cursor-pointer">تغيير صورة البروفايل</button>
+                <button id="ownerRemoveAvatarBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-extrabold cursor-pointer">إزالة الصورة</button>
+              </div>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
                 <label for="ownerChatDisplayNameInput" class="block text-[11px] font-extrabold text-slate-700 mb-1">اسم المالك الظاهر للطلاب</label>
@@ -4579,7 +4591,7 @@
       <!-- الرأس العلوي -->
       <div id="tgHomeHeader" class="tc-tg-header px-3 sm:px-5 py-3 flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-2xl bg-white/20 border border-white/25 flex items-center justify-center text-white font-black text-base shrink-0">💬</div>
+          <div id="tgHeaderAvatar" class="w-9 h-9 rounded-full bg-white/20 border border-white/25 flex items-center justify-center text-white font-black text-base overflow-hidden shrink-0">💬</div>
           <div class="min-w-0">
             <h3 id="tgModalTitle" class="text-sm sm:text-base font-black text-white leading-tight truncate">تواصل معنا</h3>
             <p id="tgHeaderProfilePill" class="text-[11px] font-bold text-white/90 truncate" dir="ltr">@...</p>
@@ -4609,6 +4621,16 @@
             </label>
           </div>
 
+          <!-- صورة البروفايل الشخصية -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div id="tgMyAvatarPreview" class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-base overflow-hidden shrink-0 shadow-sm">ط</div>
+            <div class="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
+              <input id="tgMyAvatarInput" type="file" accept="image/*" class="hidden" />
+              <button id="tgChangeMyAvatarBtn" type="button" class="tc-tg-soft-btn px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-[11px] font-extrabold cursor-pointer">تغيير صورة البروفايل</button>
+              <button id="tgRemoveMyAvatarBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-extrabold cursor-pointer">إزالة الصورة</button>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div class="space-y-1">
               <label for="tgMyHandleInput" class="block text-[10px] font-extrabold text-slate-600">معرّفك الفريد (Handle)</label>
@@ -4633,7 +4655,7 @@
         <!-- بطاقة المالك -->
         <div id="tgOwnerCard" class="tc-tg-owner-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-2.5 min-w-0 flex-1">
-            <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-base shrink-0 shadow-sm">ح</div>
+            <div id="tgOwnerAvatar" class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-base overflow-hidden shrink-0 shadow-sm">ح</div>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span id="tgOwnerNameLabel" class="text-xs sm:text-sm font-black text-slate-900 truncate">حيدر وليد مجيد</span>
@@ -4669,7 +4691,7 @@
         <div class="tc-tg-header px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2 min-w-0 flex-1">
             <button id="tgBackToListBtn" type="button" class="tc-tg-header-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer shrink-0">→ القائمة</button>
-            <div id="tgPeerAvatar" class="w-8 h-8 rounded-full bg-white/25 text-white flex items-center justify-center font-black text-xs shrink-0">؟</div>
+            <div id="tgPeerAvatar" class="w-8 h-8 rounded-full bg-white/25 text-white flex items-center justify-center font-black text-xs overflow-hidden shrink-0">؟</div>
             <div class="min-w-0 flex-1">
               <div id="tgPeerNameLabel" class="text-xs sm:text-sm font-black text-white truncate leading-tight">—</div>
               <div id="tgPeerHandleLabel" class="text-[10px] font-bold text-white/85 truncate" dir="ltr">@—</div>
@@ -8265,18 +8287,149 @@
     const TG_DISAPPEAR_KEY = 'tahadri_tg_disappear_v1';
     const TG_OWNER_CACHE_KEY = 'tahadri_tg_owner_cache_v1';
     const TG_MAX_FILE_BYTES = 50 * 1024 * 1024;
-    const TG_DEFAULT_OWNER = { handle: 'hdr009', display_name: 'حيدر وليد مجيد' };
+    const TG_DEFAULT_OWNER = { handle: 'hdr009', display_name: 'حيدر وليد مجيد', avatar_url: '' };
 
     let tgOwnerProfile = { ...TG_DEFAULT_OWNER };
     let tgProfile = null;
     let tgActiveRoom = null; // { roomKey, peerHandle, peerName }
     let tgConversationsCache = new Map();
     let tgProfilesMap = new Map();
+    let tgAvatarsMap = new Map();
     let tgPendingFile = null;
     let tgRoomPollTimer = null;
     let tgBgUnreadTimer = null;
     let tgIsFetching = false;
     let tgActiveMsgMenuId = null;
+
+    function isValidTgAvatarUrl(url) {
+      return /^https?:\/\//i.test(String(url || '').trim());
+    }
+
+    function renderTgAvatarElement(el, avatarUrl, fallbackText) {
+      if (!el) return;
+      const fb = String(fallbackText || '؟').trim().charAt(0) || '؟';
+      const cleanUrl = String(avatarUrl || '').trim();
+      el.innerHTML = '';
+      if (isValidTgAvatarUrl(cleanUrl)) {
+        const img = document.createElement('img');
+        img.src = cleanUrl;
+        img.alt = fb;
+        img.className = 'w-full h-full object-cover rounded-full block';
+        img.loading = 'lazy';
+        img.onerror = () => {
+          el.textContent = fb;
+        };
+        el.appendChild(img);
+      } else {
+        el.textContent = fb;
+      }
+    }
+
+    function tgAvatarInnerHtml(avatarUrl, fallbackText) {
+      const fb = escapeReportHtml(String(fallbackText || '؟').trim().charAt(0) || '؟');
+      const cleanUrl = String(avatarUrl || '').trim();
+      if (isValidTgAvatarUrl(cleanUrl)) {
+        const safeUrl = escapeReportHtml(cleanUrl);
+        return '<img src="' + safeUrl + '" alt="' + fb + '" loading="lazy" class="w-full h-full object-cover rounded-full block" onerror="this.remove();this.parentNode.textContent=\'' + fb.replace(/'/g, '') + '\';" />';
+      }
+      return fb;
+    }
+
+    function compressAvatarToJpegBlob(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !String(file.type || '').startsWith('image/')) {
+          reject(new Error('يرجى اختيار ملف صورة صالح.'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('تعذر قراءة الصورة من الجهاز.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('ملف الصورة غير مدعوم أو تالف.'));
+          img.onload = () => {
+            try {
+              const size = 256;
+              const canvas = document.createElement('canvas');
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, size, size);
+              const w = img.naturalWidth || img.width || size;
+              const h = img.naturalHeight || img.height || size;
+              const sq = Math.min(w, h);
+              const sx = (w - sq) / 2;
+              const sy = (h - sq) / 2;
+              ctx.drawImage(img, sx, sy, sq, sq, 0, 0, size, size);
+              canvas.toBlob(blob => {
+                if (!blob) {
+                  reject(new Error('تعذر ضغط الصورة.'));
+                  return;
+                }
+                resolve(blob);
+              }, 'image/jpeg', 0.8);
+            } catch (err) {
+              reject(new Error('تعذر تجهيز الصورة.'));
+            }
+          };
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function tgUploadAvatar(file, handle) {
+      const cleanHandle = normalizeTgHandle(handle) || 'user';
+      const blob = await compressAvatarToJpegBlob(file);
+      const path = 'avatars/' + cleanHandle + '_' + Date.now() + '.jpg';
+
+      if (sbClient && sbClient.storage) {
+        const { error } = await sbClient.storage
+          .from('chat_uploads')
+          .upload(path, blob, { contentType: 'image/jpeg', upsert: false });
+        if (error) throw error;
+        const { data: pubData } = sbClient.storage.from('chat_uploads').getPublicUrl(path);
+        return (pubData && pubData.publicUrl)
+          ? pubData.publicUrl
+          : (SUPABASE_URL + '/storage/v1/object/public/chat_uploads/' + path);
+      }
+
+      const res = await fetch(SUPABASE_URL + '/storage/v1/object/chat_uploads/' + path, {
+        method: 'POST',
+        headers: getTgRestHeaders({ 'Content-Type': 'image/jpeg' }),
+        body: blob
+      });
+      if (!res.ok) throw new Error('تعذر رفع الصورة (HTTP ' + res.status + ').');
+      return SUPABASE_URL + '/storage/v1/object/public/chat_uploads/' + path;
+    }
+
+    async function tgSaveAvatarUrl(handle, avatarUrl, displayName, isOwnerFlag) {
+      const cleanHandle = normalizeTgHandle(handle);
+      if (!cleanHandle) throw new Error('معرّف غير صالح.');
+      const cleanUrl = avatarUrl ? String(avatarUrl).trim() : null;
+      const cleanName = String(displayName || '').trim() || (isOwnerFlag ? TG_DEFAULT_OWNER.display_name : 'طالب');
+      const payload = { handle: cleanHandle, display_name: cleanName, avatar_url: cleanUrl };
+      if (typeof isOwnerFlag === 'boolean') payload.is_owner = isOwnerFlag;
+
+      if (sbClient) {
+        const { error } = await sbClient.from('chat_profiles').upsert(payload, { onConflict: 'handle' });
+        if (error) throw error;
+      } else {
+        const r = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?on_conflict=handle', {
+          method: 'POST',
+          headers: getTgRestHeaders({
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+          }),
+          body: JSON.stringify(payload)
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+      }
+      if (cleanUrl) tgAvatarsMap.set(cleanHandle, cleanUrl);
+      else tgAvatarsMap.delete(cleanHandle);
+      tgProfilesMap.set(cleanHandle, cleanName);
+      return cleanUrl || '';
+    }
 
     function normalizeTgHandle(raw) {
       return String(raw || '')
@@ -8355,8 +8508,10 @@
       if (cached && cached.handle) {
         tgOwnerProfile = {
           handle: normalizeTgHandle(cached.handle) || TG_DEFAULT_OWNER.handle,
-          display_name: String(cached.display_name || '').trim() || TG_DEFAULT_OWNER.display_name
+          display_name: String(cached.display_name || '').trim() || TG_DEFAULT_OWNER.display_name,
+          avatar_url: isValidTgAvatarUrl(cached.avatar_url) ? String(cached.avatar_url).trim() : ''
         };
+        if (tgOwnerProfile.avatar_url) tgAvatarsMap.set(tgOwnerProfile.handle, tgOwnerProfile.avatar_url);
       }
     }
 
@@ -8420,25 +8575,41 @@
       try {
         let rows = [];
         if (sbClient) {
-          const { data, error } = await sbClient
+          let res = await sbClient
             .from('chat_profiles')
-            .select('handle, display_name, is_owner')
+            .select('handle, display_name, is_owner, avatar_url')
             .eq('is_owner', true)
             .limit(1);
-          if (!error && Array.isArray(data)) rows = data;
+          if (res.error && /avatar_url/i.test(res.error.message || '')) {
+            res = await sbClient
+              .from('chat_profiles')
+              .select('handle, display_name, is_owner')
+              .eq('is_owner', true)
+              .limit(1);
+          }
+          if (!res.error && Array.isArray(res.data)) rows = res.data;
         } else {
-          const res = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?is_owner=eq.true&select=handle,display_name,is_owner&limit=1', {
+          let res = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?is_owner=eq.true&select=handle,display_name,is_owner,avatar_url&limit=1', {
             headers: getTgRestHeaders()
           });
+          if (!res.ok && res.status === 400) {
+            res = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?is_owner=eq.true&select=handle,display_name,is_owner&limit=1', {
+              headers: getTgRestHeaders()
+            });
+          }
           if (res.ok) rows = await res.json();
         }
         if (Array.isArray(rows) && rows[0] && rows[0].handle) {
+          const av = isValidTgAvatarUrl(rows[0].avatar_url) ? String(rows[0].avatar_url).trim() : '';
           tgOwnerProfile = {
             handle: normalizeTgHandle(rows[0].handle) || TG_DEFAULT_OWNER.handle,
-            display_name: String(rows[0].display_name || '').trim() || TG_DEFAULT_OWNER.display_name
+            display_name: String(rows[0].display_name || '').trim() || TG_DEFAULT_OWNER.display_name,
+            avatar_url: av
           };
           saveTgJsonStorage(TG_OWNER_CACHE_KEY, tgOwnerProfile);
           tgProfilesMap.set(tgOwnerProfile.handle, tgOwnerProfile.display_name);
+          if (av) tgAvatarsMap.set(tgOwnerProfile.handle, av);
+          else tgAvatarsMap.delete(tgOwnerProfile.handle);
         }
       } catch (_) {}
       renderTgOwnerUI();
@@ -8449,14 +8620,18 @@
     function renderTgOwnerUI() {
       const nameEl = document.getElementById('tgOwnerNameLabel');
       const handleEl = document.getElementById('tgOwnerHandleLabel');
+      const avEl = document.getElementById('tgOwnerAvatar');
       if (nameEl) nameEl.textContent = tgOwnerProfile.display_name || TG_DEFAULT_OWNER.display_name;
       if (handleEl) handleEl.textContent = '@' + (tgOwnerProfile.handle || TG_DEFAULT_OWNER.handle);
+      if (avEl) renderTgAvatarElement(avEl, tgOwnerProfile.avatar_url, tgOwnerProfile.display_name || 'ح');
     }
 
     function refreshOwnerChatProfileUI() {
       const badge = document.getElementById('ownerChatCurrentBadge');
       const nameInp = document.getElementById('ownerChatDisplayNameInput');
       const handleInp = document.getElementById('ownerChatHandleInput');
+      const avPrev = document.getElementById('ownerChatAvatarPreview');
+      const rmBtn = document.getElementById('ownerRemoveAvatarBtn');
       if (badge) badge.textContent = '@' + (tgOwnerProfile.handle || TG_DEFAULT_OWNER.handle);
       if (nameInp && !nameInp.matches(':focus')) {
         nameInp.value = tgOwnerProfile.display_name || TG_DEFAULT_OWNER.display_name;
@@ -8464,6 +8639,8 @@
       if (handleInp && !handleInp.matches(':focus')) {
         handleInp.value = tgOwnerProfile.handle || TG_DEFAULT_OWNER.handle;
       }
+      if (avPrev) renderTgAvatarElement(avPrev, tgOwnerProfile.avatar_url, tgOwnerProfile.display_name || 'ح');
+      if (rmBtn) rmBtn.classList.toggle('hidden', !isValidTgAvatarUrl(tgOwnerProfile.avatar_url));
     }
 
     async function tgUpsertProfile(handle, displayName, isOwnerFlag) {
@@ -8536,7 +8713,14 @@
       } catch (_) {}
 
       await tgUpsertProfile(cleanHandle, cleanName, true);
-      tgOwnerProfile = { handle: cleanHandle, display_name: cleanName };
+      tgOwnerProfile = {
+        handle: cleanHandle,
+        display_name: cleanName,
+        avatar_url: tgOwnerProfile.avatar_url || ''
+      };
+      if (tgOwnerProfile.avatar_url) {
+        tgSaveAvatarUrl(cleanHandle, tgOwnerProfile.avatar_url, cleanName, true).catch(() => {});
+      }
       saveTgJsonStorage(TG_OWNER_CACHE_KEY, tgOwnerProfile);
       renderTgOwnerUI();
       refreshOwnerChatProfileUI();
@@ -8546,56 +8730,89 @@
     async function tgLookupProfile(handle) {
       const cleanHandle = normalizeTgHandle(handle);
       if (!cleanHandle) return null;
-      if (tgProfilesMap.has(cleanHandle)) {
-        return { handle: cleanHandle, display_name: tgProfilesMap.get(cleanHandle) };
+      if (tgProfilesMap.has(cleanHandle) && tgAvatarsMap.has(cleanHandle)) {
+        return {
+          handle: cleanHandle,
+          display_name: tgProfilesMap.get(cleanHandle),
+          avatar_url: tgAvatarsMap.get(cleanHandle) || ''
+        };
       }
       try {
         let rows = [];
         if (sbClient) {
-          const { data, error } = await sbClient
+          let res = await sbClient
             .from('chat_profiles')
-            .select('handle, display_name, is_owner')
+            .select('handle, display_name, is_owner, avatar_url')
             .eq('handle', cleanHandle)
             .limit(1);
-          if (!error && Array.isArray(data)) rows = data;
+          if (res.error && /avatar_url/i.test(res.error.message || '')) {
+            res = await sbClient
+              .from('chat_profiles')
+              .select('handle, display_name, is_owner')
+              .eq('handle', cleanHandle)
+              .limit(1);
+          }
+          if (!res.error && Array.isArray(res.data)) rows = res.data;
         } else {
-          const res = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?handle=eq.' + encodeURIComponent(cleanHandle) + '&select=handle,display_name,is_owner&limit=1', {
+          let res = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?handle=eq.' + encodeURIComponent(cleanHandle) + '&select=handle,display_name,is_owner,avatar_url&limit=1', {
             headers: getTgRestHeaders()
           });
+          if (!res.ok && res.status === 400) {
+            res = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?handle=eq.' + encodeURIComponent(cleanHandle) + '&select=handle,display_name,is_owner&limit=1', {
+              headers: getTgRestHeaders()
+            });
+          }
           if (res.ok) rows = await res.json();
         }
         if (Array.isArray(rows) && rows[0]) {
           const dname = String(rows[0].display_name || '').trim() || cleanHandle;
+          const av = isValidTgAvatarUrl(rows[0].avatar_url) ? String(rows[0].avatar_url).trim() : '';
           tgProfilesMap.set(cleanHandle, dname);
-          return { handle: cleanHandle, display_name: dname, is_owner: Boolean(rows[0].is_owner) };
+          if (av) tgAvatarsMap.set(cleanHandle, av);
+          else tgAvatarsMap.delete(cleanHandle);
+          return { handle: cleanHandle, display_name: dname, is_owner: Boolean(rows[0].is_owner), avatar_url: av };
         }
       } catch (_) {}
       return null;
     }
 
     async function tgFetchProfilesBulk(handles) {
-      const uniq = Array.from(new Set((handles || []).map(normalizeTgHandle).filter(Boolean)))
-        .filter(h => !tgProfilesMap.has(h));
+      const uniq = Array.from(new Set((handles || []).map(normalizeTgHandle).filter(Boolean)));
       if (!uniq.length) return;
       try {
         let rows = [];
         if (sbClient) {
-          const { data, error } = await sbClient
+          let res = await sbClient
             .from('chat_profiles')
-            .select('handle, display_name, is_owner')
+            .select('handle, display_name, is_owner, avatar_url')
             .in('handle', uniq);
-          if (!error && Array.isArray(data)) rows = data;
+          if (res.error && /avatar_url/i.test(res.error.message || '')) {
+            res = await sbClient
+              .from('chat_profiles')
+              .select('handle, display_name, is_owner')
+              .in('handle', uniq);
+          }
+          if (!res.error && Array.isArray(res.data)) rows = res.data;
         } else {
           const listStr = uniq.map(encodeURIComponent).join(',');
-          const res = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?handle=in.(' + listStr + ')&select=handle,display_name,is_owner', {
+          let res = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?handle=in.(' + listStr + ')&select=handle,display_name,is_owner,avatar_url', {
             headers: getTgRestHeaders()
           });
+          if (!res.ok && res.status === 400) {
+            res = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?handle=in.(' + listStr + ')&select=handle,display_name,is_owner', {
+              headers: getTgRestHeaders()
+            });
+          }
           if (res.ok) rows = await res.json();
         }
         if (Array.isArray(rows)) {
           rows.forEach(r => {
             const h = normalizeTgHandle(r.handle);
-            if (h) tgProfilesMap.set(h, String(r.display_name || '').trim() || h);
+            if (!h) return;
+            tgProfilesMap.set(h, String(r.display_name || '').trim() || h);
+            const av = isValidTgAvatarUrl(r.avatar_url) ? String(r.avatar_url).trim() : '';
+            if (av) tgAvatarsMap.set(h, av);
+            else tgAvatarsMap.delete(h);
           });
         }
       } catch (_) {}
@@ -8856,6 +9073,9 @@
       const msgEl = document.getElementById('ownerChatProfileMsg');
       const saveBtn = document.getElementById('ownerSaveChatProfileBtn');
       const openChatBtn = document.getElementById('ownerOpenTgChatBtn');
+      const avInput = document.getElementById('ownerChatAvatarInput');
+      const chAvBtn = document.getElementById('ownerChangeAvatarBtn');
+      const rmAvBtn = document.getElementById('ownerRemoveAvatarBtn');
 
       function showMsg(text, isError) {
         if (!msgEl) return;
@@ -8871,6 +9091,69 @@
           closeOwnerStatsModalFn();
           const btn = document.getElementById('openStudentReportBtn');
           if (btn) btn.click();
+        });
+      }
+
+      if (chAvBtn && avInput) {
+        chAvBtn.addEventListener('click', () => {
+          const pinVal = pinInp ? pinInp.value : '';
+          if (!isValidPin(pinVal)) {
+            showMsg('أدخل رمز المالك في خانة التأكيد أولاً لتغيير الصورة.', true);
+            if (pinInp) pinInp.focus();
+            return;
+          }
+          avInput.click();
+        });
+        avInput.addEventListener('change', async () => {
+          const file = avInput.files && avInput.files[0];
+          avInput.value = '';
+          if (!file) return;
+          const pinVal = pinInp ? pinInp.value : '';
+          if (!isValidPin(pinVal)) {
+            showMsg('رمز المالك غير صحيح. لا يمكن تغيير الصورة.', true);
+            return;
+          }
+          chAvBtn.disabled = true;
+          chAvBtn.textContent = 'جارٍ الضغط والرفع...';
+          try {
+            const url = await tgUploadAvatar(file, tgOwnerProfile.handle || TG_DEFAULT_OWNER.handle);
+            await tgSaveAvatarUrl(tgOwnerProfile.handle || TG_DEFAULT_OWNER.handle, url, tgOwnerProfile.display_name || TG_DEFAULT_OWNER.display_name, true);
+            tgOwnerProfile.avatar_url = url;
+            saveTgJsonStorage(TG_OWNER_CACHE_KEY, tgOwnerProfile);
+            renderTgOwnerUI();
+            refreshOwnerChatProfileUI();
+            showMsg('تم تحديث صورة بروفايل المالك ✓', false);
+            showToast('تم تحديث صورة المالك ✓');
+          } catch (err) {
+            showMsg((err && err.message) ? err.message : 'تعذر رفع صورة المالك.', true);
+          } finally {
+            chAvBtn.disabled = false;
+            chAvBtn.textContent = 'تغيير صورة البروفايل';
+          }
+        });
+      }
+
+      if (rmAvBtn) {
+        rmAvBtn.addEventListener('click', async () => {
+          const pinVal = pinInp ? pinInp.value : '';
+          if (!isValidPin(pinVal)) {
+            showMsg('أدخل رمز المالك في خانة التأكيد أولاً لإزالة الصورة.', true);
+            if (pinInp) pinInp.focus();
+            return;
+          }
+          rmAvBtn.disabled = true;
+          try {
+            await tgSaveAvatarUrl(tgOwnerProfile.handle || TG_DEFAULT_OWNER.handle, null, tgOwnerProfile.display_name || TG_DEFAULT_OWNER.display_name, true);
+            tgOwnerProfile.avatar_url = '';
+            saveTgJsonStorage(TG_OWNER_CACHE_KEY, tgOwnerProfile);
+            renderTgOwnerUI();
+            refreshOwnerChatProfileUI();
+            showMsg('تمت إزالة صورة بروفايل المالك والرجوع للحرف الأول.', false);
+          } catch (err) {
+            showMsg('تعذر إزالة صورة المالك.', true);
+          } finally {
+            rmAvBtn.disabled = false;
+          }
         });
       }
 
@@ -9021,21 +9304,42 @@
         tgProfile = {
           handle: normalizeTgHandle(savedProfile.handle) || generateRandomTgHandle(),
           display_name: String(savedProfile.display_name || '').trim() || 'طالب',
+          avatar_url: isValidTgAvatarUrl(savedProfile.avatar_url) ? String(savedProfile.avatar_url).trim() : '',
           autoSave: true
         };
       } else if (savedProfile && savedProfile.autoSave === false) {
         tgProfile = {
           handle: normalizeTgHandle(savedProfile.handle) || generateRandomTgHandle(),
           display_name: String(savedProfile.display_name || '').trim() || 'طالب',
+          avatar_url: isValidTgAvatarUrl(savedProfile.avatar_url) ? String(savedProfile.avatar_url).trim() : '',
           autoSave: false
         };
       } else {
         tgProfile = {
           handle: generateRandomTgHandle(),
           display_name: 'طالب',
+          avatar_url: '',
           autoSave: true
         };
         saveTgJsonStorage(TG_PROFILE_KEY, tgProfile);
+      }
+      if (tgProfile.avatar_url) tgAvatarsMap.set(normalizeTgHandle(tgProfile.handle), tgProfile.avatar_url);
+
+      const headerAvatarEl = document.getElementById('tgHeaderAvatar');
+      const myAvatarPreviewEl = document.getElementById('tgMyAvatarPreview');
+      const myAvatarInputEl = document.getElementById('tgMyAvatarInput');
+      const changeMyAvatarBtn = document.getElementById('tgChangeMyAvatarBtn');
+      const removeMyAvatarBtn = document.getElementById('tgRemoveMyAvatarBtn');
+
+      function renderMyAvatarUI() {
+        const avUrl = tgProfile && isValidTgAvatarUrl(tgProfile.avatar_url) ? tgProfile.avatar_url : '';
+        const fbName = (tgProfile && tgProfile.display_name) ? tgProfile.display_name : 'ط';
+        renderTgAvatarElement(myAvatarPreviewEl, avUrl, fbName);
+        if (headerAvatarEl) {
+          if (avUrl) renderTgAvatarElement(headerAvatarEl, avUrl, fbName);
+          else headerAvatarEl.textContent = '💬';
+        }
+        if (removeMyAvatarBtn) removeMyAvatarBtn.classList.toggle('hidden', !avUrl);
       }
 
       function syncProfileInputsFromState() {
@@ -9043,6 +9347,7 @@
         if (myNameInput) myNameInput.value = tgProfile.display_name || 'طالب';
         if (autoSaveToggle) autoSaveToggle.checked = tgProfile.autoSave !== false;
         if (headerPill) headerPill.textContent = '@' + (tgProfile.handle || '—');
+        renderMyAvatarUI();
       }
 
       function persistLocalProfileIfEnabled() {
@@ -9083,9 +9388,86 @@
 
       // تسجيل/تحديث تلقائي صامت في chat_profiles عند فتح الموقع إذا كان الحفظ التلقائي مفعلاً
       if (tgProfile.autoSave && tgProfile.handle) {
-        tgUpsertProfile(tgProfile.handle, tgProfile.display_name).catch(() => {});
+        tgUpsertProfile(tgProfile.handle, tgProfile.display_name).then(() => {
+          return tgLookupProfile(tgProfile.handle);
+        }).then(prof => {
+          if (prof && isValidTgAvatarUrl(prof.avatar_url) && !tgProfile.avatar_url) {
+            tgProfile.avatar_url = prof.avatar_url;
+            persistLocalProfileIfEnabled();
+            renderMyAvatarUI();
+          }
+        }).catch(() => {});
       }
       tgFetchOwnerProfile();
+
+      if (changeMyAvatarBtn && myAvatarInputEl) {
+        changeMyAvatarBtn.addEventListener('click', () => myAvatarInputEl.click());
+        myAvatarInputEl.addEventListener('change', async () => {
+          const file = myAvatarInputEl.files && myAvatarInputEl.files[0];
+          myAvatarInputEl.value = '';
+          if (!file) return;
+          hideProfileErr();
+          const cleanH = normalizeTgHandle(myHandleInput ? myHandleInput.value : tgProfile.handle);
+          const cleanN = String(myNameInput ? myNameInput.value : tgProfile.display_name).trim() || 'طالب';
+          if (!cleanH || cleanH.length < 3) {
+            showProfileErr('احفظ معرّفك أولاً (3 أحرف/أرقام إنجليزية على الأقل) قبل رفع الصورة.');
+            return;
+          }
+          changeMyAvatarBtn.disabled = true;
+          changeMyAvatarBtn.textContent = 'جارٍ الضغط والرفع...';
+          if (profileStatus) profileStatus.textContent = 'جارٍ ضغط ورفع الصورة...';
+          try {
+            const url = await tgUploadAvatar(file, cleanH);
+            await tgSaveAvatarUrl(cleanH, url, cleanN);
+            tgProfile.handle = cleanH;
+            tgProfile.display_name = cleanN;
+            tgProfile.avatar_url = url;
+            persistLocalProfileIfEnabled();
+            syncProfileInputsFromState();
+            if (cleanH === tgOwnerProfile.handle) {
+              tgOwnerProfile.avatar_url = url;
+              saveTgJsonStorage(TG_OWNER_CACHE_KEY, tgOwnerProfile);
+              renderTgOwnerUI();
+              refreshOwnerChatProfileUI();
+            }
+            if (profileStatus) profileStatus.textContent = 'تم تحديث الصورة ✓';
+            showToast('تم تحديث صورة البروفايل ✓');
+          } catch (err) {
+            if (profileStatus) profileStatus.textContent = '';
+            showProfileErr((err && err.message) ? err.message : 'تعذر رفع صورة البروفايل. تأكد من عمود avatar_url ومخزن chat_uploads.');
+          } finally {
+            changeMyAvatarBtn.disabled = false;
+            changeMyAvatarBtn.textContent = 'تغيير صورة البروفايل';
+          }
+        });
+      }
+
+      if (removeMyAvatarBtn) {
+        removeMyAvatarBtn.addEventListener('click', async () => {
+          hideProfileErr();
+          const cleanH = normalizeTgHandle(tgProfile.handle);
+          const cleanN = String(tgProfile.display_name || '').trim() || 'طالب';
+          removeMyAvatarBtn.disabled = true;
+          try {
+            await tgSaveAvatarUrl(cleanH, null, cleanN);
+            tgProfile.avatar_url = '';
+            persistLocalProfileIfEnabled();
+            renderMyAvatarUI();
+            if (cleanH === tgOwnerProfile.handle) {
+              tgOwnerProfile.avatar_url = '';
+              saveTgJsonStorage(TG_OWNER_CACHE_KEY, tgOwnerProfile);
+              renderTgOwnerUI();
+              refreshOwnerChatProfileUI();
+            }
+            if (profileStatus) profileStatus.textContent = 'تمت إزالة الصورة';
+            showToast('تمت إزالة صورة البروفايل');
+          } catch (err) {
+            showProfileErr('تعذر إزالة الصورة حالياً.');
+          } finally {
+            removeMyAvatarBtn.disabled = false;
+          }
+        });
+      }
 
       if (autoSaveToggle) {
         autoSaveToggle.addEventListener('change', () => {
@@ -9243,8 +9625,9 @@
           const unreadBadge = conv.unread > 0
             ? '<span class="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black shrink-0">' + conv.unread + '</span>'
             : '';
+          const peerAv = tgAvatarsMap.get(conv.peerHandle) || (conv.peerHandle === tgOwnerProfile.handle ? tgOwnerProfile.avatar_url : '');
           return '<button type="button" data-tg-open-peer="' + safePeerH + '" data-tg-open-name="' + safePeerN + '" class="tc-tg-conv-item w-full text-right rounded-2xl p-3 flex items-center gap-3 cursor-pointer">' +
-            '<div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-sm shrink-0">' + initial + '</div>' +
+            '<div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-sm overflow-hidden shrink-0">' + tgAvatarInnerHtml(peerAv, conv.peerName || conv.peerHandle) + '</div>' +
             '<div class="min-w-0 flex-1">' +
               '<div class="flex items-center justify-between gap-2">' +
                 '<div class="flex items-center gap-1.5 min-w-0">' +
@@ -9526,7 +9909,8 @@
         setAttachment(null);
         hideComposerErr();
 
-        if (peerAvatarEl) peerAvatarEl.textContent = resolvedName.charAt(0) || '؟';
+        const initialAv = tgAvatarsMap.get(cleanPeer) || (cleanPeer === tgOwnerProfile.handle ? tgOwnerProfile.avatar_url : '');
+        renderTgAvatarElement(peerAvatarEl, initialAv, resolvedName);
         if (peerNameEl) peerNameEl.textContent = resolvedName;
         if (peerHandleEl) peerHandleEl.textContent = '@' + cleanPeer;
 
@@ -9541,11 +9925,13 @@
         refreshConversations({ silent: true });
 
         tgLookupProfile(cleanPeer).then(prof => {
-          if (prof && prof.display_name && tgActiveRoom && tgActiveRoom.peerHandle === cleanPeer) {
-            tgActiveRoom.peerName = prof.display_name;
-            saveTgContact(cleanPeer, prof.display_name);
-            if (peerNameEl) peerNameEl.textContent = prof.display_name;
-            if (peerAvatarEl) peerAvatarEl.textContent = prof.display_name.charAt(0) || '؟';
+          if (prof && tgActiveRoom && tgActiveRoom.peerHandle === cleanPeer) {
+            if (prof.display_name) {
+              tgActiveRoom.peerName = prof.display_name;
+              saveTgContact(cleanPeer, prof.display_name);
+              if (peerNameEl) peerNameEl.textContent = prof.display_name;
+            }
+            renderTgAvatarElement(peerAvatarEl, prof.avatar_url || initialAv, tgActiveRoom.peerName || cleanPeer);
           }
         }).catch(() => {});
 
