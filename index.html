@@ -22,6 +22,16 @@
         }
       }
     }
+    try {
+      const _p = new URLSearchParams(window.location.search || '');
+      const _h = String(window.location.hash || '').replace(/^#/, '');
+      window.__tahadriInitialUrlIntent = {
+        owner: _p.get('owner') || '',
+        autodl: _p.get('autodl') || '',
+        notify: _p.get('notify') || '',
+        hash: _h
+      };
+    } catch (e) {}
   </script>
   <style>
     html,
@@ -10918,6 +10928,333 @@
       saveActiveChatId();
     }
     renderActiveChat();
+  })();
+  </script>
+  <script id="tahadri-page-state-autosave">
+  (function () {
+    const STATE_KEY = 'tahadri_page_state_v1';
+    const PUBLIC_SECTIONS = ['top', 'prepSection', 'calculator', 'scheduleSection', 'booksSection'];
+    const SAVE_DEBOUNCE_MS = 180;
+
+    let saveTimer = null;
+    let isRestoring = false;
+    let restoreCancelled = false;
+    let restoreTimers = [];
+    let lastSelectedSection = 'top';
+
+    function safeReadState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getActiveSectionFromDom() {
+      const activeNav = document.querySelector('#tcSidebar a.tc-nav-link[data-nav].is-active');
+      if (activeNav && PUBLIC_SECTIONS.includes(activeNav.dataset.nav)) {
+        return activeNav.dataset.nav;
+      }
+      const probeY = (window.scrollY || window.pageYOffset || 0) + Math.min(220, window.innerHeight * 0.3);
+      let current = PUBLIC_SECTIONS.includes(lastSelectedSection) ? lastSelectedSection : 'top';
+      let bestTop = -Infinity;
+      PUBLIC_SECTIONS.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const top = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+        if (top <= probeY && top >= bestTop) {
+          bestTop = top;
+          current = id;
+        }
+      });
+      return current;
+    }
+
+    function setSidebarActive(sectionId) {
+      if (!PUBLIC_SECTIONS.includes(sectionId)) return;
+      lastSelectedSection = sectionId;
+      document.querySelectorAll('#tcSidebar a.tc-nav-link[data-nav]').forEach(a => {
+        a.classList.toggle('is-active', a.dataset.nav === sectionId);
+      });
+    }
+
+    function collectPublicState() {
+      const globalSearchEl = document.getElementById('globalSearchInput');
+      const bookSearchEl = document.getElementById('bookSearchInput');
+      const noticeBox = document.getElementById('noticeBox');
+      const noticeEditorWrap = document.getElementById('noticeEditorWrap');
+
+      let dayId = '';
+      try {
+        if (typeof activeDayId === 'string' && activeDayId) dayId = activeDayId;
+      } catch (e) {}
+
+      const scrollY = Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0));
+      const section = getActiveSectionFromDom();
+      const canSaveNoticeState = Boolean(
+        noticeBox && (!noticeEditorWrap || noticeEditorWrap.classList.contains('hidden'))
+      );
+
+      // لا نحفظ إطلاقاً أي نوافذ سرية للمالك أو بيانات PIN أو جلسات حساسة
+      const payload = {
+        section,
+        activeDayId: dayId,
+        scrollY,
+        globalSearch: globalSearchEl ? String(globalSearchEl.value || '') : '',
+        bookSearch: bookSearchEl ? String(bookSearchEl.value || '') : '',
+        updatedAt: Date.now()
+      };
+      if (canSaveNoticeState) {
+        payload.noticeOpen = !noticeBox.classList.contains('hidden');
+      }
+      return payload;
+    }
+
+    function saveStateNow() {
+      if (isRestoring) return;
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      try {
+        localStorage.setItem(STATE_KEY, JSON.stringify(collectPublicState()));
+      } catch (e) {}
+    }
+
+    function scheduleSave(delayMs) {
+      if (isRestoring) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveStateNow, typeof delayMs === 'number' ? delayMs : SAVE_DEBOUNCE_MS);
+    }
+
+    function instantScrollTo(y) {
+      const target = Math.max(0, Math.round(Number(y) || 0));
+      try {
+        window.scrollTo({ top: target, behavior: 'instant' });
+      } catch (e) {
+        window.scrollTo(0, target);
+      }
+    }
+
+    function clearRestoreTimers() {
+      restoreTimers.forEach(t => clearTimeout(t));
+      restoreTimers = [];
+    }
+
+    function finishRestore(saveAfter) {
+      if (!isRestoring) return;
+      clearRestoreTimers();
+      isRestoring = false;
+      if (saveAfter) scheduleSave(260);
+    }
+
+    function cancelRestoreByUser() {
+      if (!isRestoring) return;
+      restoreCancelled = true;
+      finishRestore(true);
+    }
+
+    function getUrlOverrideInfo() {
+      const intent = window.__tahadriInitialUrlIntent || {};
+      let ownerParam = intent.owner || '';
+      let autodlParam = intent.autodl || '';
+      let notifyParam = intent.notify || '';
+      let explicitHash = intent.hash || '';
+      try {
+        const sp = new URLSearchParams(window.location.search || '');
+        if (!ownerParam) ownerParam = sp.get('owner') || '';
+        if (!autodlParam) autodlParam = sp.get('autodl') || '';
+        if (!notifyParam) notifyParam = sp.get('notify') || '';
+        if (!explicitHash) explicitHash = String(window.location.hash || '').replace(/^#/, '');
+      } catch (e) {}
+
+      const hasExplicitHashTarget = Boolean(explicitHash && document.getElementById(explicitHash));
+      const hasOwnerParam = ownerParam === 'unlock' || ownerParam === 'lock';
+      const hasUrlOverride = Boolean(hasOwnerParam || autodlParam || notifyParam || hasExplicitHashTarget);
+      return { hasUrlOverride, hasExplicitHashTarget, explicitHash, hasOwnerParam };
+    }
+
+    function bindSaveListeners() {
+      window.addEventListener('scroll', () => {
+        if (isRestoring) return;
+        scheduleSave(SAVE_DEBOUNCE_MS);
+      }, { passive: true });
+
+      const globalSearchEl = document.getElementById('globalSearchInput');
+      if (globalSearchEl) {
+        globalSearchEl.addEventListener('input', () => scheduleSave(160));
+      }
+
+      const bookSearchEl = document.getElementById('bookSearchInput');
+      if (bookSearchEl) {
+        bookSearchEl.addEventListener('input', () => scheduleSave(160));
+      }
+
+      const clearBookBtn = document.getElementById('clearBookSearchBtn');
+      if (clearBookBtn) {
+        clearBookBtn.addEventListener('click', () => setTimeout(saveStateNow, 30));
+      }
+
+      document.querySelectorAll('#tcSidebar a.tc-nav-link[data-nav]').forEach(link => {
+        link.addEventListener('click', () => {
+          const sec = link.dataset.nav;
+          if (PUBLIC_SECTIONS.includes(sec)) lastSelectedSection = sec;
+          setTimeout(saveStateNow, 80);
+        });
+      });
+
+      const dayTabs = document.getElementById('dayTabs');
+      if (dayTabs) {
+        dayTabs.addEventListener('click', (e) => {
+          if (e.target && e.target.closest('button')) {
+            setTimeout(saveStateNow, 40);
+          }
+        });
+      }
+
+      const toggleNoticeBtn = document.getElementById('toggleNoticeBtn');
+      if (toggleNoticeBtn) {
+        toggleNoticeBtn.addEventListener('click', () => setTimeout(saveStateNow, 40));
+      }
+
+      const sidebarNoticeBtn = document.getElementById('sidebarNoticeBtn');
+      if (sidebarNoticeBtn) {
+        sidebarNoticeBtn.addEventListener('click', () => setTimeout(saveStateNow, 120));
+      }
+
+      document.addEventListener('click', (e) => {
+        const anchor = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+        if (!anchor) return;
+        const hashId = String(anchor.getAttribute('href') || '').slice(1);
+        if (PUBLIC_SECTIONS.includes(hashId)) {
+          lastSelectedSection = hashId;
+          setTimeout(saveStateNow, 140);
+        }
+      });
+
+      // Chrome Android / mobile app switch & tab close reliability
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') saveStateNow();
+      });
+      window.addEventListener('pagehide', saveStateNow);
+      window.addEventListener('beforeunload', saveStateNow);
+
+      // Cancel auto scroll restore if user manually interacts
+      ['wheel', 'touchstart', 'pointerdown'].forEach(evt => {
+        window.addEventListener(evt, cancelRestoreByUser, { passive: true });
+      });
+      window.addEventListener('keydown', (e) => {
+        if (!isRestoring) return;
+        if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) {
+          cancelRestoreByUser();
+        }
+      }, { passive: true });
+    }
+
+    function restoreSavedPageState() {
+      const saved = safeReadState();
+      const urlInfo = getUrlOverrideInfo();
+
+      if (!saved) {
+        bindSaveListeners();
+        return;
+      }
+
+      isRestoring = true;
+
+      if (!urlInfo.hasUrlOverride && 'scrollRestoration' in history) {
+        try { history.scrollRestoration = 'manual'; } catch (e) {}
+      }
+
+      // 1) استعادة نصوص البحث (دون فتح قائمة نتائج البحث تلقائياً)
+      if (typeof saved.bookSearch === 'string' && saved.bookSearch.length > 0) {
+        const bookSearchEl = document.getElementById('bookSearchInput');
+        const clearBookBtn = document.getElementById('clearBookSearchBtn');
+        if (bookSearchEl) {
+          bookSearchEl.value = saved.bookSearch;
+          if (clearBookBtn) clearBookBtn.classList.toggle('hidden', !saved.bookSearch.trim());
+          try {
+            if (typeof renderBooks === 'function') renderBooks();
+          } catch (e) {}
+        }
+      }
+
+      if (typeof saved.globalSearch === 'string' && saved.globalSearch.length > 0) {
+        const globalSearchEl = document.getElementById('globalSearchInput');
+        if (globalSearchEl) globalSearchEl.value = saved.globalSearch;
+      }
+
+      // 2) استعادة اليوم المحدد في «تحاضير الأسبوع» (إذا لم تكن هناك مسودة تعديل مفتوحة)
+      try {
+        const hasEditMode = (typeof isPrepEditMode !== 'undefined' && isPrepEditMode);
+        if (!hasEditMode && saved.activeDayId && typeof siteData !== 'undefined' && Array.isArray(siteData.days)) {
+          if (siteData.days.some(d => d.id === saved.activeDayId)) {
+            activeDayId = saved.activeDayId;
+            if (typeof renderPrep === 'function') renderPrep();
+          }
+        }
+      } catch (e) {}
+
+      // 3) إذا كان هناك رابط صريح (?owner=unlock/lock أو #section أو ?autodl=) فالأولوية له أولاً
+      if (urlInfo.hasUrlOverride) {
+        if (urlInfo.hasExplicitHashTarget && PUBLIC_SECTIONS.includes(urlInfo.explicitHash)) {
+          setSidebarActive(urlInfo.explicitHash);
+        }
+        bindSaveListeners();
+        restoreTimers.push(setTimeout(() => finishRestore(false), 320));
+        return;
+      }
+
+      // 4) استعادة حالة الملاحظة الهامة (العامة فقط، وليس أثناء التعديل)
+      if (typeof saved.noticeOpen === 'boolean') {
+        const noticeBox = document.getElementById('noticeBox');
+        const noticeEditorWrap = document.getElementById('noticeEditorWrap');
+        if (noticeBox && (!noticeEditorWrap || noticeEditorWrap.classList.contains('hidden'))) {
+          noticeBox.classList.toggle('hidden', !saved.noticeOpen);
+        }
+      }
+
+      // 5) استعادة القسم النشط وموضع التمرير بدقة بعد اكتمال تحميل المحتوى
+      if (saved.section && PUBLIC_SECTIONS.includes(saved.section)) {
+        setSidebarActive(saved.section);
+      }
+
+      const targetY = Math.max(0, Math.round(Number(saved.scrollY) || 0));
+      bindSaveListeners();
+
+      if (targetY > 0) {
+        const applyScroll = () => {
+          if (restoreCancelled || !isRestoring) return;
+          instantScrollTo(targetY);
+        };
+        requestAnimationFrame(applyScroll);
+        restoreTimers.push(setTimeout(applyScroll, 120));
+        restoreTimers.push(setTimeout(applyScroll, 380));
+        restoreTimers.push(setTimeout(() => {
+          applyScroll();
+          if (saved.section && PUBLIC_SECTIONS.includes(saved.section)) {
+            setSidebarActive(saved.section);
+          }
+          finishRestore(false);
+        }, 720));
+
+        if (document.readyState !== 'complete') {
+          window.addEventListener('load', () => {
+            if (restoreCancelled || !isRestoring) return;
+            applyScroll();
+            restoreTimers.push(setTimeout(() => {
+              applyScroll();
+              finishRestore(false);
+            }, 260));
+          }, { once: true });
+        }
+      } else {
+        restoreTimers.push(setTimeout(() => finishRestore(false), 120));
+      }
+    }
+
+    restoreSavedPageState();
   })();
   </script>
 </body>
