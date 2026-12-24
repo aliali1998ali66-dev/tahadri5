@@ -4761,6 +4761,21 @@
     </div>
   </div>
 
+  <!-- نافذة معاينة صورة البروفايل بحجم كبير (Lightbox) -->
+  <div id="tgAvatarLightbox" class="hidden fixed inset-0 z-[120] bg-slate-950/92 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="معاينة صورة البروفايل">
+    <div class="w-full max-w-2xl flex items-center justify-between gap-2 pb-3 shrink-0">
+      <a id="tgLightboxDownloadBtn" href="#" download="avatar.jpg" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold transition-colors">⬇ تحميل الصورة</a>
+      <button id="tgLightboxCloseBtn" type="button" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-lg font-black flex items-center justify-center cursor-pointer transition-colors" aria-label="إغلاق">✕</button>
+    </div>
+    <div id="tgLightboxStage" class="flex-1 min-h-0 w-full max-w-3xl flex flex-col items-center justify-center gap-3">
+      <img id="tgLightboxImg" src="" alt="صورة البروفايل" class="max-h-[68vh] sm:max-h-[72vh] max-w-full w-auto h-auto object-contain rounded-2xl shadow-2xl border border-white/15 bg-black/30" />
+      <div class="text-center space-y-0.5 px-3">
+        <div id="tgLightboxName" class="text-base sm:text-lg font-black text-white leading-snug"></div>
+        <div id="tgLightboxHandle" class="text-xs sm:text-sm font-bold text-emerald-300" dir="ltr"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- زر الذكاء الاصطناعي العائم (لا يظهر في حفظ كصورة) -->
   <button id="aiAssistantFab" type="button" data-html2canvas-ignore="true" aria-label="افتح الذكاء الاصطناعي" aria-expanded="false" aria-controls="aiAssistantModal">
     <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -8305,7 +8320,59 @@
       return /^https?:\/\//i.test(String(url || '').trim());
     }
 
-    function renderTgAvatarElement(el, avatarUrl, fallbackText) {
+    let tgLightboxKeyBound = false;
+
+    function closeTgAvatarLightbox() {
+      const box = document.getElementById('tgAvatarLightbox');
+      const img = document.getElementById('tgLightboxImg');
+      if (box) box.classList.add('hidden');
+      if (img) img.removeAttribute('src');
+    }
+
+    function openTgAvatarLightbox(avatarUrl, displayName, handle) {
+      const cleanUrl = String(avatarUrl || '').trim();
+      if (!isValidTgAvatarUrl(cleanUrl)) return;
+      const box = document.getElementById('tgAvatarLightbox');
+      const img = document.getElementById('tgLightboxImg');
+      const nameEl = document.getElementById('tgLightboxName');
+      const handleEl = document.getElementById('tgLightboxHandle');
+      const dlBtn = document.getElementById('tgLightboxDownloadBtn');
+      const closeBtn = document.getElementById('tgLightboxCloseBtn');
+      const stage = document.getElementById('tgLightboxStage');
+      if (!box || !img) return;
+
+      const cleanHandle = normalizeTgHandle(handle);
+      const cleanName = String(displayName || '').trim() || (cleanHandle || 'صورة البروفايل');
+      img.src = cleanUrl;
+      img.alt = cleanName;
+      if (nameEl) nameEl.textContent = cleanName;
+      if (handleEl) {
+        handleEl.textContent = cleanHandle ? ('@' + cleanHandle) : '';
+        handleEl.classList.toggle('hidden', !cleanHandle);
+      }
+      if (dlBtn) {
+        dlBtn.href = cleanUrl;
+        dlBtn.setAttribute('download', (cleanHandle || 'avatar') + '.jpg');
+      }
+
+      if (!box.dataset.bound) {
+        box.dataset.bound = '1';
+        box.addEventListener('click', (e) => {
+          if (e.target === box || e.target === stage) closeTgAvatarLightbox();
+        });
+        if (closeBtn) closeBtn.addEventListener('click', closeTgAvatarLightbox);
+      }
+      if (!tgLightboxKeyBound) {
+        tgLightboxKeyBound = true;
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !box.classList.contains('hidden')) closeTgAvatarLightbox();
+        });
+      }
+
+      box.classList.remove('hidden');
+    }
+
+    function renderTgAvatarElement(el, avatarUrl, fallbackText, meta) {
       if (!el) return;
       const fb = String(fallbackText || '؟').trim().charAt(0) || '؟';
       const cleanUrl = String(avatarUrl || '').trim();
@@ -8318,10 +8385,39 @@
         img.loading = 'lazy';
         img.onerror = () => {
           el.textContent = fb;
+          el.classList.remove('cursor-pointer', 'ring-2', 'ring-white/40');
+          el.removeAttribute('title');
+          el.removeAttribute('role');
+          el.removeAttribute('tabindex');
+          el.onclick = null;
+          el.onkeydown = null;
         };
         el.appendChild(img);
+        el.classList.add('cursor-pointer');
+        el.setAttribute('title', 'اضغط لعرض الصورة بحجم كبير');
+        el.setAttribute('role', 'button');
+        el.setAttribute('tabindex', '0');
+        const previewName = (meta && meta.name) ? meta.name : fallbackText;
+        const previewHandle = (meta && meta.handle) ? meta.handle : '';
+        el.onclick = (e) => {
+          e.stopPropagation();
+          openTgAvatarLightbox(cleanUrl, previewName, previewHandle);
+        };
+        el.onkeydown = (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.stopPropagation();
+            openTgAvatarLightbox(cleanUrl, previewName, previewHandle);
+          }
+        };
       } else {
         el.textContent = fb;
+        el.classList.remove('cursor-pointer');
+        el.removeAttribute('title');
+        el.removeAttribute('role');
+        el.removeAttribute('tabindex');
+        el.onclick = null;
+        el.onkeydown = null;
       }
     }
 
@@ -8623,7 +8719,7 @@
       const avEl = document.getElementById('tgOwnerAvatar');
       if (nameEl) nameEl.textContent = tgOwnerProfile.display_name || TG_DEFAULT_OWNER.display_name;
       if (handleEl) handleEl.textContent = '@' + (tgOwnerProfile.handle || TG_DEFAULT_OWNER.handle);
-      if (avEl) renderTgAvatarElement(avEl, tgOwnerProfile.avatar_url, tgOwnerProfile.display_name || 'ح');
+      if (avEl) renderTgAvatarElement(avEl, tgOwnerProfile.avatar_url, tgOwnerProfile.display_name || 'ح', { name: tgOwnerProfile.display_name || TG_DEFAULT_OWNER.display_name, handle: tgOwnerProfile.handle || TG_DEFAULT_OWNER.handle });
     }
 
     function refreshOwnerChatProfileUI() {
@@ -8639,7 +8735,7 @@
       if (handleInp && !handleInp.matches(':focus')) {
         handleInp.value = tgOwnerProfile.handle || TG_DEFAULT_OWNER.handle;
       }
-      if (avPrev) renderTgAvatarElement(avPrev, tgOwnerProfile.avatar_url, tgOwnerProfile.display_name || 'ح');
+      if (avPrev) renderTgAvatarElement(avPrev, tgOwnerProfile.avatar_url, tgOwnerProfile.display_name || 'ح', { name: tgOwnerProfile.display_name || TG_DEFAULT_OWNER.display_name, handle: tgOwnerProfile.handle || TG_DEFAULT_OWNER.handle });
       if (rmBtn) rmBtn.classList.toggle('hidden', !isValidTgAvatarUrl(tgOwnerProfile.avatar_url));
     }
 
@@ -9334,10 +9430,19 @@
       function renderMyAvatarUI() {
         const avUrl = tgProfile && isValidTgAvatarUrl(tgProfile.avatar_url) ? tgProfile.avatar_url : '';
         const fbName = (tgProfile && tgProfile.display_name) ? tgProfile.display_name : 'ط';
-        renderTgAvatarElement(myAvatarPreviewEl, avUrl, fbName);
+        const myMeta = { name: fbName, handle: tgProfile ? tgProfile.handle : '' };
+        renderTgAvatarElement(myAvatarPreviewEl, avUrl, fbName, myMeta);
         if (headerAvatarEl) {
-          if (avUrl) renderTgAvatarElement(headerAvatarEl, avUrl, fbName);
-          else headerAvatarEl.textContent = '💬';
+          if (avUrl) renderTgAvatarElement(headerAvatarEl, avUrl, fbName, myMeta);
+          else {
+            headerAvatarEl.textContent = '💬';
+            headerAvatarEl.classList.remove('cursor-pointer');
+            headerAvatarEl.removeAttribute('title');
+            headerAvatarEl.removeAttribute('role');
+            headerAvatarEl.removeAttribute('tabindex');
+            headerAvatarEl.onclick = null;
+            headerAvatarEl.onkeydown = null;
+          }
         }
         if (removeMyAvatarBtn) removeMyAvatarBtn.classList.toggle('hidden', !avUrl);
       }
@@ -9626,8 +9731,12 @@
             ? '<span class="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black shrink-0">' + conv.unread + '</span>'
             : '';
           const peerAv = tgAvatarsMap.get(conv.peerHandle) || (conv.peerHandle === tgOwnerProfile.handle ? tgOwnerProfile.avatar_url : '');
+          const hasPeerAv = isValidTgAvatarUrl(peerAv);
+          const avPreviewAttrs = hasPeerAv
+            ? ' data-tg-preview-url="' + escapeReportHtml(peerAv) + '" data-tg-preview-name="' + safePeerN + '" data-tg-preview-handle="' + safePeerH + '" title="اضغط لعرض الصورة بحجم كبير"'
+            : '';
           return '<button type="button" data-tg-open-peer="' + safePeerH + '" data-tg-open-name="' + safePeerN + '" class="tc-tg-conv-item w-full text-right rounded-2xl p-3 flex items-center gap-3 cursor-pointer">' +
-            '<div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-sm overflow-hidden shrink-0">' + tgAvatarInnerHtml(peerAv, conv.peerName || conv.peerHandle) + '</div>' +
+            '<div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-sm overflow-hidden shrink-0' + (hasPeerAv ? ' cursor-pointer hover:ring-2 hover:ring-indigo-400 transition' : '') + '"' + avPreviewAttrs + '>' + tgAvatarInnerHtml(peerAv, conv.peerName || conv.peerHandle) + '</div>' +
             '<div class="min-w-0 flex-1">' +
               '<div class="flex items-center justify-between gap-2">' +
                 '<div class="flex items-center gap-1.5 min-w-0">' +
@@ -9643,6 +9752,17 @@
             '</div>' +
           '</button>';
         }).join('');
+
+        convListEl.querySelectorAll('[data-tg-preview-url]').forEach(avEl => {
+          avEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openTgAvatarLightbox(
+              avEl.getAttribute('data-tg-preview-url'),
+              avEl.getAttribute('data-tg-preview-name'),
+              avEl.getAttribute('data-tg-preview-handle')
+            );
+          });
+        });
 
         convListEl.querySelectorAll('[data-tg-open-peer]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -9910,7 +10030,7 @@
         hideComposerErr();
 
         const initialAv = tgAvatarsMap.get(cleanPeer) || (cleanPeer === tgOwnerProfile.handle ? tgOwnerProfile.avatar_url : '');
-        renderTgAvatarElement(peerAvatarEl, initialAv, resolvedName);
+        renderTgAvatarElement(peerAvatarEl, initialAv, resolvedName, { name: resolvedName, handle: cleanPeer });
         if (peerNameEl) peerNameEl.textContent = resolvedName;
         if (peerHandleEl) peerHandleEl.textContent = '@' + cleanPeer;
 
@@ -9931,7 +10051,7 @@
               saveTgContact(cleanPeer, prof.display_name);
               if (peerNameEl) peerNameEl.textContent = prof.display_name;
             }
-            renderTgAvatarElement(peerAvatarEl, prof.avatar_url || initialAv, tgActiveRoom.peerName || cleanPeer);
+            renderTgAvatarElement(peerAvatarEl, prof.avatar_url || initialAv, tgActiveRoom.peerName || cleanPeer, { name: tgActiveRoom.peerName || cleanPeer, handle: cleanPeer });
           }
         }).catch(() => {});
 
