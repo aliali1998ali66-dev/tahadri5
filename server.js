@@ -12,8 +12,9 @@ app.use('/api', (req, res) => {
   res.status(404).json({ error: 'Not found' });
 });
 
-// Serve generated image assets safely
+// Serve generated image assets and attached public assets safely
 app.use('/src/assets/images', express.static(path.join(__dirname, 'src/assets/images')));
+app.use('/assets', express.static(path.join(__dirname, 'public/assets')));
 
 // Serve only public static assets to avoid exposing server/config files
 const staticFiles = new Set([

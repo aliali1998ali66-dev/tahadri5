@@ -2307,6 +2307,12 @@
     html.dark #studentReportModal .tc-tg-muted {
       color: #94a3b8 !important;
     }
+    html.dark #studentReportModal .tc-tg-msg-time {
+      color: #cbd5e1 !important;
+    }
+    html.dark #studentReportModal .tc-tg-bubble-me .tc-tg-msg-time {
+      color: rgba(238, 242, 255, 0.95) !important;
+    }
     html.dark #studentReportModal .tc-tg-composer {
       background-color: #131c31 !important;
       border-color: rgba(148, 163, 184, 0.25) !important;
@@ -3808,19 +3814,48 @@
           <span class="tc-portal-btn">انسخ الآن ←</span>
         </button>
 
-        <!-- تواصل معنا (وردي/مرجاني متوهج) -->
+        <!-- دردشة تحضيري -->
         <button id="portalReportCard" type="button" class="tc-portal-card tc-card-coral">
           <div class="tc-portal-icon" aria-hidden="true">
             <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
-              <defs><linearGradient id="gReportCard" x1="10" y1="10" x2="54" y2="54"><stop stop-color="#fda4af"/><stop offset="0.5" stop-color="#f43f5e"/><stop offset="1" stop-color="#9333ea"/></linearGradient></defs>
-              <path d="M12 18a8 8 0 018-8h24a8 8 0 018 8v20a8 8 0 01-8 8H28l-11 9v-9h-1a4 4 0 01-4-4V18z" fill="url(#gReportCard)" stroke="#ffe4e6" stroke-width="1.6" stroke-linejoin="round"/>
-              <path d="M32 20v11" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>
-              <circle cx="32" cy="37.5" r="2.2" fill="#ffffff"/>
+              <defs>
+                <linearGradient id="gChatBlue" x1="22" y1="8" x2="58" y2="38" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#bae6fd"/>
+                  <stop offset="0.45" stop-color="#38bdf8"/>
+                  <stop offset="1" stop-color="#3b82f6"/>
+                </linearGradient>
+                <linearGradient id="gChatPurple" x1="6" y1="20" x2="40" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f0abfc"/>
+                  <stop offset="0.48" stop-color="#a855f7"/>
+                  <stop offset="1" stop-color="#6d28d9"/>
+                </linearGradient>
+                <linearGradient id="gChatPlane" x1="36" y1="38" x2="58" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#ffffff"/>
+                  <stop offset="1" stop-color="#bae6fd"/>
+                </linearGradient>
+                <linearGradient id="gChatTrail" x1="22" y1="53" x2="43" y2="47" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#e0f2fe" stop-opacity="0"/>
+                  <stop offset="1" stop-color="#e0f2fe" stop-opacity="0.95"/>
+                </linearGradient>
+              </defs>
+              <!-- الفقاعة الزرقاء العلوية -->
+              <path d="M24 14a7 7 0 017-7h19a7 7 0 017 7v12a7 7 0 01-7 7h-3l-1.5 6.8a0.9 0.9 0 01-1.5 0.4L36 33h-5a7 7 0 01-7-7V14z" fill="url(#gChatBlue)" fill-opacity="0.9" stroke="#e0f2fe" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M29.5 11.5h18" stroke="rgba(255,255,255,0.68)" stroke-width="2" stroke-linecap="round"/>
+              <!-- الفقاعة البنفسجية السفلية -->
+              <path d="M7 28a7 7 0 017-7h19a7 7 0 017 7v12a7 7 0 01-7 7H19.5l-6.8 6.4a0.9 0.9 0 01-1.5-0.65V46.6A7 7 0 017 40V28z" fill="url(#gChatPurple)" fill-opacity="0.92" stroke="#fae8ff" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M12.5 25.5h16" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round"/>
+              <!-- مسار الطائرة والنجوم -->
+              <path d="M23 53c7 2.5 14 0.5 19.5-5" stroke="url(#gChatTrail)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 2.4"/>
+              <path d="M35.5 47.5l1.1 2.2 2.2 1.1-2.2 1.1-1.1 2.2-1.1-2.2-2.2-1.1 2.2-1.1 1.1-2.2z" fill="#e0f2fe"/>
+              <circle cx="40.5" cy="54" r="1.2" fill="#f0abfc"/>
+              <!-- الطائرة الورقية -->
+              <path d="M40 43.5L57.5 38l-6.2 15.2-4.1-5.4-7.2-4.3z" fill="url(#gChatPlane)" stroke="#eef2ff" stroke-width="1" stroke-linejoin="round"/>
+              <path d="M57.5 38L47.2 47.8l-1.6 4.8" stroke="#6366f1" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <div class="tc-portal-title">تواصل معنا</div>
-          <div class="tc-portal-desc">بلّغ عن مشكلتك وسيتم مراجعتها وحلها بأقرب وقت</div>
-          <span class="tc-portal-btn">أرسل الآن ←</span>
+          <div class="tc-portal-title">دردشة تحضيري</div>
+          <div class="tc-portal-desc">تحدث وراسل زملاءك وإدارة الموقع مباشرة بكل سهولة</div>
+          <span class="tc-portal-btn">ابدأ الدردشة ←</span>
         </button>
 
         <!-- الذكاء الاصطناعي (بنفسجي-أزرق لامع متوهج) -->
@@ -4397,7 +4432,7 @@
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
           </svg>
-          <span>تواصل معنا</span>
+          <span>دردشة تحضيري</span>
         </button>
         <button id="ownerStatsBtn" type="button" class="hidden px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">إعدادات المالك</button>
       </div>
@@ -4597,10 +4632,10 @@
           </div>
         </div>
 
-        <!-- قسم تغيير معرّف واسم المالك في «تواصل معنا» (محمي برمز المالك) -->
+        <!-- قسم تغيير معرّف واسم المالك في «دردشة تحضيري» (محمي برمز المالك) -->
         <div id="ownerChatProfileSection" class="rounded-2xl bg-slate-50 border border-slate-200 p-3 sm:p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-sm font-black text-slate-900">معرّف المالك في «تواصل معنا»</h4>
+            <h4 class="text-sm font-black text-slate-900">معرّف المالك في «دردشة تحضيري»</h4>
             <span id="ownerChatCurrentBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-black" dir="ltr">@hdr009</span>
           </div>
           <form id="ownerChatProfileForm" class="space-y-2.5" novalidate>
@@ -4628,7 +4663,7 @@
             </div>
             <div id="ownerChatProfileMsg" class="hidden rounded-xl px-3 py-1.5 text-xs font-extrabold"></div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-              <button id="ownerOpenTgChatBtn" type="button" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold cursor-pointer">فتح محادثات «تواصل معنا»</button>
+              <button id="ownerOpenTgChatBtn" type="button" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold cursor-pointer">فتح محادثات «دردشة تحضيري»</button>
               <button id="ownerSaveChatProfileBtn" type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm disabled:opacity-60">حفظ معرّف المالك</button>
             </div>
           </form>
@@ -4654,7 +4689,7 @@
     </div>
   </div>
 
-  <!-- تطبيق مراسلة «تواصل معنا» (يشبه تليجرام) -->
+  <!-- تطبيق مراسلة «دردشة تحضيري» (يشبه تليجرام) -->
   <div id="studentReportModal" class="hidden fixed inset-0 z-[95] bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="tgModalTitle">
     <div id="tgModalDialog" class="tc-report-card bg-white w-full max-w-none sm:max-w-2xl lg:max-w-3xl h-[100dvh] sm:h-[88vh] max-h-[100dvh] sm:max-h-[780px] rounded-none sm:rounded-3xl shadow-2xl border-0 sm:border border-slate-200 flex flex-col overflow-hidden relative">
 
@@ -4663,7 +4698,7 @@
         <div class="flex items-center gap-2.5 min-w-0">
           <div id="tgHeaderAvatar" class="w-9 h-9 rounded-full bg-white/20 border border-white/25 flex items-center justify-center text-white font-black text-base overflow-hidden shrink-0">💬</div>
           <div class="min-w-0">
-            <h3 id="tgModalTitle" class="text-sm sm:text-base font-black text-white leading-tight truncate">تواصل معنا</h3>
+            <h3 id="tgModalTitle" class="text-sm sm:text-base font-black text-white leading-tight truncate">دردشة تحضيري</h3>
             <p id="tgHeaderProfilePill" class="text-[11px] font-bold text-white/90 truncate" dir="ltr">@...</p>
           </div>
         </div>
@@ -8613,22 +8648,68 @@
       return [normalizeTgHandle(h1), normalizeTgHandle(h2)].sort().join('__');
     }
 
+    function formatTgBaghdadTime(iso) {
+      if (!iso) return '';
+      try {
+        const dt = new Date(iso);
+        if (Number.isNaN(dt.getTime())) return '';
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Baghdad',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }).formatToParts(dt);
+        let h = '', m = '', p = '';
+        for (const pt of parts) {
+          if (pt.type === 'hour') h = pt.value;
+          else if (pt.type === 'minute') m = pt.value;
+          else if (pt.type === 'dayPeriod') p = pt.value;
+        }
+        if (!h || !m) return '';
+        if (h === '00') h = '12';
+        const mer = /pm/i.test(p) ? 'م' : 'ص';
+        return h + ':' + m + ' ' + mer;
+      } catch (_) { return ''; }
+    }
+
+    function formatTgBaghdadDateKey(dt) {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Baghdad',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(dt);
+      let y = '', mo = '', d = '';
+      for (const pt of parts) {
+        if (pt.type === 'year') y = pt.value;
+        else if (pt.type === 'month') mo = pt.value;
+        else if (pt.type === 'day') d = pt.value;
+      }
+      return y + '-' + mo + '-' + d;
+    }
+
     function formatTgTime(iso) {
       if (!iso) return '';
       try {
         const dt = new Date(iso);
         if (Number.isNaN(dt.getTime())) return '';
+        const timeText = formatTgBaghdadTime(iso);
+        if (!timeText) return '';
         const now = new Date();
-        const sameDay = dt.getFullYear() === now.getFullYear() &&
-          dt.getMonth() === now.getMonth() &&
-          dt.getDate() === now.getDate();
-        if (sameDay) {
-          return dt.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
+        if (formatTgBaghdadDateKey(dt) === formatTgBaghdadDateKey(now)) {
+          return timeText;
         }
-        return dt.toLocaleString('ar-IQ', {
-          month: '2-digit', day: '2-digit',
-          hour: '2-digit', minute: '2-digit'
-        });
+        const dParts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Baghdad',
+          month: '2-digit',
+          day: '2-digit'
+        }).formatToParts(dt);
+        let mo = '', d = '';
+        for (const pt of dParts) {
+          if (pt.type === 'month') mo = pt.value;
+          else if (pt.type === 'day') d = pt.value;
+        }
+        return (mo && d) ? (mo + '/' + d + ' ' + timeText) : timeText;
       } catch (_) { return ''; }
     }
 
@@ -10142,7 +10223,7 @@
             ? '<div class="text-xs sm:text-sm font-semibold whitespace-pre-wrap leading-relaxed">' + escapeReportHtml(m.body) + '</div>'
             : '';
 
-          const timeStr = escapeReportHtml(formatTgTime(m.created_at));
+          const timeStr = escapeReportHtml(formatTgBaghdadTime(m.created_at));
           const expireBadge = m.expires_at ? '<span title="تختفي تلقائياً خلال 24 ساعة">⏳</span>' : '';
           const ticksHtml = isMe
             ? (m.read_at
@@ -10163,9 +10244,9 @@
               attachmentHtml +
               bodyHtml +
               '<div class="flex items-center justify-between gap-3 mt-1">' +
-                '<div class="flex items-center gap-1.5 text-[10px] font-bold ' + (isMe ? 'text-indigo-100/90' : 'tc-tg-muted text-slate-500') + '">' +
+                '<div class="flex items-center gap-1.5 text-[10.5px] font-bold leading-none ' + (isMe ? 'text-indigo-100/95' : 'text-slate-600') + '">' +
                   expireBadge +
-                  '<span>' + timeStr + '</span>' +
+                  '<span class="tc-tg-msg-time tabular-nums whitespace-nowrap" dir="rtl" title="توقيت العراق (بغداد)">' + timeStr + '</span>' +
                   ticksHtml +
                 '</div>' +
                 '<button type="button" data-tg-msg-menu="' + msgIdAttr + '" class="tc-tg-msg-menu-btn px-1.5 py-0.5 rounded-md text-xs font-black cursor-pointer ' + (isMe ? 'text-indigo-100 hover:bg-white/15' : 'text-slate-500 hover:bg-slate-100') + '" aria-label="خيارات الرسالة">⋮</button>' +
