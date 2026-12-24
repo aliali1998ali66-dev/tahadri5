@@ -2915,6 +2915,57 @@
       color: #e0e7ff !important;
       border-color: #818cf8 !important;
     }
+    .ai-tool-btn.is-active {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border-color: #6ee7b7;
+    }
+    html.dark .ai-tool-btn.is-active {
+      background-color: rgba(16, 185, 129, 0.2) !important;
+      color: #a7f3d0 !important;
+      border-color: rgba(52, 211, 153, 0.5) !important;
+    }
+    #aiSiteBookSearchInput {
+      background-color: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+    #aiSiteBookSearchInput:focus {
+      background-color: #ffffff;
+      border-color: #4f46e5;
+    }
+    html.dark #aiSiteBookSearchInput {
+      background-color: #1e293b !important;
+      color: #f8fafc !important;
+      border-color: rgba(148, 163, 184, 0.35) !important;
+    }
+    html.dark #aiSiteBookSearchInput:focus {
+      border-color: #818cf8 !important;
+    }
+    .ai-book-icon {
+      background-color: rgba(16, 185, 129, 0.14);
+      color: #047857;
+    }
+    html.dark .ai-book-icon {
+      background-color: rgba(16, 185, 129, 0.2) !important;
+      color: #6ee7b7 !important;
+    }
+    .ai-book-pick-tag {
+      background-color: rgba(79, 70, 229, 0.1);
+      color: #4338ca;
+    }
+    html.dark .ai-book-pick-tag {
+      background-color: rgba(99, 102, 241, 0.24) !important;
+      color: #c7d2fe !important;
+    }
+    .ai-book-unavail-tag {
+      background-color: rgba(148, 163, 184, 0.2);
+      color: #64748b;
+    }
+    html.dark .ai-book-unavail-tag {
+      background-color: rgba(148, 163, 184, 0.18) !important;
+      color: #94a3b8 !important;
+    }
     html.dark #aiQuestionInput {
       background-color: #1e293b !important;
       color: #f8fafc !important;
@@ -4192,17 +4243,45 @@
       <div id="aiAttachmentPreview" class="hidden ai-attachment-bar px-3.5 sm:px-4 py-2 shrink-0"></div>
 
       <!-- شريط الإدخال -->
-      <form id="aiChatForm" class="ai-input-bar px-2.5 sm:px-4 py-2.5 sm:py-3 flex items-end gap-1.5 sm:gap-2 shrink-0" novalidate>
+      <form id="aiChatForm" class="ai-input-bar px-2.5 sm:px-4 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-end gap-2 shrink-0" novalidate>
         <input id="aiFileInput" type="file" accept="image/*,application/pdf,.pdf,text/plain,.txt" class="hidden" />
-        <button id="aiAttachBtn" type="button" title="إرفاق صورة أو ملف PDF أو TXT" aria-label="إرفاق صورة أو ملف PDF أو TXT" class="ai-tool-btn w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
-          </svg>
-        </button>
-        <textarea id="aiQuestionInput" rows="1" maxlength="3000" placeholder="اكتب سؤالك هنا..." class="flex-1 min-w-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-semibold resize-none"></textarea>
-        <button id="aiStopBtn" type="button" class="hidden px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm shrink-0">إيقاف</button>
-        <button id="aiSendBtn" type="submit" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed shrink-0 transition-colors">إرسال</button>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="aiAttachBtn" type="button" title="إرفاق صورة أو ملف PDF أو TXT" aria-label="إرفاق صورة أو ملف PDF أو TXT" class="ai-tool-btn w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
+            </svg>
+          </button>
+          <button id="aiPickSiteBookBtn" type="button" aria-haspopup="dialog" aria-controls="aiSiteBookModal" aria-expanded="false" class="ai-tool-btn h-9 sm:h-10 px-3 rounded-2xl inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0 cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span>اختر كتاب من الموقع</span>
+          </button>
+        </div>
+        <div class="flex items-end gap-1.5 sm:gap-2 flex-1 min-w-0">
+          <textarea id="aiQuestionInput" rows="1" maxlength="3000" placeholder="اكتب سؤالك هنا..." class="flex-1 min-w-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-semibold resize-none"></textarea>
+          <button id="aiStopBtn" type="button" class="hidden px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm shrink-0">إيقاف</button>
+          <button id="aiSendBtn" type="submit" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed shrink-0 transition-colors">إرسال</button>
+        </div>
       </form>
+    </div>
+  </div>
+
+  <!-- نافذة اختيار كتاب أو ملزمة من الموقع للذكاء الاصطناعي -->
+  <div id="aiSiteBookModal" data-html2canvas-ignore="true" class="hidden fixed inset-0 z-[110] bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-2.5 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="aiSiteBookModalTitle">
+    <div class="ai-side-panel w-full max-w-lg max-h-[82dvh] rounded-3xl overflow-hidden shadow-2xl border border-slate-200/70 flex flex-col">
+      <div class="ai-panel-header px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h4 id="aiSiteBookModalTitle" class="text-sm font-extrabold truncate">اختر كتاب من الموقع</h4>
+          <p class="ai-panel-meta text-[11px] font-semibold truncate">يُرسل رابط الكتاب مباشرة للذكاء الاصطناعي دون تنزيله على جهازك</p>
+        </div>
+        <button id="closeAiSiteBookModal" type="button" aria-label="إغلاق نافذة الكتب" class="ai-panel-icon-btn px-2.5 py-1 rounded-xl text-xs font-extrabold cursor-pointer shrink-0">إغلاق</button>
+      </div>
+      <div class="p-3 pb-2 shrink-0">
+        <input id="aiSiteBookSearchInput" type="search" placeholder="ابحث باسم الكتاب أو الملزمة..." class="w-full px-3.5 py-2 rounded-xl text-xs font-semibold focus:outline-none" />
+      </div>
+      <div id="aiSiteBookList" class="flex-1 overflow-y-auto px-3 pb-3 space-y-2"></div>
     </div>
   </div>
 
@@ -9045,6 +9124,11 @@
     const activeFileBar = document.getElementById('aiActiveFileBar');
     const attachmentPreview = document.getElementById('aiAttachmentPreview');
     const attachBtn = document.getElementById('aiAttachBtn');
+    const pickSiteBookBtn = document.getElementById('aiPickSiteBookBtn');
+    const siteBookModal = document.getElementById('aiSiteBookModal');
+    const closeSiteBookModalBtn = document.getElementById('closeAiSiteBookModal');
+    const siteBookSearchInput = document.getElementById('aiSiteBookSearchInput');
+    const siteBookList = document.getElementById('aiSiteBookList');
     const fileInput = document.getElementById('aiFileInput');
     const form = document.getElementById('aiChatForm');
     const input = document.getElementById('aiQuestionInput');
@@ -9055,7 +9139,7 @@
 
     const AI_ENDPOINT = `${SUPABASE_URL}/functions/v1/ai-assistant`;
     const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
-    const MAX_FILE_BYTES = 10 * 1024 * 1024;
+    const MAX_FILE_BYTES = 50 * 1024 * 1024;
     const CHATS_STORAGE_KEY = 'tahadri_ai_chats_v1';
     const ACTIVE_CHAT_KEY = 'tahadri_ai_active_chat_v1';
     const MEMORY_STORAGE_KEY = 'tahadri_ai_memory_v1';
@@ -9076,6 +9160,7 @@
     let thinkingEl = null;
     let pendingFile = null; // { name, mimeType, data, size, isImage, previewDataUrl }
     let activeSessionFile = null; // الملف النشط في الذاكرة المؤقتة لنفس المحادثة (لا يُحفظ في localStorage)
+    let activeSiteBook = null; // { id, title, url, size } — كتاب مختار من الموقع دون تنزيله
     let editingMsgId = null;
     let confirmDeleteChatId = null;
     let confirmClearAllMemory = false;
@@ -9493,9 +9578,166 @@
       renderActiveFileBar();
     }
 
+    function clearActiveSiteBook() {
+      activeSiteBook = null;
+      if (pickSiteBookBtn) pickSiteBookBtn.classList.remove('is-active');
+      renderActiveFileBar();
+    }
+
+    function getCachedBookSizesMap() {
+      if (!window.__tahadriBookSizes) {
+        try { window.__tahadriBookSizes = JSON.parse(localStorage.getItem('tahadri_book_sizes_v1') || '{}') || {}; }
+        catch (_) { window.__tahadriBookSizes = {}; }
+      }
+      return window.__tahadriBookSizes;
+    }
+
+    function getSiteBooksList() {
+      try {
+        if (typeof siteData !== 'undefined' && siteData && Array.isArray(siteData.books)) {
+          return siteData.books;
+        }
+      } catch (_) {}
+      return [];
+    }
+
+    function selectSiteBook(bookObj) {
+      if (!bookObj || !bookObj.url) return;
+      const sizesMap = getCachedBookSizesMap();
+      const cachedSize = Number(sizesMap[bookObj.url] || bookObj.size || 0);
+      clearPendingFile();
+      activeSessionFile = null;
+      activeSiteBook = {
+        id: String(bookObj.id || bookObj.url || bookObj.title || ''),
+        title: String(bookObj.title || 'كتاب'),
+        url: String(bookObj.url || ''),
+        size: cachedSize > 0 ? cachedSize : 0
+      };
+      if (pickSiteBookBtn) pickSiteBookBtn.classList.add('is-active');
+      renderActiveFileBar();
+      closeAiSiteBookModal();
+      setTimeout(() => { try { input.focus(); } catch (_) {} }, 40);
+    }
+
+    function renderAiSiteBookList() {
+      if (!siteBookList) return;
+      siteBookList.innerHTML = '';
+      const q = siteBookSearchInput ? String(siteBookSearchInput.value || '').trim().toLowerCase() : '';
+      const allBooks = getSiteBooksList();
+      const filtered = allBooks.filter(b => {
+        if (!b) return false;
+        if (!q) return true;
+        return String(b.title || '').toLowerCase().includes(q);
+      });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'ai-panel-meta text-xs font-bold text-center py-8 px-4';
+        empty.textContent = allBooks.length === 0
+          ? 'لا توجد كتب أو ملازم مضافة في الموقع حالياً.'
+          : 'لا توجد كتب مطابقة للبحث.';
+        siteBookList.appendChild(empty);
+        return;
+      }
+
+      const sizesMap = getCachedBookSizesMap();
+
+      filtered.forEach(b => {
+        const title = String(b.title || 'بدون عنوان');
+        const url = String(b.url || '').trim();
+        const isSelected = Boolean(activeSiteBook && url && activeSiteBook.url === url);
+        const cachedBytes = url ? Number(sizesMap[url] || 0) : 0;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ai-panel-item w-full text-right rounded-2xl p-3 flex items-center justify-between gap-3 ' +
+          (url ? 'cursor-pointer' : 'opacity-60 cursor-not-allowed') +
+          (isSelected ? ' is-current' : '');
+        btn.disabled = !url;
+
+        const info = document.createElement('div');
+        info.className = 'min-w-0 flex-1 flex items-center gap-2.5';
+
+        const icon = document.createElement('span');
+        icon.className = 'ai-book-icon w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = '📚';
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'min-w-0 flex-1';
+        const titleEl = document.createElement('div');
+        titleEl.className = 'text-xs sm:text-sm font-extrabold truncate';
+        titleEl.textContent = title;
+        textWrap.appendChild(titleEl);
+
+        const metaEl = document.createElement('div');
+        metaEl.className = 'ai-panel-meta text-[11px] font-bold mt-0.5';
+        if (!url) {
+          metaEl.textContent = 'غير مرفوع بعد';
+        } else if (cachedBytes > 0) {
+          metaEl.textContent = formatFileSize(cachedBytes);
+        } else if (/drive\.google\.com/i.test(url)) {
+          metaEl.textContent = 'رابط خارجي';
+        } else {
+          metaEl.textContent = 'جارٍ حساب الحجم...';
+          fetch(url, { method: 'HEAD' }).then(res => {
+            const len = parseInt(res.headers.get('content-length') || '0', 10);
+            if (len > 0) {
+              sizesMap[url] = len;
+              try { localStorage.setItem('tahadri_book_sizes_v1', JSON.stringify(sizesMap)); } catch (_) {}
+              metaEl.textContent = formatFileSize(len);
+              if (activeSiteBook && activeSiteBook.url === url) activeSiteBook.size = len;
+            } else {
+              metaEl.textContent = 'PDF / ملف كتاب';
+            }
+          }).catch(() => {
+            metaEl.textContent = 'PDF / ملف كتاب';
+          });
+        }
+        textWrap.appendChild(metaEl);
+
+        info.appendChild(icon);
+        info.appendChild(textWrap);
+
+        const actionTag = document.createElement('span');
+        actionTag.className = 'text-[11px] font-extrabold shrink-0 px-2.5 py-1 rounded-xl ' +
+          (isSelected
+            ? 'bg-emerald-600 text-white'
+            : (url ? 'ai-book-pick-tag' : 'ai-book-unavail-tag'));
+        actionTag.textContent = isSelected ? 'مُختار ✓' : (url ? 'اختيار' : 'غير متاح');
+
+        btn.appendChild(info);
+        btn.appendChild(actionTag);
+        if (url) {
+          btn.addEventListener('click', () => selectSiteBook({
+            id: b.id || url || title,
+            title,
+            url,
+            size: cachedBytes
+          }));
+        }
+        siteBookList.appendChild(btn);
+      });
+    }
+
+    function openAiSiteBookModal() {
+      if (!siteBookModal || isLoading) return;
+      if (siteBookSearchInput) siteBookSearchInput.value = '';
+      renderAiSiteBookList();
+      siteBookModal.classList.remove('hidden');
+      if (pickSiteBookBtn) pickSiteBookBtn.setAttribute('aria-expanded', 'true');
+      setTimeout(() => { try { if (siteBookSearchInput) siteBookSearchInput.focus(); } catch (_) {} }, 40);
+    }
+
+    function closeAiSiteBookModal() {
+      if (!siteBookModal) return;
+      siteBookModal.classList.add('hidden');
+      if (pickSiteBookBtn) pickSiteBookBtn.setAttribute('aria-expanded', 'false');
+    }
+
     function renderActiveFileBar() {
       if (!activeFileBar) return;
-      if (!activeSessionFile) {
+      if (!activeSiteBook && !activeSessionFile) {
         activeFileBar.innerHTML = '';
         activeFileBar.classList.add('hidden');
         return;
@@ -9505,21 +9747,30 @@
       labelWrap.className = 'min-w-0 flex-1 flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold';
       const prefix = document.createElement('span');
       prefix.className = 'shrink-0';
-      prefix.textContent = '📎 الكتاب/الملف النشط:';
       const fileNameEl = document.createElement('span');
       fileNameEl.className = 'truncate';
-      fileNameEl.title = activeSessionFile.name;
-      fileNameEl.textContent = activeSessionFile.name;
-      labelWrap.appendChild(prefix);
-      labelWrap.appendChild(fileNameEl);
 
       const removeActiveBtn = document.createElement('button');
       removeActiveBtn.type = 'button';
       removeActiveBtn.className = 'ai-attachment-remove px-2.5 py-1 rounded-xl text-[10.5px] sm:text-[11px] font-extrabold shrink-0 cursor-pointer whitespace-nowrap';
-      removeActiveBtn.setAttribute('aria-label', 'إزالة الملف النشط');
       removeActiveBtn.textContent = '× إزالة';
-      removeActiveBtn.addEventListener('click', clearActiveSessionFile);
 
+      if (activeSiteBook) {
+        prefix.textContent = '📚 الكتاب النشط:';
+        fileNameEl.title = activeSiteBook.title;
+        fileNameEl.textContent = activeSiteBook.title;
+        removeActiveBtn.setAttribute('aria-label', 'إزالة الكتاب النشط');
+        removeActiveBtn.addEventListener('click', clearActiveSiteBook);
+      } else {
+        prefix.textContent = '📎 الكتاب/الملف النشط:';
+        fileNameEl.title = activeSessionFile.name;
+        fileNameEl.textContent = activeSessionFile.name;
+        removeActiveBtn.setAttribute('aria-label', 'إزالة الملف النشط');
+        removeActiveBtn.addEventListener('click', clearActiveSessionFile);
+      }
+
+      labelWrap.appendChild(prefix);
+      labelWrap.appendChild(fileNameEl);
       activeFileBar.appendChild(labelWrap);
       activeFileBar.appendChild(removeActiveBtn);
       activeFileBar.classList.remove('hidden');
@@ -9580,7 +9831,7 @@
         return;
       }
       if (file.size > MAX_FILE_BYTES) {
-        appendTempError('حجم الملف كبير جداً. الحد الأقصى المسموح به هو 10 ميغابايت.');
+        appendTempError('حجم الملف كبير جداً. الحد الأقصى المسموح به هو 50 ميغابايت.');
         if (fileInput) fileInput.value = '';
         return;
       }
@@ -9593,6 +9844,7 @@
           appendTempError('تعذر قراءة الملف المرفق. يرجى اختيار ملف آخر.');
           return;
         }
+        clearActiveSiteBook();
         const isImage = mimeType.startsWith('image/');
         pendingFile = {
           name: file.name || (isImage ? 'image' : 'document'),
@@ -9947,6 +10199,7 @@
       stopActiveRequest(false);
       clearPendingFile();
       clearActiveSessionFile();
+      clearActiveSiteBook();
       editingMsgId = null;
       activeChatId = '';
       saveActiveChatId();
@@ -10473,7 +10726,7 @@
       renderActiveChat();
     }
 
-    async function callAiBackend({ question, model, fileObj, history, chatId }) {
+    async function callAiBackend({ question, model, fileObj, siteBookObj, history, chatId }) {
       // قفل الخصوصية: لا تُرسل أي بيانات خاصة بالمالك أو الرمز السري أو الإحصائيات أو البلاغات أو محادثات الطلاب الآخرين
       const siteContext = buildSiteContext();
       const bodyPayload = {
@@ -10485,7 +10738,10 @@
       if (memoryEnabled && memories.length > 0) {
         bodyPayload.memory = memories.map(m => m.text);
       }
-      if (fileObj) {
+      if (siteBookObj && siteBookObj.url) {
+        bodyPayload.bookUrl = siteBookObj.url;
+        bodyPayload.bookTitle = siteBookObj.title;
+      } else if (fileObj) {
         bodyPayload.file = {
           name: fileObj.name,
           mimeType: fileObj.mimeType,
@@ -10504,8 +10760,8 @@
         const bookContext = await buildBookContext(question, controller ? controller.signal : undefined);
         if (activeController !== controller) return;
 
-        // إذا كان السؤال دراسياً/امتحانياً بحتاً ولا يوجد ملف مرفق ولا مقتطف مطابق في book_knowledge: اطلب رفع المصدر بدل التأليف
-        if (isStudyQ && !fileObj && !bookContext) {
+        // إذا كان السؤال دراسياً/امتحانياً بحتاً ولا يوجد ملف مرفق ولا كتاب نشط من الموقع ولا مقتطف مطابق في book_knowledge: اطلب رفع المصدر بدل التأليف
+        if (isStudyQ && !fileObj && !siteBookObj && !bookContext) {
           activeController = null;
           setLoadingState(false);
           pushAssistantReply(chatId, STUDY_UPLOAD_PROMPT_TEXT, model);
@@ -10600,8 +10856,13 @@
     async function sendQuestion(rawQuestion) {
       const trimmed = String(rawQuestion || '').trim();
       const newlyAttachedFile = pendingFile;
-      const fileToSend = newlyAttachedFile || activeSessionFile;
-      if ((!trimmed && !fileToSend) || isLoading) return;
+      if (newlyAttachedFile && activeSiteBook) {
+        activeSiteBook = null;
+        if (pickSiteBookBtn) pickSiteBookBtn.classList.remove('is-active');
+      }
+      const siteBookToSend = newlyAttachedFile ? null : activeSiteBook;
+      const fileToSend = siteBookToSend ? null : (newlyAttachedFile || activeSessionFile);
+      if ((!trimmed && !fileToSend && !siteBookToSend) || isLoading) return;
 
       if (newlyAttachedFile) {
         activeSessionFile = newlyAttachedFile;
@@ -10610,17 +10871,17 @@
       editingMsgId = null;
       togglePanel(null);
 
-      const question = trimmed || 'اشرح لي محتوى هذا الملف بالتفصيل.';
+      const question = trimmed || (siteBookToSend ? 'اشرح لي محتوى هذا الكتاب بالتفصيل.' : 'اشرح لي محتوى هذا الملف بالتفصيل.');
       const model = modelSelect && modelSelect.value ? modelSelect.value : DEFAULT_MODEL;
       const savedText = newlyAttachedFile ? `${trimmed ? trimmed + ' ' : ''}[مرفق: ${newlyAttachedFile.name}]` : trimmed;
 
-      const chat = ensureChatExists(savedText);
+      const chat = ensureChatExists(savedText || (siteBookToSend ? siteBookToSend.title : 'محادثة جديدة'));
       const historyBefore = buildHistoryPayload(chat, 0);
 
       chat.messages.push({
         id: makeId('usr'),
         role: 'user',
-        text: savedText,
+        text: savedText || question,
         rawText: trimmed,
         attachmentName: newlyAttachedFile ? newlyAttachedFile.name : ''
       });
@@ -10649,6 +10910,7 @@
         question,
         model,
         fileObj: fileToSend,
+        siteBookObj: siteBookToSend,
         history: historyBefore,
         chatId: chat.id
       });
@@ -10670,8 +10932,28 @@
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeModal();
     });
+    if (siteBookModal) {
+      siteBookModal.addEventListener('click', (e) => {
+        if (e.target === siteBookModal) closeAiSiteBookModal();
+      });
+    }
+    if (closeSiteBookModalBtn) {
+      closeSiteBookModalBtn.addEventListener('click', closeAiSiteBookModal);
+    }
+    if (siteBookSearchInput) {
+      siteBookSearchInput.addEventListener('input', renderAiSiteBookList);
+    }
+    if (pickSiteBookBtn) {
+      pickSiteBookBtn.addEventListener('click', openAiSiteBookModal);
+    }
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      if (e.key === 'Escape') {
+        if (siteBookModal && !siteBookModal.classList.contains('hidden')) {
+          closeAiSiteBookModal();
+          return;
+        }
+        if (!modal.classList.contains('hidden')) closeModal();
+      }
     });
 
     if (newChatBtn) newChatBtn.addEventListener('click', startNewChat);
