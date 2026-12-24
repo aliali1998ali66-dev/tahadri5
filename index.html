@@ -6739,10 +6739,218 @@
         .trim();
     }
 
+    const BOOK_DL_STATE_KEY = 'tahadri_book_dl_state_v1';
+    const BOOK_DL_DURATION_MS = 3000;
+    const BOOK_DL_DONE_HOLD_MS = 2000;
+
+    function readBookDlStates() {
+      try {
+        const raw = localStorage.getItem(BOOK_DL_STATE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return {};
+        const now = Date.now();
+        let dirty = false;
+        Object.keys(parsed).forEach(k => {
+          const item = parsed[k];
+          const dur = (item && Number(item.duration) > 0) ? Number(item.duration) : BOOK_DL_DURATION_MS;
+          const startedAt = item ? Number(item.startedAt) : 0;
+          if (!startedAt || now - startedAt >= dur + BOOK_DL_DONE_HOLD_MS) {
+            delete parsed[k];
+            dirty = true;
+          }
+        });
+        if (dirty) {
+          try {
+            if (Object.keys(parsed).length > 0) localStorage.setItem(BOOK_DL_STATE_KEY, JSON.stringify(parsed));
+            else localStorage.removeItem(BOOK_DL_STATE_KEY);
+          } catch (e) {}
+        }
+        return parsed;
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveBookDlState(bookId, startedAt, durationMs) {
+      const states = readBookDlStates();
+      states[bookId] = { startedAt, duration: durationMs || BOOK_DL_DURATION_MS };
+      try { localStorage.setItem(BOOK_DL_STATE_KEY, JSON.stringify(states)); } catch (e) {}
+    }
+
+    function removeBookDlState(bookId) {
+      const states = readBookDlStates();
+      if (!(bookId in states)) return;
+      delete states[bookId];
+      try {
+        if (Object.keys(states).length > 0) localStorage.setItem(BOOK_DL_STATE_KEY, JSON.stringify(states));
+        else localStorage.removeItem(BOOK_DL_STATE_KEY);
+      } catch (e) {}
+    }
+
+    function getBookDlId(b, idx) {
+      return String((b && (b.id || b.url || b.title)) || idx);
+    }
+
+    function buildBookDlMeta(b) {
+      const cleanTitle = (b && b.title ? b.title : 'book').trim().replace(/[\\/:*?"<>|]/g, '-');
+      const dlFilename = cleanTitle.toLowerCase().endsWith('.pdf') ? cleanTitle : `${cleanTitle}.pdf`;
+      let dlUrl = (b && b.url) ? String(b.url) : '';
+      const isSupabasePublic = dlUrl.includes('/storage/v1/object/public/');
+      if (dlUrl && isSupabasePublic) {
+        const baseDlUrl = dlUrl.replace(/([?&])download=[^&]*/i, '$1').replace(/[?&]$/, '');
+        const sep = baseDlUrl.includes('?') ? '&' : '?';
+        dlUrl = `${baseDlUrl}${sep}download=${encodeURIComponent(dlFilename)}`;
+      }
+      return { dlUrl, dlFilename, isSupabasePublic };
+    }
+
+    function escapeDlAttr(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function cancelBookDlTimer(bookId) {
+      if (!window.__tahadriBookDlTimers) window.__tahadriBookDlTimers = {};
+      const handle = window.__tahadriBookDlTimers[bookId];
+      if (!handle) return;
+      if (handle.raf) cancelAnimationFrame(handle.raf);
+      if (handle.timeout) clearTimeout(handle.timeout);
+      delete window.__tahadriBookDlTimers[bookId];
+    }
+
+    function driveBookDlBar(grid, idx, bookId, entry, isResume) {
+      if (!grid || !entry) return;
+      if (!window.__tahadriBookDlTimers) window.__tahadriBookDlTimers = {};
+      cancelBookDlTimer(bookId);
+
+      const barWrap = grid.querySelector(`[data-dl-bar-idx="${idx}"]`);
+      const labelEl = grid.querySelector(`[data-dl-label-idx="${idx}"]`);
+      const pctEl = grid.querySelector(`[data-dl-pct-idx="${idx}"]`);
+      const fillEl = grid.querySelector(`[data-dl-fill-idx="${idx}"]`);
+      const btn = grid.querySelector(`[data-dl-book="${idx}"]`);
+
+      const startedAt = Number(entry.startedAt) || Date.now();
+      const durationMs = Number(entry.duration) > 0 ? Number(entry.duration) : BOOK_DL_DURATION_MS;
+
+      const setBarVisual = (pct, isDone, snapInstant) => {
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        if (fillEl) {
+          if (snapInstant) {
+            fillEl.style.transition = 'none';
+            fillEl.style.width = `${clamped}%`;
+            void fillEl.offsetWidth;
+            fillEl.style.transition = '';
+          } else {
+            fillEl.style.width = `${clamped}%`;
+          }
+          fillEl.classList.toggle('is-done', Boolean(isDone));
+        }
+        if (pctEl) pctEl.textContent = `${clamped}%`;
+        if (labelEl) {
+          labelEl.textContent = isDone ? 'تم بدء التنزيل ✓' : 'جارٍ التنزيل...';
+          labelEl.classList.toggle('is-done', Boolean(isDone));
+        }
+      };
+
+      const setBtnBusy = (busy, defer) => {
+        if (!btn) return;
+        const apply = () => {
+          if (busy) {
+            btn.dataset.downloading = '1';
+            btn.setAttribute('aria-disabled', 'true');
+            btn.classList.add('opacity-60', 'pointer-events-none');
+          } else {
+            delete btn.dataset.downloading;
+            btn.removeAttribute('aria-disabled');
+            btn.classList.remove('opacity-60', 'pointer-events-none');
+          }
+        };
+        if (defer) setTimeout(apply, 0);
+        else apply();
+      };
+
+      const hideAndReset = () => {
+        cancelBookDlTimer(bookId);
+        removeBookDlState(bookId);
+        if (barWrap) barWrap.classList.add('hidden');
+        setBarVisual(0, false, true);
+        setBtnBusy(false, false);
+      };
+
+      const handle = { raf: 0, timeout: 0 };
+      window.__tahadriBookDlTimers[bookId] = handle;
+
+      const elapsedNow = Date.now() - startedAt;
+      if (elapsedNow >= durationMs + BOOK_DL_DONE_HOLD_MS) {
+        hideAndReset();
+        return;
+      }
+
+      if (barWrap) barWrap.classList.remove('hidden');
+      setBtnBusy(true, !isResume);
+
+      const enterDonePhase = (snapInstant) => {
+        setBarVisual(100, true, snapInstant);
+        const remainingHold = Math.max(0, (startedAt + durationMs + BOOK_DL_DONE_HOLD_MS) - Date.now());
+        handle.timeout = setTimeout(hideAndReset, remainingHold);
+      };
+
+      if (elapsedNow >= durationMs) {
+        enterDonePhase(Boolean(isResume));
+        return;
+      }
+
+      let snappedFirst = Boolean(isResume);
+      const tick = () => {
+        if (window.__tahadriBookDlTimers[bookId] !== handle) return;
+        const elapsed = Math.max(0, Date.now() - startedAt);
+        if (elapsed >= durationMs) {
+          handle.raf = 0;
+          enterDonePhase(false);
+          return;
+        }
+        const t = Math.min(1, elapsed / durationMs);
+        const eased = 1 - Math.pow(1 - t, 2.2);
+        setBarVisual(eased * 100, false, snappedFirst);
+        snappedFirst = false;
+        handle.raf = requestAnimationFrame(tick);
+      };
+
+      tick();
+    }
+
+    function syncActiveBookDlBars() {
+      const grid = document.getElementById('booksGrid');
+      if (!grid || !Array.isArray(siteData.books)) return;
+      const states = readBookDlStates();
+      siteData.books.forEach((b, idx) => {
+        const bookId = getBookDlId(b, idx);
+        const entry = states[bookId];
+        if (entry) {
+          driveBookDlBar(grid, idx, bookId, entry, true);
+        }
+      });
+    }
+
+    if (!window.__tahadriBookDlResumeBound) {
+      window.__tahadriBookDlResumeBound = true;
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') syncActiveBookDlBars();
+      });
+      window.addEventListener('pageshow', syncActiveBookDlBars);
+    }
+
     function renderBooks() {
       const grid = document.getElementById('booksGrid');
       const searchInp = document.getElementById('bookSearchInput');
       const q = normalizeArabicSearch(searchInp ? searchInp.value : '');
+      if (window.__tahadriBookDlTimers) {
+        Object.keys(window.__tahadriBookDlTimers).forEach(cancelBookDlTimer);
+      }
       grid.innerHTML = '';
       const filtered = siteData.books
         .map((b, idx) => ({ b, idx }))
@@ -6752,6 +6960,18 @@
         return;
       }
       filtered.forEach(({ b, idx }) => {
+        const { dlUrl, dlFilename, isSupabasePublic } = buildBookDlMeta(b);
+        const hasUrl = Boolean(dlUrl);
+        const targetAttr = (!isSupabasePublic && hasUrl) ? ' target="_blank"' : '';
+        const dlControlHtml = hasUrl
+          ? `<a href="${escapeDlAttr(dlUrl)}" download="${escapeDlAttr(dlFilename)}" rel="noopener"${targetAttr} data-dl-book="${idx}" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap">
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+              <span>تنزيل</span>
+            </a>`
+          : `<button type="button" data-dl-book="${idx}" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap">
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+              <span>تنزيل</span>
+            </button>`;
         const card = document.createElement('div');
         card.className = 'bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col gap-3.5';
         card.innerHTML = `
@@ -6768,10 +6988,7 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0 pt-3 border-t border-slate-100">
-            <button type="button" data-dl-book="${idx}" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed">
-              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-              <span>تنزيل</span>
-            </button>
+            ${dlControlHtml}
             <button type="button" data-preview-book="${idx}" title="معاينة داخل الموقع" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap">
               <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
               <span>معاينة</span>
@@ -6836,28 +7053,22 @@
         });
       });
 
-      grid.querySelectorAll('[data-dl-book]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          if (btn.disabled || btn.dataset.downloading === '1') return;
-          const idx = Number(btn.dataset.dlBook);
+      grid.querySelectorAll('[data-dl-book]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          const idx = Number(el.dataset.dlBook);
           const b = siteData.books[idx];
           if (!b || !b.url) {
+            e.preventDefault();
             showToast(`لم يتم رفع ملف ${b ? b.title : 'الكتاب'} بعد — ارفعه من «إضافة كتاب أو ملزمة جديدة»`);
             return;
           }
-          const cleanTitle = (b.title || 'book').trim().replace(/[\\/:*?"<>|]/g, '-');
-          const dlFilename = cleanTitle.toLowerCase().endsWith('.pdf') ? cleanTitle : `${cleanTitle}.pdf`;
-          let dlUrl = b.url;
-          if (dlUrl.includes('/storage/v1/object/public/')) {
-            const baseDlUrl = dlUrl.replace(/([?&])download=[^&]*/i, '$1').replace(/[?&]$/, '');
-            const sep = baseDlUrl.includes('?') ? '&' : '?';
-            dlUrl = `${baseDlUrl}${sep}download=${encodeURIComponent(dlFilename)}`;
-          }
+          const { dlUrl } = buildBookDlMeta(b);
           const ua = navigator.userAgent || '';
           const isAndroid = /Android/i.test(ua);
           const isInApp = /;\s*wv\b|FBAN|FBAV|FB_IAB|Messenger|Instagram|Telegram|WhatsApp|Viber|Discord|LinkedIn|Pinterest|MicroMessenger|BytedanceWebview|Musical_ly|TikTok|Snapchat|Line\/|Twitter/i.test(ua);
 
           if (isAndroid && isInApp && /^https?:\/\//i.test(dlUrl)) {
+            e.preventDefault();
             const isHttps = dlUrl.toLowerCase().startsWith('https://');
             const stripped = dlUrl.replace(/^https?:\/\//i, '');
             const scheme = isHttps ? 'https' : 'http';
@@ -6865,120 +7076,22 @@
             return;
           }
 
-          const triggerDirectDownload = (href, isBlob = false) => {
-            const a = document.createElement('a');
-            a.href = href;
-            a.download = dlFilename;
-            if (!isBlob) {
-              a.target = '_blank';
-              a.rel = 'noopener';
-            }
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-          };
-
-          const barWrap = grid.querySelector(`[data-dl-bar-idx="${idx}"]`);
-          const labelEl = grid.querySelector(`[data-dl-label-idx="${idx}"]`);
-          const pctEl = grid.querySelector(`[data-dl-pct-idx="${idx}"]`);
-          const fillEl = grid.querySelector(`[data-dl-fill-idx="${idx}"]`);
-
-          btn.disabled = true;
-          btn.dataset.downloading = '1';
-
-          const setPct = (val) => {
-            const clamped = Math.max(0, Math.min(100, Math.round(val)));
-            if (fillEl) fillEl.style.width = `${clamped}%`;
-            if (pctEl) pctEl.textContent = `${clamped}%`;
-          };
-
-          if (barWrap) barWrap.classList.remove('hidden');
-          if (labelEl) {
-            labelEl.textContent = 'جارٍ التنزيل...';
-            labelEl.classList.remove('is-done');
-          }
-          if (fillEl) fillEl.classList.remove('is-done');
-          setPct(0);
-
-          const finishBar = () => {
-            setPct(100);
-            if (labelEl) {
-              labelEl.textContent = 'تم بدء التنزيل ✓';
-              labelEl.classList.add('is-done');
-            }
-            if (fillEl) fillEl.classList.add('is-done');
-            setTimeout(() => {
-              if (barWrap) barWrap.classList.add('hidden');
-              if (labelEl) {
-                labelEl.textContent = 'جارٍ التنزيل...';
-                labelEl.classList.remove('is-done');
-              }
-              if (fillEl) {
-                fillEl.classList.remove('is-done');
-                fillEl.style.width = '0%';
-              }
-              if (pctEl) pctEl.textContent = '0%';
-              btn.disabled = false;
-              delete btn.dataset.downloading;
-            }, 2000);
-          };
-
-          const animateFallbackProgress = (durationMs = 2500) => {
-            const startAt = performance.now();
-            const step = (now) => {
-              const t = Math.min(1, (now - startAt) / durationMs);
-              const eased = 1 - Math.pow(1 - t, 2.2);
-              setPct(eased * 100);
-              if (t < 1) requestAnimationFrame(step);
-              else finishBar();
-            };
-            requestAnimationFrame(step);
-          };
-
-          const isExternalDrive = /drive\.google\.com|docs\.google\.com/i.test(dlUrl);
-          if (isExternalDrive || typeof window.fetch !== 'function' || typeof ReadableStream === 'undefined') {
-            triggerDirectDownload(dlUrl, false);
-            animateFallbackProgress(2500);
-            return;
-          }
-
-          try {
-            const res = await fetch(dlUrl, { mode: 'cors' });
-            if (!res.ok || !res.body || typeof res.body.getReader !== 'function') {
-              throw new Error('stream unavailable');
-            }
-            const headerLen = parseInt(res.headers.get('content-length') || '0', 10);
-            const cachedLen = (window.__tahadriBookSizes && window.__tahadriBookSizes[b.url]) || 0;
-            const total = headerLen > 0 ? headerLen : cachedLen;
-            const reader = res.body.getReader();
-            const chunks = [];
-            let received = 0;
-
-            while (true) {
-              const { done, value } = await reader.read();
-              if (done) break;
-              if (value) {
-                chunks.push(value);
-                received += value.byteLength;
-                if (total > 0) {
-                  setPct(Math.min(99, (received / total) * 100));
-                } else {
-                  const approx = Math.min(92, (received / (received + 512 * 1024)) * 100);
-                  setPct(approx);
-                }
-              }
-            }
-
-            const blob = new Blob(chunks, { type: res.headers.get('content-type') || 'application/pdf' });
-            const blobUrl = URL.createObjectURL(blob);
-            triggerDirectDownload(blobUrl, true);
-            setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch (_) {} }, 15000);
-            finishBar();
-          } catch (_) {
-            triggerDirectDownload(dlUrl, false);
-            animateFallbackProgress(2500);
-          }
+          // لا نستدعي preventDefault حتى يبدأ المتصفح التنزيل الأصلي فوراً في إشعارات وقائمة تنزيلات Chrome
+          const bookId = getBookDlId(b, idx);
+          if (el.dataset.downloading === '1') return;
+          const startedAt = Date.now();
+          saveBookDlState(bookId, startedAt, BOOK_DL_DURATION_MS);
+          driveBookDlBar(grid, idx, bookId, { startedAt, duration: BOOK_DL_DURATION_MS }, false);
         });
+      });
+
+      // استعادة أي شريط تنزيل أخضر نشط تلقائياً بعد العودة للموقع أو إعادة رسم البطاقات
+      const activeStates = readBookDlStates();
+      filtered.forEach(({ b, idx }) => {
+        const bookId = getBookDlId(b, idx);
+        if (activeStates[bookId]) {
+          driveBookDlBar(grid, idx, bookId, activeStates[bookId], true);
+        }
       });
 
       grid.querySelectorAll('[data-edit-book]').forEach(btn => {
