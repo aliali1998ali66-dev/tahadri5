@@ -24,17 +24,33 @@ const staticFiles = new Set([
   'icon-512.png'
 ]);
 
+function sendNoCacheFile(res, filePath) {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+  res.setHeader('Surrogate-Control', 'no-store');
+  return res.sendFile(filePath);
+}
+
+app.get('/', (req, res) => {
+  return sendNoCacheFile(res, path.join(__dirname, 'index.html'));
+});
+
 app.get('/:file', (req, res, next) => {
   const file = req.params.file;
   if (staticFiles.has(file)) {
-    return res.sendFile(path.join(__dirname, file));
+    const filePath = path.join(__dirname, file);
+    if (file === 'index.html' || file === 'sw.js') {
+      return sendNoCacheFile(res, filePath);
+    }
+    return res.sendFile(filePath);
   }
   return next();
 });
 
 app.use((req, res) => {
   if (req.method === 'GET' || req.method === 'HEAD') {
-    return res.sendFile(path.join(__dirname, 'index.html'));
+    return sendNoCacheFile(res, path.join(__dirname, 'index.html'));
   }
   return res.status(404).send('Not found');
 });

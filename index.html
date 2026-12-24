@@ -2104,8 +2104,11 @@
       background-color: #ffffff;
       border: 1px solid #cbd5e1;
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
-      z-index: 45;
+      z-index: 60;
       color: #0f172a;
+    }
+    #tgPeerTypingIndicator.hidden {
+      display: none !important;
     }
     @keyframes tcTgTypingBounce {
       0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
@@ -2268,6 +2271,20 @@
     }
     html.dark #studentReportModal .tc-tg-room-menu button:hover {
       background-color: #334155 !important;
+    }
+    html.dark #studentReportModal #tgDeleteContactConfirmBox {
+      background-color: rgba(244, 63, 94, 0.16) !important;
+      border-color: rgba(251, 113, 133, 0.45) !important;
+    }
+    html.dark #studentReportModal #tgDeleteContactConfirmBox > div:first-child {
+      color: #fecdd3 !important;
+    }
+    html.dark #studentReportModal #tgBlockConfirmBox {
+      background-color: rgba(245, 158, 11, 0.16) !important;
+      border-color: rgba(251, 191, 36, 0.45) !important;
+    }
+    html.dark #studentReportModal #tgBlockConfirmBox > div:first-child {
+      color: #fde68a !important;
     }
     html.dark #studentReportModal .tc-tg-verify-card-ok {
       background-color: rgba(16, 185, 129, 0.16) !important;
@@ -4741,7 +4758,7 @@
       <!-- واجهة المحادثة النشطة -->
       <div id="tgChatView" class="hidden flex-1 min-h-0 flex flex-col">
         <!-- رأس المحادثة -->
-        <div class="tc-tg-header px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="tc-tg-header relative z-20 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2 min-w-0 flex-1">
             <button id="tgBackToListBtn" type="button" class="tc-tg-header-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer shrink-0">→ القائمة</button>
             <div id="tgPeerAvatar" class="w-8 h-8 rounded-full bg-white/25 text-white flex items-center justify-center font-black text-xs overflow-hidden shrink-0">؟</div>
@@ -4759,7 +4776,7 @@
             <button id="tgRoomRefreshBtn" type="button" class="tc-tg-header-btn px-2 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer" title="تحديث الرسائل">تحديث</button>
             <div class="relative">
               <button id="tgRoomOptionsBtn" type="button" class="tc-tg-header-btn w-8 h-8 rounded-xl flex items-center justify-center text-base font-black cursor-pointer" title="خيارات المحادثة" aria-label="خيارات المحادثة" aria-expanded="false">⋮</button>
-              <div id="tgRoomOptionsMenu" class="hidden tc-tg-room-menu absolute left-0 top-10 w-56 rounded-2xl p-1.5 space-y-1">
+              <div id="tgRoomOptionsMenu" class="hidden tc-tg-room-menu absolute left-0 top-10 w-56 max-w-[calc(100vw-2rem)] rounded-2xl p-1.5 space-y-1">
                 <button id="tgDeleteContactMenuBtn" type="button" class="w-full text-right px-3 py-2 rounded-xl text-xs font-extrabold text-rose-600 hover:bg-rose-50 cursor-pointer transition-colors">🗑 حذف الشخص</button>
                 <div id="tgDeleteContactConfirmBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-2 space-y-1.5">
                   <div class="text-[11px] font-extrabold text-rose-800">حذف الشخص ومسح الرسائل لديك؟</div>
