@@ -1304,6 +1304,143 @@
       word-break: normal;
     }
 
+    /* Calculator cell status tinting & smart summary (Light + Dark) */
+    #calculator td.calc-avg-good {
+      background-color: #ecfdf5;
+    }
+    #calculator td.calc-avg-near {
+      background-color: #fffbeb;
+    }
+    #calculator td.calc-avg-low {
+      background-color: #fff1f2;
+    }
+    html.dark #calculator td.calc-avg-good {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+    }
+    html.dark #calculator td.calc-avg-near {
+      background-color: rgba(245, 158, 11, 0.18) !important;
+    }
+    html.dark #calculator td.calc-avg-low {
+      background-color: rgba(244, 63, 94, 0.18) !important;
+    }
+    #calculator .calc-avg-text-good { color: #047857; font-weight: 900; }
+    #calculator .calc-avg-text-near { color: #b45309; font-weight: 900; }
+    #calculator .calc-avg-text-low { color: #be123c; font-weight: 900; }
+    html.dark #calculator .calc-avg-text-good { color: #6ee7b7 !important; }
+    html.dark #calculator .calc-avg-text-near { color: #fcd34d !important; }
+    html.dark #calculator .calc-avg-text-low { color: #fda4af !important; }
+
+    #calculator .calc-term2-hint {
+      font-size: 9.5px;
+      line-height: 1.3;
+      margin-top: 2px;
+      font-weight: 700;
+    }
+    @media (min-width: 640px) {
+      #calculator .calc-term2-hint { font-size: 10.5px; }
+    }
+    #calculator .calc-hint-ok { color: #047857; }
+    #calculator .calc-hint-warn { color: #b45309; }
+    #calculator .calc-hint-bad { color: #be123c; }
+    html.dark #calculator .calc-hint-ok { color: #6ee7b7 !important; }
+    html.dark #calculator .calc-hint-warn { color: #fcd34d !important; }
+    html.dark #calculator .calc-hint-bad { color: #fda4af !important; }
+
+    #calculator .calc-smart-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+    html.dark #calculator .calc-smart-card {
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.92), rgba(11, 17, 32, 0.96)) !important;
+      border-color: rgba(129, 140, 248, 0.28) !important;
+      color: #f1f5f9 !important;
+    }
+    #calculator .calc-stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+    html.dark #calculator .calc-stat-box {
+      background: rgba(30, 41, 59, 0.72) !important;
+      border-color: rgba(148, 163, 184, 0.24) !important;
+      color: #f1f5f9 !important;
+    }
+    #calculator .calc-stat-label {
+      color: #64748b;
+    }
+    html.dark #calculator .calc-stat-label {
+      color: #cbd5e1 !important;
+    }
+    #calculator .calc-progress-track {
+      position: relative;
+      width: 100%;
+      height: 12px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    html.dark #calculator .calc-progress-track {
+      background: rgba(51, 65, 85, 0.85) !important;
+    }
+    #calculator .calc-progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.28s ease, background 0.28s ease;
+    }
+    #calculator .calc-progress-marker85 {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 85%;
+      width: 2px;
+      background: rgba(15, 23, 42, 0.5);
+      pointer-events: none;
+    }
+    html.dark #calculator .calc-progress-marker85 {
+      background: rgba(248, 250, 252, 0.7) !important;
+    }
+    #calculator .calc-banner-neutral {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    #calculator .calc-banner-warn {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+    #calculator .calc-banner-good {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+    #calculator .calc-banner-bad {
+      background: #fff1f2;
+      color: #9f1239;
+      border: 1px solid #fda4af;
+    }
+    html.dark #calculator .calc-banner-neutral {
+      background: rgba(30, 41, 59, 0.8) !important;
+      color: #e2e8f0 !important;
+      border-color: rgba(148, 163, 184, 0.3) !important;
+    }
+    html.dark #calculator .calc-banner-warn {
+      background: rgba(245, 158, 11, 0.16) !important;
+      color: #fde68a !important;
+      border-color: rgba(251, 191, 36, 0.4) !important;
+    }
+    html.dark #calculator .calc-banner-good {
+      background: rgba(16, 185, 129, 0.18) !important;
+      color: #a7f3d0 !important;
+      border-color: rgba(52, 211, 153, 0.42) !important;
+    }
+    html.dark #calculator .calc-banner-bad {
+      background: rgba(244, 63, 94, 0.18) !important;
+      color: #fecdd3 !important;
+      border-color: rgba(251, 113, 133, 0.42) !important;
+    }
+
     /* ===== Soft Theme-Reactive Ambient Background (Layer behind content) ===== */
     #tcAmbientBg {
       position: fixed;
@@ -3428,31 +3565,36 @@
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900">حاسبة الإعفاء — الخامس الأدبي</h2>
           <p class="text-slate-600 text-xs sm:text-sm mt-1">أكتب درجات النصف الأول ونصف السنة والنصف الثاني لكل مادة.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2" data-html2canvas-ignore="true">
           <button id="editCalcSubjectsBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold shadow-sm cursor-pointer">
             تعديل المواد
           </button>
           <button id="fillSampleBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold shadow-sm cursor-pointer">
-            مثال تجريبي
+            مثال جاهز
           </button>
-          <button id="resetGradesBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
+          <button id="resetGradesBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold shadow-sm cursor-pointer">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
-            <span>مسح الدرجات</span>
+            <span>مسح درجاتي</span>
           </button>
+          <div id="resetGradesConfirmWrap" class="hidden inline-flex items-center gap-1.5 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-400/40 rounded-xl px-2.5 py-1.5">
+            <span class="text-[11px] font-extrabold text-rose-700 dark:text-rose-200">متأكد؟</span>
+            <button id="confirmResetGradesBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold cursor-pointer">نعم، مسح</button>
+            <button id="cancelResetGradesBtn" type="button" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 text-[11px] font-bold cursor-pointer">إلغاء</button>
+          </div>
         </div>
       </div>
 
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-900/5 overflow-hidden">
+      <div id="calculatorCaptureCard" class="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-900/5 overflow-hidden">
         <div class="w-full overflow-x-hidden">
           <table class="w-full table-fixed text-center border-collapse">
             <colgroup>
-              <col class="w-[29%] sm:w-[30%]" />
-              <col class="w-[18%] sm:w-[17.5%]" />
-              <col class="w-[18%] sm:w-[17.5%]" />
-              <col class="w-[18%] sm:w-[17.5%]" />
-              <col class="w-[17%] sm:w-[17.5%]" />
+              <col class="w-[31%] sm:w-[32%]" />
+              <col class="w-[17.5%] sm:w-[17%]" />
+              <col class="w-[17.5%] sm:w-[17%]" />
+              <col class="w-[17.5%] sm:w-[17%]" />
+              <col class="w-[16.5%] sm:w-[17%]" />
             </colgroup>
             <thead>
               <tr class="bg-gradient-to-l from-indigo-900 via-indigo-800 to-violet-800 text-white">
@@ -3470,26 +3612,78 @@
         <div class="p-4 sm:p-6 bg-slate-50/80 border-t border-slate-200 space-y-4">
           <div class="rounded-2xl bg-gradient-to-l from-amber-400 to-yellow-400 text-slate-950 px-5 py-3.5 shadow-md shadow-amber-500/15 flex items-center justify-between gap-3">
             <span class="font-black text-sm sm:text-base">المعدل العام للسعي السنوي</span>
-            <span id="annualAverageValue" class="font-black text-lg sm:text-xl">أكمل الدرجات</span>
+            <span id="annualAverageValue" class="font-black text-lg sm:text-xl tabular-nums">أكمل الدرجات</span>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 text-center space-y-3 shadow-sm">
-            <div class="text-sm font-black text-slate-800">ملاحظات النتائج:</div>
-            <div id="individualSummaryText" class="text-xs sm:text-sm font-bold text-slate-500">
-              أدخل الدرجات الثلاث لكل المواد لإظهار نتيجة الإعفاء العام. اكتملت درجات 0 من 12 مواد.
+          <!-- بطاقة ملخص الإعفاء الذكية -->
+          <div id="calcSmartSummaryCard" class="calc-smart-card rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-black">ملخص الإعفاء الذكي</div>
+              <div id="calcOverallPctLabel" class="text-xs sm:text-sm font-black tabular-nums text-indigo-600 dark:text-indigo-300">0.00 / 100%</div>
             </div>
-            <div id="individualReasonText" class="hidden text-xs font-bold text-slate-500">(لأنك حصلت على 90 أو أكثر في هذه المواد)</div>
-            <div id="generalExemptionBox" class="rounded-xl px-4 py-3 bg-slate-100 text-slate-600 text-xs sm:text-sm font-black border border-slate-200">
+
+            <div class="space-y-1.5">
+              <div class="calc-progress-track" aria-label="شريط التقدم نحو معدل 100%">
+                <div id="calcProgressBar" class="calc-progress-fill" style="width: 0%; background: #94a3b8;"></div>
+                <div class="calc-progress-marker85" title="حد الإعفاء العام 85%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[10.5px] font-bold calc-stat-label">
+                <span>0%</span>
+                <span>حد الإعفاء العام: 85%</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <div id="generalExemptionBox" class="calc-banner-neutral rounded-xl px-4 py-3 text-xs sm:text-sm font-black text-center leading-relaxed">
               الإعفاء الفردي: لا توجد مادة مكتملة بلغت 90% بعد.
             </div>
-            <div id="neededGradesBox" class="hidden rounded-2xl px-4 py-3 bg-indigo-50/70 border border-indigo-200 text-right space-y-1.5">
-              <div class="text-xs font-black text-indigo-800">كم درجة باقيلك للإعفاء؟</div>
-              <div id="neededGradesList" class="space-y-1 text-xs font-bold text-slate-700"></div>
+
+            <div id="calcPointsNeededBox" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-extrabold text-center calc-banner-warn"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="calc-stat-box rounded-xl p-3 text-center">
+                <div class="text-[11px] font-bold calc-stat-label">الإعفاء الفردي (≥ 90)</div>
+                <div id="calcStatIndividualCount" class="text-sm sm:text-base font-black mt-0.5 tabular-nums text-emerald-600 dark:text-emerald-300">0 من 12</div>
+              </div>
+              <div class="calc-stat-box rounded-xl p-3 text-center">
+                <div class="text-[11px] font-bold calc-stat-label">المواد المكتملة</div>
+                <div id="calcStatCompletedCount" class="text-sm sm:text-base font-black mt-0.5 tabular-nums">0 من 12</div>
+              </div>
+              <div class="calc-stat-box rounded-xl p-3 text-center">
+                <div class="text-[11px] font-bold calc-stat-label">أقل مادة تحتاج تركيز</div>
+                <div id="calcStatLowestSubject" class="text-xs sm:text-sm font-black mt-0.5 break-words">—</div>
+              </div>
+            </div>
+
+            <div id="individualSummaryText" class="text-xs sm:text-sm font-bold text-center text-slate-500 dark:text-slate-300">
+              أدخل الدرجات الثلاث لكل المواد لإظهار نتيجة الإعفاء العام. اكتملت درجات 0 من 12 مواد.
+            </div>
+            <div id="individualReasonText" class="hidden text-[11px] font-bold text-center text-slate-500 dark:text-slate-400">(لأنك حصلت على 90 أو أكثر في هذه المواد)</div>
+
+            <div id="neededGradesBox" class="hidden rounded-2xl px-4 py-3 bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-400/30 text-right space-y-1.5">
+              <div class="text-xs font-black text-indigo-800 dark:text-indigo-200">كم درجة باقيلك للإعفاء؟</div>
+              <div id="neededGradesList" class="space-y-1 text-xs font-bold text-slate-700 dark:text-slate-200"></div>
+            </div>
+
+            <!-- أزرار حفظ النتيجة كصورة وخطة الذكاء الاصطناعي -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1" data-html2canvas-ignore="true">
+              <button id="saveCalcImageBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer transition-colors disabled:opacity-60">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>حفظ نتيجتي كصورة</span>
+              </button>
+              <button id="calcAiPlanBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer transition-all">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+                </svg>
+                <span>خطة رفع درجاتي (بالذكاء الاصطناعي)</span>
+              </button>
             </div>
           </div>
 
-          <p class="text-[11px] sm:text-xs text-slate-500 text-center leading-relaxed px-2">
-            الحساب هو (النصف الأول + نصف السنة + النصف الثاني) ÷ 3 لكل مادة. الإعفاء الفردي من 90%، والعام من معدل 85% بشرط ألا تقل أي مادة عن 75%. الحاسبة تقديرية بحسب الشروط المذكورة، وقد تختلف التعليمات وتعديل الكسور من سنة لأخرى؛ تأكد من مدرستك. الحساب يتم على جهازك ولا تُرسل الدرجات إلى الموقع.
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 text-center leading-relaxed px-2">
+            الحساب هو (النصف الأول + نصف السنة + النصف الثاني) ÷ 3 لكل مادة. الإعفاء الفردي من 90%، والعام من معدل 85% بشرط استيفاء الحد الأدنى للمواد (العربي ≥ 75، الفنية ≥ 85، وبقية المواد ≥ 75). تُحفظ درجاتك تلقائياً على جهازك ولا تُرسل إلى الموقع.
           </p>
         </div>
       </div>
@@ -5771,32 +5965,97 @@
       return (a + b + c) / 3;
     }
 
+    function getSubjectMinForGeneral(subjectName) {
+      const s = String(subjectName || '').trim();
+      if (s.includes('فني')) return 85; // الفنية ≥ 85
+      return 75; // العربي ≥ 75 وبقية المواد ≥ 75
+    }
+
+    function getCalcAvgVisualState(avg, subjectName) {
+      if (avg === null) return { cellClass: '', textClass: 'text-slate-400' };
+      const minReq = getSubjectMinForGeneral(subjectName);
+      if (avg >= 90 || (avg >= 85 && avg >= minReq)) {
+        return { cellClass: 'calc-avg-good', textClass: 'calc-avg-text-good' };
+      }
+      if (avg >= minReq) {
+        return { cellClass: 'calc-avg-near', textClass: 'calc-avg-text-near' };
+      }
+      return { cellClass: 'calc-avg-low', textClass: 'calc-avg-text-low' };
+    }
+
+    function getTerm2NeededHint(g) {
+      const s1 = normalizeScoreDigits(g.g1);
+      const s2 = normalizeScoreDigits(g.g2);
+      const s3 = normalizeScoreDigits(g.g3);
+      if (s3 !== '' || s1 === '' || s2 === '') return { text: '', cls: '' };
+      const a = Number(s1), b = Number(s2);
+      if (Number.isNaN(a) || Number.isNaN(b)) return { text: '', cls: '' };
+      const sum = a + b;
+      const minReq = getSubjectMinForGeneral(g.name);
+      const target = 85;
+      const needTarget = Math.ceil(target * 3 - sum);
+      const needMin = Math.ceil(minReq * 3 - sum);
+
+      if (needTarget <= 0) {
+        return { text: 'ضمنت 85+ بالنصف الثاني ✓', cls: 'calc-hint-ok' };
+      }
+      if (needTarget <= 100) {
+        return { text: `تحتاج ${needTarget} بالنصف الثاني للوصول إلى ${target}`, cls: needTarget >= 92 ? 'calc-hint-warn' : 'calc-hint-ok' };
+      }
+      if (minReq < target && needMin <= 100) {
+        const extra = needMin > 0 ? `تحتاج ${needMin} لحد ${minReq}` : `ضمنت حد ${minReq}`;
+        return { text: `الهدف ${target} غير متاح رياضياً (${extra})`, cls: 'calc-hint-warn' };
+      }
+      return { text: `الهدف ${target} غير متاح رياضياً`, cls: 'calc-hint-bad' };
+    }
+
+    function updateRowInlineState(idx) {
+      const g = grades[idx];
+      if (!g) return;
+      const avg = rowAvg(g);
+      const state = getCalcAvgVisualState(avg, g.name);
+      const span = calcBody.querySelector(`[data-avg-idx="${idx}"]`);
+      const cell = calcBody.querySelector(`[data-avg-cell="${idx}"]`);
+      if (cell) {
+        cell.classList.remove('calc-avg-good', 'calc-avg-near', 'calc-avg-low');
+        if (state.cellClass) cell.classList.add(state.cellClass);
+      }
+      if (span) {
+        span.textContent = avg === null ? '—' : Math.round(avg).toString();
+        span.className = `text-xs sm:text-sm md:text-base tabular-nums ${state.textClass}`;
+      }
+      const hintEl = calcBody.querySelector(`[data-hint-idx="${idx}"]`);
+      if (hintEl) {
+        const hint = getTerm2NeededHint(g);
+        hintEl.textContent = hint.text;
+        hintEl.className = hint.text ? `calc-term2-hint ${hint.cls}` : 'hidden';
+      }
+    }
+
     function renderCalculator() {
       calcBody.innerHTML = '';
       grades.forEach((g, idx) => {
         const avg = rowAvg(g);
-        let avgDisplay = '—';
-        let avgClass = 'text-slate-400';
-        if (avg !== null) {
-          avgDisplay = Math.round(avg).toString();
-          if (avg >= 90) avgClass = 'text-emerald-600 font-black';
-          else if (avg >= 75) avgClass = 'text-indigo-700 font-black';
-          else avgClass = 'text-rose-600 font-black';
-        }
+        const avgDisplay = avg === null ? '—' : Math.round(avg).toString();
+        const state = getCalcAvgVisualState(avg, g.name);
+        const hint = getTerm2NeededHint(g);
 
         const tr = document.createElement('tr');
         tr.className = idx % 2 === 0 ? 'bg-white hover:bg-indigo-50/30' : 'bg-slate-50/70 hover:bg-indigo-50/30';
         tr.innerHTML = `
-          <td class="py-2 px-1.5 sm:py-2.5 sm:px-3 text-right">
-            <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-              <span class="hidden sm:flex w-6 h-6 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80 items-center justify-center text-[11px] font-black shrink-0">${idx + 1}</span>
-              <span class="font-bold text-slate-800 text-[11px] sm:text-xs md:text-sm leading-tight break-words min-w-0">${g.name}</span>
+          <td class="py-2 px-1.5 sm:py-2.5 sm:px-3 text-right align-middle">
+            <div class="flex items-start gap-1.5 sm:gap-2 min-w-0">
+              <span class="hidden sm:flex w-6 h-6 mt-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80 items-center justify-center text-[11px] font-black shrink-0">${idx + 1}</span>
+              <div class="min-w-0 flex-1">
+                <div class="font-bold text-slate-800 dark:text-slate-100 text-[11px] sm:text-xs md:text-sm leading-tight break-words">${g.name}</div>
+                <div data-hint-idx="${idx}" class="${hint.text ? `calc-term2-hint ${hint.cls}` : 'hidden'}">${hint.text}</div>
+              </div>
             </div>
           </td>
-          <td class="py-2 px-0.5 sm:py-2.5 sm:px-1"><input type="text" inputmode="numeric" maxlength="5" placeholder="—" value="${g.g1}" data-gidx="${idx}" data-field="g1" class="calc-input w-11 sm:w-14 md:w-16 max-w-full text-center py-1 px-0.5 sm:py-1.5 sm:px-1.5 rounded-lg sm:rounded-xl border border-slate-300 bg-white focus:border-indigo-600 font-bold text-slate-900 text-xs sm:text-sm" /></td>
-          <td class="py-2 px-0.5 sm:py-2.5 sm:px-1"><input type="text" inputmode="numeric" maxlength="5" placeholder="—" value="${g.g2}" data-gidx="${idx}" data-field="g2" class="calc-input w-11 sm:w-14 md:w-16 max-w-full text-center py-1 px-0.5 sm:py-1.5 sm:px-1.5 rounded-lg sm:rounded-xl border border-slate-300 bg-white focus:border-indigo-600 font-bold text-slate-900 text-xs sm:text-sm" /></td>
-          <td class="py-2 px-0.5 sm:py-2.5 sm:px-1"><input type="text" inputmode="numeric" maxlength="5" placeholder="—" value="${g.g3}" data-gidx="${idx}" data-field="g3" class="calc-input w-11 sm:w-14 md:w-16 max-w-full text-center py-1 px-0.5 sm:py-1.5 sm:px-1.5 rounded-lg sm:rounded-xl border border-slate-300 bg-white focus:border-indigo-600 font-bold text-slate-900 text-xs sm:text-sm" /></td>
-          <td class="py-2 px-0.5 sm:py-2.5 sm:px-1.5"><span data-avg-idx="${idx}" class="text-xs sm:text-sm md:text-base tabular-nums ${avgClass}">${avgDisplay}</span></td>
+          <td class="py-2 px-0.5 sm:py-2.5 sm:px-1 align-middle"><input type="text" inputmode="numeric" maxlength="5" placeholder="—" value="${g.g1}" data-gidx="${idx}" data-field="g1" class="calc-input w-11 sm:w-14 md:w-16 max-w-full text-center py-1 px-0.5 sm:py-1.5 sm:px-1.5 rounded-lg sm:rounded-xl border border-slate-300 bg-white focus:border-indigo-600 font-bold text-slate-900 text-xs sm:text-sm" /></td>
+          <td class="py-2 px-0.5 sm:py-2.5 sm:px-1 align-middle"><input type="text" inputmode="numeric" maxlength="5" placeholder="—" value="${g.g2}" data-gidx="${idx}" data-field="g2" class="calc-input w-11 sm:w-14 md:w-16 max-w-full text-center py-1 px-0.5 sm:py-1.5 sm:px-1.5 rounded-lg sm:rounded-xl border border-slate-300 bg-white focus:border-indigo-600 font-bold text-slate-900 text-xs sm:text-sm" /></td>
+          <td class="py-2 px-0.5 sm:py-2.5 sm:px-1 align-middle"><input type="text" inputmode="numeric" maxlength="5" placeholder="—" value="${g.g3}" data-gidx="${idx}" data-field="g3" class="calc-input w-11 sm:w-14 md:w-16 max-w-full text-center py-1 px-0.5 sm:py-1.5 sm:px-1.5 rounded-lg sm:rounded-xl border border-slate-300 bg-white focus:border-indigo-600 font-bold text-slate-900 text-xs sm:text-sm" /></td>
+          <td data-avg-cell="${idx}" class="py-2 px-0.5 sm:py-2.5 sm:px-1.5 align-middle transition-colors ${state.cellClass}"><span data-avg-idx="${idx}" class="text-xs sm:text-sm md:text-base tabular-nums ${state.textClass}">${avgDisplay}</span></td>
         `;
         calcBody.appendChild(tr);
       });
@@ -5816,15 +6075,7 @@
           if (e.target.value !== v) e.target.value = v;
           grades[idx][field] = v;
           saveGrades();
-          const avg = rowAvg(grades[idx]);
-          const span = calcBody.querySelector(`[data-avg-idx="${idx}"]`);
-          if (span) {
-            if (avg === null) { span.textContent = '—'; span.className = 'text-xs sm:text-sm md:text-base tabular-nums text-slate-400'; }
-            else {
-              span.textContent = Math.round(avg).toString();
-              span.className = avg >= 90 ? 'text-xs sm:text-sm md:text-base tabular-nums text-emerald-600 font-black' : avg >= 75 ? 'text-xs sm:text-sm md:text-base tabular-nums text-indigo-700 font-black' : 'text-xs sm:text-sm md:text-base tabular-nums text-rose-600 font-black';
-            }
-          }
+          updateRowInlineState(idx);
           updateCalcSummary();
         });
       });
@@ -5846,15 +6097,16 @@
         const missing = vals.filter(x => x.v === '' || Number.isNaN(Number(x.v)));
         if (filled.length === 2 && missing.length === 1) {
           const sum = Number(filled[0].v) + Number(filled[1].v);
+          const minReq = getSubjectMinForGeneral(g.name);
           const need90 = Math.ceil(270 - sum);
-          const need75 = Math.ceil(225 - sum);
+          const needMin = Math.ceil(minReq * 3 - sum);
           let msg = '';
           if (need90 <= 0) msg = `مبروك! ضامن الإعفاء الفردي (90%) مهما كانت درجة ${missing[0].label}.`;
-          else if (need90 <= 100) msg = `تحتاج <strong class="text-indigo-700">${need90}</strong> في ${missing[0].label} للإعفاء الفردي (90%)`;
-          else if (need75 <= 0) msg = `ضامن شرط 75% للإعفاء العام (صعب 90%).`;
-          else if (need75 <= 100) msg = `تحتاج <strong class="text-amber-700">${need75}</strong> في ${missing[0].label} للبقاء ضمن شرط 75% (تجاوزت 90%).`;
-          else msg = `لا يمكن بلوغ 75% في هذه المادة من درجة ${missing[0].label}.`;
-          lines.push(`<div class="px-2.5 py-1.5 rounded-lg bg-white border border-indigo-100">${g.name}: ${msg}</div>`);
+          else if (need90 <= 100) msg = `تحتاج <strong class="text-indigo-700 dark:text-indigo-300">${need90}</strong> في ${missing[0].label} للإعفاء الفردي (90%)`;
+          else if (needMin <= 0) msg = `ضامن شرط ${minReq}% للإعفاء العام (صعب 90%).`;
+          else if (needMin <= 100) msg = `تحتاج <strong class="text-amber-700 dark:text-amber-300">${needMin}</strong> في ${missing[0].label} للبقاء ضمن شرط ${minReq}% (تجاوزت 90%).`;
+          else msg = `لا يمكن بلوغ ${minReq}% في هذه المادة من درجة ${missing[0].label}.`;
+          lines.push(`<div class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800/80 border border-indigo-100 dark:border-indigo-400/25">${g.name}: ${msg}</div>`);
         }
       });
       if (lines.length === 0) {
@@ -5867,47 +6119,100 @@
     }
 
     function updateCalcSummary() {
-      const completed = grades.map(g => ({ name: g.name, avg: rowAvg(g) })).filter(x => x.avg !== null);
+      const completed = grades.map(g => ({ name: g.name, avg: rowAvg(g), minReq: getSubjectMinForGeneral(g.name) })).filter(x => x.avg !== null);
       const individual = completed.filter(x => x.avg >= 90);
-      const below75 = completed.filter(x => x.avg < 75);
+      const belowMin = completed.filter(x => x.avg < x.minReq);
+      const totalSubjects = grades.length;
+
+      const pctLabel = document.getElementById('calcOverallPctLabel');
+      const progressBar = document.getElementById('calcProgressBar');
+      const pointsNeededBox = document.getElementById('calcPointsNeededBox');
+      const statIndiv = document.getElementById('calcStatIndividualCount');
+      const statComp = document.getElementById('calcStatCompletedCount');
+      const statLowest = document.getElementById('calcStatLowestSubject');
+
+      if (statIndiv) statIndiv.textContent = `${individual.length} من ${totalSubjects}`;
+      if (statComp) statComp.textContent = `${completed.length} من ${totalSubjects}`;
 
       renderNeededGrades();
-      const totalSubjects = grades.length;
+
       if (completed.length === 0) {
         annualAverageValue.textContent = 'أكمل الدرجات';
+        if (pctLabel) pctLabel.textContent = '0.00 / 100%';
+        if (progressBar) {
+          progressBar.style.width = '0%';
+          progressBar.style.background = '#94a3b8';
+        }
+        if (pointsNeededBox) {
+          pointsNeededBox.classList.add('hidden');
+          pointsNeededBox.textContent = '';
+        }
+        if (statLowest) statLowest.textContent = '—';
         individualSummaryText.textContent = `أدخل الدرجات الثلاث لكل المواد لإظهار نتيجة الإعفاء العام. اكتملت درجات 0 من ${totalSubjects} مواد.`;
-        individualSummaryText.className = 'text-xs sm:text-sm font-bold text-slate-500';
+        individualSummaryText.className = 'text-xs sm:text-sm font-bold text-center text-slate-500 dark:text-slate-300';
         individualReasonText.classList.add('hidden');
         generalExemptionBox.textContent = 'الإعفاء الفردي: لا توجد مادة مكتملة بلغت 90% بعد.';
-        generalExemptionBox.className = 'rounded-xl px-4 py-3 bg-slate-100 text-slate-600 text-xs sm:text-sm font-black border border-slate-200';
+        generalExemptionBox.className = 'calc-banner-neutral rounded-xl px-4 py-3 text-xs sm:text-sm font-black text-center leading-relaxed';
         return;
       }
 
-      const overall = completed.reduce((s, x) => s + x.avg, 0) / completed.length;
-      annualAverageValue.textContent = overall.toFixed(2);
+      const sumAvgs = completed.reduce((s, x) => s + x.avg, 0);
+      const overall = sumAvgs / completed.length;
+      const clampedPct = Math.max(0, Math.min(100, overall));
+      annualAverageValue.textContent = `${overall.toFixed(2)}%`;
+      if (pctLabel) pctLabel.textContent = `${overall.toFixed(2)} / 100%`;
+
+      const lowest = completed.slice().sort((a, b) => a.avg - b.avg)[0];
+      if (statLowest) {
+        statLowest.textContent = lowest ? `${lowest.name} (${Math.round(lowest.avg)})` : '—';
+      }
+
+      if (progressBar) {
+        progressBar.style.width = `${clampedPct.toFixed(2)}%`;
+        if (overall >= 85 && belowMin.length === 0) {
+          progressBar.style.background = 'linear-gradient(90deg, #10b981, #059669)';
+        } else if (overall >= 75) {
+          progressBar.style.background = 'linear-gradient(90deg, #f59e0b, #ea580c)';
+        } else {
+          progressBar.style.background = 'linear-gradient(90deg, #f43f5e, #e11d48)';
+        }
+      }
+
+      if (pointsNeededBox) {
+        if (overall < 85) {
+          const baseCount = completed.length;
+          const neededTotal = Math.max(0.01, (85 * baseCount) - sumAvgs);
+          pointsNeededBox.textContent = `متبقي لك ${neededTotal.toFixed(1)} درجة بالمجموع العام (${baseCount} ${baseCount === totalSubjects ? 'مادة مكتملة' : 'مواد مكتملة'}) للوصول إلى معدل 85%.`;
+          pointsNeededBox.classList.remove('hidden');
+        } else {
+          pointsNeededBox.classList.add('hidden');
+          pointsNeededBox.textContent = '';
+        }
+      }
 
       if (individual.length > 0) {
         individualSummaryText.textContent = `مبروك! لديك إعفاء فردي في المواد التالية: ${individual.map(x => x.name).join('، ')}`;
-        individualSummaryText.className = 'text-xs sm:text-sm font-black text-emerald-700';
+        individualSummaryText.className = 'text-xs sm:text-sm font-black text-center text-emerald-700 dark:text-emerald-300';
         individualReasonText.classList.remove('hidden');
       } else {
         individualSummaryText.textContent = `اكتملت درجات ${completed.length} من ${totalSubjects} مواد. لم تبلغ أي مادة 90% للإعفاء الفردي بعد.`;
-        individualSummaryText.className = 'text-xs sm:text-sm font-bold text-slate-600';
+        individualSummaryText.className = 'text-xs sm:text-sm font-bold text-center text-slate-600 dark:text-slate-300';
         individualReasonText.classList.add('hidden');
       }
 
       if (completed.length < totalSubjects) {
         generalExemptionBox.textContent = `أكمل درجات بقية المواد (${completed.length} من ${totalSubjects}) لتحديد نتيجة الإعفاء العام.`;
-        generalExemptionBox.className = 'rounded-xl px-4 py-3 bg-amber-50 text-amber-900 text-xs sm:text-sm font-black border border-amber-200';
-      } else if (overall >= 85 && below75.length === 0) {
-        generalExemptionBox.textContent = 'مبروك! لديك إعفاء عام في جميع المواد 🎉';
-        generalExemptionBox.className = 'rounded-xl px-4 py-3 bg-emerald-50 text-emerald-800 text-xs sm:text-sm font-black border border-emerald-200';
-      } else if (below75.length > 0) {
-        generalExemptionBox.textContent = `لم يتحقق الإعفاء العام لوجود مواد أقل من 75%: ${below75.map(x => x.name).join('، ')}`;
-        generalExemptionBox.className = 'rounded-xl px-4 py-3 bg-rose-50 text-rose-800 text-xs sm:text-sm font-black border border-rose-200';
+        generalExemptionBox.className = 'calc-banner-warn rounded-xl px-4 py-3 text-xs sm:text-sm font-black text-center leading-relaxed';
+      } else if (overall >= 85 && belowMin.length === 0) {
+        generalExemptionBox.textContent = 'مبروك! أنت ضمن الإعفاء العام 🎉';
+        generalExemptionBox.className = 'calc-banner-good rounded-xl px-4 py-3 text-xs sm:text-sm font-black text-center leading-relaxed';
+      } else if (belowMin.length > 0) {
+        const failedText = belowMin.map(x => `${x.name} (الحد ${x.minReq})`).join('، ');
+        generalExemptionBox.textContent = `لم يتحقق الإعفاء العام لوجود مواد أقل من الحد الأدنى: ${failedText}`;
+        generalExemptionBox.className = 'calc-banner-bad rounded-xl px-4 py-3 text-xs sm:text-sm font-black text-center leading-relaxed';
       } else {
         generalExemptionBox.textContent = `المعدل العام ${overall.toFixed(2)}% أقل من 85% المطلوبة للإعفاء العام.`;
-        generalExemptionBox.className = 'rounded-xl px-4 py-3 bg-rose-50 text-rose-800 text-xs sm:text-sm font-black border border-rose-200';
+        generalExemptionBox.className = 'calc-banner-bad rounded-xl px-4 py-3 text-xs sm:text-sm font-black text-center leading-relaxed';
       }
     }
 
@@ -5916,13 +6221,195 @@
       grades.forEach((g, i) => { const row = sample[i % sample.length]; g.g1 = String(row[0]); g.g2 = String(row[1]); g.g3 = String(row[2]); });
       saveGrades();
       renderCalculator();
+      showToast('تم تحميل المثال الجاهز (85.00%) ✓');
     });
-    document.getElementById('resetGradesBtn').addEventListener('click', () => {
-      grades.forEach(g => { g.g1 = ''; g.g2 = ''; g.g3 = ''; });
-      saveGrades();
-      renderCalculator();
-      showToast('تم مسح جميع الدرجات');
-    });
+
+    // مسح الدرجات بتأكيد بسيط بدون window.confirm
+    const resetGradesBtn = document.getElementById('resetGradesBtn');
+    const resetGradesConfirmWrap = document.getElementById('resetGradesConfirmWrap');
+    const confirmResetGradesBtn = document.getElementById('confirmResetGradesBtn');
+    const cancelResetGradesBtn = document.getElementById('cancelResetGradesBtn');
+    let resetConfirmTimer = null;
+    function hideResetConfirm() {
+      if (resetConfirmTimer) { clearTimeout(resetConfirmTimer); resetConfirmTimer = null; }
+      if (resetGradesConfirmWrap) resetGradesConfirmWrap.classList.add('hidden');
+      if (resetGradesBtn) resetGradesBtn.classList.remove('hidden');
+    }
+    if (resetGradesBtn) {
+      resetGradesBtn.addEventListener('click', () => {
+        if (!resetGradesConfirmWrap) return;
+        resetGradesBtn.classList.add('hidden');
+        resetGradesConfirmWrap.classList.remove('hidden');
+        if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(hideResetConfirm, 6500);
+      });
+    }
+    if (cancelResetGradesBtn) cancelResetGradesBtn.addEventListener('click', hideResetConfirm);
+    if (confirmResetGradesBtn) {
+      confirmResetGradesBtn.addEventListener('click', () => {
+        grades.forEach(g => { g.g1 = ''; g.g2 = ''; g.g3 = ''; });
+        saveGrades();
+        renderCalculator();
+        hideResetConfirm();
+        showToast('تم مسح جميع درجاتك ✓');
+      });
+    }
+
+    // حفظ النتيجة والجدول كصورة باستخدام html2canvas (مع بديل Canvas 2D احتياطي)
+    let html2CanvasPromise = null;
+    function loadHtml2CanvasLib() {
+      if (typeof window.html2canvas === 'function') return Promise.resolve(window.html2canvas);
+      if (html2CanvasPromise) return html2CanvasPromise;
+      html2CanvasPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+        s.async = true;
+        s.onload = () => {
+          if (typeof window.html2canvas === 'function') resolve(window.html2canvas);
+          else { html2CanvasPromise = null; reject(new Error('html2canvas unavailable')); }
+        };
+        s.onerror = () => { html2CanvasPromise = null; reject(new Error('html2canvas load failed')); };
+        document.head.appendChild(s);
+      });
+      return html2CanvasPromise;
+    }
+
+    function renderCalcFallbackCanvas() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const W = 980;
+      const rowH = 52;
+      const H = 190 + grades.length * rowH + 170;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      ctx.direction = 'rtl';
+      ctx.fillStyle = isDark ? '#0b102e' : '#f8fafc';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#4f46e5';
+      ctx.fillRect(0, 0, W, 110);
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.font = '800 32px "Cairo", sans-serif';
+      ctx.fillText('نتيجة حاسبة الإعفاء — الخامس الأدبي', W / 2, 66);
+
+      const cols = [W - 30, W - 310, W - 470, W - 630, W - 790];
+      const headers = ['المادة', 'النصف الأول', 'نصف السنة', 'النصف الثاني', 'السعي'];
+      ctx.fillStyle = isDark ? '#1e293b' : '#e0e7ff';
+      ctx.fillRect(24, 128, W - 48, 46);
+      ctx.fillStyle = isDark ? '#e0e7ff' : '#312e81';
+      ctx.font = '800 20px "Cairo", sans-serif';
+      headers.forEach((h, i) => {
+        ctx.textAlign = i === 0 ? 'right' : 'center';
+        ctx.fillText(h, i === 0 ? cols[0] - 10 : cols[i] - 60, 158);
+      });
+
+      let y = 176;
+      grades.forEach((g, idx) => {
+        ctx.fillStyle = idx % 2 === 0 ? (isDark ? '#111827' : '#ffffff') : (isDark ? '#0f172a' : '#f1f5f9');
+        ctx.fillRect(24, y, W - 48, rowH);
+        const avg = rowAvg(g);
+        ctx.fillStyle = isDark ? '#f1f5f9' : '#0f172a';
+        ctx.font = '700 20px "Cairo", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(g.name, cols[0] - 10, y + 33);
+        ctx.textAlign = 'center';
+        ctx.fillText(g.g1 || '—', cols[1] - 60, y + 33);
+        ctx.fillText(g.g2 || '—', cols[2] - 60, y + 33);
+        ctx.fillText(g.g3 || '—', cols[3] - 60, y + 33);
+        ctx.fillText(avg === null ? '—' : String(Math.round(avg)), cols[4] - 60, y + 33);
+        y += rowH;
+      });
+
+      const statusText = (generalExemptionBox && generalExemptionBox.textContent) || '';
+      ctx.fillStyle = isDark ? '#1e293b' : '#ffffff';
+      ctx.fillRect(24, y + 18, W - 48, 108);
+      ctx.fillStyle = isDark ? '#fde68a' : '#b45309';
+      ctx.textAlign = 'center';
+      ctx.font = '800 26px "Cairo", sans-serif';
+      ctx.fillText(`المعدل العام: ${annualAverageValue ? annualAverageValue.textContent : '—'}`, W / 2, y + 60);
+      ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
+      ctx.font = '700 20px "Cairo", sans-serif';
+      ctx.fillText(statusText.slice(0, 80), W / 2, y + 100);
+      return canvas;
+    }
+
+    const saveCalcImageBtn = document.getElementById('saveCalcImageBtn');
+    if (saveCalcImageBtn) {
+      saveCalcImageBtn.addEventListener('click', async () => {
+        const target = document.getElementById('calculatorCaptureCard');
+        if (!target) return;
+        const origLabel = saveCalcImageBtn.querySelector('span');
+        const prevText = origLabel ? origLabel.textContent : '';
+        saveCalcImageBtn.disabled = true;
+        if (origLabel) origLabel.textContent = 'جارٍ تجهيز الصورة...';
+        try {
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready.catch(() => {});
+          }
+          const isDark = document.documentElement.classList.contains('dark');
+          let canvas;
+          try {
+            const h2c = await loadHtml2CanvasLib();
+            canvas = await h2c(target, {
+              scale: 2,
+              useCORS: true,
+              backgroundColor: isDark ? '#0b102e' : '#f8fafc',
+              ignoreElements: el => Boolean(el && el.hasAttribute && el.hasAttribute('data-html2canvas-ignore')),
+              onclone: clonedDoc => {
+                clonedDoc.querySelectorAll('#calculatorCaptureCard input.calc-input').forEach(inp => {
+                  const valDiv = clonedDoc.createElement('div');
+                  valDiv.textContent = inp.value !== '' ? inp.value : '—';
+                  valDiv.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:100%;height:30px;font-weight:800;font-size:13px;font-family:Cairo,sans-serif;color:' + (isDark ? '#f8fafc' : '#0f172a') + ';';
+                  if (inp.parentNode) inp.parentNode.replaceChild(valDiv, inp);
+                });
+              }
+            });
+          } catch (_) {
+            canvas = renderCalcFallbackCanvas();
+          }
+          const link = document.createElement('a');
+          link.download = 'تحضيري-نتيجة-الإعفاء.png';
+          link.href = canvas.toDataURL('image/png');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast('تم حفظ نتيجتك كصورة ✓');
+        } catch (_) {
+          showToast('تعذر حفظ الصورة حالياً، حاول مرة أخرى.');
+        } finally {
+          saveCalcImageBtn.disabled = false;
+          if (origLabel) origLabel.textContent = prevText || 'حفظ نتيجتي كصورة';
+        }
+      });
+    }
+
+    // زر «خطة رفع درجاتي (بالذكاء الاصطناعي)» — يرسل أسماء أقل مادتين فقط
+    const calcAiPlanBtn = document.getElementById('calcAiPlanBtn');
+    if (calcAiPlanBtn) {
+      calcAiPlanBtn.addEventListener('click', () => {
+        const completed = grades
+          .map(g => ({ name: g.name, avg: rowAvg(g) }))
+          .filter(x => x.avg !== null)
+          .sort((a, b) => a.avg - b.avg);
+
+        if (completed.length === 0) {
+          showToast('أدخل درجاتك أولاً حتى يقترح لك الذكاء الاصطناعي خطة رفع درجاتك');
+          return;
+        }
+        const lowestTwoNames = completed.slice(0, 2).map(x => x.name);
+        const prompt = lowestTwoNames.length >= 2
+          ? `أريد نصائح عملية وجدول مراجعة مبسّط لرفع درجاتي في هاتين المادتين: (${lowestTwoNames[0]}، ${lowestTwoNames[1]}).`
+          : `أريد نصائح عملية وجدول مراجعة مبسّط لرفع درجتي في مادة: (${lowestTwoNames[0]}).`;
+
+        if (typeof window.__tahadriOpenAiWithPrompt === 'function') {
+          window.__tahadriOpenAiWithPrompt(prompt);
+        } else {
+          const modal = document.getElementById('aiAssistantModal');
+          if (modal) modal.classList.remove('hidden');
+        }
+      });
+    }
 
     // --- إدارة مواد حاسبة الإعفاء (إضافة / تعديل / حذف برمز المالك نفسه) ---
     let tempCalcSubjects = [];
@@ -9701,12 +10188,286 @@
       return formatBookContextFromEntries(ranked);
     }
 
+    // ===== بناء siteContext الحي من بيانات الموقع الحالية (بتوقيت العراق، مع قفل الخصوصية الكامل) =====
+    function getIraqDateInfo() {
+      const now = new Date();
+      let iso = '';
+      let display = '';
+      try {
+        iso = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Baghdad',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).format(now);
+      } catch (_) {
+        iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      }
+      try {
+        display = new Intl.DateTimeFormat('ar-IQ', {
+          timeZone: 'Asia/Baghdad',
+          weekday: 'long',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit'
+        }).format(now);
+      } catch (_) {
+        display = iso;
+      }
+      return { iso, display };
+    }
+
+    function getDaysDiffFromIso(targetIso, todayIso) {
+      const tm = String(targetIso || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const nm = String(todayIso || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!tm || !nm) return null;
+      const t = Date.UTC(Number(tm[1]), Number(tm[2]) - 1, Number(tm[3]));
+      const n = Date.UTC(Number(nm[1]), Number(nm[2]) - 1, Number(nm[3]));
+      return Math.round((t - n) / 86400000);
+    }
+
+    function buildSiteContext() {
+      // قفل الخصوصية: يقتصر فقط على البيانات العامة المعروضة للطلاب، ولا يُرسل أي رمز سري أو بيانات مالك أو إحصائيات أو بلاغات أو سجلات أو درجات طالب
+      const safeData = (typeof siteData === 'object' && siteData) ? siteData : {};
+      const parts = [];
+      const iraq = getIraqDateInfo();
+
+      parts.push(`التاريخ والوقت الحالي بتوقيت العراق (Asia/Baghdad): ${iraq.display} (${iraq.iso})`);
+
+      // تحاضير الأسبوع
+      const days = Array.isArray(safeData.days) ? safeData.days : [];
+      if (days.length > 0) {
+        const dayLines = days.map(d => {
+          if (!d || typeof d !== 'object') return '';
+          const dayLabel = `${String(d.name || '').trim()}${d.date ? ` (${String(d.date).trim()})` : ''}`;
+          if (d.holiday) return `- ${dayLabel}: عطلة`;
+          const lessons = Array.isArray(d.lessons) ? d.lessons : [];
+          if (!lessons.length) return `- ${dayLabel}: لا توجد تحاضير مسجلة`;
+          const lessonText = lessons.map(l => {
+            if (!l || typeof l !== 'object') return '';
+            const subj = String(l.subject || '').trim();
+            const txt = String(l.text || '').trim();
+            const ex = String(l.examTopics || '').trim();
+            const status = l.done ? ' [منجز]' : '';
+            const core = [subj, txt].filter(Boolean).join(': ');
+            return `${core}${ex ? ` | مواضيع الامتحان: ${ex}` : ''}${status}`;
+          }).filter(Boolean).join('؛ ');
+          return `- ${dayLabel}: ${lessonText || 'لا توجد تحاضير مسجلة'}`;
+        }).filter(Boolean);
+        if (dayLines.length > 0) {
+          parts.push(`تحاضير الأسبوع:\n${dayLines.join('\n')}`);
+        }
+      }
+
+      // مواعيد الامتحانات القادمة
+      const exams = Array.isArray(safeData.upcomingExams)
+        ? safeData.upcomingExams.filter(x => x && x.subject && x.date).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)))
+        : [];
+      if (exams.length > 0) {
+        const examLines = exams.map(ex => {
+          const examType = String(ex.type || '').trim() || 'امتحان';
+          const diff = getDaysDiffFromIso(ex.date, iraq.iso);
+          let status = '';
+          if (diff === 0) status = 'اليوم';
+          else if (diff === 1) status = 'متبقي يوم واحد';
+          else if (diff === 2) status = 'متبقي يومان';
+          else if (diff !== null && diff >= 3 && diff <= 10) status = `متبقي ${diff} أيام`;
+          else if (diff !== null && diff > 10) status = `متبقي ${diff} يوماً`;
+          else if (diff !== null && diff < 0) status = 'منقضٍ';
+          return `- ${String(ex.subject).trim()} (${examType}): ${String(ex.date).trim()}${status ? ` — ${status}` : ''}`;
+        });
+        parts.push(`مواعيد الامتحانات:\n${examLines.join('\n')}`);
+      } else {
+        parts.push('مواعيد الامتحانات: لا توجد مواعيد امتحانات قادمة مسجلة حالياً.');
+      }
+
+      // جدول الحصص
+      const schedule = Array.isArray(safeData.schedule) ? safeData.schedule : [];
+      if (schedule.length > 0) {
+        const schedLines = schedule.map(row => {
+          if (!row || typeof row !== 'object') return '';
+          const items = Array.isArray(row.items) ? row.items.map(s => String(s || '').trim()).filter(Boolean) : [];
+          return `- ${String(row.day || '').trim()}: ${items.join('، ')}`;
+        }).filter(Boolean);
+        if (schedLines.length > 0) {
+          parts.push(`جدول الحصص الأسبوعي:\n${schedLines.join('\n')}`);
+        }
+      }
+
+      // ملاحظات هامة
+      const notice = String(safeData.notice || '').trim();
+      parts.push(`ملاحظات هامة: ${notice || 'لا توجد ملاحظات هامة حالياً.'}`);
+
+      // أخبار وملاحظات (من الشريط الحي أو البيانات العامة للموقع)
+      const newsItems = [];
+      const newsListEl = document.getElementById('dashNewsList');
+      if (newsListEl) {
+        newsListEl.querySelectorAll('li').forEach(li => {
+          const t = String(li.textContent || '').replace(/^[•\-\s]+/, '').trim();
+          if (t && !t.includes('جارٍ تحميل')) newsItems.push(t);
+        });
+      }
+      if (newsItems.length === 0) {
+        if (notice) newsItems.push(notice);
+        const luFallback = String(safeData.lastUpdated || '').trim();
+        if (luFallback) newsItems.push(luFallback);
+      }
+      if (newsItems.length > 0) {
+        parts.push(`أخبار وملاحظات:\n${newsItems.map(n => `- ${n}`).join('\n')}`);
+      }
+
+      const lastUpdated = String(safeData.lastUpdated || '').trim();
+      if (lastUpdated) {
+        parts.push(`آخر تحديث للموقع: ${lastUpdated}`);
+      }
+
+      // قواعد حاسبة الإعفاء (بدون أي درجات شخصية للطالب)
+      const calcSubjects = Array.isArray(safeData.calcSubjects)
+        ? safeData.calcSubjects.map(s => (typeof s === 'string' ? s : (s && s.name ? s.name : ''))).map(s => String(s || '').trim()).filter(Boolean)
+        : [];
+      const subjectsSummary = calcSubjects.length > 0 ? `عدد المواد في الحاسبة: ${calcSubjects.length} (${calcSubjects.join('، ')}).` : '';
+      parts.push(
+        'قواعد حاسبة الإعفاء — الخامس الأدبي:\n' +
+        '- المعادلة: (النصف الأول + نصف السنة + النصف الثاني) ÷ 3 لكل مادة.\n' +
+        '- الإعفاء الفردي: 90% فأكثر في المادة المكتملة.\n' +
+        '- الإعفاء العام: معدل عام 85% فأكثر بشرط ألا تقل أي مادة عن 75%.\n' +
+        '- ملاحظة: الحاسبة تقديرية وقد تختلف التعليمات وتعديل الكسور من سنة لأخرى، يُنصح بالتأكد من إدارة المدرسة.' +
+        (subjectsSummary ? `\n- ${subjectsSummary}` : '')
+      );
+
+      return parts.join('\n\n');
+    }
+
+    // ===== تصنيف الأسئلة (تحيات فورية + أسئلة الموقع + أسئلة دراسية تحتاج مصدراً) =====
+    const STUDY_UPLOAD_PROMPT_TEXT =
+      'حتى أجاوبك بدقة ومن منهجك بالضبط بدون أي تأليف، ما لقيت مقتطف مطابق بسؤالك في الكتب والملازم المتوفرة حالياً.\n\n' +
+      '📎 ارفع الكتاب أو الملزمة (PDF) أو صورة الصفحة من زر المشبك بالأسفل، وراح أستخرج لك الجواب المرتب فوراً (وسيبقى الملف نشطاً معك طوال المحادثة)!';
+
+    const NON_STUDY_BLOCKED_SITE_REPLY =
+      'يا هلا بيك! 😊 أنا حاضر أساعدك بكل معلومات الموقع (تحاضير اليوم وباجر، جدول الحصص، مواعيد الامتحانات، ملاحظات هامة، وقواعد حاسبة الإعفاء). جرّب تحدّد اليوم أو المادة بسؤالك وراح أجاوبك فوراً!';
+
+    const NON_STUDY_BLOCKED_CHAT_REPLY =
+      'يا هلا بيك! 😊 سولف براحتك، وأنا حاضر أساعدك بأي سؤال عن الموقع (التحاضير، الامتحانات، الجدول، الملاحظات، الكتب، وحاسبة الإعفاء). وإذا احتجت شرح أو تعريف أو تعليل أو اختيارات من كتابك، ارفع صورة الصفحة أو ملف PDF بالأسفل وأنا بالخدمة!';
+
+    function normalizeIntentText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[\u0617-\u061A\u064B-\u0652\u0640]/g, '')
+        .replace(/[إأآٱ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي')
+        .replace(/گ/g, 'ك')
+        .replace(/[^\u0600-\u06FFa-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function getInstantGreetingReply(rawQuestion) {
+      const norm = normalizeIntentText(rawQuestion);
+      if (!norm) return '';
+      const words = norm.split(' ').filter(Boolean);
+      if (words.length > 4) return '';
+
+      if (/^(ال)?سلام عليكم(\s+ورحمه\s+الله(\s+وبركاته)?)?$|^سلام$/.test(norm)) {
+        return 'وعليكم السلام ورحمة الله وبركاته! أهلاً بك في «تحضيري — الخامس الأدبي». بشنو أگدر أساعدك اليوم؟ تگدر تسألني عن تحاضير اليوم أو باجر، الامتحانات، الجدول، الملاحظات، الإعفاء، أو ترفع كتاب/صورة الصفحة بالأسفل.';
+      }
+      if (/^(صباح الخير|صباح النور|صباحو|صباح الورد)$/.test(norm)) {
+        return 'صباح النور والسرور! يوم دراسي موفق إن شاء الله ✨ بشنو أگدر أساعدك اليوم؟';
+      }
+      if (/^(مساء الخير|مساء النور|مساء الورد)$/.test(norm)) {
+        return 'مساء النور والعافية! بشنو أگدر أساعدك اليوم بدراستك؟';
+      }
+      if (/^(مرحبا|مرحباً|اهلا|اهلا وسهلا|هلا|هلاو|هلو|هاي|هلا والله|يا هلا|hi|hello|hey)$/.test(norm)) {
+        return 'أهلاً وسهلاً بك! نورت «تحضيري — الخامس الأدبي» ✨ شلون أگدر أساعدك اليوم؟';
+      }
+      if (/^(شلونك|شلونج|كيفك|كيف حالك|اخبارك|شخبارك|شكو ماكو|شلون الصحة)$/.test(norm)) {
+        return 'الحمد لله تمام وبأحسن حال، جاهز أساعدك بكل وقت! 😊 تفضل اسألني عن تحاضيرك أو امتحاناتك أو أي شي يخص الموقع.';
+      }
+      if (/^(شكرا|شكرا جزيلا|مشكور|يسلمو|تسلم|عاشت ايدك|جزاك الله خير|بارك الله فيك|thanks|thank you)$/.test(norm)) {
+        return 'عفواً! بالخدمة دائماً، وبالتوفيق إن شاء الله بدراستك وامتحاناتك 🌟';
+      }
+      if (/^(مع السلامه|باي|الله وياك|في امان الله|وداعا|bye)$/.test(norm)) {
+        return 'مع السلامة وبالتوفيق إن شاء الله! أي وقت تحتاج مساعدة رجع لي.';
+      }
+      return '';
+    }
+
+    function isSiteRelatedQuestion(rawQuestion) {
+      const norm = normalizeIntentText(rawQuestion);
+      if (!norm) return false;
+      const sitePatterns = [
+        'تحضير', 'تحاضير', 'واجب', 'واجبات', 'امتحان', 'امتحانات', 'موعد', 'مواعيد',
+        'جدول', 'حصه', 'حصص', 'اليوم', 'باجر', 'بكره', 'غدا', 'امس', 'اسبوع',
+        'ملاحظه', 'ملاحظات', 'خبر', 'اخبار', 'اعفاء', 'حاسبه', 'معدل', 'درجه', 'درجات',
+        'الموقع', 'تحضيري', 'عطله', 'اخر تحديث', 'نصف السنه',
+        'الاحد', 'الاثنين', 'الثلاثاء', 'الاربعاء', 'الخميس', 'الجمعه', 'السبت',
+        'شنو الكتب', 'الكتب الموجوده', 'الملازم الموجوده', 'عدد المواد', 'كم ماده'
+      ];
+      return sitePatterns.some(pat => norm.includes(normalizeIntentText(pat)));
+    }
+
+    function isStudyExamQuestion(rawQuestion) {
+      const norm = normalizeIntentText(rawQuestion);
+      if (!norm) return false;
+      const studyTerms = [
+        'تعريف', 'عرف', 'عرفلي', 'عرفني', 'علل', 'تعليل', 'تعاليل',
+        'فراغ', 'فراغات', 'صح وخطا', 'صح او خطا', 'خطا مع التصحيح',
+        'اختيار', 'اختيارات', 'mcq', 'ما المقصود', 'قارن', 'مقارنه',
+        'عدد', 'اذكر', 'استخرج', 'وضح', 'برهن', 'اثبت', 'ناقش',
+        'اشرحلي موضوع', 'اشرح لي موضوع', 'اسئله امتحان متوقعه', 'بطاقات مراجعه'
+      ];
+      const tokens = new Set(norm.split(' ').filter(Boolean));
+      return studyTerms.some(term => {
+        const nt = normalizeIntentText(term);
+        if (!nt) return false;
+        if (nt.includes(' ')) return norm.includes(nt);
+        return tokens.has(nt) || (nt.length >= 4 && norm.includes(nt));
+      });
+    }
+
+    function isBlockedNoSourcePayload(data, answerText) {
+      const parts = [answerText];
+      if (data && typeof data === 'object') {
+        parts.push(data.error, data.message, data.code, data.status, data.reason, data.answer, data.reply);
+      } else if (typeof data === 'string') {
+        parts.push(data);
+      }
+      const joined = parts.map(p => String(p || '')).join(' ');
+      if (/blocked[\s_-]*no[\s_-]*source/i.test(joined)) return true;
+      const normJoined = normalizeIntentText(joined);
+      if (
+        normJoined.includes('ما اكدر اجاوب بدون مصدر') ||
+        normJoined.includes('لا استطيع الاجابه بدون مصدر') ||
+        normJoined.includes('لا يمكنني الاجابه بدون مصدر')
+      ) {
+        return true;
+      }
+      return false;
+    }
+
+    function pushAssistantReply(chatId, text, model) {
+      const targetChat = chats.find(c => c.id === chatId);
+      if (targetChat) {
+        targetChat.messages.push({ id: makeId('bot'), role: 'assistant', text: String(text || '') });
+        if (model) targetChat.model = model;
+        targetChat.updatedAt = Date.now();
+        saveChats();
+      }
+      renderActiveChat();
+    }
+
     async function callAiBackend({ question, model, fileObj, history, chatId }) {
       // قفل الخصوصية: لا تُرسل أي بيانات خاصة بالمالك أو الرمز السري أو الإحصائيات أو البلاغات أو محادثات الطلاب الآخرين
+      const siteContext = buildSiteContext();
       const bodyPayload = {
         question,
         model,
-        history
+        history,
+        siteContext
       };
       if (memoryEnabled && memories.length > 0) {
         bodyPayload.memory = memories.map(m => m.text);
@@ -9719,6 +10480,9 @@
         };
       }
 
+      const isSiteQ = isSiteRelatedQuestion(question);
+      const isStudyQ = !isSiteQ && isStudyExamQuestion(question);
+
       const controller = typeof AbortController === 'function' ? new AbortController() : null;
       activeController = controller;
       setLoadingState(true);
@@ -9726,6 +10490,15 @@
       try {
         const bookContext = await buildBookContext(question, controller ? controller.signal : undefined);
         if (activeController !== controller) return;
+
+        // إذا كان السؤال دراسياً/امتحانياً بحتاً ولا يوجد ملف مرفق ولا مقتطف مطابق في book_knowledge: اطلب رفع المصدر بدل التأليف
+        if (isStudyQ && !fileObj && !bookContext) {
+          activeController = null;
+          setLoadingState(false);
+          pushAssistantReply(chatId, STUDY_UPLOAD_PROMPT_TEXT, model);
+          return;
+        }
+
         if (bookContext) {
           bodyPayload.bookContext = bookContext;
         }
@@ -9752,6 +10525,19 @@
         activeController = null;
         setLoadingState(false);
 
+        const rawAnswer = extractAnswerText(data);
+        // معالجة blocked-no-source: للسؤال غير الدراسي رد لطيف وطبيعي بدلاً من تنبيه منع الإجابة
+        if (isBlockedNoSourcePayload(data, rawAnswer)) {
+          if (isStudyQ) {
+            pushAssistantReply(chatId, STUDY_UPLOAD_PROMPT_TEXT, model);
+          } else if (isSiteQ) {
+            pushAssistantReply(chatId, NON_STUDY_BLOCKED_SITE_REPLY, model);
+          } else {
+            pushAssistantReply(chatId, NON_STUDY_BLOCKED_CHAT_REPLY, model);
+          }
+          return;
+        }
+
         const targetChat = chats.find(c => c.id === chatId);
         if (!res.ok) {
           const serverErr = data && typeof data === 'object' ? (data.error || data.message || '') : '';
@@ -9765,15 +10551,9 @@
           return;
         }
 
-        const answer = extractAnswerText(data);
+        const answer = rawAnswer;
         if (answer) {
-          if (targetChat) {
-            targetChat.messages.push({ id: makeId('bot'), role: 'assistant', text: answer });
-            targetChat.model = model;
-            targetChat.updatedAt = Date.now();
-            saveChats();
-          }
-          renderActiveChat();
+          pushAssistantReply(chatId, answer, model);
         } else if (data && typeof data === 'object' && data.error) {
           const errMsg = `حدث خطأ: ${String(data.error)}`;
           if (targetChat) {
@@ -9843,6 +10623,15 @@
       input.style.height = 'auto';
       renderActiveChat();
 
+      // الرد الفوري على التحيات البسيطة من الواجهة لتوفير الرصيد (عند عدم إرفاق ملف جديد)
+      if (!newlyAttachedFile && trimmed) {
+        const instantGreeting = getInstantGreetingReply(trimmed);
+        if (instantGreeting) {
+          pushAssistantReply(chat.id, instantGreeting, model);
+          return;
+        }
+      }
+
       await callAiBackend({
         question,
         model,
@@ -9859,6 +10648,11 @@
     });
     if (portalAiCard) portalAiCard.addEventListener('click', openModal);
     if (sidebarAiBtn) sidebarAiBtn.addEventListener('click', openModal);
+    window.__tahadriOpenAiWithPrompt = (promptText) => {
+      openModal();
+      const q = String(promptText || '').trim();
+      if (q) setTimeout(() => sendQuestion(q), 90);
+    };
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeModal();
