@@ -4761,19 +4761,9 @@
     </div>
   </div>
 
-  <!-- نافذة معاينة صورة البروفايل بحجم كبير (Lightbox) -->
-  <div id="tgAvatarLightbox" class="hidden fixed inset-0 z-[120] bg-slate-950/92 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="معاينة صورة البروفايل">
-    <div class="w-full max-w-2xl flex items-center justify-between gap-2 pb-3 shrink-0">
-      <a id="tgLightboxDownloadBtn" href="#" download="avatar.jpg" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold transition-colors">⬇ تحميل الصورة</a>
-      <button id="tgLightboxCloseBtn" type="button" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-lg font-black flex items-center justify-center cursor-pointer transition-colors" aria-label="إغلاق">✕</button>
-    </div>
-    <div id="tgLightboxStage" class="flex-1 min-h-0 w-full max-w-3xl flex flex-col items-center justify-center gap-3">
-      <img id="tgLightboxImg" src="" alt="صورة البروفايل" class="max-h-[68vh] sm:max-h-[72vh] max-w-full w-auto h-auto object-contain rounded-2xl shadow-2xl border border-white/15 bg-black/30" />
-      <div class="text-center space-y-0.5 px-3">
-        <div id="tgLightboxName" class="text-base sm:text-lg font-black text-white leading-snug"></div>
-        <div id="tgLightboxHandle" class="text-xs sm:text-sm font-bold text-emerald-300" dir="ltr"></div>
-      </div>
-    </div>
+  <!-- نافذة معاينة صورة البروفايل (الصورة فقط) -->
+  <div id="tgAvatarLightbox" class="hidden fixed inset-0 z-[120] bg-slate-950/92 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer" role="dialog" aria-modal="true" aria-label="معاينة صورة البروفايل">
+    <img id="tgLightboxImg" src="" alt="صورة البروفايل" class="max-h-[88vh] max-w-[94vw] w-auto h-auto object-contain rounded-2xl shadow-2xl" />
   </div>
 
   <!-- زر الذكاء الاصطناعي العائم (لا يظهر في حفظ كصورة) -->
@@ -8329,38 +8319,18 @@
       if (img) img.removeAttribute('src');
     }
 
-    function openTgAvatarLightbox(avatarUrl, displayName, handle) {
+    function openTgAvatarLightbox(avatarUrl) {
       const cleanUrl = String(avatarUrl || '').trim();
       if (!isValidTgAvatarUrl(cleanUrl)) return;
       const box = document.getElementById('tgAvatarLightbox');
       const img = document.getElementById('tgLightboxImg');
-      const nameEl = document.getElementById('tgLightboxName');
-      const handleEl = document.getElementById('tgLightboxHandle');
-      const dlBtn = document.getElementById('tgLightboxDownloadBtn');
-      const closeBtn = document.getElementById('tgLightboxCloseBtn');
-      const stage = document.getElementById('tgLightboxStage');
       if (!box || !img) return;
 
-      const cleanHandle = normalizeTgHandle(handle);
-      const cleanName = String(displayName || '').trim() || (cleanHandle || 'صورة البروفايل');
       img.src = cleanUrl;
-      img.alt = cleanName;
-      if (nameEl) nameEl.textContent = cleanName;
-      if (handleEl) {
-        handleEl.textContent = cleanHandle ? ('@' + cleanHandle) : '';
-        handleEl.classList.toggle('hidden', !cleanHandle);
-      }
-      if (dlBtn) {
-        dlBtn.href = cleanUrl;
-        dlBtn.setAttribute('download', (cleanHandle || 'avatar') + '.jpg');
-      }
 
       if (!box.dataset.bound) {
         box.dataset.bound = '1';
-        box.addEventListener('click', (e) => {
-          if (e.target === box || e.target === stage) closeTgAvatarLightbox();
-        });
-        if (closeBtn) closeBtn.addEventListener('click', closeTgAvatarLightbox);
+        box.addEventListener('click', closeTgAvatarLightbox);
       }
       if (!tgLightboxKeyBound) {
         tgLightboxKeyBound = true;
