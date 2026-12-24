@@ -9247,6 +9247,9 @@
     let pendingFile = null; // { name, mimeType, data, size, isImage, previewDataUrl }
     let activeSessionFile = null; // الملف النشط في الذاكرة المؤقتة لنفس المحادثة (لا يُحفظ في localStorage)
     let activeSiteBook = null; // { id, title, url, size } — كتاب مختار من الموقع دون تنزيله
+    let isPreparingFile = false;
+    let pendingFilePromise = null;
+    let fileSelectionToken = 0;
     let isImageGenMode = false; // وضع توليد الصور المجانية
     const sessionGeneratedImages = new Map(); // تخزين مؤقت في الذاكرة فقط (لا تُحفظ Base64 في localStorage)
     let editingMsgId = null;
@@ -9643,18 +9646,128 @@
       return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
     }
 
-    function detectSupportedMime(file) {
-      const type = String(file.type || '').toLowerCase();
-      const lowerName = String(file.name || '').toLowerCase();
+    function normalizeMimeType(rawType, fileName) {
+      const type = String(rawType || '').trim().toLowerCase().split(';')[0].trim();
+      const lowerName = String(fileName || '').trim().toLowerCase();
+      if (type === 'image/jpg') return 'image/jpeg';
       if (type.startsWith('image/')) return type;
-      if (type === 'application/pdf' || lowerName.endsWith('.pdf')) return 'application/pdf';
-      if (type === 'text/plain' || lowerName.endsWith('.txt')) return 'text/plain';
+      if (type === 'application/pdf') return 'application/pdf';
+      if (type === 'text/plain') return 'text/plain';
+      if (lowerName.endsWith('.jpg') || lowerName.endsWith('.jpeg')) return 'image/jpeg';
+      if (lowerName.endsWith('.png')) return 'image/png';
+      if (lowerName.endsWith('.webp')) return 'image/webp';
+      if (lowerName.endsWith('.gif')) return 'image/gif';
+      if (lowerName.endsWith('.bmp')) return 'image/bmp';
+      if (lowerName.endsWith('.heic') || lowerName.endsWith('.heif')) return 'image/heic';
+      if (lowerName.endsWith('.pdf')) return 'application/pdf';
+      if (lowerName.endsWith('.txt')) return 'text/plain';
       return '';
     }
 
+    function detectSupportedMime(file) {
+      return normalizeMimeType(file && file.type, file && file.name);
+    }
+
+    function stripBase64Prefix(rawStr) {
+      const s = String(rawStr || '').trim();
+      if (!s) return '';
+      const stripped = s.replace(/^data:[^;]+;base64,/i, '');
+      if (stripped !== s) return stripped.trim();
+      const commaIdx = s.indexOf(',');
+      return commaIdx >= 0 ? s.slice(commaIdx + 1).trim() : s;
+    }
+
+    function estimateBase64Bytes(base64Str) {
+      if (!base64Str) return 0;
+      const padding = base64Str.endsWith('==') ? 2 : (base64Str.endsWith('=') ? 1 : 0);
+      return Math.max(0, Math.round((base64Str.length * 3) / 4) - padding);
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('read-error'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function compressImageDataUrlIfNeeded(rawDataUrl, mimeType, originalSize) {
+      const MAX_IMG_DIM = 1600;
+      const IMG_QUALITY = 0.85;
+      const COMPRESS_SIZE_THRESHOLD = 700 * 1024;
+      const skipTypes = new Set(['image/gif', 'image/svg+xml']);
+      if (skipTypes.has(mimeType)) {
+        return Promise.resolve({ dataUrl: rawDataUrl, mimeType });
+      }
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const natW = img.naturalWidth || img.width || 0;
+            const natH = img.naturalHeight || img.height || 0;
+            const needsResize = natW > MAX_IMG_DIM || natH > MAX_IMG_DIM;
+            const needsSizeReduce = originalSize > COMPRESS_SIZE_THRESHOLD;
+            if (!natW || !natH || (!needsResize && !needsSizeReduce)) {
+              resolve({ dataUrl: rawDataUrl, mimeType });
+              return;
+            }
+            const scale = needsResize ? Math.min(MAX_IMG_DIM / natW, MAX_IMG_DIM / natH) : 1;
+            const targetW = Math.max(1, Math.round(natW * scale));
+            const targetH = Math.max(1, Math.round(natH * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              resolve({ dataUrl: rawDataUrl, mimeType });
+              return;
+            }
+            // خلفية بيضاء حتى لا تتحول صور الصفحات أو لقطات PNG الشفافة إلى خلفية سوداء
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, targetW, targetH);
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', IMG_QUALITY);
+            const origBase64Len = stripBase64Prefix(rawDataUrl).length;
+            const compBase64Len = stripBase64Prefix(compressedDataUrl).length;
+            if (compBase64Len > 0 && (needsResize || compBase64Len < origBase64Len)) {
+              resolve({ dataUrl: compressedDataUrl, mimeType: 'image/jpeg' });
+            } else {
+              resolve({ dataUrl: rawDataUrl, mimeType });
+            }
+          } catch (_) {
+            resolve({ dataUrl: rawDataUrl, mimeType });
+          }
+        };
+        img.onerror = () => resolve({ dataUrl: rawDataUrl, mimeType });
+        img.src = rawDataUrl;
+      });
+    }
+
+    function renderPreparingFilePreview(fileName) {
+      if (!attachmentPreview) return;
+      attachmentPreview.innerHTML = '';
+      const chip = document.createElement('div');
+      chip.className = 'ai-attachment-chip inline-flex items-center gap-2.5 max-w-full rounded-2xl px-3 py-2';
+      const spinner = document.createElement('span');
+      spinner.className = 'w-4 h-4 rounded-full border-2 border-indigo-500 border-t-transparent animate-spin shrink-0';
+      spinner.setAttribute('aria-hidden', 'true');
+      const info = document.createElement('div');
+      info.className = 'min-w-0 flex-1 text-xs font-extrabold truncate';
+      info.textContent = `جاري تجهيز المرفق: ${String(fileName || '')}...`;
+      chip.appendChild(spinner);
+      chip.appendChild(info);
+      attachmentPreview.appendChild(chip);
+      attachmentPreview.classList.remove('hidden');
+    }
+
     function clearPendingFile() {
+      fileSelectionToken++;
+      isPreparingFile = false;
+      pendingFilePromise = null;
       pendingFile = null;
       if (fileInput) fileInput.value = '';
+      if (!isLoading) sendBtn.disabled = false;
       if (attachmentPreview) {
         attachmentPreview.innerHTML = '';
         attachmentPreview.classList.add('hidden');
@@ -9923,29 +10036,64 @@
         if (fileInput) fileInput.value = '';
         return;
       }
-      const reader = new FileReader();
-      reader.onload = () => {
-        const resultStr = String(reader.result || '');
-        const commaIdx = resultStr.indexOf(',');
-        const base64Data = commaIdx >= 0 ? resultStr.slice(commaIdx + 1) : resultStr;
-        if (!base64Data) {
-          appendTempError('تعذر قراءة الملف المرفق. يرجى اختيار ملف آخر.');
-          return;
+
+      const myToken = ++fileSelectionToken;
+      isPreparingFile = true;
+      sendBtn.disabled = true;
+      renderPreparingFilePreview(file.name || 'ملف');
+
+      const task = (async () => {
+        try {
+          const rawDataUrl = await readFileAsDataUrl(file);
+          if (myToken !== fileSelectionToken) return;
+          const isImage = mimeType.startsWith('image/');
+          let finalDataUrl = rawDataUrl;
+          let finalMime = mimeType;
+          if (isImage) {
+            const processed = await compressImageDataUrlIfNeeded(rawDataUrl, mimeType, file.size || 0);
+            if (myToken !== fileSelectionToken) return;
+            finalDataUrl = processed.dataUrl;
+            finalMime = processed.mimeType;
+          }
+          const base64Data = stripBase64Prefix(finalDataUrl);
+          if (!base64Data) {
+            isPreparingFile = false;
+            pendingFilePromise = null;
+            if (!isLoading) sendBtn.disabled = false;
+            if (attachmentPreview) {
+              attachmentPreview.innerHTML = '';
+              attachmentPreview.classList.add('hidden');
+            }
+            appendTempError('تعذر قراءة الملف المرفق. يرجى اختيار ملف آخر.');
+            return;
+          }
+          clearActiveSiteBook();
+          const finalSize = isImage ? estimateBase64Bytes(base64Data) : (file.size || estimateBase64Bytes(base64Data));
+          pendingFile = {
+            name: file.name || (isImage ? 'image.jpg' : (finalMime === 'application/pdf' ? 'document.pdf' : 'document.txt')),
+            mimeType: finalMime,
+            data: base64Data,
+            size: finalSize,
+            isImage,
+            previewDataUrl: isImage ? finalDataUrl : ''
+          };
+          isPreparingFile = false;
+          pendingFilePromise = null;
+          if (!isLoading) sendBtn.disabled = false;
+          renderAttachmentPreview();
+        } catch (_) {
+          if (myToken !== fileSelectionToken) return;
+          isPreparingFile = false;
+          pendingFilePromise = null;
+          if (!isLoading) sendBtn.disabled = false;
+          if (attachmentPreview) {
+            attachmentPreview.innerHTML = '';
+            attachmentPreview.classList.add('hidden');
+          }
+          appendTempError('تعذر قراءة الملف المرفق. حاول مرة أخرى.');
         }
-        clearActiveSiteBook();
-        const isImage = mimeType.startsWith('image/');
-        pendingFile = {
-          name: file.name || (isImage ? 'image' : 'document'),
-          mimeType,
-          data: base64Data,
-          size: file.size || 0,
-          isImage,
-          previewDataUrl: isImage ? resultStr : ''
-        };
-        renderAttachmentPreview();
-      };
-      reader.onerror = () => appendTempError('تعذر قراءة الملف المرفق. حاول مرة أخرى.');
-      reader.readAsDataURL(file);
+      })();
+      pendingFilePromise = task;
     }
 
     // ===== تنسيق Markdown آمن بالكامل (XSS-Safe) =====
@@ -10275,7 +10423,7 @@
 
     function setLoadingState(loading, labelText) {
       isLoading = loading;
-      sendBtn.disabled = loading;
+      sendBtn.disabled = Boolean(loading || isPreparingFile);
       sendBtn.classList.toggle('hidden', loading);
       if (stopBtn) stopBtn.classList.toggle('hidden', !loading);
       if (attachBtn) attachBtn.disabled = loading;
@@ -10869,11 +11017,17 @@
         bodyPayload.bookUrl = siteBookObj.url;
         bodyPayload.bookTitle = siteBookObj.title;
       } else if (fileObj) {
-        bodyPayload.file = {
-          name: fileObj.name,
-          mimeType: fileObj.mimeType,
-          data: fileObj.data
-        };
+        const cleanMime = normalizeMimeType(fileObj.mimeType, fileObj.name) || 'application/octet-stream';
+        const cleanBase64 = stripBase64Prefix(fileObj.data);
+        if (cleanBase64) {
+          bodyPayload.file = {
+            name: String(fileObj.name || 'document'),
+            mimeType: cleanMime,
+            data: cleanBase64
+          };
+          bodyPayload.mimeType = cleanMime;
+          bodyPayload.fileName = String(fileObj.name || 'document');
+        }
       }
 
       const isSiteQ = isSiteRelatedQuestion(question);
@@ -10937,7 +11091,9 @@
         const targetChat = chats.find(c => c.id === chatId);
         if (!res.ok) {
           const serverErr = data && typeof data === 'object' ? (data.error || data.message || '') : '';
-          const errMsg = serverErr ? `حدث خطأ: ${String(serverErr)}` : 'تعذر الحصول على إجابة حالياً. يرجى المحاولة مرة أخرى بعد قليل.';
+          const errMsg = res.status === 413
+            ? 'حجم الملف المرفق كبير جداً على الخادم. جرّب ضغط ملف الـ PDF أو إرسال صور الصفحات بدلاً منه.'
+            : (serverErr ? `حدث خطأ: ${String(serverErr)}` : 'تعذر الحصول على إجابة حالياً. يرجى المحاولة مرة أخرى بعد قليل.');
           if (targetChat) {
             targetChat.messages.push({ id: makeId('err'), role: 'error', text: errMsg });
             targetChat.updatedAt = Date.now();
@@ -11165,6 +11321,9 @@
         await generateAiImage(trimmed);
         return;
       }
+      if (pendingFilePromise) {
+        try { await pendingFilePromise; } catch (_) {}
+      }
       const newlyAttachedFile = pendingFile;
       if (newlyAttachedFile && activeSiteBook) {
         activeSiteBook = null;
@@ -11175,7 +11334,14 @@
       if ((!trimmed && !fileToSend && !siteBookToSend) || isLoading) return;
 
       if (newlyAttachedFile) {
-        activeSessionFile = newlyAttachedFile;
+        // نحتفظ بنسخة بالذاكرة المؤقتة فقط (بدون previewDataUrl لتخفيف استهلاك ذاكرة الهاتف ولا تُحفظ في localStorage)
+        activeSessionFile = {
+          name: newlyAttachedFile.name,
+          mimeType: newlyAttachedFile.mimeType,
+          data: newlyAttachedFile.data,
+          size: newlyAttachedFile.size,
+          isImage: newlyAttachedFile.isImage
+        };
       }
 
       editingMsgId = null;
