@@ -53,7 +53,7 @@ self.addEventListener('backgroundfetchsuccess', (event) => {
       for (const record of records) {
         try {
           const response = await record.responseReady;
-          if (response) {
+          if (response && (response.ok || response.type === 'opaque')) {
             await cache.put(record.request, response.clone());
             savedUrls.push(record.request.url);
           }
