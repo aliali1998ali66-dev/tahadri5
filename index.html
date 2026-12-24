@@ -1955,8 +1955,8 @@
       color: #ffffff !important;
     }
 
-    /* ===== محادثة تواصل معنا المباشرة (support_messages) ===== */
-    .tc-support-unread-dot {
+    /* ===== تطبيق مراسلة «تواصل معنا» (chat_profiles / chat_messages / chat_uploads) ===== */
+    .tc-tg-unread-dot {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1964,20 +1964,20 @@
       height: 18px;
       padding: 0 5px;
       border-radius: 9999px;
-      background-color: #10b981;
+      background-color: #ef4444;
       color: #ffffff;
       font-size: 10px;
       font-weight: 900;
       line-height: 1;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
-      animation: tcSupportPulse 1.8s ease-in-out infinite;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95);
+      animation: tcTgPulse 1.8s ease-in-out infinite;
     }
-    html.dark .tc-support-unread-dot {
-      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.9);
+    html.dark .tc-tg-unread-dot {
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.95);
     }
-    @keyframes tcSupportPulse {
+    @keyframes tcTgPulse {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
+      50% { transform: scale(1.1); }
     }
     #portalReportCard {
       position: relative;
@@ -1988,157 +1988,280 @@
       left: 12px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
+      gap: 5px;
+      padding: 3px 9px;
       border-radius: 9999px;
-      background-color: #10b981;
+      background-color: #ef4444;
       color: #ffffff;
       font-size: 10px;
       font-weight: 900;
-      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
       pointer-events: none;
     }
-    .tc-chat-messages-area {
+    .tc-portal-unread-badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      display: inline-block;
+    }
+    #tgModalDialog {
+      background-color: #ffffff;
+      color: #0f172a;
+      border-color: #e2e8f0;
+    }
+    .tc-tg-header {
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+      color: #ffffff;
+    }
+    .tc-tg-header-btn {
+      background-color: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      transition: background-color 0.15s ease;
+    }
+    .tc-tg-header-btn:hover {
+      background-color: rgba(255, 255, 255, 0.30);
+    }
+    .tc-tg-card {
       background-color: #f8fafc;
       border: 1px solid #e2e8f0;
+    }
+    .tc-tg-owner-card {
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      border: 1px solid #86efac;
+    }
+    .tc-tg-messages-area {
+      background-color: #eef2f6;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
       scrollbar-width: thin;
     }
-    .tc-chat-bubble {
+    .tc-tg-conv-item {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .tc-tg-conv-item:hover {
+      border-color: #6366f1;
+      background-color: #eef2ff;
+    }
+    .tc-tg-bubble {
       max-width: 86%;
       word-break: break-word;
       overflow-wrap: anywhere;
+      position: relative;
     }
-    .tc-chat-bubble-student {
+    .tc-tg-bubble-me {
       background-color: #4f46e5;
       color: #ffffff;
       border-radius: 16px 4px 16px 16px;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.18);
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.2);
     }
-    .tc-chat-bubble-owner {
-      background-color: #ecfdf5;
-      color: #064e3b;
-      border: 1px solid #6ee7b7;
-      border-radius: 4px 16px 16px 16px;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.10);
-    }
-    .tc-chat-bubble-owner-tag {
-      color: #047857;
-    }
-    .tc-chat-time-student {
-      color: rgba(224, 231, 255, 0.9);
-    }
-    .tc-chat-time-owner {
-      color: #059669;
-    }
-    .tc-owner-chat-bubble-student {
+    .tc-tg-bubble-other {
       background-color: #ffffff;
       color: #0f172a;
       border: 1px solid #cbd5e1;
       border-radius: 4px 16px 16px 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
-    .tc-owner-chat-bubble-owner {
-      background-color: #059669;
+    .tc-tg-tick-sent {
+      color: rgba(224, 231, 255, 0.9);
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+    .tc-tg-tick-read {
+      color: #38bdf8;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+    }
+    .tc-tg-disappear-btn {
+      background-color: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       color: #ffffff;
-      border-radius: 16px 4px 16px 16px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    .tc-support-thread-card {
+    .tc-tg-disappear-btn.is-on {
+      background-color: #f59e0b;
+      border-color: #fde68a;
+      color: #1e1b4b;
+    }
+    .tc-tg-msg-menu-btn {
+      opacity: 0.7;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+    .tc-tg-msg-menu-btn:hover {
+      opacity: 1;
+    }
+    .tc-tg-msg-popover {
       background-color: #ffffff;
-      border: 1px solid #e2e8f0;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
+      z-index: 30;
     }
-    .tc-support-thread-card:hover {
-      border-color: #6366f1;
-      background-color: #eef2ff;
+    .tc-tg-file-card {
+      background-color: rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(15, 23, 42, 0.12);
     }
-    #supportChatMessageInput,
-    #ownerSupportReplyInput {
+    .tc-tg-bubble-me .tc-tg-file-card {
+      background-color: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    #tgMessageInput {
       font-size: 16px;
       line-height: 1.5;
     }
     @media (min-width: 640px) {
-      #supportChatMessageInput,
-      #ownerSupportReplyInput {
+      #tgMessageInput {
         font-size: 14px;
       }
     }
-    html.dark #studentReportModal .tc-chat-messages-area,
-    html.dark #ownerSupportChatSection .tc-chat-messages-area {
-      background-color: #0b1120 !important;
+    .tc-tg-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 38px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .tc-tg-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .tc-tg-switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #cbd5e1;
+      transition: background-color 0.18s ease;
+      cursor: pointer;
+    }
+    .tc-tg-switch-track::before {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      top: 3px;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.18s ease;
+    }
+    .tc-tg-switch input:checked + .tc-tg-switch-track {
+      background-color: #10b981;
+    }
+    .tc-tg-switch input:checked + .tc-tg-switch-track::before {
+      transform: translateX(16px);
+    }
+
+    /* الوضع الداكن لتطبيق «تواصل معنا» وإعدادات معرّف المالك */
+    html.dark #tgModalDialog {
+      background-color: #0f172a !important;
       border-color: rgba(148, 163, 184, 0.28) !important;
+      color: #f1f5f9 !important;
     }
-    html.dark .tc-chat-bubble-owner {
-      background-color: rgba(16, 185, 129, 0.18) !important;
-      color: #d1fae5 !important;
-      border-color: rgba(52, 211, 153, 0.45) !important;
+    html.dark #studentReportModal .tc-tg-card {
+      background-color: #131c31 !important;
+      border-color: rgba(148, 163, 184, 0.25) !important;
+      color: #f1f5f9 !important;
     }
-    html.dark .tc-chat-bubble-owner-tag {
+    html.dark #studentReportModal .tc-tg-card > div > div,
+    html.dark #studentReportModal #tgHomeView h4,
+    html.dark #studentReportModal #tgOwnerNameLabel,
+    html.dark #studentReportModal #tgHomeView label,
+    html.dark #studentReportModal #tgHomeView label span {
+      color: #f1f5f9 !important;
+    }
+    html.dark #studentReportModal #tgOwnerHandleLabel {
       color: #6ee7b7 !important;
     }
-    html.dark .tc-chat-time-owner {
+    html.dark #studentReportModal #tgProfileStatus {
       color: #6ee7b7 !important;
     }
-    html.dark .tc-owner-chat-bubble-student {
+    html.dark #studentReportModal #tgAddContactOverlay h4,
+    html.dark #studentReportModal #tgAddContactOverlay label {
+      color: #f8fafc !important;
+    }
+    html.dark #studentReportModal #tgAttachmentBar {
+      background-color: rgba(79, 70, 229, 0.2) !important;
+      border-color: rgba(129, 140, 248, 0.4) !important;
+      color: #e0e7ff !important;
+    }
+    html.dark #studentReportModal #tgDisappearActiveChip {
+      background-color: rgba(245, 158, 11, 0.22) !important;
+      border-color: rgba(251, 191, 36, 0.5) !important;
+      color: #fde68a !important;
+    }
+    html.dark #studentReportModal .tc-tg-owner-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(59, 130, 246, 0.14) 100%) !important;
+      border-color: rgba(52, 211, 153, 0.4) !important;
+      color: #ecfdf5 !important;
+    }
+    html.dark #studentReportModal .tc-tg-messages-area {
+      background-color: #0b1120 !important;
+      border-color: rgba(148, 163, 184, 0.22) !important;
+    }
+    html.dark #studentReportModal .tc-tg-conv-item {
+      background-color: #131c31 !important;
+      border-color: rgba(148, 163, 184, 0.25) !important;
+      color: #f8fafc !important;
+    }
+    html.dark #studentReportModal .tc-tg-conv-item:hover {
+      background-color: rgba(99, 102, 241, 0.2) !important;
+      border-color: rgba(129, 140, 248, 0.55) !important;
+    }
+    html.dark #studentReportModal .tc-tg-bubble-other {
       background-color: #1e293b !important;
       color: #f8fafc !important;
       border-color: rgba(148, 163, 184, 0.35) !important;
     }
-    html.dark .tc-owner-chat-student-tag {
-      color: #a5b4fc !important;
-    }
-    html.dark #ownerSupportChatSection {
-      background-color: #0f172a !important;
-      border-color: rgba(148, 163, 184, 0.3) !important;
-      color: #f1f5f9 !important;
-    }
-    html.dark #ownerSupportChatSection h4,
-    html.dark #ownerSupportActiveName {
-      color: #f8fafc !important;
-    }
-    html.dark .tc-support-thread-card {
-      background-color: #131c31 !important;
+    html.dark #studentReportModal .tc-tg-file-card {
+      background-color: rgba(255, 255, 255, 0.08) !important;
       border-color: rgba(148, 163, 184, 0.28) !important;
-      color: #f1f5f9 !important;
     }
-    html.dark .tc-support-thread-card:hover {
-      background-color: rgba(99, 102, 241, 0.18) !important;
-      border-color: rgba(129, 140, 248, 0.6) !important;
+    html.dark #studentReportModal .tc-tg-msg-popover {
+      background-color: #1e293b !important;
+      border-color: rgba(148, 163, 184, 0.38) !important;
     }
-    html.dark .tc-support-thread-preview {
-      color: #cbd5e1 !important;
-    }
-    html.dark .tc-support-thread-meta {
-      color: #94a3b8 !important;
-    }
-    html.dark #supportChatRefreshBtn,
-    html.dark #ownerSupportRefreshBtn,
-    html.dark #ownerSupportBackBtn {
+    html.dark #studentReportModal .tc-tg-soft-btn {
       background-color: #1e293b !important;
       color: #e2e8f0 !important;
       border-color: rgba(148, 163, 184, 0.35) !important;
     }
-    html.dark #supportChatRefreshBtn:hover,
-    html.dark #ownerSupportRefreshBtn:hover,
-    html.dark #ownerSupportBackBtn:hover {
+    html.dark #studentReportModal .tc-tg-soft-btn:hover {
       background-color: #334155 !important;
     }
-    html.dark #supportChatNewReplyBanner {
-      background-color: rgba(16, 185, 129, 0.22) !important;
-      border-color: rgba(52, 211, 153, 0.5) !important;
-      color: #a7f3d0 !important;
+    html.dark #studentReportModal .tc-tg-muted {
+      color: #94a3b8 !important;
     }
-    html.dark #ownerSupportReplyInput {
-      background-color: #0b1120 !important;
+    html.dark #studentReportModal .tc-tg-composer {
+      background-color: #131c31 !important;
+      border-color: rgba(148, 163, 184, 0.25) !important;
+    }
+    html.dark #studentReportModal .tc-tg-add-modal-card {
+      background-color: #131c31 !important;
+      border-color: rgba(148, 163, 184, 0.32) !important;
+      color: #f8fafc !important;
+    }
+    html.dark #ownerChatProfileSection {
+      background-color: #0f172a !important;
+      border-color: rgba(148, 163, 184, 0.3) !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark #ownerChatProfileSection h4,
+    html.dark #ownerChatProfileSection label {
+      color: #f8fafc !important;
+    }
+    html.dark #ownerChatProfileSection input {
+      background-color: #131c31 !important;
       border-color: rgba(148, 163, 184, 0.35) !important;
       color: #f8fafc !important;
     }
-    html.dark #ownerSupportReplyInput:focus {
-      border-color: #34d399 !important;
-    }
-    html.dark #studentReportModal .tc-chat-header-sub {
-      color: #cbd5e1 !important;
-    }
-    html.dark #studentReportModal .tc-chat-empty {
-      color: #94a3b8 !important;
+    html.dark .tc-tg-switch-track {
+      background-color: #475569;
     }
 
     /* ===== شريط التصحيح الإملائي والترتيب التلقائي والمسودة المحفوظة ===== */
@@ -4400,41 +4523,33 @@
           </div>
         </div>
 
-        <!-- قسم رسائل الطلاب (محادثة مباشرة) - support_messages -->
-        <div id="ownerSupportChatSection" class="rounded-2xl bg-slate-50 border border-slate-200 p-3 sm:p-4 space-y-3">
+        <!-- قسم تغيير معرّف واسم المالك في «تواصل معنا» (محمي برمز المالك) -->
+        <div id="ownerChatProfileSection" class="rounded-2xl bg-slate-50 border border-slate-200 p-3 sm:p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <h4 class="text-sm font-black text-slate-900">رسائل الطلاب (محادثة مباشرة)</h4>
-              <span id="ownerSupportCountBadge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-black shrink-0">0</span>
-            </div>
-            <button id="ownerSupportRefreshBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-[11px] font-extrabold cursor-pointer transition-colors shrink-0">تحديث</button>
+            <h4 class="text-sm font-black text-slate-900">معرّف المالك في «تواصل معنا»</h4>
+            <span id="ownerChatCurrentBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-black" dir="ltr">@hdr009</span>
           </div>
-
-          <div id="ownerSupportListView" class="space-y-2 max-h-64 overflow-y-auto pr-0.5">
-            <div class="text-xs font-bold text-slate-500 text-center py-3">جارٍ تحميل المحادثات...</div>
-          </div>
-
-          <div id="ownerSupportThreadView" class="hidden space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <button id="ownerSupportBackBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-[11px] font-extrabold cursor-pointer shrink-0">→ القائمة</button>
-                <div class="min-w-0">
-                  <div id="ownerSupportActiveName" class="text-xs sm:text-sm font-black text-slate-900 truncate">طالب</div>
-                  <div id="ownerSupportActiveMeta" class="text-[10px] font-bold text-slate-500 truncate"></div>
-                </div>
+          <form id="ownerChatProfileForm" class="space-y-2.5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label for="ownerChatDisplayNameInput" class="block text-[11px] font-extrabold text-slate-700 mb-1">اسم المالك الظاهر للطلاب</label>
+                <input id="ownerChatDisplayNameInput" type="text" maxlength="80" placeholder="حيدر وليد مجيد" class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 focus:border-emerald-600 focus:outline-none" />
+              </div>
+              <div>
+                <label for="ownerChatHandleInput" class="block text-[11px] font-extrabold text-slate-700 mb-1">معرّف المالك (Handle)</label>
+                <input id="ownerChatHandleInput" type="text" maxlength="40" dir="ltr" autocomplete="off" placeholder="hdr009" class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 text-left focus:border-emerald-600 focus:outline-none" />
               </div>
             </div>
-
-            <div id="ownerSupportMessagesBox" class="tc-chat-messages-area rounded-2xl p-3 space-y-2.5 max-h-72 min-h-[160px] overflow-y-auto"></div>
-
-            <form id="ownerSupportReplyForm" class="flex flex-col gap-2" novalidate>
-              <textarea id="ownerSupportReplyInput" rows="2" maxlength="2000" placeholder="اكتب ردك للطالب هنا..." class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold focus:border-emerald-600 focus:outline-none resize-none"></textarea>
-              <div id="ownerSupportReplyError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-1.5 text-[11px] font-extrabold text-rose-700"></div>
-              <div class="flex items-center justify-end">
-                <button id="ownerSupportSendBtn" type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm disabled:opacity-60">إرسال الرد</button>
-              </div>
-            </form>
-          </div>
+            <div>
+              <label for="ownerChatPinConfirmInput" class="block text-[11px] font-extrabold text-slate-700 mb-1">تأكيد رمز المالك لحفظ التغيير</label>
+              <input id="ownerChatPinConfirmInput" type="password" inputmode="numeric" autocomplete="off" placeholder="أدخل رمز المالك" class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-black tracking-widest text-center text-slate-900 focus:border-emerald-600 focus:outline-none" />
+            </div>
+            <div id="ownerChatProfileMsg" class="hidden rounded-xl px-3 py-1.5 text-xs font-extrabold"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <button id="ownerOpenTgChatBtn" type="button" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold cursor-pointer">فتح محادثات «تواصل معنا»</button>
+              <button id="ownerSaveChatProfileBtn" type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm disabled:opacity-60">حفظ معرّف المالك</button>
+            </div>
+          </form>
         </div>
 
         <!-- قسم بلاغات وطلبات الطلاب (للمالك فقط) -->
@@ -4457,42 +4572,170 @@
     </div>
   </div>
 
-  <!-- نافذة تواصل معنا (محادثة مباشرة ثنائية مع الإدارة) -->
-  <div id="studentReportModal" class="hidden fixed inset-0 z-[95] bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="tc-report-card bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 w-full max-w-lg h-[92dvh] sm:h-[640px] max-h-[92dvh] flex flex-col overflow-hidden p-4 sm:p-5 gap-3">
-      <div class="flex items-center justify-between gap-2 shrink-0">
-        <div class="min-w-0">
-          <h3 class="text-base sm:text-lg font-black text-slate-900 leading-tight">تواصل معنا</h3>
-          <p class="tc-chat-header-sub text-[11px] font-bold text-slate-500 truncate">محادثة مباشرة مع إدارة تحضيري • تتحدث تلقائياً</p>
+  <!-- تطبيق مراسلة «تواصل معنا» (يشبه تليجرام) -->
+  <div id="studentReportModal" class="hidden fixed inset-0 z-[95] bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="tgModalTitle">
+    <div id="tgModalDialog" class="tc-report-card bg-white w-full max-w-none sm:max-w-2xl lg:max-w-3xl h-[100dvh] sm:h-[88vh] max-h-[100dvh] sm:max-h-[780px] rounded-none sm:rounded-3xl shadow-2xl border-0 sm:border border-slate-200 flex flex-col overflow-hidden relative">
+
+      <!-- الرأس العلوي -->
+      <div id="tgHomeHeader" class="tc-tg-header px-3 sm:px-5 py-3 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-white/20 border border-white/25 flex items-center justify-center text-white font-black text-base shrink-0">💬</div>
+          <div class="min-w-0">
+            <h3 id="tgModalTitle" class="text-sm sm:text-base font-black text-white leading-tight truncate">تواصل معنا</h3>
+            <p id="tgHeaderProfilePill" class="text-[11px] font-bold text-white/90 truncate" dir="ltr">@...</p>
+          </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="supportChatRefreshBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-[11px] font-extrabold cursor-pointer transition-colors" title="تحديث الرسائل">تحديث</button>
-          <button id="closeStudentReportModal" type="button" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-800 font-black text-lg cursor-pointer" aria-label="إغلاق">✕</button>
+          <button id="tgHomeRefreshBtn" type="button" class="tc-tg-header-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer">تحديث</button>
+          <button id="closeStudentReportModal" type="button" class="tc-tg-header-btn w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black cursor-pointer" aria-label="إغلاق">✕</button>
         </div>
       </div>
 
-      <div id="supportChatNewReplyBanner" class="hidden shrink-0 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-1.5 flex items-center justify-between gap-2 text-xs font-extrabold text-emerald-800">
-        <span>وصل رد جديد من الإدارة</span>
-        <button id="supportChatScrollDownBtn" type="button" class="underline text-[11px] font-black cursor-pointer">عرض</button>
-      </div>
+      <!-- الواجهة الرئيسية: الملف الشخصي + بطاقة المالك + قائمة المحادثات -->
+      <div id="tgHomeView" class="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 space-y-3">
+        <!-- بطاقة معرّفي الشخصي -->
+        <div class="tc-tg-card rounded-2xl p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-black text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+              <span>حسابي ومعرّفي</span>
+              <span id="tgProfileStatus" class="text-[10px] font-extrabold text-emerald-600"></span>
+            </div>
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <span class="text-[11px] font-extrabold text-slate-700">حفظ تلقائي عند الدخول</span>
+              <span class="tc-tg-switch">
+                <input id="tgAutoSaveToggle" type="checkbox" checked />
+                <span class="tc-tg-switch-track"></span>
+              </span>
+            </label>
+          </div>
 
-      <div class="shrink-0 flex items-center gap-2">
-        <label for="supportChatNameInput" class="text-[11px] font-extrabold text-slate-700 whitespace-nowrap shrink-0">اسمك (اختياري):</label>
-        <input id="supportChatNameInput" type="text" maxlength="80" autocomplete="name" placeholder="طالب" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:outline-none text-xs sm:text-sm font-bold text-slate-900" />
-      </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="space-y-1">
+              <label for="tgMyHandleInput" class="block text-[10px] font-extrabold text-slate-600">معرّفك الفريد (Handle)</label>
+              <div class="flex items-center gap-1.5">
+                <input id="tgMyHandleInput" type="text" maxlength="40" dir="ltr" autocomplete="off" placeholder="st_xxxxx" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-black text-slate-900 text-left focus:border-indigo-600 focus:outline-none" />
+                <button id="tgCopyMyHandleBtn" type="button" class="tc-tg-soft-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-[11px] font-extrabold cursor-pointer shrink-0" title="نسخ المعرّف">نسخ</button>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label for="tgMyNameInput" class="block text-[10px] font-extrabold text-slate-600">الاسم الظاهر</label>
+              <input id="tgMyNameInput" type="text" maxlength="80" autocomplete="name" placeholder="طالب" class="w-full min-w-0 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 focus:border-indigo-600 focus:outline-none" />
+            </div>
+          </div>
 
-      <div id="supportChatMessagesBox" class="tc-chat-messages-area flex-1 min-h-0 rounded-2xl p-3 space-y-2.5 overflow-y-auto">
-        <div class="tc-chat-empty text-xs font-bold text-slate-500 text-center py-6">جارٍ تحميل محادثتك...</div>
-      </div>
-
-      <form id="supportChatForm" class="shrink-0 flex flex-col gap-2" novalidate style="padding-bottom: max(0px, env(safe-area-inset-bottom));">
-        <textarea id="supportChatMessageInput" rows="2" maxlength="2000" placeholder="اكتب رسالتك أو طلبك أو سؤالك هنا..." class="w-full min-w-0 px-3.5 py-2.5 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:outline-none font-semibold text-slate-900 resize-none"></textarea>
-        <div id="supportChatError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-1.5 text-xs font-extrabold text-rose-700"></div>
-        <div class="flex items-center justify-between gap-2">
-          <button id="cancelStudentReportBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold cursor-pointer">إغلاق</button>
-          <button id="supportChatSendBtn" type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm disabled:opacity-60">إرسال</button>
+          <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <button id="tgGenHandleBtn" type="button" class="tc-tg-soft-btn px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-[11px] font-extrabold cursor-pointer">🎲 توليد معرّف عشوائي</button>
+            <button id="tgSaveProfileBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold cursor-pointer shadow-sm disabled:opacity-60">حفظ المعرّف</button>
+          </div>
+          <div id="tgProfileError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-1.5 text-[11px] font-extrabold text-rose-700"></div>
         </div>
-      </form>
+
+        <!-- بطاقة المالك -->
+        <div id="tgOwnerCard" class="tc-tg-owner-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-base shrink-0 shadow-sm">ح</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="tgOwnerNameLabel" class="text-xs sm:text-sm font-black text-slate-900 truncate">حيدر وليد مجيد</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-black shrink-0">مالك الموقع</span>
+              </div>
+              <div id="tgOwnerHandleLabel" class="text-xs font-extrabold text-emerald-700 truncate" dir="ltr">@hdr009</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="tgCopyOwnerHandleBtn" type="button" class="tc-tg-soft-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-emerald-300 text-emerald-800 text-[11px] font-extrabold cursor-pointer">نسخ</button>
+            <button id="tgQuickMsgOwnerBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold cursor-pointer shadow-sm">مراسلة سريعة</button>
+          </div>
+        </div>
+
+        <!-- شريط المحادثات + زر إضافة شخص -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2">
+            <h4 class="text-xs sm:text-sm font-black text-slate-900">المحادثات</h4>
+            <span id="tgConvCountBadge" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-black">0</span>
+          </div>
+          <button id="tgOpenAddContactBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] sm:text-xs font-extrabold cursor-pointer shadow-sm">+ إضافة شخص / محادثة جديدة</button>
+        </div>
+
+        <!-- قائمة المحادثات النشطة -->
+        <div id="tgConversationsList" class="space-y-2 pb-2">
+          <div class="tc-tg-muted text-xs font-bold text-slate-500 text-center py-6">جارٍ تحميل المحادثات...</div>
+        </div>
+      </div>
+
+      <!-- واجهة المحادثة النشطة -->
+      <div id="tgChatView" class="hidden flex-1 min-h-0 flex flex-col">
+        <!-- رأس المحادثة -->
+        <div class="tc-tg-header px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <button id="tgBackToListBtn" type="button" class="tc-tg-header-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer shrink-0">→ القائمة</button>
+            <div id="tgPeerAvatar" class="w-8 h-8 rounded-full bg-white/25 text-white flex items-center justify-center font-black text-xs shrink-0">؟</div>
+            <div class="min-w-0 flex-1">
+              <div id="tgPeerNameLabel" class="text-xs sm:text-sm font-black text-white truncate leading-tight">—</div>
+              <div id="tgPeerHandleLabel" class="text-[10px] font-bold text-white/85 truncate" dir="ltr">@—</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button id="tgDisappearToggleBtn" type="button" class="tc-tg-disappear-btn px-2.5 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-extrabold cursor-pointer whitespace-nowrap" aria-pressed="false">⏳ اختفاء بعد 24 ساعة</button>
+            <button id="tgRoomRefreshBtn" type="button" class="tc-tg-header-btn px-2 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer" title="تحديث الرسائل">تحديث</button>
+            <button id="tgCloseFromRoomBtn" type="button" class="tc-tg-header-btn w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black cursor-pointer" aria-label="إغلاق">✕</button>
+          </div>
+        </div>
+
+        <!-- منطقة الرسائل -->
+        <div id="tgMessagesBox" class="tc-tg-messages-area flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 space-y-2.5">
+          <div class="tc-tg-muted text-xs font-bold text-slate-500 text-center py-8">ابدأ المحادثة بإرسال رسالة أو ملف...</div>
+        </div>
+
+        <!-- معاينة الملف المرفق -->
+        <div id="tgAttachmentBar" class="hidden shrink-0 px-3 py-2 bg-indigo-50 border-t border-indigo-200 flex items-center justify-between gap-2 text-xs font-extrabold text-indigo-900">
+          <div id="tgAttachmentInfo" class="min-w-0 flex-1 truncate"></div>
+          <button id="tgRemoveAttachmentBtn" type="button" class="px-2 py-0.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-black cursor-pointer shrink-0">× إزالة</button>
+        </div>
+
+        <!-- شريط الإرسال (مقسم لصفّين مرنين لضمان عدم انضغاط الكتابة أبداً) -->
+        <form id="tgComposerForm" class="tc-tg-composer shrink-0 bg-white p-2.5 sm:p-3 flex flex-col gap-2" novalidate style="padding-bottom: max(10px, env(safe-area-inset-bottom));">
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="tgFileInput" type="file" class="hidden" accept="image/*,application/pdf,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip,.rar,*/*" />
+            <button id="tgAttachBtn" type="button" class="tc-tg-soft-btn px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-[11px] font-extrabold cursor-pointer">📎 إرفاق صورة / ملف (حتى 50 MB)</button>
+            <span id="tgDisappearActiveChip" class="hidden px-2 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black">⏳ الاختفاء خلال 24 ساعة مفعّل</span>
+          </div>
+          <div id="tgComposerError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-1.5 text-[11px] font-extrabold text-rose-700"></div>
+          <textarea id="tgMessageInput" rows="2" maxlength="4000" placeholder="اكتب رسالتك هنا..." class="w-full min-w-0 px-3.5 py-2.5 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:outline-none font-semibold text-slate-900 resize-none"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <span id="tgUploadStatus" class="text-[11px] font-bold text-indigo-600 truncate"></span>
+            <button id="tgSendBtn" type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm disabled:opacity-60 shrink-0">إرسال</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- نافذة صغيرة لإضافة شخص / محادثة جديدة -->
+      <div id="tgAddContactOverlay" class="hidden absolute inset-0 z-40 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="tc-tg-add-modal-card bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-black text-slate-900">إضافة شخص / محادثة جديدة</h4>
+            <button id="tgCloseAddContactBtn" type="button" class="text-slate-500 hover:text-slate-800 font-black text-base cursor-pointer">✕</button>
+          </div>
+          <form id="tgAddContactForm" class="space-y-2.5" novalidate>
+            <div>
+              <label for="tgAddHandleInput" class="block text-[11px] font-extrabold text-slate-700 mb-1">المعرّف (Handle) <span class="text-rose-600">*</span></label>
+              <input id="tgAddHandleInput" type="text" maxlength="40" dir="ltr" autocomplete="off" placeholder="مثال: hdr009 أو st_abc12" class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-black text-slate-900 text-left focus:border-indigo-600 focus:outline-none" />
+            </div>
+            <div>
+              <label for="tgAddNameInput" class="block text-[11px] font-extrabold text-slate-700 mb-1">الاسم الظاهر (اختياري)</label>
+              <input id="tgAddNameInput" type="text" maxlength="80" placeholder="اسم الشخص..." class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold text-slate-900 focus:border-indigo-600 focus:outline-none" />
+            </div>
+            <div id="tgAddContactError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-1.5 text-[11px] font-extrabold text-rose-700"></div>
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button id="tgCancelAddContactBtn" type="button" class="tc-tg-soft-btn px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold cursor-pointer">إلغاء</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">بدء المحادثة</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- زر مخفي للحفاظ على التوافق إن أشار إليه أي كود -->
+      <button id="cancelStudentReportBtn" type="button" class="hidden" aria-hidden="true"></button>
     </div>
   </div>
 
@@ -7993,7 +8236,7 @@
       if (pEl) pEl.textContent = '...';
       if (sEl) sEl.textContent = '...';
       loadOwnerExams();
-      loadOwnerSupportThreads();
+      if (typeof refreshOwnerChatProfileUI === 'function') refreshOwnerChatProfileUI();
       loadOwnerReports();
       try {
         if (sbClient) {
@@ -8016,14 +8259,51 @@
       }
     }
 
-    // --- قسم رسائل الطلاب (محادثة مباشرة) للمالك ---
-    let ownerSupportPollTimer = null;
-    let ownerSupportActiveThreadId = null;
-    let ownerSupportActiveStudentName = 'طالب';
-    let ownerSupportThreadsCache = new Map();
-    let ownerSupportLoading = false;
+    // --- تطبيق مراسلة «تواصل معنا» (chat_profiles / chat_messages / chat_uploads) ---
+    const TG_PROFILE_KEY = 'tahadri_tg_profile_v1';
+    const TG_CONTACTS_KEY = 'tahadri_tg_contacts_v1';
+    const TG_DISAPPEAR_KEY = 'tahadri_tg_disappear_v1';
+    const TG_OWNER_CACHE_KEY = 'tahadri_tg_owner_cache_v1';
+    const TG_MAX_FILE_BYTES = 50 * 1024 * 1024;
+    const TG_DEFAULT_OWNER = { handle: 'hdr009', display_name: 'حيدر وليد مجيد' };
 
-    function formatSupportChatTime(iso) {
+    let tgOwnerProfile = { ...TG_DEFAULT_OWNER };
+    let tgProfile = null;
+    let tgActiveRoom = null; // { roomKey, peerHandle, peerName }
+    let tgConversationsCache = new Map();
+    let tgProfilesMap = new Map();
+    let tgPendingFile = null;
+    let tgRoomPollTimer = null;
+    let tgBgUnreadTimer = null;
+    let tgIsFetching = false;
+    let tgActiveMsgMenuId = null;
+
+    function normalizeTgHandle(raw) {
+      return String(raw || '')
+        .trim()
+        .replace(/^@+/, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9_.-]/g, '');
+    }
+
+    function generateRandomTgHandle() {
+      const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+      let out = 'st_';
+      if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        const arr = new Uint8Array(6);
+        window.crypto.getRandomValues(arr);
+        for (let i = 0; i < arr.length; i++) out += chars[arr[i] % chars.length];
+      } else {
+        out += Math.random().toString(36).slice(2, 8);
+      }
+      return out;
+    }
+
+    function makeTgRoomKey(h1, h2) {
+      return [normalizeTgHandle(h1), normalizeTgHandle(h2)].sort().join('__');
+    }
+
+    function formatTgTime(iso) {
       if (!iso) return '';
       try {
         const dt = new Date(iso);
@@ -8039,57 +8319,470 @@
           month: '2-digit', day: '2-digit',
           hour: '2-digit', minute: '2-digit'
         });
-      } catch (e) { return ''; }
+      } catch (_) { return ''; }
     }
 
-    async function fetchSupportMessages(threadId) {
-      if (sbClient) {
-        let q = sbClient
-          .from('support_messages')
-          .select('id, thread_id, student_name, sender, body, created_at')
-          .order('created_at', { ascending: true });
-        if (threadId) q = q.eq('thread_id', threadId);
-        else q = q.limit(1000);
-        const { data, error } = await q;
-        if (error) throw error;
-        return Array.isArray(data) ? data : [];
+    function formatTgFileSize(bytes) {
+      const n = Number(bytes || 0);
+      if (!Number.isFinite(n) || n <= 0) return '';
+      if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(1) + ' MB';
+      if (n >= 1024) return Math.round(n / 1024) + ' KB';
+      return n + ' B';
+    }
+
+    function isTgImageFile(fileType, fileName, fileUrl) {
+      const ft = String(fileType || '').toLowerCase();
+      if (ft.startsWith('image/')) return true;
+      const fn = String(fileName || fileUrl || '').toLowerCase().split('?')[0];
+      return /\.(png|jpe?g|gif|webp|bmp|svg|heic|avif)$/i.test(fn);
+    }
+
+    function loadTgJsonStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed == null ? fallback : parsed;
+      } catch (_) { return fallback; }
+    }
+
+    function saveTgJsonStorage(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
+    }
+
+    function loadTgOwnerCache() {
+      const cached = loadTgJsonStorage(TG_OWNER_CACHE_KEY, null);
+      if (cached && cached.handle) {
+        tgOwnerProfile = {
+          handle: normalizeTgHandle(cached.handle) || TG_DEFAULT_OWNER.handle,
+          display_name: String(cached.display_name || '').trim() || TG_DEFAULT_OWNER.display_name
+        };
       }
-      const params = new URLSearchParams();
-      params.set('select', 'id,thread_id,student_name,sender,body,created_at');
-      params.set('order', 'created_at.asc');
-      if (threadId) params.set('thread_id', `eq.${threadId}`);
-      else params.set('limit', '1000');
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/support_messages?${params.toString()}`, {
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`
-        }
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      return Array.isArray(data) ? data : [];
     }
 
-    async function insertSupportMessage(payload) {
+    function loadTgSavedContacts() {
+      const map = loadTgJsonStorage(TG_CONTACTS_KEY, {});
+      return (map && typeof map === 'object') ? map : {};
+    }
+
+    function saveTgContact(handle, displayName) {
+      const h = normalizeTgHandle(handle);
+      if (!h) return;
+      const contacts = loadTgSavedContacts();
+      const prev = contacts[h] || {};
+      contacts[h] = {
+        handle: h,
+        display_name: String(displayName || prev.display_name || '').trim() || h,
+        added_at: prev.added_at || Date.now()
+      };
+      saveTgJsonStorage(TG_CONTACTS_KEY, contacts);
+    }
+
+    function getTgDisappearMap() {
+      const map = loadTgJsonStorage(TG_DISAPPEAR_KEY, {});
+      return (map && typeof map === 'object') ? map : {};
+    }
+
+    function isTgDisappearEnabled(roomKey) {
+      if (!roomKey) return false;
+      const map = getTgDisappearMap();
+      return Boolean(map[roomKey]);
+    }
+
+    function setTgDisappearEnabled(roomKey, enabled) {
+      if (!roomKey) return;
+      const map = getTgDisappearMap();
+      map[roomKey] = Boolean(enabled);
+      saveTgJsonStorage(TG_DISAPPEAR_KEY, map);
+    }
+
+    function isMessageExpired(msg) {
+      if (!msg || !msg.expires_at) return false;
+      const ts = new Date(msg.expires_at).getTime();
+      return Number.isFinite(ts) && ts <= Date.now();
+    }
+
+    function isMessageDeletedFor(msg, myHandle) {
+      if (!msg || !myHandle) return false;
+      const list = Array.isArray(msg.deleted_for) ? msg.deleted_for : [];
+      const h = normalizeTgHandle(myHandle);
+      return list.some(x => normalizeTgHandle(x) === h);
+    }
+
+    function getTgRestHeaders(extra) {
+      return Object.assign({
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY
+      }, extra || {});
+    }
+
+    async function tgFetchOwnerProfile() {
+      try {
+        let rows = [];
+        if (sbClient) {
+          const { data, error } = await sbClient
+            .from('chat_profiles')
+            .select('handle, display_name, is_owner')
+            .eq('is_owner', true)
+            .limit(1);
+          if (!error && Array.isArray(data)) rows = data;
+        } else {
+          const res = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?is_owner=eq.true&select=handle,display_name,is_owner&limit=1', {
+            headers: getTgRestHeaders()
+          });
+          if (res.ok) rows = await res.json();
+        }
+        if (Array.isArray(rows) && rows[0] && rows[0].handle) {
+          tgOwnerProfile = {
+            handle: normalizeTgHandle(rows[0].handle) || TG_DEFAULT_OWNER.handle,
+            display_name: String(rows[0].display_name || '').trim() || TG_DEFAULT_OWNER.display_name
+          };
+          saveTgJsonStorage(TG_OWNER_CACHE_KEY, tgOwnerProfile);
+          tgProfilesMap.set(tgOwnerProfile.handle, tgOwnerProfile.display_name);
+        }
+      } catch (_) {}
+      renderTgOwnerUI();
+      if (typeof refreshOwnerChatProfileUI === 'function') refreshOwnerChatProfileUI();
+      return tgOwnerProfile;
+    }
+
+    function renderTgOwnerUI() {
+      const nameEl = document.getElementById('tgOwnerNameLabel');
+      const handleEl = document.getElementById('tgOwnerHandleLabel');
+      if (nameEl) nameEl.textContent = tgOwnerProfile.display_name || TG_DEFAULT_OWNER.display_name;
+      if (handleEl) handleEl.textContent = '@' + (tgOwnerProfile.handle || TG_DEFAULT_OWNER.handle);
+    }
+
+    function refreshOwnerChatProfileUI() {
+      const badge = document.getElementById('ownerChatCurrentBadge');
+      const nameInp = document.getElementById('ownerChatDisplayNameInput');
+      const handleInp = document.getElementById('ownerChatHandleInput');
+      if (badge) badge.textContent = '@' + (tgOwnerProfile.handle || TG_DEFAULT_OWNER.handle);
+      if (nameInp && !nameInp.matches(':focus')) {
+        nameInp.value = tgOwnerProfile.display_name || TG_DEFAULT_OWNER.display_name;
+      }
+      if (handleInp && !handleInp.matches(':focus')) {
+        handleInp.value = tgOwnerProfile.handle || TG_DEFAULT_OWNER.handle;
+      }
+    }
+
+    async function tgUpsertProfile(handle, displayName, isOwnerFlag) {
+      const cleanHandle = normalizeTgHandle(handle);
+      if (!cleanHandle || cleanHandle.length < 3) {
+        throw new Error('المعرّف يجب أن يكون 3 أحرف/أرقام على الأقل (إنجليزي بدون مسافات).');
+      }
+      const cleanName = String(displayName || '').trim() || (isOwnerFlag ? TG_DEFAULT_OWNER.display_name : 'طالب');
+      const basePayload = {
+        handle: cleanHandle,
+        display_name: cleanName
+      };
+      if (typeof isOwnerFlag === 'boolean') basePayload.is_owner = isOwnerFlag;
+
+      const withTime = Object.assign({}, basePayload, { updated_at: new Date().toISOString() });
+
+      if (sbClient) {
+        let res = await sbClient.from('chat_profiles').upsert(withTime, { onConflict: 'handle' });
+        if (res.error && /updated_at/i.test(res.error.message || '')) {
+          res = await sbClient.from('chat_profiles').upsert(basePayload, { onConflict: 'handle' });
+        }
+        if (res.error) throw res.error;
+      } else {
+        let r = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?on_conflict=handle', {
+          method: 'POST',
+          headers: getTgRestHeaders({
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+          }),
+          body: JSON.stringify(withTime)
+        });
+        if (!r.ok && r.status === 400) {
+          r = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?on_conflict=handle', {
+            method: 'POST',
+            headers: getTgRestHeaders({
+              'Content-Type': 'application/json',
+              'Prefer': 'resolution=merge-duplicates,return=minimal'
+            }),
+            body: JSON.stringify(basePayload)
+          });
+        }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+      }
+      tgProfilesMap.set(cleanHandle, cleanName);
+      return { handle: cleanHandle, display_name: cleanName };
+    }
+
+    async function tgUpdateOwnerProfile(newHandle, newName) {
+      const cleanHandle = normalizeTgHandle(newHandle);
+      const cleanName = String(newName || '').trim() || TG_DEFAULT_OWNER.display_name;
+      if (!cleanHandle || cleanHandle.length < 3) {
+        throw new Error('معرّف المالك يجب أن يكون 3 أحرف/أرقام إنجليزية على الأقل.');
+      }
+
+      // تصفير is_owner عن الصفوف القديمة إن تغيّر المعرّف حتى يبقى صف واحد نشط للمالك
+      try {
+        if (sbClient) {
+          await sbClient
+            .from('chat_profiles')
+            .update({ is_owner: false })
+            .eq('is_owner', true)
+            .neq('handle', cleanHandle);
+        } else {
+          await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?is_owner=eq.true&handle=neq.' + encodeURIComponent(cleanHandle), {
+            method: 'PATCH',
+            headers: getTgRestHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
+            body: JSON.stringify({ is_owner: false })
+          });
+        }
+      } catch (_) {}
+
+      await tgUpsertProfile(cleanHandle, cleanName, true);
+      tgOwnerProfile = { handle: cleanHandle, display_name: cleanName };
+      saveTgJsonStorage(TG_OWNER_CACHE_KEY, tgOwnerProfile);
+      renderTgOwnerUI();
+      refreshOwnerChatProfileUI();
+      return tgOwnerProfile;
+    }
+
+    async function tgLookupProfile(handle) {
+      const cleanHandle = normalizeTgHandle(handle);
+      if (!cleanHandle) return null;
+      if (tgProfilesMap.has(cleanHandle)) {
+        return { handle: cleanHandle, display_name: tgProfilesMap.get(cleanHandle) };
+      }
+      try {
+        let rows = [];
+        if (sbClient) {
+          const { data, error } = await sbClient
+            .from('chat_profiles')
+            .select('handle, display_name, is_owner')
+            .eq('handle', cleanHandle)
+            .limit(1);
+          if (!error && Array.isArray(data)) rows = data;
+        } else {
+          const res = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?handle=eq.' + encodeURIComponent(cleanHandle) + '&select=handle,display_name,is_owner&limit=1', {
+            headers: getTgRestHeaders()
+          });
+          if (res.ok) rows = await res.json();
+        }
+        if (Array.isArray(rows) && rows[0]) {
+          const dname = String(rows[0].display_name || '').trim() || cleanHandle;
+          tgProfilesMap.set(cleanHandle, dname);
+          return { handle: cleanHandle, display_name: dname, is_owner: Boolean(rows[0].is_owner) };
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function tgFetchProfilesBulk(handles) {
+      const uniq = Array.from(new Set((handles || []).map(normalizeTgHandle).filter(Boolean)))
+        .filter(h => !tgProfilesMap.has(h));
+      if (!uniq.length) return;
+      try {
+        let rows = [];
+        if (sbClient) {
+          const { data, error } = await sbClient
+            .from('chat_profiles')
+            .select('handle, display_name, is_owner')
+            .in('handle', uniq);
+          if (!error && Array.isArray(data)) rows = data;
+        } else {
+          const listStr = uniq.map(encodeURIComponent).join(',');
+          const res = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?handle=in.(' + listStr + ')&select=handle,display_name,is_owner', {
+            headers: getTgRestHeaders()
+          });
+          if (res.ok) rows = await res.json();
+        }
+        if (Array.isArray(rows)) {
+          rows.forEach(r => {
+            const h = normalizeTgHandle(r.handle);
+            if (h) tgProfilesMap.set(h, String(r.display_name || '').trim() || h);
+          });
+        }
+      } catch (_) {}
+    }
+
+    async function tgDeleteMessageRow(id) {
+      if (!id) return;
+      if (sbClient) {
+        const { error } = await sbClient.from('chat_messages').delete().eq('id', id);
+        if (error) throw error;
+      } else {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/chat_messages?id=eq.' + encodeURIComponent(id), {
+          method: 'DELETE',
+          headers: getTgRestHeaders()
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+      }
+    }
+
+    function tgCleanupExpiredRows(expiredIds) {
+      if (!expiredIds || !expiredIds.length) return;
+      expiredIds.slice(0, 20).forEach(id => {
+        tgDeleteMessageRow(id).catch(() => {});
+      });
+    }
+
+    async function tgFetchUserMessages(myHandle) {
+      const h = normalizeTgHandle(myHandle);
+      if (!h) return [];
+      let rows = [];
       if (sbClient) {
         const { data, error } = await sbClient
-          .from('support_messages')
+          .from('chat_messages')
+          .select('id, room_key, sender_handle, receiver_handle, body, file_url, file_name, file_type, read_at, deleted_for, expires_at, created_at')
+          .or('sender_handle.eq.' + h + ',receiver_handle.eq.' + h)
+          .order('created_at', { ascending: true })
+          .limit(1000);
+        if (error) throw error;
+        rows = Array.isArray(data) ? data : [];
+      } else {
+        const qs = new URLSearchParams();
+        qs.set('select', 'id,room_key,sender_handle,receiver_handle,body,file_url,file_name,file_type,read_at,deleted_for,expires_at,created_at');
+        qs.set('or', '(sender_handle.eq.' + h + ',receiver_handle.eq.' + h + ')');
+        qs.set('order', 'created_at.asc');
+        qs.set('limit', '1000');
+        const res = await fetch(SUPABASE_URL + '/rest/v1/chat_messages?' + qs.toString(), {
+          headers: getTgRestHeaders()
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        rows = await res.json();
+        if (!Array.isArray(rows)) rows = [];
+      }
+      const expiredIds = [];
+      const active = [];
+      for (const m of rows) {
+        if (isMessageExpired(m)) {
+          if (m && m.id) expiredIds.push(m.id);
+          continue;
+        }
+        if (isMessageDeletedFor(m, h)) continue;
+        active.push(m);
+      }
+      if (expiredIds.length) tgCleanupExpiredRows(expiredIds);
+      return active;
+    }
+
+    async function tgFetchRoomMessages(roomKey, myHandle) {
+      const h = normalizeTgHandle(myHandle);
+      if (!roomKey) return [];
+      let rows = [];
+      if (sbClient) {
+        const { data, error } = await sbClient
+          .from('chat_messages')
+          .select('id, room_key, sender_handle, receiver_handle, body, file_url, file_name, file_type, read_at, deleted_for, expires_at, created_at')
+          .eq('room_key', roomKey)
+          .order('created_at', { ascending: true });
+        if (error) throw error;
+        rows = Array.isArray(data) ? data : [];
+      } else {
+        const qs = new URLSearchParams();
+        qs.set('select', 'id,room_key,sender_handle,receiver_handle,body,file_url,file_name,file_type,read_at,deleted_for,expires_at,created_at');
+        qs.set('room_key', 'eq.' + roomKey);
+        qs.set('order', 'created_at.asc');
+        const res = await fetch(SUPABASE_URL + '/rest/v1/chat_messages?' + qs.toString(), {
+          headers: getTgRestHeaders()
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        rows = await res.json();
+        if (!Array.isArray(rows)) rows = [];
+      }
+      const expiredIds = [];
+      const active = [];
+      for (const m of rows) {
+        if (isMessageExpired(m)) {
+          if (m && m.id) expiredIds.push(m.id);
+          continue;
+        }
+        if (isMessageDeletedFor(m, h)) continue;
+        active.push(m);
+      }
+      if (expiredIds.length) tgCleanupExpiredRows(expiredIds);
+      return active;
+    }
+
+    async function tgMarkRoomAsRead(roomKey, myHandle, msgs) {
+      const h = normalizeTgHandle(myHandle);
+      if (!roomKey || !h) return;
+      const unreadIds = (msgs || [])
+        .filter(m => normalizeTgHandle(m.receiver_handle) === h && !m.read_at && m.id != null)
+        .map(m => m.id);
+      if (!unreadIds.length) return;
+      const nowIso = new Date().toISOString();
+      try {
+        if (sbClient) {
+          await sbClient
+            .from('chat_messages')
+            .update({ read_at: nowIso })
+            .in('id', unreadIds);
+        } else {
+          const listStr = unreadIds.map(encodeURIComponent).join(',');
+          await fetch(SUPABASE_URL + '/rest/v1/chat_messages?id=in.(' + listStr + ')', {
+            method: 'PATCH',
+            headers: getTgRestHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
+            body: JSON.stringify({ read_at: nowIso })
+          });
+        }
+        (msgs || []).forEach(m => {
+          if (unreadIds.includes(m.id)) m.read_at = nowIso;
+        });
+      } catch (_) {}
+    }
+
+    async function tgUploadFile(file, roomKey) {
+      if (!file) return null;
+      if (file.size > TG_MAX_FILE_BYTES) {
+        throw new Error('حجم الملف يتجاوز الحد المسموح (50 MB).');
+      }
+      const origName = String(file.name || 'file').trim();
+      const extMatch = origName.match(/\.([a-zA-Z0-9]{1,10})$/);
+      const safeExt = extMatch ? extMatch[1].toLowerCase() : 'bin';
+      const safeRoom = String(roomKey || 'room').replace(/[^a-z0-9_.-]/gi, '_');
+      const path = safeRoom + '/' + Date.now() + '_' + Math.random().toString(36).slice(2, 8) + '.' + safeExt;
+      const contentType = file.type || 'application/octet-stream';
+
+      if (sbClient && sbClient.storage) {
+        const { error } = await sbClient.storage
+          .from('chat_uploads')
+          .upload(path, file, { contentType, upsert: false });
+        if (error) throw error;
+        const { data: pubData } = sbClient.storage.from('chat_uploads').getPublicUrl(path);
+        const url = (pubData && pubData.publicUrl)
+          ? pubData.publicUrl
+          : (SUPABASE_URL + '/storage/v1/object/public/chat_uploads/' + path);
+        return { file_url: url, file_name: origName, file_type: contentType };
+      }
+
+      const res = await fetch(SUPABASE_URL + '/storage/v1/object/chat_uploads/' + path, {
+        method: 'POST',
+        headers: getTgRestHeaders({ 'Content-Type': contentType }),
+        body: file
+      });
+      if (!res.ok) throw new Error('تعذر رفع الملف (HTTP ' + res.status + ').');
+      return {
+        file_url: SUPABASE_URL + '/storage/v1/object/public/chat_uploads/' + path,
+        file_name: origName,
+        file_type: contentType
+      };
+    }
+
+    async function tgInsertMessage(payload) {
+      if (sbClient) {
+        const { data, error } = await sbClient
+          .from('chat_messages')
           .insert([payload])
-          .select('id, thread_id, student_name, sender, body, created_at');
+          .select('id, room_key, sender_handle, receiver_handle, body, file_url, file_name, file_type, read_at, deleted_for, expires_at, created_at');
         if (error) throw error;
         return Array.isArray(data) && data[0] ? data[0] : null;
       }
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/support_messages`, {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/chat_messages', {
         method: 'POST',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
+        headers: getTgRestHeaders({
           'Content-Type': 'application/json',
           'Prefer': 'return=representation'
-        },
+        }),
         body: JSON.stringify(payload)
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       try {
         const data = await res.json();
         return Array.isArray(data) && data[0] ? data[0] : null;
@@ -8098,257 +8791,126 @@
       }
     }
 
-    function stopOwnerSupportPolling() {
-      if (ownerSupportPollTimer) {
-        clearInterval(ownerSupportPollTimer);
-        ownerSupportPollTimer = null;
+    async function tgDeleteForMe(msg, myHandle) {
+      const h = normalizeTgHandle(myHandle);
+      if (!msg || !msg.id || !h) return;
+      const cur = Array.isArray(msg.deleted_for) ? msg.deleted_for.map(normalizeTgHandle).filter(Boolean) : [];
+      if (!cur.includes(h)) cur.push(h);
+      if (sbClient) {
+        const { error } = await sbClient
+          .from('chat_messages')
+          .update({ deleted_for: cur })
+          .eq('id', msg.id);
+        if (error) throw error;
+      } else {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/chat_messages?id=eq.' + encodeURIComponent(msg.id), {
+          method: 'PATCH',
+          headers: getTgRestHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
+          body: JSON.stringify({ deleted_for: cur })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
       }
     }
 
-    function startOwnerSupportPolling() {
-      stopOwnerSupportPolling();
-      ownerSupportPollTimer = setInterval(() => {
-        const modal = document.getElementById('ownerStatsModal');
-        const contentWrap = document.getElementById('ownerStatsContent');
-        if (!modal || modal.classList.contains('hidden') || !contentWrap || contentWrap.classList.contains('hidden')) {
-          stopOwnerSupportPolling();
+    function setTgExternalUnreadBadges(totalUnread) {
+      const openBtn = document.getElementById('openStudentReportBtn');
+      const portalCard = document.getElementById('portalReportCard');
+      const count = Number(totalUnread || 0);
+
+      if (openBtn) {
+        let dot = openBtn.querySelector('.tc-tg-unread-dot');
+        if (count > 0) {
+          if (!dot) {
+            dot = document.createElement('span');
+            dot.className = 'tc-tg-unread-dot';
+            dot.title = 'رسالة جديدة';
+            openBtn.appendChild(dot);
+          }
+          dot.textContent = count > 99 ? '99+' : String(count);
+        } else if (dot) {
+          dot.remove();
+        }
+      }
+
+      if (portalCard) {
+        let badge = portalCard.querySelector('.tc-portal-unread-badge');
+        if (count > 0) {
+          if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 'tc-portal-unread-badge';
+            portalCard.appendChild(badge);
+          }
+          badge.textContent = count > 1 ? (count + ' رسائل جديدة') : 'رسالة جديدة';
+        } else if (badge) {
+          badge.remove();
+        }
+      }
+    }
+
+    // --- ربط قسم تغيير معرّف المالك داخل نافذة «إحصائيات الموقع (للمالك فقط)» ---
+    (function initOwnerChatProfileForm() {
+      const form = document.getElementById('ownerChatProfileForm');
+      const nameInp = document.getElementById('ownerChatDisplayNameInput');
+      const handleInp = document.getElementById('ownerChatHandleInput');
+      const pinInp = document.getElementById('ownerChatPinConfirmInput');
+      const msgEl = document.getElementById('ownerChatProfileMsg');
+      const saveBtn = document.getElementById('ownerSaveChatProfileBtn');
+      const openChatBtn = document.getElementById('ownerOpenTgChatBtn');
+
+      function showMsg(text, isError) {
+        if (!msgEl) return;
+        msgEl.textContent = text;
+        msgEl.className = isError
+          ? 'rounded-xl px-3 py-1.5 text-xs font-extrabold bg-rose-50 border border-rose-200 text-rose-700'
+          : 'rounded-xl px-3 py-1.5 text-xs font-extrabold bg-emerald-50 border border-emerald-200 text-emerald-800';
+        msgEl.classList.remove('hidden');
+      }
+
+      if (openChatBtn) {
+        openChatBtn.addEventListener('click', () => {
+          closeOwnerStatsModalFn();
+          const btn = document.getElementById('openStudentReportBtn');
+          if (btn) btn.click();
+        });
+      }
+
+      if (!form) return;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (msgEl) msgEl.classList.add('hidden');
+        const pinVal = pinInp ? pinInp.value : '';
+        if (!isValidPin(pinVal)) {
+          showMsg('رمز المالك غير صحيح. لا يمكن تعديل معرّف المالك.', true);
+          if (pinInp) pinInp.focus();
           return;
         }
-        loadOwnerSupportThreads({ silent: true });
-      }, 5000);
-    }
-
-    function renderOwnerSupportThreadDetail(threadId, opts) {
-      const listView = document.getElementById('ownerSupportListView');
-      const threadView = document.getElementById('ownerSupportThreadView');
-      const nameEl = document.getElementById('ownerSupportActiveName');
-      const metaEl = document.getElementById('ownerSupportActiveMeta');
-      const box = document.getElementById('ownerSupportMessagesBox');
-      if (!listView || !threadView || !box) return;
-
-      const thread = ownerSupportThreadsCache.get(threadId);
-      if (!thread) {
-        ownerSupportActiveThreadId = null;
-        threadView.classList.add('hidden');
-        listView.classList.remove('hidden');
-        return;
-      }
-
-      const prevScrollHeight = box.scrollHeight;
-      const wasNearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 80;
-
-      ownerSupportActiveThreadId = threadId;
-      ownerSupportActiveStudentName = thread.studentName || 'طالب';
-      if (nameEl) nameEl.textContent = ownerSupportActiveStudentName;
-      if (metaEl) metaEl.textContent = `${thread.messages.length} رسالة • آخر نشاط: ${formatSupportChatTime(thread.lastAt)}`;
-
-      listView.classList.add('hidden');
-      threadView.classList.remove('hidden');
-
-      if (!thread.messages.length) {
-        box.innerHTML = '<div class="tc-chat-empty text-xs font-bold text-slate-500 text-center py-6">لا توجد رسائل في هذه المحادثة بعد.</div>';
-        return;
-      }
-
-      box.innerHTML = thread.messages.map(m => {
-        const isOwner = m.sender === 'owner';
-        const rowCls = isOwner ? 'justify-end' : 'justify-start';
-        const bubbleCls = isOwner
-          ? 'tc-chat-bubble tc-owner-chat-bubble-owner px-3 py-2'
-          : 'tc-chat-bubble tc-owner-chat-bubble-student px-3 py-2';
-        const senderLabel = isOwner ? 'أنت (الإدارة)' : escapeReportHtml(m.student_name || ownerSupportActiveStudentName || 'طالب');
-        const labelCls = isOwner ? 'text-emerald-100' : 'text-indigo-600 tc-owner-chat-student-tag';
-        const timeCls = isOwner ? 'text-emerald-100/90' : 'text-slate-400';
-        const safeBody = escapeReportHtml(m.body || '');
-        const timeStr = escapeReportHtml(formatSupportChatTime(m.created_at));
-        return `
-          <div class="flex ${rowCls}">
-            <div class="${bubbleCls}">
-              <div class="text-[10px] font-black mb-0.5 ${labelCls}">${senderLabel}</div>
-              <div class="text-xs sm:text-sm font-semibold whitespace-pre-wrap leading-relaxed">${safeBody}</div>
-              ${timeStr ? `<div class="text-[10px] font-bold mt-1 text-left ${timeCls}">${timeStr}</div>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      if (!opts || opts.forceScroll || wasNearBottom || (box.scrollHeight !== prevScrollHeight && !opts.silent)) {
-        box.scrollTop = box.scrollHeight;
-      }
-    }
-
-    function renderOwnerSupportThreadsList() {
-      const listView = document.getElementById('ownerSupportListView');
-      const badgeEl = document.getElementById('ownerSupportCountBadge');
-      if (!listView) return;
-
-      const threads = Array.from(ownerSupportThreadsCache.values()).sort((a, b) => b.lastTs - a.lastTs);
-      if (badgeEl) badgeEl.textContent = String(threads.length);
-
-      if (!threads.length) {
-        listView.innerHTML = '<div class="text-xs font-bold text-slate-500 text-center py-4">لا توجد محادثات طلاب حالياً.</div>';
-        return;
-      }
-
-      listView.innerHTML = threads.map(th => {
-        const safeId = escapeReportHtml(th.threadId);
-        const safeName = escapeReportHtml(th.studentName || 'طالب');
-        const safePreview = escapeReportHtml(th.lastBody || '');
-        const safeTime = escapeReportHtml(formatSupportChatTime(th.lastAt));
-        const needsReply = th.lastSender !== 'owner';
-        return `
-          <button type="button" data-support-thread-id="${safeId}" class="tc-support-thread-card w-full text-right rounded-xl p-3 flex flex-col gap-1 cursor-pointer">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span class="text-xs sm:text-sm font-black truncate">${safeName}</span>
-                ${needsReply ? '<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-black shrink-0">بانتظار الرد</span>' : '<span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-black shrink-0">تم الرد</span>'}
-              </div>
-              <span class="tc-support-thread-meta text-[10px] font-bold text-slate-500 shrink-0">${safeTime}</span>
-            </div>
-            <div class="tc-support-thread-preview text-xs font-semibold text-slate-600 truncate">${th.lastSender === 'owner' ? 'أنت: ' : ''}${safePreview}</div>
-            <div class="tc-support-thread-meta text-[10px] font-bold text-slate-400">${th.messages.length} رسالة</div>
-          </button>
-        `;
-      }).join('');
-
-      listView.querySelectorAll('[data-support-thread-id]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const tid = btn.getAttribute('data-support-thread-id');
-          if (!tid) return;
-          const errEl = document.getElementById('ownerSupportReplyError');
-          if (errEl) { errEl.textContent = ''; errEl.classList.add('hidden'); }
-          renderOwnerSupportThreadDetail(tid, { forceScroll: true });
-        });
+        const newName = nameInp ? nameInp.value.trim() : '';
+        const newHandle = normalizeTgHandle(handleInp ? handleInp.value : '');
+        if (!newHandle || newHandle.length < 3) {
+          showMsg('اكتب معرّفاً صالحاً (3 أحرف أو أرقام إنجليزية على الأقل).', true);
+          if (handleInp) handleInp.focus();
+          return;
+        }
+        if (saveBtn) {
+          saveBtn.disabled = true;
+          saveBtn.textContent = 'جارٍ الحفظ...';
+        }
+        try {
+          const updated = await tgUpdateOwnerProfile(newHandle, newName || TG_DEFAULT_OWNER.display_name);
+          if (handleInp) handleInp.value = updated.handle;
+          if (nameInp) nameInp.value = updated.display_name;
+          if (pinInp) pinInp.value = '';
+          showMsg('تم تحديث معرّف المالك إلى @' + updated.handle + ' وسيظهر تلقائياً لجميع الطلاب ✓', false);
+          showToast('تم حفظ معرّف المالك الجديد ✓');
+        } catch (err) {
+          showMsg('تعذر حفظ معرّف المالك. تأكد من وجود جدول chat_profiles وصلاحيات التعديل في Supabase.', true);
+        } finally {
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'حفظ معرّف المالك';
+          }
+        }
       });
-    }
-
-    async function loadOwnerSupportThreads(opts) {
-      if (ownerSupportLoading) return;
-      const listView = document.getElementById('ownerSupportListView');
-      const badgeEl = document.getElementById('ownerSupportCountBadge');
-      const silent = Boolean(opts && opts.silent);
-      if (!listView) return;
-
-      ownerSupportLoading = true;
-      if (!silent && !ownerSupportActiveThreadId && !ownerSupportThreadsCache.size) {
-        listView.innerHTML = '<div class="text-xs font-bold text-slate-500 text-center py-3">جارٍ تحميل المحادثات...</div>';
-      }
-      try {
-        const rows = await fetchSupportMessages();
-        const grouped = new Map();
-        for (const row of rows) {
-          const tid = String(row.thread_id || '').trim();
-          if (!tid) continue;
-          if (!grouped.has(tid)) {
-            grouped.set(tid, {
-              threadId: tid,
-              studentName: 'طالب',
-              messages: [],
-              lastBody: '',
-              lastAt: '',
-              lastTs: 0,
-              lastSender: 'student'
-            });
-          }
-          const entry = grouped.get(tid);
-          entry.messages.push(row);
-          if (row.sender !== 'owner' && row.student_name && String(row.student_name).trim()) {
-            entry.studentName = String(row.student_name).trim();
-          } else if (entry.studentName === 'طالب' && row.student_name && String(row.student_name).trim()) {
-            entry.studentName = String(row.student_name).trim();
-          }
-          const ts = row.created_at ? (new Date(row.created_at).getTime() || 0) : 0;
-          if (ts >= entry.lastTs) {
-            entry.lastTs = ts;
-            entry.lastAt = row.created_at || '';
-            entry.lastBody = row.body || '';
-            entry.lastSender = row.sender || 'student';
-          }
-        }
-        ownerSupportThreadsCache = grouped;
-        renderOwnerSupportThreadsList();
-        if (ownerSupportActiveThreadId) {
-          renderOwnerSupportThreadDetail(ownerSupportActiveThreadId, { silent });
-        }
-      } catch (err) {
-        if (!silent) {
-          if (badgeEl) badgeEl.textContent = '—';
-          listView.innerHTML = '<div class="text-xs font-bold text-rose-600 text-center py-3">تعذر تحميل المحادثات. تأكد من وجود جدول support_messages وصلاحيات القراءة في Supabase.</div>';
-        }
-      } finally {
-        ownerSupportLoading = false;
-      }
-    }
-
-    (function initOwnerSupportChatUI() {
-      const refreshBtn = document.getElementById('ownerSupportRefreshBtn');
-      const backBtn = document.getElementById('ownerSupportBackBtn');
-      const listView = document.getElementById('ownerSupportListView');
-      const threadView = document.getElementById('ownerSupportThreadView');
-      const replyForm = document.getElementById('ownerSupportReplyForm');
-      const replyInput = document.getElementById('ownerSupportReplyInput');
-      const replyError = document.getElementById('ownerSupportReplyError');
-      const sendBtn = document.getElementById('ownerSupportSendBtn');
-
-      if (refreshBtn) {
-        refreshBtn.addEventListener('click', () => loadOwnerSupportThreads({ silent: false }));
-      }
-      if (backBtn) {
-        backBtn.addEventListener('click', () => {
-          ownerSupportActiveThreadId = null;
-          if (replyError) { replyError.textContent = ''; replyError.classList.add('hidden'); }
-          if (threadView) threadView.classList.add('hidden');
-          if (listView) listView.classList.remove('hidden');
-          renderOwnerSupportThreadsList();
-        });
-      }
-      if (replyForm && replyInput) {
-        replyInput.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            replyForm.requestSubmit ? replyForm.requestSubmit() : replyForm.dispatchEvent(new Event('submit', { cancelable: true }));
-          }
-        });
-        replyForm.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          if (replyError) { replyError.textContent = ''; replyError.classList.add('hidden'); }
-          const body = replyInput.value.trim();
-          if (!ownerSupportActiveThreadId) return;
-          if (!body) {
-            if (replyError) {
-              replyError.textContent = 'اكتب ردك أولاً قبل الإرسال.';
-              replyError.classList.remove('hidden');
-            }
-            replyInput.focus();
-            return;
-          }
-          if (sendBtn) {
-            sendBtn.disabled = true;
-            sendBtn.textContent = 'جارٍ الإرسال...';
-          }
-          try {
-            await insertSupportMessage({
-              thread_id: ownerSupportActiveThreadId,
-              student_name: ownerSupportActiveStudentName || 'طالب',
-              sender: 'owner',
-              body
-            });
-            replyInput.value = '';
-            await loadOwnerSupportThreads({ silent: true });
-            renderOwnerSupportThreadDetail(ownerSupportActiveThreadId, { forceScroll: true });
-          } catch (err) {
-            if (replyError) {
-              replyError.textContent = 'تعذر إرسال الرد حالياً. حاول مرة أخرى.';
-              replyError.classList.remove('hidden');
-            }
-          } finally {
-            if (sendBtn) {
-              sendBtn.disabled = false;
-              sendBtn.textContent = 'إرسال الرد';
-            }
-          }
-        });
-      }
     })();
 
     function openOwnerStatsModal() {
@@ -8361,7 +8923,7 @@
         authWrap.classList.add('hidden');
         contentWrap.classList.remove('hidden');
         loadOwnerStats();
-        startOwnerSupportPolling();
+        tgFetchOwnerProfile();
       } else {
         pinInp.value = '';
         authWrap.classList.remove('hidden');
@@ -8371,7 +8933,6 @@
     }
 
     function closeOwnerStatsModalFn() {
-      stopOwnerSupportPolling();
       const modal = document.getElementById('ownerStatsModal');
       if (modal) modal.classList.add('hidden');
     }
@@ -8389,317 +8950,810 @@
       document.getElementById('ownerStatsAuthWrap').classList.add('hidden');
       document.getElementById('ownerStatsContent').classList.remove('hidden');
       loadOwnerStats();
-      startOwnerSupportPolling();
+      tgFetchOwnerProfile();
     });
 
-    // --- نافذة تواصل معنا (محادثة مباشرة ثنائية للطالب) ---
+    // --- واجهة تطبيق مراسلة «تواصل معنا» (للطالب والمالك) ---
     (function initStudentReportModal() {
-      const THREAD_KEY = 'tahadri_chat_thread_id';
-      const NAME_KEY = 'tahadri_chat_student_name';
-      const LAST_SEEN_OWNER_KEY = 'tahadri_chat_last_seen_owner_at';
-
       const openBtn = document.getElementById('openStudentReportBtn');
-      const portalCard = document.getElementById('portalReportCard');
       const modal = document.getElementById('studentReportModal');
+      const homeHeader = document.getElementById('tgHomeHeader');
+      const headerPill = document.getElementById('tgHeaderProfilePill');
+      const homeRefreshBtn = document.getElementById('tgHomeRefreshBtn');
       const closeBtn = document.getElementById('closeStudentReportModal');
-      const cancelBtn = document.getElementById('cancelStudentReportBtn');
-      const refreshBtn = document.getElementById('supportChatRefreshBtn');
-      const nameInput = document.getElementById('supportChatNameInput');
-      const messagesBox = document.getElementById('supportChatMessagesBox');
-      const form = document.getElementById('supportChatForm');
-      const messageInput = document.getElementById('supportChatMessageInput');
-      const errorEl = document.getElementById('supportChatError');
-      const sendBtn = document.getElementById('supportChatSendBtn');
-      const newReplyBanner = document.getElementById('supportChatNewReplyBanner');
-      const scrollDownBtn = document.getElementById('supportChatScrollDownBtn');
-      if (!openBtn || !modal || !form || !messagesBox) return;
+      const closeFromRoomBtn = document.getElementById('tgCloseFromRoomBtn');
 
-      let pollTimer = null;
-      let isFetching = false;
-      let latestMessages = [];
+      const homeView = document.getElementById('tgHomeView');
+      const chatView = document.getElementById('tgChatView');
 
-      function getOrCreateThreadId() {
-        try {
-          let tid = localStorage.getItem(THREAD_KEY);
-          if (tid && tid.trim().length >= 8) return tid.trim();
-          tid = (window.crypto && typeof window.crypto.randomUUID === 'function')
-            ? `th_${window.crypto.randomUUID()}`
-            : `th_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
-          localStorage.setItem(THREAD_KEY, tid);
-          return tid;
-        } catch (_) {
-          return `th_mem_${Date.now().toString(36)}`;
+      const autoSaveToggle = document.getElementById('tgAutoSaveToggle');
+      const myHandleInput = document.getElementById('tgMyHandleInput');
+      const myNameInput = document.getElementById('tgMyNameInput');
+      const copyMyHandleBtn = document.getElementById('tgCopyMyHandleBtn');
+      const genHandleBtn = document.getElementById('tgGenHandleBtn');
+      const saveProfileBtn = document.getElementById('tgSaveProfileBtn');
+      const profileStatus = document.getElementById('tgProfileStatus');
+      const profileError = document.getElementById('tgProfileError');
+
+      const copyOwnerHandleBtn = document.getElementById('tgCopyOwnerHandleBtn');
+      const quickMsgOwnerBtn = document.getElementById('tgQuickMsgOwnerBtn');
+
+      const convCountBadge = document.getElementById('tgConvCountBadge');
+      const convListEl = document.getElementById('tgConversationsList');
+      const openAddContactBtn = document.getElementById('tgOpenAddContactBtn');
+      const addContactOverlay = document.getElementById('tgAddContactOverlay');
+      const closeAddContactBtn = document.getElementById('tgCloseAddContactBtn');
+      const cancelAddContactBtn = document.getElementById('tgCancelAddContactBtn');
+      const addContactForm = document.getElementById('tgAddContactForm');
+      const addHandleInput = document.getElementById('tgAddHandleInput');
+      const addNameInput = document.getElementById('tgAddNameInput');
+      const addContactError = document.getElementById('tgAddContactError');
+
+      const backToListBtn = document.getElementById('tgBackToListBtn');
+      const peerAvatarEl = document.getElementById('tgPeerAvatar');
+      const peerNameEl = document.getElementById('tgPeerNameLabel');
+      const peerHandleEl = document.getElementById('tgPeerHandleLabel');
+      const disappearToggleBtn = document.getElementById('tgDisappearToggleBtn');
+      const disappearActiveChip = document.getElementById('tgDisappearActiveChip');
+      const roomRefreshBtn = document.getElementById('tgRoomRefreshBtn');
+      const messagesBox = document.getElementById('tgMessagesBox');
+
+      const attachBtn = document.getElementById('tgAttachBtn');
+      const fileInput = document.getElementById('tgFileInput');
+      const attachmentBar = document.getElementById('tgAttachmentBar');
+      const attachmentInfo = document.getElementById('tgAttachmentInfo');
+      const removeAttachmentBtn = document.getElementById('tgRemoveAttachmentBtn');
+
+      const composerForm = document.getElementById('tgComposerForm');
+      const composerError = document.getElementById('tgComposerError');
+      const msgInput = document.getElementById('tgMessageInput');
+      const uploadStatus = document.getElementById('tgUploadStatus');
+      const sendBtn = document.getElementById('tgSendBtn');
+
+      if (!openBtn || !modal || !homeView || !chatView) return;
+
+      loadTgOwnerCache();
+      renderTgOwnerUI();
+
+      // تحميل/إنشاء الملف الشخصي
+      const savedProfile = loadTgJsonStorage(TG_PROFILE_KEY, null);
+      if (savedProfile && savedProfile.handle && savedProfile.autoSave !== false) {
+        tgProfile = {
+          handle: normalizeTgHandle(savedProfile.handle) || generateRandomTgHandle(),
+          display_name: String(savedProfile.display_name || '').trim() || 'طالب',
+          autoSave: true
+        };
+      } else if (savedProfile && savedProfile.autoSave === false) {
+        tgProfile = {
+          handle: normalizeTgHandle(savedProfile.handle) || generateRandomTgHandle(),
+          display_name: String(savedProfile.display_name || '').trim() || 'طالب',
+          autoSave: false
+        };
+      } else {
+        tgProfile = {
+          handle: generateRandomTgHandle(),
+          display_name: 'طالب',
+          autoSave: true
+        };
+        saveTgJsonStorage(TG_PROFILE_KEY, tgProfile);
+      }
+
+      function syncProfileInputsFromState() {
+        if (myHandleInput) myHandleInput.value = tgProfile.handle || '';
+        if (myNameInput) myNameInput.value = tgProfile.display_name || 'طالب';
+        if (autoSaveToggle) autoSaveToggle.checked = tgProfile.autoSave !== false;
+        if (headerPill) headerPill.textContent = '@' + (tgProfile.handle || '—');
+      }
+
+      function persistLocalProfileIfEnabled() {
+        const autoOn = autoSaveToggle ? autoSaveToggle.checked : true;
+        tgProfile.autoSave = autoOn;
+        if (autoOn) {
+          saveTgJsonStorage(TG_PROFILE_KEY, tgProfile);
+        } else {
+          saveTgJsonStorage(TG_PROFILE_KEY, { autoSave: false });
         }
       }
 
-      const threadId = getOrCreateThreadId();
+      function showProfileErr(msg) {
+        if (!profileError) return;
+        profileError.textContent = msg;
+        profileError.classList.remove('hidden');
+      }
 
-      // استرجاع الاسم الاختياري المحفوظ
-      try {
-        const savedName = localStorage.getItem(NAME_KEY);
-        if (savedName && nameInput) nameInput.value = savedName;
-      } catch (_) {}
+      function hideProfileErr() {
+        if (!profileError) return;
+        profileError.textContent = '';
+        profileError.classList.add('hidden');
+      }
 
-      if (nameInput) {
-        nameInput.addEventListener('input', () => {
-          try {
-            localStorage.setItem(NAME_KEY, nameInput.value.trim());
-          } catch (_) {}
+      function showComposerErr(msg) {
+        if (!composerError) return;
+        composerError.textContent = msg;
+        composerError.classList.remove('hidden');
+      }
+
+      function hideComposerErr() {
+        if (!composerError) return;
+        composerError.textContent = '';
+        composerError.classList.add('hidden');
+      }
+
+      syncProfileInputsFromState();
+
+      // تسجيل/تحديث تلقائي صامت في chat_profiles عند فتح الموقع إذا كان الحفظ التلقائي مفعلاً
+      if (tgProfile.autoSave && tgProfile.handle) {
+        tgUpsertProfile(tgProfile.handle, tgProfile.display_name).catch(() => {});
+      }
+      tgFetchOwnerProfile();
+
+      if (autoSaveToggle) {
+        autoSaveToggle.addEventListener('change', () => {
+          persistLocalProfileIfEnabled();
+          if (profileStatus) {
+            profileStatus.textContent = autoSaveToggle.checked ? 'الحفظ التلقائي مفعّل ✓' : 'الحفظ التلقائي متوقف';
+          }
         });
       }
 
-      function getLastSeenOwnerKey() {
-        try { return localStorage.getItem(LAST_SEEN_OWNER_KEY) || ''; } catch (_) { return ''; }
+      if (genHandleBtn) {
+        genHandleBtn.addEventListener('click', () => {
+          const fresh = generateRandomTgHandle();
+          if (myHandleInput) myHandleInput.value = fresh;
+          hideProfileErr();
+          if (profileStatus) profileStatus.textContent = 'اضغط «حفظ المعرّف» لتفعيله';
+        });
       }
 
-      function setLastSeenOwnerKey(val) {
-        try { localStorage.setItem(LAST_SEEN_OWNER_KEY, String(val || '')); } catch (_) {}
+      if (copyMyHandleBtn) {
+        copyMyHandleBtn.addEventListener('click', () => {
+          const val = normalizeTgHandle(myHandleInput ? myHandleInput.value : tgProfile.handle);
+          if (!val) return;
+          copyText(val, 'تم نسخ معرّفك: @' + val);
+        });
       }
 
-      function setExternalUnreadBadges(visible) {
-        let btnDot = openBtn.querySelector('.tc-support-unread-dot');
-        if (visible) {
-          if (!btnDot) {
-            btnDot = document.createElement('span');
-            btnDot.className = 'tc-support-unread-dot';
-            btnDot.textContent = '1';
-            btnDot.title = 'رد جديد من الإدارة';
-            openBtn.appendChild(btnDot);
+      if (copyOwnerHandleBtn) {
+        copyOwnerHandleBtn.addEventListener('click', () => {
+          copyText(tgOwnerProfile.handle, 'تم نسخ معرّف المالك: @' + tgOwnerProfile.handle);
+        });
+      }
+
+      async function saveMyProfile(showFeedback) {
+        hideProfileErr();
+        const cleanH = normalizeTgHandle(myHandleInput ? myHandleInput.value : '');
+        const cleanN = String(myNameInput ? myNameInput.value : '').trim() || 'طالب';
+        if (!cleanH || cleanH.length < 3) {
+          showProfileErr('اكتب معرّفاً صالحاً (3 أحرف أو أرقام إنجليزية على الأقل).');
+          return false;
+        }
+        if (myHandleInput) myHandleInput.value = cleanH;
+        if (myNameInput) myNameInput.value = cleanN;
+        if (saveProfileBtn) {
+          saveProfileBtn.disabled = true;
+          saveProfileBtn.textContent = 'جارٍ الحفظ...';
+        }
+        try {
+          await tgUpsertProfile(cleanH, cleanN);
+          tgProfile.handle = cleanH;
+          tgProfile.display_name = cleanN;
+          persistLocalProfileIfEnabled();
+          syncProfileInputsFromState();
+          if (profileStatus) profileStatus.textContent = 'تم الحفظ ✓';
+          if (showFeedback) showToast('تم حفظ معرّفك @' + cleanH + ' ✓');
+          await refreshConversations({ silent: true });
+          return true;
+        } catch (err) {
+          showProfileErr('تعذر حفظ المعرّف في الخادم. تأكد من وجود جدول chat_profiles وصلاحيات الحفظ.');
+          return false;
+        } finally {
+          if (saveProfileBtn) {
+            saveProfileBtn.disabled = false;
+            saveProfileBtn.textContent = 'حفظ المعرّف';
           }
-        } else if (btnDot) {
-          btnDot.remove();
-        }
-        if (portalCard) {
-          let cardBadge = portalCard.querySelector('.tc-portal-unread-badge');
-          if (visible) {
-            if (!cardBadge) {
-              cardBadge = document.createElement('span');
-              cardBadge.className = 'tc-portal-unread-badge';
-              cardBadge.textContent = 'رد جديد ✓';
-              portalCard.appendChild(cardBadge);
-            }
-          } else if (cardBadge) {
-            cardBadge.remove();
-          }
         }
       }
 
-      function getLatestOwnerMarker(rows) {
-        let lastOwner = null;
-        for (const r of rows) {
-          if (r && r.sender === 'owner') lastOwner = r;
+      if (saveProfileBtn) {
+        saveProfileBtn.addEventListener('click', () => saveMyProfile(true));
+      }
+
+      function setAttachment(file) {
+        hideComposerErr();
+        if (!file) {
+          tgPendingFile = null;
+          if (attachmentBar) attachmentBar.classList.add('hidden');
+          if (attachmentInfo) attachmentInfo.textContent = '';
+          if (fileInput) fileInput.value = '';
+          return;
         }
-        if (!lastOwner) return '';
-        return String(lastOwner.created_at || lastOwner.id || '');
+        if (file.size > TG_MAX_FILE_BYTES) {
+          tgPendingFile = null;
+          if (fileInput) fileInput.value = '';
+          if (attachmentBar) attachmentBar.classList.add('hidden');
+          showComposerErr('حجم الملف (' + formatTgFileSize(file.size) + ') يتجاوز الحد الأقصى المسموح (50 MB).');
+          return;
+        }
+        tgPendingFile = file;
+        const icon = isTgImageFile(file.type, file.name) ? '🖼️ ' : '📎 ';
+        if (attachmentInfo) attachmentInfo.textContent = icon + (file.name || 'ملف') + ' (' + formatTgFileSize(file.size) + ')';
+        if (attachmentBar) attachmentBar.classList.remove('hidden');
       }
 
-      function hideError() {
-        if (!errorEl) return;
-        errorEl.textContent = '';
-        errorEl.classList.add('hidden');
+      if (attachBtn && fileInput) {
+        attachBtn.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', () => {
+          const f = fileInput.files && fileInput.files[0];
+          if (f) setAttachment(f);
+        });
+      }
+      if (removeAttachmentBtn) {
+        removeAttachmentBtn.addEventListener('click', () => setAttachment(null));
       }
 
-      function showError(msg) {
-        if (!errorEl) return;
-        errorEl.textContent = msg;
-        errorEl.classList.remove('hidden');
+      function renderDisappearUI() {
+        if (!tgActiveRoom) return;
+        const on = isTgDisappearEnabled(tgActiveRoom.roomKey);
+        if (disappearToggleBtn) {
+          disappearToggleBtn.classList.toggle('is-on', on);
+          disappearToggleBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          disappearToggleBtn.textContent = on ? '⏳ اختفاء 24 ساعة: مفعّل' : '⏳ اختفاء بعد 24 ساعة';
+        }
+        if (disappearActiveChip) {
+          disappearActiveChip.classList.toggle('hidden', !on);
+        }
       }
 
-      function renderMessages(rows, opts) {
-        const wasNearBottom = (messagesBox.scrollHeight - messagesBox.scrollTop - messagesBox.clientHeight) < 80;
-        const prevOwnerMarker = getLatestOwnerMarker(latestMessages);
-        const newOwnerMarker = getLatestOwnerMarker(rows);
-        const modalOpen = !modal.classList.contains('hidden');
+      if (disappearToggleBtn) {
+        disappearToggleBtn.addEventListener('click', () => {
+          if (!tgActiveRoom) return;
+          const next = !isTgDisappearEnabled(tgActiveRoom.roomKey);
+          setTgDisappearEnabled(tgActiveRoom.roomKey, next);
+          renderDisappearUI();
+          showToast(next ? 'تم تفعيل اختفاء الرسائل الجديدة بعد 24 ساعة' : 'تم إيقاف مؤقت الاختفاء لهذه المحادثة');
+        });
+      }
 
-        latestMessages = rows;
+      function renderConversationsList() {
+        if (!convListEl) return;
+        const list = Array.from(tgConversationsCache.values()).sort((a, b) => (b.lastTs || 0) - (a.lastTs || 0));
+        if (convCountBadge) convCountBadge.textContent = String(list.length);
 
-        if (!rows.length) {
-          messagesBox.innerHTML = '<div class="tc-chat-empty text-xs sm:text-sm font-bold text-slate-500 text-center py-8 leading-relaxed">أهلاً بك! اكتب سؤالك أو طلبك أو ملاحظتك بالأسفل<br/>وسيرد عليك فريق تحضيري مباشرة هنا.</div>';
-          if (newReplyBanner) newReplyBanner.classList.add('hidden');
+        const totalUnread = list.reduce((acc, c) => acc + (c.unread || 0), 0);
+        setTgExternalUnreadBadges(totalUnread);
+
+        if (!list.length) {
+          convListEl.innerHTML = '<div class="tc-tg-muted text-xs font-bold text-slate-500 text-center py-6 leading-relaxed">لا توجد محادثات بعد.<br/>اضغط «مراسلة سريعة» مع المالك أو «+ إضافة شخص / محادثة جديدة».</div>';
           return;
         }
 
-        messagesBox.innerHTML = rows.map(m => {
-          const isOwner = m.sender === 'owner';
-          const rowCls = isOwner ? 'justify-end' : 'justify-start';
-          const bubbleCls = isOwner
-            ? 'tc-chat-bubble tc-chat-bubble-owner px-3.5 py-2.5'
-            : 'tc-chat-bubble tc-chat-bubble-student px-3.5 py-2.5';
-          const headerHtml = isOwner
-            ? '<div class="tc-chat-bubble-owner-tag text-[11px] font-black mb-0.5 flex items-center gap-1"><span>رد الإدارة</span></div>'
-            : `<div class="text-[10px] font-extrabold text-indigo-100/90 mb-0.5">${escapeReportHtml(m.student_name || 'أنت')}</div>`;
-          const timeCls = isOwner ? 'tc-chat-time-owner' : 'tc-chat-time-student';
-          const safeBody = escapeReportHtml(m.body || '');
-          const timeStr = escapeReportHtml(formatSupportChatTime(m.created_at));
-          return `
-            <div class="flex ${rowCls}">
-              <div class="${bubbleCls}">
-                ${headerHtml}
-                <div class="text-xs sm:text-sm font-semibold whitespace-pre-wrap leading-relaxed">${safeBody}</div>
-                ${timeStr ? `<div class="text-[10px] font-bold mt-1 text-left ${timeCls}">${timeStr}</div>` : ''}
-              </div>
-            </div>
-          `;
+        convListEl.innerHTML = list.map(conv => {
+          const safePeerH = escapeReportHtml(conv.peerHandle);
+          const safePeerN = escapeReportHtml(conv.peerName || conv.peerHandle);
+          const initial = escapeReportHtml((conv.peerName || conv.peerHandle || '؟').trim().charAt(0));
+          const previewText = conv.lastMsg
+            ? (conv.lastMsg.body
+                ? escapeReportHtml(conv.lastMsg.body)
+                : (isTgImageFile(conv.lastMsg.file_type, conv.lastMsg.file_name, conv.lastMsg.file_url) ? '🖼️ صورة' : ('📎 ' + escapeReportHtml(conv.lastMsg.file_name || 'ملف'))))
+            : 'ابدأ المحادثة الآن...';
+          const prefix = (conv.lastMsg && normalizeTgHandle(conv.lastMsg.sender_handle) === normalizeTgHandle(tgProfile.handle))
+            ? '<span class="text-indigo-600 font-black">أنت: </span>'
+            : '';
+          const timeStr = conv.lastAt ? escapeReportHtml(formatTgTime(conv.lastAt)) : '';
+          const unreadBadge = conv.unread > 0
+            ? '<span class="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black shrink-0">' + conv.unread + '</span>'
+            : '';
+          return '<button type="button" data-tg-open-peer="' + safePeerH + '" data-tg-open-name="' + safePeerN + '" class="tc-tg-conv-item w-full text-right rounded-2xl p-3 flex items-center gap-3 cursor-pointer">' +
+            '<div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-sm shrink-0">' + initial + '</div>' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-1.5 min-w-0">' +
+                  '<span class="text-xs sm:text-sm font-black truncate">' + safePeerN + '</span>' +
+                  '<span class="tc-tg-muted text-[10px] font-bold text-slate-500 truncate" dir="ltr">@' + safePeerH + '</span>' +
+                '</div>' +
+                '<span class="tc-tg-muted text-[10px] font-bold text-slate-500 shrink-0">' + timeStr + '</span>' +
+              '</div>' +
+              '<div class="flex items-center justify-between gap-2 mt-0.5">' +
+                '<div class="tc-tg-muted text-xs font-semibold text-slate-600 truncate">' + prefix + previewText + '</div>' +
+                unreadBadge +
+              '</div>' +
+            '</div>' +
+          '</button>';
         }).join('');
 
-        const forceScroll = Boolean(opts && opts.forceScroll);
-        const hasNewOwnerReply = Boolean(newOwnerMarker && newOwnerMarker !== getLastSeenOwnerKey());
-
-        if (modalOpen) {
-          if (forceScroll || wasNearBottom) {
-            messagesBox.scrollTop = messagesBox.scrollHeight;
-            if (newOwnerMarker) setLastSeenOwnerKey(newOwnerMarker);
-            if (newReplyBanner) newReplyBanner.classList.add('hidden');
-            setExternalUnreadBadges(false);
-          } else if (hasNewOwnerReply || (newOwnerMarker && prevOwnerMarker && newOwnerMarker !== prevOwnerMarker)) {
-            if (newReplyBanner) newReplyBanner.classList.remove('hidden');
-          }
-        } else {
-          setExternalUnreadBadges(hasNewOwnerReply);
-        }
+        convListEl.querySelectorAll('[data-tg-open-peer]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ph = btn.getAttribute('data-tg-open-peer');
+            const pn = btn.getAttribute('data-tg-open-name') || ph;
+            openRoom(ph, pn);
+          });
+        });
       }
 
-      async function loadThread(opts) {
-        if (isFetching) return;
+      async function refreshConversations(opts) {
+        if (!tgProfile || !tgProfile.handle) return;
+        const myH = normalizeTgHandle(tgProfile.handle);
         const silent = Boolean(opts && opts.silent);
-        isFetching = true;
-        if (!silent && !latestMessages.length) {
-          messagesBox.innerHTML = '<div class="tc-chat-empty text-xs font-bold text-slate-500 text-center py-6">جارٍ تحميل محادثتك...</div>';
-        }
-        if (refreshBtn && !silent) {
-          refreshBtn.disabled = true;
-          refreshBtn.textContent = '...';
+        if (!silent && convListEl && !tgConversationsCache.size) {
+          convListEl.innerHTML = '<div class="tc-tg-muted text-xs font-bold text-slate-500 text-center py-6">جارٍ تحميل المحادثات...</div>';
         }
         try {
-          const rows = await fetchSupportMessages(threadId);
-          renderMessages(rows, opts);
+          const allMsgs = await tgFetchUserMessages(myH);
+          const contacts = loadTgSavedContacts();
+          const map = new Map();
+          const handlesToLookup = [];
+
+          // أضف جهات الاتصال المحفوظة محلياً
+          Object.values(contacts).forEach(c => {
+            const ph = normalizeTgHandle(c.handle);
+            if (!ph || ph === myH) return;
+            const rk = makeTgRoomKey(myH, ph);
+            map.set(rk, {
+              roomKey: rk,
+              peerHandle: ph,
+              peerName: c.display_name || tgProfilesMap.get(ph) || ph,
+              lastMsg: null,
+              lastAt: '',
+              lastTs: c.added_at || 0,
+              unread: 0
+            });
+            handlesToLookup.push(ph);
+          });
+
+          // اجمع من الرسائل الفعلية
+          for (const m of allMsgs) {
+            const sh = normalizeTgHandle(m.sender_handle);
+            const rh = normalizeTgHandle(m.receiver_handle);
+            const ph = sh === myH ? rh : sh;
+            if (!ph) continue;
+            const rk = m.room_key || makeTgRoomKey(myH, ph);
+            if (!map.has(rk)) {
+              map.set(rk, {
+                roomKey: rk,
+                peerHandle: ph,
+                peerName: tgProfilesMap.get(ph) || (ph === tgOwnerProfile.handle ? tgOwnerProfile.display_name : ph),
+                lastMsg: null,
+                lastAt: '',
+                lastTs: 0,
+                unread: 0
+              });
+              handlesToLookup.push(ph);
+            }
+            const entry = map.get(rk);
+            const ts = m.created_at ? (new Date(m.created_at).getTime() || 0) : 0;
+            if (ts >= (entry.lastTs || 0) || !entry.lastMsg) {
+              entry.lastTs = ts;
+              entry.lastAt = m.created_at || '';
+              entry.lastMsg = m;
+            }
+            if (rh === myH && !m.read_at) {
+              entry.unread += 1;
+            }
+          }
+
+          await tgFetchProfilesBulk(handlesToLookup);
+          map.forEach(entry => {
+            const resolved = tgProfilesMap.get(entry.peerHandle);
+            if (resolved) entry.peerName = resolved;
+            else if (entry.peerHandle === tgOwnerProfile.handle) entry.peerName = tgOwnerProfile.display_name;
+          });
+
+          tgConversationsCache = map;
+          renderConversationsList();
         } catch (err) {
-          if (!silent && !latestMessages.length) {
-            messagesBox.innerHTML = '<div class="text-xs font-bold text-rose-600 text-center py-6">تعذر تحميل المحادثة حالياً. تأكد من اتصالك بالإنترنت ثم اضغط «تحديث».</div>';
+          if (!silent && convListEl && !tgConversationsCache.size) {
+            convListEl.innerHTML = '<div class="text-xs font-bold text-rose-600 text-center py-6">تعذر تحميل المحادثات. تأكد من وجود جدولي chat_profiles و chat_messages في Supabase.</div>';
+          }
+        }
+      }
+
+      function renderRoomMessages(msgs, opts) {
+        if (!messagesBox || !tgActiveRoom) return;
+        const myH = normalizeTgHandle(tgProfile.handle);
+        const wasNearBottom = (messagesBox.scrollHeight - messagesBox.scrollTop - messagesBox.clientHeight) < 90;
+
+        if (!msgs.length) {
+          messagesBox.innerHTML = '<div class="tc-tg-muted text-xs font-bold text-slate-500 text-center py-10">لا توجد رسائل في هذه المحادثة بعد.<br/>أرسل رسالة أو صورة أو ملفاً للبدء!</div>';
+          return;
+        }
+
+        messagesBox.innerHTML = msgs.map(m => {
+          const isMe = normalizeTgHandle(m.sender_handle) === myH;
+          const rowCls = isMe ? 'justify-start' : 'justify-end';
+          const bubbleCls = isMe ? 'tc-tg-bubble tc-tg-bubble-me px-3.5 py-2.5' : 'tc-tg-bubble tc-tg-bubble-other px-3.5 py-2.5';
+          const msgIdAttr = escapeReportHtml(m.id);
+
+          let attachmentHtml = '';
+          if (m.file_url) {
+            const safeUrl = escapeReportHtml(m.file_url);
+            const safeName = escapeReportHtml(m.file_name || 'ملف');
+            if (isTgImageFile(m.file_type, m.file_name, m.file_url)) {
+              attachmentHtml = '<div class="mb-1.5 space-y-1.5">' +
+                '<a href="' + safeUrl + '" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl border border-black/10">' +
+                  '<img src="' + safeUrl + '" alt="' + safeName + '" loading="lazy" class="max-h-60 w-auto max-w-full object-contain rounded-xl bg-black/5" />' +
+                '</a>' +
+                '<a href="' + safeUrl + '" download="' + safeName + '" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/15 hover:bg-black/25 text-[11px] font-extrabold transition-colors">⬇ تحميل الصورة</a>' +
+              '</div>';
+            } else {
+              attachmentHtml = '<div class="tc-tg-file-card mb-1.5 rounded-xl px-2.5 py-2 flex items-center gap-2">' +
+                '<span class="text-base shrink-0">📄</span>' +
+                '<div class="min-w-0 flex-1 text-xs font-extrabold truncate">' + safeName + '</div>' +
+                '<a href="' + safeUrl + '" download="' + safeName + '" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-[10px] font-black shrink-0">تحميل</a>' +
+              '</div>';
+            }
+          }
+
+          const bodyHtml = m.body
+            ? '<div class="text-xs sm:text-sm font-semibold whitespace-pre-wrap leading-relaxed">' + escapeReportHtml(m.body) + '</div>'
+            : '';
+
+          const timeStr = escapeReportHtml(formatTgTime(m.created_at));
+          const expireBadge = m.expires_at ? '<span title="تختفي تلقائياً خلال 24 ساعة">⏳</span>' : '';
+          const ticksHtml = isMe
+            ? (m.read_at
+                ? '<span class="tc-tg-tick-read text-xs" title="تمت القراءة">✓✓</span>'
+                : '<span class="tc-tg-tick-sent text-xs" title="تم الإرسال">✓</span>')
+            : '';
+
+          const menuOpen = String(tgActiveMsgMenuId) === String(m.id);
+          const popoverHtml = menuOpen
+            ? '<div class="tc-tg-msg-popover absolute top-full ' + (isMe ? 'right-0' : 'left-0') + ' mt-1 w-40 rounded-xl p-1 flex flex-col gap-0.5">' +
+                '<button type="button" data-tg-del-me="' + msgIdAttr + '" class="w-full text-right px-2.5 py-1.5 rounded-lg hover:bg-slate-100 text-slate-800 text-[11px] font-extrabold cursor-pointer">حذف لدي فقط</button>' +
+                '<button type="button" data-tg-del-all="' + msgIdAttr + '" class="w-full text-right px-2.5 py-1.5 rounded-lg hover:bg-rose-50 text-rose-600 text-[11px] font-extrabold cursor-pointer">حذف لدى الجميع</button>' +
+              '</div>'
+            : '';
+
+          return '<div class="flex ' + rowCls + ' items-start gap-1">' +
+            '<div class="' + bubbleCls + '" data-tg-msg-bubble="' + msgIdAttr + '">' +
+              attachmentHtml +
+              bodyHtml +
+              '<div class="flex items-center justify-between gap-3 mt-1">' +
+                '<div class="flex items-center gap-1.5 text-[10px] font-bold ' + (isMe ? 'text-indigo-100/90' : 'tc-tg-muted text-slate-500') + '">' +
+                  expireBadge +
+                  '<span>' + timeStr + '</span>' +
+                  ticksHtml +
+                '</div>' +
+                '<button type="button" data-tg-msg-menu="' + msgIdAttr + '" class="tc-tg-msg-menu-btn px-1.5 py-0.5 rounded-md text-xs font-black cursor-pointer ' + (isMe ? 'text-indigo-100 hover:bg-white/15' : 'text-slate-500 hover:bg-slate-100') + '" aria-label="خيارات الرسالة">⋮</button>' +
+              '</div>' +
+              popoverHtml +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        // ربط قائمة الحذف (بالضغط على ⋮ أو الضغط على جسم الرسالة)
+        const byId = new Map(msgs.map(m => [String(m.id), m]));
+        messagesBox.querySelectorAll('[data-tg-msg-menu]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-tg-msg-menu');
+            tgActiveMsgMenuId = (String(tgActiveMsgMenuId) === String(id)) ? null : id;
+            renderRoomMessages(msgs, { keepScroll: true });
+          });
+        });
+        messagesBox.querySelectorAll('[data-tg-msg-bubble]').forEach(bubble => {
+          bubble.addEventListener('click', (e) => {
+            if (e.target.closest('a') || e.target.closest('button') || e.target.closest('.tc-tg-msg-popover')) return;
+            const id = bubble.getAttribute('data-tg-msg-bubble');
+            if (!id) return;
+            e.stopPropagation();
+            tgActiveMsgMenuId = (String(tgActiveMsgMenuId) === String(id)) ? null : id;
+            renderRoomMessages(msgs, { keepScroll: true });
+          });
+        });
+
+        messagesBox.querySelectorAll('[data-tg-del-me]').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-tg-del-me');
+            const m = byId.get(String(id));
+            tgActiveMsgMenuId = null;
+            if (!m) return;
+            try {
+              await tgDeleteForMe(m, tgProfile.handle);
+              showToast('تم حذف الرسالة لديك فقط');
+              await refreshActiveRoom({ silent: true, keepScroll: true });
+            } catch (_) {
+              showToast('تعذر حذف الرسالة');
+            }
+          });
+        });
+
+        messagesBox.querySelectorAll('[data-tg-del-all]').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-tg-del-all');
+            tgActiveMsgMenuId = null;
+            if (!id) return;
+            try {
+              await tgDeleteMessageRow(id);
+              showToast('تم حذف الرسالة لدى الجميع');
+              await refreshActiveRoom({ silent: true, keepScroll: true });
+            } catch (_) {
+              showToast('تعذر حذف الرسالة لدى الجميع');
+            }
+          });
+        });
+
+        if (!opts || (!opts.keepScroll && (opts.forceScroll || wasNearBottom))) {
+          messagesBox.scrollTop = messagesBox.scrollHeight;
+        }
+      }
+
+      if (messagesBox) {
+        messagesBox.addEventListener('click', (e) => {
+          if (tgActiveMsgMenuId && !e.target.closest('.tc-tg-msg-popover') && !e.target.closest('[data-tg-msg-menu]')) {
+            tgActiveMsgMenuId = null;
+            refreshActiveRoom({ silent: true, keepScroll: true });
+          }
+        });
+      }
+
+      async function refreshActiveRoom(opts) {
+        if (!tgActiveRoom || !tgProfile || !tgProfile.handle || tgIsFetching) return;
+        const silent = Boolean(opts && opts.silent);
+        tgIsFetching = true;
+        try {
+          const msgs = await tgFetchRoomMessages(tgActiveRoom.roomKey, tgProfile.handle);
+          await tgMarkRoomAsRead(tgActiveRoom.roomKey, tgProfile.handle, msgs);
+          renderRoomMessages(msgs, opts);
+        } catch (err) {
+          if (!silent && messagesBox) {
+            messagesBox.innerHTML = '<div class="text-xs font-bold text-rose-600 text-center py-8">تعذر تحميل الرسائل. تأكد من الاتصال بالإنترنت واضغط «تحديث».</div>';
           }
         } finally {
-          isFetching = false;
-          if (refreshBtn && !silent) {
-            refreshBtn.disabled = false;
-            refreshBtn.textContent = 'تحديث';
+          tgIsFetching = false;
+        }
+      }
+
+      async function openRoom(peerHandle, peerName) {
+        const cleanPeer = normalizeTgHandle(peerHandle);
+        if (!cleanPeer) return;
+        if (!tgProfile || !tgProfile.handle) return;
+        const myH = normalizeTgHandle(tgProfile.handle);
+        if (cleanPeer === myH) {
+          showToast('لا يمكنك فتح محادثة مع نفس المعرّف');
+          return;
+        }
+        // تأكد من تسجيل جهة الاتصال محلياً وحاول جلب اسمها من chat_profiles
+        let resolvedName = String(peerName || '').trim() || (cleanPeer === tgOwnerProfile.handle ? tgOwnerProfile.display_name : cleanPeer);
+        saveTgContact(cleanPeer, resolvedName);
+        tgActiveRoom = {
+          roomKey: makeTgRoomKey(myH, cleanPeer),
+          peerHandle: cleanPeer,
+          peerName: resolvedName
+        };
+        tgActiveMsgMenuId = null;
+        setAttachment(null);
+        hideComposerErr();
+
+        if (peerAvatarEl) peerAvatarEl.textContent = resolvedName.charAt(0) || '؟';
+        if (peerNameEl) peerNameEl.textContent = resolvedName;
+        if (peerHandleEl) peerHandleEl.textContent = '@' + cleanPeer;
+
+        if (homeHeader) homeHeader.classList.add('hidden');
+        homeView.classList.add('hidden');
+        chatView.classList.remove('hidden');
+        renderDisappearUI();
+        if (messagesBox) {
+          messagesBox.innerHTML = '<div class="tc-tg-muted text-xs font-bold text-slate-500 text-center py-8">جارٍ تحميل الرسائل...</div>';
+        }
+        await refreshActiveRoom({ forceScroll: true });
+        refreshConversations({ silent: true });
+
+        tgLookupProfile(cleanPeer).then(prof => {
+          if (prof && prof.display_name && tgActiveRoom && tgActiveRoom.peerHandle === cleanPeer) {
+            tgActiveRoom.peerName = prof.display_name;
+            saveTgContact(cleanPeer, prof.display_name);
+            if (peerNameEl) peerNameEl.textContent = prof.display_name;
+            if (peerAvatarEl) peerAvatarEl.textContent = prof.display_name.charAt(0) || '؟';
           }
-        }
+        }).catch(() => {});
+
+        setTimeout(() => { if (msgInput) msgInput.focus(); }, 80);
       }
 
-      function stopPolling() {
-        if (pollTimer) {
-          clearInterval(pollTimer);
-          pollTimer = null;
-        }
+      function showHomeView() {
+        tgActiveRoom = null;
+        tgActiveMsgMenuId = null;
+        setAttachment(null);
+        chatView.classList.add('hidden');
+        if (homeHeader) homeHeader.classList.remove('hidden');
+        homeView.classList.remove('hidden');
+        refreshConversations({ silent: true });
       }
 
-      function startPolling() {
-        stopPolling();
-        pollTimer = setInterval(() => {
-          if (modal.classList.contains('hidden')) {
-            stopPolling();
+      if (backToListBtn) backToListBtn.addEventListener('click', showHomeView);
+      if (roomRefreshBtn) roomRefreshBtn.addEventListener('click', () => refreshActiveRoom({ silent: false, forceScroll: true }));
+      if (homeRefreshBtn) {
+        homeRefreshBtn.addEventListener('click', () => {
+          tgFetchOwnerProfile();
+          refreshConversations({ silent: false });
+        });
+      }
+
+      if (quickMsgOwnerBtn) {
+        quickMsgOwnerBtn.addEventListener('click', async () => {
+          await tgFetchOwnerProfile();
+          openRoom(tgOwnerProfile.handle, tgOwnerProfile.display_name);
+        });
+      }
+
+      // إضافة شخص / محادثة جديدة
+      function openAddContact() {
+        if (addContactError) { addContactError.textContent = ''; addContactError.classList.add('hidden'); }
+        if (addHandleInput) addHandleInput.value = '';
+        if (addNameInput) addNameInput.value = '';
+        if (addContactOverlay) addContactOverlay.classList.remove('hidden');
+        setTimeout(() => { if (addHandleInput) addHandleInput.focus(); }, 50);
+      }
+      function closeAddContact() {
+        if (addContactOverlay) addContactOverlay.classList.add('hidden');
+      }
+      if (openAddContactBtn) openAddContactBtn.addEventListener('click', openAddContact);
+      if (closeAddContactBtn) closeAddContactBtn.addEventListener('click', closeAddContact);
+      if (cancelAddContactBtn) cancelAddContactBtn.addEventListener('click', closeAddContact);
+      if (addContactOverlay) {
+        addContactOverlay.addEventListener('click', (e) => {
+          if (e.target === addContactOverlay) closeAddContact();
+        });
+      }
+      if (addContactForm) {
+        addContactForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (addContactError) { addContactError.textContent = ''; addContactError.classList.add('hidden'); }
+          const ph = normalizeTgHandle(addHandleInput ? addHandleInput.value : '');
+          const pn = String(addNameInput ? addNameInput.value : '').trim();
+          if (!ph || ph.length < 3) {
+            if (addContactError) {
+              addContactError.textContent = 'اكتب معرّفاً صالحاً (3 أحرف/أرقام إنجليزية على الأقل).';
+              addContactError.classList.remove('hidden');
+            }
             return;
           }
-          loadThread({ silent: true });
-        }, 5000);
+          if (ph === normalizeTgHandle(tgProfile.handle)) {
+            if (addContactError) {
+              addContactError.textContent = 'لا يمكنك مراسلة نفس معرّفك الحالي.';
+              addContactError.classList.remove('hidden');
+            }
+            return;
+          }
+          let finalName = pn;
+          if (!finalName) {
+            const prof = await tgLookupProfile(ph);
+            finalName = (prof && prof.display_name) ? prof.display_name : (ph === tgOwnerProfile.handle ? tgOwnerProfile.display_name : ph);
+          }
+          closeAddContact();
+          openRoom(ph, finalName);
+        });
+      }
+
+      // إرسال رسالة / ملف
+      if (msgInput && composerForm) {
+        msgInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            composerForm.requestSubmit ? composerForm.requestSubmit() : composerForm.dispatchEvent(new Event('submit', { cancelable: true }));
+          }
+        });
+      }
+
+      if (composerForm) {
+        composerForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          hideComposerErr();
+          if (!tgActiveRoom || !tgProfile || !tgProfile.handle) return;
+          const body = msgInput ? msgInput.value.trim() : '';
+          const fileToSend = tgPendingFile;
+          if (!body && !fileToSend) {
+            showComposerErr('اكتب رسالة أو أرفق ملفاً/صورة قبل الإرسال.');
+            return;
+          }
+          if (sendBtn) {
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'جارٍ الإرسال...';
+          }
+          try {
+            let fileMeta = null;
+            if (fileToSend) {
+              if (uploadStatus) uploadStatus.textContent = 'جارٍ رفع الملف...';
+              fileMeta = await tgUploadFile(fileToSend, tgActiveRoom.roomKey);
+            }
+            const expiresAt = isTgDisappearEnabled(tgActiveRoom.roomKey)
+              ? new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+              : null;
+
+            const payload = {
+              room_key: tgActiveRoom.roomKey,
+              sender_handle: normalizeTgHandle(tgProfile.handle),
+              receiver_handle: normalizeTgHandle(tgActiveRoom.peerHandle),
+              body: body || '',
+              file_url: fileMeta ? fileMeta.file_url : null,
+              file_name: fileMeta ? fileMeta.file_name : null,
+              file_type: fileMeta ? fileMeta.file_type : null,
+              read_at: null,
+              deleted_for: [],
+              expires_at: expiresAt
+            };
+            await tgInsertMessage(payload);
+            if (msgInput) msgInput.value = '';
+            setAttachment(null);
+            if (uploadStatus) uploadStatus.textContent = '';
+            await refreshActiveRoom({ silent: true, forceScroll: true });
+            refreshConversations({ silent: true });
+            if (msgInput) msgInput.focus();
+          } catch (err) {
+            if (uploadStatus) uploadStatus.textContent = '';
+            showComposerErr((err && err.message) ? err.message : 'تعذر الإرسال حالياً. تحقق من الاتصال وحاول مرة أخرى.');
+          } finally {
+            if (sendBtn) {
+              sendBtn.disabled = false;
+              sendBtn.textContent = 'إرسال';
+            }
+          }
+        });
+      }
+
+      // تحديث تلقائي كل 4 ثوانٍ طالما النافذة مفتوحة
+      function stopRoomPolling() {
+        if (tgRoomPollTimer) {
+          clearInterval(tgRoomPollTimer);
+          tgRoomPollTimer = null;
+        }
+      }
+      function startRoomPolling() {
+        stopRoomPolling();
+        tgRoomPollTimer = setInterval(() => {
+          if (modal.classList.contains('hidden')) {
+            stopRoomPolling();
+            return;
+          }
+          if (tgActiveRoom) {
+            refreshActiveRoom({ silent: true });
+          } else {
+            refreshConversations({ silent: true });
+          }
+        }, 4000);
       }
 
       function openModal() {
-        hideError();
         modal.classList.remove('hidden');
-        setExternalUnreadBadges(false);
-        if (newReplyBanner) newReplyBanner.classList.add('hidden');
-        loadThread({ forceScroll: true });
-        startPolling();
-        setTimeout(() => { if (messageInput) messageInput.focus(); }, 80);
+        syncProfileInputsFromState();
+        tgFetchOwnerProfile();
+        if (tgActiveRoom) {
+          refreshActiveRoom({ forceScroll: true });
+        } else {
+          showHomeView();
+        }
+        startRoomPolling();
       }
 
       function closeModal() {
-        stopPolling();
-        hideError();
+        stopRoomPolling();
+        closeAddContact();
+        tgActiveMsgMenuId = null;
         modal.classList.add('hidden');
       }
 
       openBtn.addEventListener('click', openModal);
       if (closeBtn) closeBtn.addEventListener('click', closeModal);
-      if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
-      if (refreshBtn) refreshBtn.addEventListener('click', () => loadThread({ silent: false, forceScroll: true }));
-      if (scrollDownBtn) {
-        scrollDownBtn.addEventListener('click', () => {
-          messagesBox.scrollTop = messagesBox.scrollHeight;
-          const marker = getLatestOwnerMarker(latestMessages);
-          if (marker) setLastSeenOwnerKey(marker);
-          if (newReplyBanner) newReplyBanner.classList.add('hidden');
-          setExternalUnreadBadges(false);
-        });
-      }
-      messagesBox.addEventListener('scroll', () => {
-        const atBottom = (messagesBox.scrollHeight - messagesBox.scrollTop - messagesBox.clientHeight) < 60;
-        if (atBottom) {
-          const marker = getLatestOwnerMarker(latestMessages);
-          if (marker) setLastSeenOwnerKey(marker);
-          if (newReplyBanner) newReplyBanner.classList.add('hidden');
-          setExternalUnreadBadges(false);
-        }
-      });
+      if (closeFromRoomBtn) closeFromRoomBtn.addEventListener('click', closeModal);
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
       });
 
-      if (messageInput) {
-        messageInput.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true }));
+      // فحص خلفي خفيف للرسائل غير المقروءة لإظهار النقطة الحمراء على بطاقة «تواصل معنا» بالرئيسية
+      function startBgUnreadCheck() {
+        if (tgBgUnreadTimer) clearInterval(tgBgUnreadTimer);
+        setTimeout(() => {
+          if (modal.classList.contains('hidden')) refreshConversations({ silent: true });
+        }, 2200);
+        tgBgUnreadTimer = setInterval(() => {
+          if (modal.classList.contains('hidden') && !document.hidden) {
+            refreshConversations({ silent: true });
           }
-        });
+        }, 15000);
       }
-
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        hideError();
-        const rawName = nameInput ? nameInput.value.trim() : '';
-        const student_name = rawName || 'طالب';
-        const body = messageInput ? messageInput.value.trim() : '';
-        if (!body) {
-          showError('يرجى كتابة رسالتك قبل الإرسال.');
-          if (messageInput) messageInput.focus();
-          return;
-        }
-        try { localStorage.setItem(NAME_KEY, rawName); } catch (_) {}
-
-        if (sendBtn) {
-          sendBtn.disabled = true;
-          sendBtn.textContent = 'جارٍ الإرسال...';
-        }
-        try {
-          await insertSupportMessage({
-            thread_id: threadId,
-            student_name,
-            sender: 'student',
-            body
-          });
-          if (messageInput) messageInput.value = '';
-          await loadThread({ silent: true, forceScroll: true });
-          if (messageInput) messageInput.focus();
-        } catch (err) {
-          showError('تعذر إرسال الرسالة حالياً. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.');
-        } finally {
-          if (sendBtn) {
-            sendBtn.disabled = false;
-            sendBtn.textContent = 'إرسال';
-          }
-        }
-      });
-
-      // فحص خفيف لوجود رد غير مقروء من الإدارة عند فتح الموقع (إن وُجد معرّف محفوظ)
-      try {
-        if (localStorage.getItem(THREAD_KEY)) {
-          setTimeout(() => {
-            if (modal.classList.contains('hidden')) loadThread({ silent: true });
-          }, 2500);
-        }
-      } catch (_) {}
+      startBgUnreadCheck();
     })();
 
     // --- العدّاد التنازلي لأقرب امتحان وإدارته من نافذة المالك ---
