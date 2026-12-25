@@ -7591,6 +7591,38 @@
       return canvas;
     }
 
+    async function captureCalcResultDataUrl() {
+      const target = document.getElementById('calculatorCaptureCard');
+      if (!target) throw new Error('calculatorCaptureCard not found');
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready.catch(() => {});
+      }
+      const isDark = document.documentElement.classList.contains('dark');
+      let canvas;
+      try {
+        const h2c = await loadHtml2CanvasLib();
+        const scale = Math.min(3, Math.max(2, window.devicePixelRatio || 2));
+        canvas = await h2c(target, {
+          scale,
+          useCORS: true,
+          backgroundColor: isDark ? '#0b102e' : '#f8fafc',
+          ignoreElements: el => Boolean(el && el.hasAttribute && el.hasAttribute('data-html2canvas-ignore')),
+          onclone: clonedDoc => {
+            clonedDoc.querySelectorAll('#calculatorCaptureCard input.calc-input').forEach(inp => {
+              const valDiv = clonedDoc.createElement('div');
+              valDiv.textContent = inp.value !== '' ? inp.value : '—';
+              valDiv.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:100%;height:30px;font-weight:800;font-size:13px;font-family:Cairo,sans-serif;color:' + (isDark ? '#f8fafc' : '#0f172a') + ';';
+              if (inp.parentNode) inp.parentNode.replaceChild(valDiv, inp);
+            });
+          }
+        });
+      } catch (_) {
+        canvas = renderCalcFallbackCanvas();
+      }
+      return canvas.toDataURL('image/png');
+    }
+    window.__tahadriCaptureCalcCardDataUrl = captureCalcResultDataUrl;
+
     const saveCalcImageBtn = document.getElementById('saveCalcImageBtn');
     if (saveCalcImageBtn) {
       saveCalcImageBtn.addEventListener('click', async () => {
@@ -7601,37 +7633,40 @@
         saveCalcImageBtn.disabled = true;
         if (origLabel) origLabel.textContent = 'جارٍ تجهيز الصورة...';
         try {
-          if (document.fonts && document.fonts.ready) {
-            await document.fonts.ready.catch(() => {});
+          const flow = window.__tahadriPrepImageFlow;
+          if (flow && typeof flow.ensureCairoFontLoaded === 'function') {
+            await flow.ensureCairoFontLoaded();
           }
-          const isDark = document.documentElement.classList.contains('dark');
-          let canvas;
-          try {
-            const h2c = await loadHtml2CanvasLib();
-            canvas = await h2c(target, {
-              scale: 2,
-              useCORS: true,
-              backgroundColor: isDark ? '#0b102e' : '#f8fafc',
-              ignoreElements: el => Boolean(el && el.hasAttribute && el.hasAttribute('data-html2canvas-ignore')),
-              onclone: clonedDoc => {
-                clonedDoc.querySelectorAll('#calculatorCaptureCard input.calc-input').forEach(inp => {
-                  const valDiv = clonedDoc.createElement('div');
-                  valDiv.textContent = inp.value !== '' ? inp.value : '—';
-                  valDiv.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:100%;height:30px;font-weight:800;font-size:13px;font-family:Cairo,sans-serif;color:' + (isDark ? '#f8fafc' : '#0f172a') + ';';
-                  if (inp.parentNode) inp.parentNode.replaceChild(valDiv, inp);
-                });
-              }
-            });
-          } catch (_) {
-            canvas = renderCalcFallbackCanvas();
+          const dataUrl = await captureCalcResultDataUrl();
+          if (flow && typeof flow.openImageModal === 'function') {
+            const inApp = flow.isInAppBrowser();
+            const isAndroidHttp = flow.isAndroidDevice() && /^https?:\/\//i.test(window.location.href);
+            const modalOpts = {
+              dataUrl,
+              filename: 'تحضيري-نتيجة-الإعفاء.png',
+              title: 'صورة نتيجة الإعفاء',
+              alt: 'نتيجة حاسبة الإعفاء',
+              shareText: 'نتيجة حاسبة الإعفاء — تحضيري',
+              successToast: 'تم حفظ نتيجتك كصورة ✓',
+              autodlMode: 'exemption',
+              dayId: '',
+              autoDownload: !inApp
+            };
+            if (inApp && isAndroidHttp) {
+              flow.openImageModal({ ...modalOpts, autoDownload: false });
+              setTimeout(() => flow.redirectToChromeForDownload('exemption', ''), 120);
+            } else {
+              flow.openImageModal(modalOpts);
+            }
+          } else {
+            const link = document.createElement('a');
+            link.download = 'تحضيري-نتيجة-الإعفاء.png';
+            link.href = dataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('تم حفظ نتيجتك كصورة ✓');
           }
-          const link = document.createElement('a');
-          link.download = 'تحضيري-نتيجة-الإعفاء.png';
-          link.href = canvas.toDataURL('image/png');
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          showToast('تم حفظ نتيجتك كصورة ✓');
         } catch (_) {
           showToast('تعذر حفظ الصورة حالياً، حاول مرة أخرى.');
         } finally {
@@ -12985,7 +13020,7 @@
   <div id="prepImageModal" class="hidden fixed inset-0 z-[96] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <div class="font-black text-base text-slate-900">صورة تحاضير اليوم</div>
+        <div id="prepImageModalTitle" class="font-black text-base text-slate-900">صورة تحاضير اليوم</div>
         <button id="closePrepImageModal" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 cursor-pointer">×</button>
       </div>
       <div id="prepImageInAppHint" class="hidden px-4 py-2.5 bg-amber-50 border-b border-amber-200 text-amber-900 text-[11px] sm:text-xs font-bold text-center leading-relaxed">
@@ -13355,9 +13390,14 @@
       const inAppHint = document.getElementById('prepImageInAppHint');
       if (!btn || !modal) return;
 
+      const titleEl = document.getElementById('prepImageModalTitle');
       let currentBlob = null;
       let currentBlobUrl = '';
       let currentFilename = 'tahadri.png';
+      let currentAutodlMode = 'prep';
+      let currentDayId = '';
+      let currentShareText = 'صورة تحاضير اليوم — تحضيري';
+      let currentSuccessToast = 'تم حفظ صورة تحاضير اليوم تلقائياً ✓';
 
       function isInAppBrowser() {
         const ua = navigator.userAgent || '';
@@ -13368,15 +13408,22 @@
         return /Android/i.test(navigator.userAgent || '');
       }
 
-      function buildChromeAutoDownloadUrl(dayId) {
+      function buildChromeAutoDownloadUrl(modeOrDayId, maybeDayId) {
         const url = new URL(window.location.href);
-        url.searchParams.set('autodl', 'prep');
-        if (dayId) url.searchParams.set('day', String(dayId));
+        if (modeOrDayId === 'exemption') {
+          url.searchParams.set('autodl', 'exemption');
+          url.searchParams.delete('day');
+        } else {
+          const dayId = modeOrDayId === 'prep' ? maybeDayId : modeOrDayId;
+          url.searchParams.set('autodl', 'prep');
+          if (dayId) url.searchParams.set('day', String(dayId));
+          else url.searchParams.delete('day');
+        }
         return url.toString();
       }
 
-      function redirectToChromeForDownload(dayId) {
-        const target = buildChromeAutoDownloadUrl(dayId);
+      function redirectToChromeForDownload(modeOrDayId, maybeDayId) {
+        const target = buildChromeAutoDownloadUrl(modeOrDayId, maybeDayId);
         const clean = target.replace(/^https?:\/\//i, '');
         const scheme = (new URL(target).protocol || 'https:').replace(':', '');
         window.location.href = `intent://${clean}#Intent;scheme=${scheme};package=com.android.chrome;end`;
@@ -13405,17 +13452,24 @@
         setTimeout(() => { try { a.remove(); } catch (e) {} }, 1000);
       }
 
-      function preparePrepImageModal(day, autoDownload = false) {
-        const dataUrl = generatePrepCardImage(day);
+      function openImageModal(opts) {
+        const dataUrl = opts && opts.dataUrl ? opts.dataUrl : '';
+        if (!dataUrl) return;
         if (currentBlobUrl) {
           try { URL.revokeObjectURL(currentBlobUrl); } catch (e) {}
           currentBlobUrl = '';
         }
+        currentAutodlMode = opts.autodlMode === 'exemption' ? 'exemption' : 'prep';
+        currentDayId = opts.dayId ? String(opts.dayId) : '';
+        currentShareText = opts.shareText || 'صورة تحاضير اليوم — تحضيري';
+        currentSuccessToast = opts.successToast || 'تم حفظ الصورة تلقائياً ✓';
+        currentFilename = opts.filename || 'tahadri.png';
+
         currentBlob = dataUrlToBlob(dataUrl);
         img.src = dataUrl;
+        img.alt = opts.alt || 'صورة';
+        if (titleEl) titleEl.textContent = opts.title || 'صورة تحاضير اليوم';
 
-        const safeDate = String(day.date || 'today').replace(/[^0-9-]/g, '-');
-        currentFilename = `تحضير-${day.name}-${safeDate}.png`;
         dl.download = currentFilename;
 
         if (currentBlob) {
@@ -13442,7 +13496,9 @@
         })();
 
         if (inAppHint) {
-          inAppHint.innerHTML = 'جاري فتح الصفحة في <b>Chrome</b> لحفظ الصورة تلقائياً — أو اضغط <b>«فتح في Chrome»</b> بالأسفل.';
+          inAppHint.innerHTML = isAndroid
+            ? 'جاري فتح الصفحة في <b>Chrome</b> لحفظ الصورة تلقائياً — أو اضغط <b>«فتح في Chrome»</b> بالأسفل.'
+            : 'لأنك داخل متصفح تطبيق: اضغط <b>مطوّلاً على الصورة</b> واختر <b>«حفظ الصورة»</b>، أو اضغط <b>«مشاركة / حفظ»</b> بالأسفل.';
           inAppHint.classList.toggle('hidden', !inApp);
         }
         if (shareBtn) shareBtn.classList.toggle('hidden', !canShareFile);
@@ -13450,11 +13506,29 @@
 
         modal.classList.remove('hidden');
 
-        if (autoDownload) {
+        if (opts.autoDownload) {
           triggerBlobDownload(dl.href, currentFilename);
-          if (typeof trackUniquePrepImageSave === 'function') trackUniquePrepImageSave();
-          if (typeof showToast === 'function') showToast('تم حفظ صورة تحاضير اليوم تلقائياً ✓');
+          if (currentAutodlMode === 'prep' && typeof trackUniquePrepImageSave === 'function') {
+            trackUniquePrepImageSave();
+          }
+          if (typeof showToast === 'function') showToast(currentSuccessToast);
         }
+      }
+
+      function preparePrepImageModal(day, autoDownload = false) {
+        const dataUrl = generatePrepCardImage(day);
+        const safeDate = String(day.date || 'today').replace(/[^0-9-]/g, '-');
+        openImageModal({
+          dataUrl,
+          filename: `تحضير-${day.name}-${safeDate}.png`,
+          title: 'صورة تحاضير اليوم',
+          alt: 'تحاضير اليوم',
+          shareText: 'صورة تحاضير اليوم — تحضيري',
+          successToast: 'تم حفظ صورة تحاضير اليوم تلقائياً ✓',
+          autodlMode: 'prep',
+          dayId: day.id,
+          autoDownload
+        });
       }
 
       async function shareCurrentImage() {
@@ -13465,9 +13539,11 @@
             await navigator.share({
               files: [file],
               title: currentFilename.replace(/\.png$/i, ''),
-              text: 'صورة تحاضير اليوم — تحضيري'
+              text: currentShareText
             });
-            if (typeof trackUniquePrepImageSave === 'function') trackUniquePrepImageSave();
+            if (currentAutodlMode === 'prep' && typeof trackUniquePrepImageSave === 'function') {
+              trackUniquePrepImageSave();
+            }
             return true;
           }
         } catch (err) {
@@ -13496,6 +13572,14 @@
         } catch (e) {}
       }
 
+      window.__tahadriPrepImageFlow = {
+        isInAppBrowser,
+        isAndroidDevice,
+        ensureCairoFontLoaded,
+        redirectToChromeForDownload,
+        openImageModal
+      };
+
       btn.addEventListener('click', async () => {
         const day = getCurrentDay();
         if (!day) return;
@@ -13505,7 +13589,7 @@
         // Inside Android in-app browsers (Messenger, Telegram, Instagram, etc.), redirect straight to Chrome to auto-save!
         if (isInAppBrowser() && isAndroidDevice() && /^https?:\/\//i.test(window.location.href)) {
           preparePrepImageModal(day, false);
-          setTimeout(() => redirectToChromeForDownload(day.id), 120);
+          setTimeout(() => redirectToChromeForDownload('prep', day.id), 120);
           return;
         }
 
@@ -13523,8 +13607,12 @@
 
       if (chromeBtn) {
         chromeBtn.addEventListener('click', () => {
-          const day = getCurrentDay();
-          redirectToChromeForDownload(day ? day.id : '');
+          if (currentAutodlMode === 'exemption') {
+            redirectToChromeForDownload('exemption', '');
+          } else {
+            const day = getCurrentDay();
+            redirectToChromeForDownload('prep', currentDayId || (day ? day.id : ''));
+          }
         });
       }
 
@@ -13532,8 +13620,12 @@
         if (isInAppBrowser()) {
           e.preventDefault();
           if (isAndroidDevice() && /^https?:\/\//i.test(window.location.href)) {
-            const day = getCurrentDay();
-            redirectToChromeForDownload(day ? day.id : '');
+            if (currentAutodlMode === 'exemption') {
+              redirectToChromeForDownload('exemption', '');
+            } else {
+              const day = getCurrentDay();
+              redirectToChromeForDownload('prep', currentDayId || (day ? day.id : ''));
+            }
             return;
           }
           const shared = await shareCurrentImage();
@@ -13542,7 +13634,9 @@
           }
           return;
         }
-        if (typeof trackUniquePrepImageSave === 'function') trackUniquePrepImageSave();
+        if (currentAutodlMode === 'prep' && typeof trackUniquePrepImageSave === 'function') {
+          trackUniquePrepImageSave();
+        }
       });
 
       const nhModal = document.getElementById('notifyHelpModal');
@@ -13553,21 +13647,45 @@
       document.getElementById('closePrepImageModal').addEventListener('click', () => modal.classList.add('hidden'));
       document.getElementById('cancelPrepImageBtn').addEventListener('click', () => modal.classList.add('hidden'));
 
-      // Auto-download when redirected into Chrome with ?autodl=prep&day=<id>
+      // Auto-download when redirected into Chrome with ?autodl=prep&day=<id> or ?autodl=exemption
       (function handleChromeAutoDownload() {
         const params = new URLSearchParams(window.location.search);
-        if (params.get('autodl') !== 'prep') return;
+        const autodl = params.get('autodl');
+        if (autodl !== 'prep' && autodl !== 'exemption') return;
         if (isInAppBrowser()) return;
         const targetDayId = params.get('day') || '';
 
         const run = async () => {
           await ensureCairoFontLoaded();
-          setTimeout(() => {
-            const day = (typeof siteData !== 'undefined' && siteData.days)
-              ? (siteData.days.find(d => String(d.id) === String(targetDayId)) || siteData.days.find(d => d.id === activeDayId) || siteData.days[0])
-              : null;
-            if (!day) return;
-            preparePrepImageModal(day, true);
+          setTimeout(async () => {
+            if (autodl === 'exemption') {
+              try {
+                const card = document.getElementById('calculatorCaptureCard');
+                if (card) card.scrollIntoView({ behavior: 'auto', block: 'start' });
+                if (typeof window.__tahadriCaptureCalcCardDataUrl === 'function') {
+                  const dataUrl = await window.__tahadriCaptureCalcCardDataUrl();
+                  openImageModal({
+                    dataUrl,
+                    filename: 'تحضيري-نتيجة-الإعفاء.png',
+                    title: 'صورة نتيجة الإعفاء',
+                    alt: 'نتيجة حاسبة الإعفاء',
+                    shareText: 'نتيجة حاسبة الإعفاء — تحضيري',
+                    successToast: 'تم حفظ نتيجتك كصورة ✓',
+                    autodlMode: 'exemption',
+                    dayId: '',
+                    autoDownload: true
+                  });
+                }
+              } catch (e) {
+                if (typeof showToast === 'function') showToast('تعذر حفظ الصورة حالياً، حاول مرة أخرى.');
+              }
+            } else {
+              const day = (typeof siteData !== 'undefined' && siteData.days)
+                ? (siteData.days.find(d => String(d.id) === String(targetDayId)) || siteData.days.find(d => d.id === activeDayId) || siteData.days[0])
+                : null;
+              if (!day) return;
+              preparePrepImageModal(day, true);
+            }
             try {
               const cleanUrl = new URL(window.location.href);
               cleanUrl.searchParams.delete('autodl');
