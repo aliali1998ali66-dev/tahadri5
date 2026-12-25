@@ -2076,6 +2076,64 @@
       font-weight: 900;
       letter-spacing: -1.5px;
     }
+    @keyframes tc-retry-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .tc-spin-icon {
+      animation: tc-retry-spin 0.8s linear infinite;
+    }
+    .tc-tg-bubble-failed {
+      opacity: 0.92;
+      border: 1.5px solid rgba(244, 63, 94, 0.7) !important;
+    }
+    .tc-tg-fail-badge {
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 9999px;
+      background-color: #ef4444;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.35);
+    }
+    .tc-tg-retry-btn {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 9999px;
+      background-color: #fff1f2;
+      color: #dc2626;
+      border: 1px solid #fda4af;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .tc-tg-retry-btn:hover:not(:disabled) {
+      background-color: #ffe4e6;
+      color: #b91c1c;
+      border-color: #fb7185;
+    }
+    .tc-tg-retry-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+    html.dark #studentReportModal .tc-tg-retry-btn {
+      background-color: rgba(244, 63, 94, 0.2) !important;
+      color: #fda4af !important;
+      border-color: rgba(251, 113, 133, 0.5) !important;
+    }
+    html.dark #studentReportModal .tc-tg-retry-btn:hover:not(:disabled) {
+      background-color: rgba(244, 63, 94, 0.34) !important;
+      color: #ffe4e6 !important;
+    }
     .tc-tg-disappear-btn {
       background-color: rgba(255, 255, 255, 0.18);
       border: 1px solid rgba(255, 255, 255, 0.3);
@@ -3569,7 +3627,7 @@
     }
     .ai-action-btn.ai-retry-btn {
       background-color: #fff1f2;
-      color: #be123c;
+      color: #dc2626;
       border-color: #fda4af;
     }
     .ai-action-btn.ai-retry-btn:hover:not(:disabled) {
@@ -3578,12 +3636,19 @@
       border-color: #fb7185;
     }
     html.dark .ai-action-btn.ai-retry-btn {
-      background-color: rgba(244, 63, 94, 0.18) !important;
-      color: #fecdd3 !important;
-      border-color: rgba(251, 113, 133, 0.45) !important;
+      background-color: rgba(244, 63, 94, 0.2) !important;
+      color: #fda4af !important;
+      border-color: rgba(251, 113, 133, 0.5) !important;
     }
     html.dark .ai-action-btn.ai-retry-btn:hover:not(:disabled) {
-      background-color: rgba(244, 63, 94, 0.3) !important;
+      background-color: rgba(244, 63, 94, 0.34) !important;
+      color: #ffe4e6 !important;
+    }
+    .ai-action-btn.ai-retry-icon-btn {
+      padding: 0.22rem 0.42rem;
+      min-width: 1.7rem;
+      min-height: 1.55rem;
+      justify-content: center;
     }
     #aiImageModelSelect {
       background-color: #f5f3ff;
@@ -8661,6 +8726,7 @@
     let tgProfilesMap = new Map();
     let tgAvatarsMap = new Map();
     let tgPendingFile = null;
+    let tgFailedMessages = [];
     const TG_BLOCKED_KEY = 'tahadri_tg_blocked_v1';
     const TG_FAV_EMOJIS_KEY = 'tahadri_tg_fav_emojis_v1';
     const TG_DEFAULT_FAV_EMOJIS = ['❤️', '👍', '😂', '😮', '🙏', '🔥'];
@@ -11135,14 +11201,98 @@
         }
       }
 
+      function buildTgRetryIconSvg(spinning) {
+        return '<svg class="w-3.5 h-3.5' + (spinning ? ' animate-spin tc-spin-icon' : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M21 12a9 9 0 1 1-2.64-6.36"/>' +
+          '<path d="M21 3v6h-6"/>' +
+        '</svg>';
+      }
+
+      function removeTgFailedMessage(localId) {
+        const idx = tgFailedMessages.findIndex(x => String(x.id) === String(localId));
+        if (idx === -1) return;
+        const item = tgFailedMessages[idx];
+        if (item && item.localPreviewUrl) {
+          try { URL.revokeObjectURL(item.localPreviewUrl); } catch (_) {}
+        }
+        tgFailedMessages.splice(idx, 1);
+      }
+
+      async function attemptSendTgItem(item) {
+        if (!item) return false;
+        item.status = 'sending';
+        item.error = '';
+        if (tgActiveRoom && tgActiveRoom.roomKey === item.room_key) {
+          renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+        }
+        try {
+          const peerBlockedList = await tgFetchBlockedHandles(item.receiver_handle);
+          if (Array.isArray(peerBlockedList) && peerBlockedList.includes(item.sender_handle)) {
+            removeTgFailedMessage(item.id);
+            showComposerErr('لا يمكنك مراسلة هذا الشخص');
+            if (tgActiveRoom && tgActiveRoom.roomKey === item.room_key) {
+              renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+            }
+            return false;
+          }
+          if (item.file && !item.uploadedMeta) {
+            if (uploadStatus && tgActiveRoom && tgActiveRoom.roomKey === item.room_key) {
+              uploadStatus.textContent = 'جارٍ رفع الملف...';
+            }
+            item.uploadedMeta = await tgUploadFile(item.file, item.room_key);
+          }
+          const expiresAt = item.disappear
+            ? new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+            : null;
+          const payload = {
+            room_key: item.room_key,
+            sender_handle: item.sender_handle,
+            receiver_handle: item.receiver_handle,
+            body: item.body || '',
+            file_url: item.uploadedMeta ? item.uploadedMeta.file_url : null,
+            file_name: item.uploadedMeta ? item.uploadedMeta.file_name : null,
+            file_type: item.uploadedMeta ? item.uploadedMeta.file_type : null,
+            read_at: null,
+            deleted_for: [],
+            expires_at: expiresAt,
+            reactions: {},
+            reply_to_id: item.reply_to_id || null,
+            reply_to_text: item.reply_to_text || null,
+            reply_to_sender: item.reply_to_sender || null
+          };
+          await tgInsertMessage(payload);
+          removeTgFailedMessage(item.id);
+          if (uploadStatus && tgActiveRoom && tgActiveRoom.roomKey === item.room_key) {
+            uploadStatus.textContent = '';
+          }
+          if (tgActiveRoom && tgActiveRoom.roomKey === item.room_key) {
+            await refreshActiveRoom({ silent: true, forceScroll: true });
+          }
+          refreshConversations({ silent: true });
+          return true;
+        } catch (err) {
+          item.status = 'failed';
+          item.error = (err && err.message) ? String(err.message) : 'تعذر الإرسال حالياً. اضغط لإعادة المحاولة.';
+          if (uploadStatus && tgActiveRoom && tgActiveRoom.roomKey === item.room_key) {
+            uploadStatus.textContent = '';
+          }
+          if (tgActiveRoom && tgActiveRoom.roomKey === item.room_key) {
+            renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+          }
+          return false;
+        }
+      }
+
       function renderRoomMessages(msgs, opts) {
         tgCurrentRoomMsgs = Array.isArray(msgs) ? msgs : [];
         if (!messagesBox || !tgActiveRoom) return;
         const myH = normalizeTgHandle(tgProfile.handle);
         const wasNearBottom = (messagesBox.scrollHeight - messagesBox.scrollTop - messagesBox.clientHeight) < 90;
         const q = tgSearchOpen ? String(tgSearchQuery || '').trim() : '';
+        const roomLocalMsgs = tgFailedMessages.filter(x => x.room_key === tgActiveRoom.roomKey);
+        const displayMsgs = tgCurrentRoomMsgs.concat(roomLocalMsgs);
 
-        if (!tgCurrentRoomMsgs.length) {
+        if (!displayMsgs.length) {
           messagesBox.innerHTML = '<div class="tc-tg-muted text-xs font-bold text-slate-500 text-center py-10">لا توجد رسائل في هذه المحادثة بعد.<br/>أرسل رسالة أو صورة أو ملفاً للبدء!</div>';
           return;
         }
@@ -11150,10 +11300,15 @@
         const favList = (tgFavEmojis && tgFavEmojis.length) ? tgFavEmojis : TG_DEFAULT_FAV_EMOJIS;
         const byId = new Map(tgCurrentRoomMsgs.map(m => [String(m.id), m]));
 
-        messagesBox.innerHTML = tgCurrentRoomMsgs.map((m, msgIdx) => {
-          const isMe = normalizeTgHandle(m.sender_handle) === myH;
+        messagesBox.innerHTML = displayMsgs.map((m, msgIdx) => {
+          const isLocal = Boolean(m._isLocal);
+          const isLocalFailed = isLocal && m.status === 'failed';
+          const isLocalSending = isLocal && m.status === 'sending';
+          const isMe = isLocal ? true : (normalizeTgHandle(m.sender_handle) === myH);
           const rowCls = isMe ? 'justify-start' : 'justify-end';
-          const bubbleCls = isMe ? 'tc-tg-bubble tc-tg-bubble-me px-3.5 py-2.5' : 'tc-tg-bubble tc-tg-bubble-other px-3.5 py-2.5';
+          const bubbleCls = isMe
+            ? ('tc-tg-bubble tc-tg-bubble-me px-3.5 py-2.5' + (isLocalFailed ? ' tc-tg-bubble-failed' : ''))
+            : 'tc-tg-bubble tc-tg-bubble-other px-3.5 py-2.5';
           const msgIdAttr = escapeReportHtml(m.id);
 
           let replyQuoteHtml = '';
@@ -11161,7 +11316,7 @@
             const origMsg = m.reply_to_id ? byId.get(String(m.reply_to_id)) : null;
             const rSender = escapeReportHtml(String(m.reply_to_sender || (origMsg ? (normalizeTgHandle(origMsg.sender_handle) === myH ? (tgProfile.display_name || 'أنا') : (tgActiveRoom.peerName || origMsg.sender_handle)) : 'رسالة')));
             const rText = escapeReportHtml(String(m.reply_to_text || (origMsg ? getTgReplySnippet(origMsg) : 'رسالة')));
-            const rTargetAttr = m.reply_to_id ? escapeReportHtml(m.reply_to_id) : '';
+            const rTargetAttr = (!isLocal && m.reply_to_id) ? escapeReportHtml(m.reply_to_id) : '';
             replyQuoteHtml = '<button type="button" ' + (rTargetAttr ? 'data-tg-jump-reply="' + rTargetAttr + '"' : 'disabled') + ' class="tc-tg-reply-quote w-full text-right rounded-lg px-2 py-1 mb-1.5 cursor-pointer block">' +
               '<div class="text-[10px] font-black opacity-95 truncate">' + rSender + '</div>' +
               '<div class="text-[11px] font-semibold opacity-80 truncate">' + rText + '</div>' +
@@ -11169,19 +11324,28 @@
           }
 
           let attachmentHtml = '';
-          if (m.file_url) {
-            const safeUrl = escapeReportHtml(m.file_url);
+          const previewFileUrl = isLocal ? (m.localPreviewUrl || (m.uploadedMeta && m.uploadedMeta.file_url) || '') : (m.file_url || '');
+          if (previewFileUrl || (isLocal && m.file_name)) {
             const rawName = m.file_name || 'ملف';
             const safeName = escapeReportHtml(rawName);
             const highlightedName = escapeAndHighlightTgText(rawName, q);
-            if (isTgImageFile(m.file_type, m.file_name, m.file_url)) {
-              attachmentHtml = '<div class="mb-1.5 space-y-1.5">' +
-                '<a href="' + safeUrl + '" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl border border-black/10">' +
-                  '<img src="' + safeUrl + '" alt="' + safeName + '" loading="lazy" class="max-h-60 w-auto max-w-full object-contain rounded-xl bg-black/5" />' +
-                '</a>' +
-                '<a href="' + safeUrl + '" download="' + safeName + '" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/15 hover:bg-black/25 text-[11px] font-extrabold transition-colors">⬇ تحميل الصورة</a>' +
+            if (isTgImageFile(m.file_type, m.file_name, previewFileUrl) && previewFileUrl) {
+              const safeUrl = escapeReportHtml(previewFileUrl);
+              attachmentHtml = isLocal
+                ? ('<div class="mb-1.5"><img src="' + safeUrl + '" alt="' + safeName + '" class="max-h-60 w-auto max-w-full object-contain rounded-xl bg-black/5 border border-black/10" /></div>')
+                : ('<div class="mb-1.5 space-y-1.5">' +
+                    '<a href="' + safeUrl + '" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl border border-black/10">' +
+                      '<img src="' + safeUrl + '" alt="' + safeName + '" loading="lazy" class="max-h-60 w-auto max-w-full object-contain rounded-xl bg-black/5" />' +
+                    '</a>' +
+                    '<a href="' + safeUrl + '" download="' + safeName + '" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/15 hover:bg-black/25 text-[11px] font-extrabold transition-colors">⬇ تحميل الصورة</a>' +
+                  '</div>');
+            } else if (isLocal) {
+              attachmentHtml = '<div class="tc-tg-file-card mb-1.5 rounded-xl px-2.5 py-2 flex items-center gap-2">' +
+                '<span class="text-base shrink-0">📄</span>' +
+                '<div class="min-w-0 flex-1 text-xs font-extrabold truncate">' + safeName + '</div>' +
               '</div>';
             } else {
+              const safeUrl = escapeReportHtml(previewFileUrl);
               attachmentHtml = '<div class="tc-tg-file-card mb-1.5 rounded-xl px-2.5 py-2 flex items-center gap-2">' +
                 '<span class="text-base shrink-0">📄</span>' +
                 '<div class="min-w-0 flex-1 text-xs font-extrabold truncate">' + highlightedName + '</div>' +
@@ -11191,18 +11355,29 @@
           }
 
           const bodyHtml = m.body
-            ? '<div class="text-xs sm:text-sm font-semibold whitespace-pre-wrap leading-relaxed">' + escapeAndHighlightTgText(m.body, q) + '</div>'
+            ? '<div class="text-xs sm:text-sm font-semibold whitespace-pre-wrap leading-relaxed">' + escapeAndHighlightTgText(m.body, isLocal ? '' : q) + '</div>'
             : '';
 
           const timeStr = escapeReportHtml(formatTgBaghdadTime(m.created_at));
-          const expireBadge = m.expires_at ? '<span title="تختفي تلقائياً خلال 24 ساعة">⏳</span>' : '';
-          const ticksHtml = isMe
+          const expireBadge = (!isLocal && m.expires_at) ? '<span title="تختفي تلقائياً خلال 24 ساعة">⏳</span>' : '';
+          const ticksHtml = (!isLocal && isMe)
             ? (m.read_at
                 ? '<span class="tc-tg-tick-read text-xs" title="تمت القراءة">✓✓</span>'
                 : '<span class="tc-tg-tick-sent text-xs" title="تم الإرسال">✓</span>')
             : '';
 
-          const reactsObj = normalizeTgReactions(m.reactions);
+          const localControlsHtml = isLocal
+            ? (isLocalFailed
+                ? ('<div class="flex items-center gap-1 shrink-0">' +
+                    '<span class="tc-tg-fail-badge" title="' + escapeReportHtml(m.error || 'فشل الإرسال') + '" aria-label="فشل الإرسال">!</span>' +
+                    '<button type="button" data-tg-retry-msg="' + msgIdAttr + '" class="tc-tg-retry-btn" title="إعادة الإرسال" aria-label="إعادة الإرسال">' + buildTgRetryIconSvg(false) + '</button>' +
+                  '</div>')
+                : ('<div class="flex items-center gap-1 shrink-0">' +
+                    '<button type="button" disabled class="tc-tg-retry-btn" title="جارٍ الإرسال..." aria-label="جارٍ الإرسال">' + buildTgRetryIconSvg(true) + '</button>' +
+                  '</div>'))
+            : '';
+
+          const reactsObj = isLocal ? {} : normalizeTgReactions(m.reactions);
           const reactEntries = Object.entries(reactsObj).filter(([, arr]) => arr && arr.length > 0);
           const reactionsHtml = reactEntries.length
             ? '<div class="flex flex-wrap gap-1 mt-1 ' + (isMe ? 'justify-start' : 'justify-end') + '">' +
@@ -11216,7 +11391,7 @@
               '</div>'
             : '';
 
-          const reactBarOpen = String(tgActiveReactBarId) === String(m.id);
+          const reactBarOpen = !isLocal && String(tgActiveReactBarId) === String(m.id);
           const reactBarHtml = reactBarOpen
             ? '<div class="tc-tg-reaction-bar absolute ' + (msgIdx === 0 ? 'top-full mt-1.5' : 'bottom-full mb-1.5') + ' ' + (isMe ? 'right-0' : 'left-0') + ' rounded-2xl p-1.5 flex flex-wrap items-center gap-1 max-w-[270px] sm:max-w-xs">' +
                 favList.map(em =>
@@ -11227,7 +11402,7 @@
               '</div>'
             : '';
 
-          const menuOpen = String(tgActiveMsgMenuId) === String(m.id);
+          const menuOpen = !isLocal && String(tgActiveMsgMenuId) === String(m.id);
           const popoverHtml = menuOpen
             ? '<div class="tc-tg-msg-popover absolute top-full ' + (isMe ? 'right-0' : 'left-0') + ' mt-1 w-44 rounded-xl p-1 flex flex-col gap-0.5">' +
                 '<button type="button" data-tg-reply-msg="' + msgIdAttr + '" class="w-full text-right px-2.5 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-700 text-[11px] font-extrabold cursor-pointer">↩ رد على الرسالة</button>' +
@@ -11237,8 +11412,16 @@
               '</div>'
             : '';
 
-          return '<div class="flex ' + rowCls + ' items-start gap-1" data-tg-msg-row="' + msgIdAttr + '">' +
-            '<div class="flex flex-col max-w-[85%] sm:max-w-[78%] ' + (isMe ? 'items-start' : 'items-end') + '">' +
+          const msgActionButtonsHtml = isLocal
+            ? ''
+            : ('<div class="flex items-center gap-0.5 shrink-0">' +
+                '<button type="button" data-tg-open-react="' + msgIdAttr + '" class="tc-tg-msg-menu-btn px-1 py-0.5 rounded-md text-xs cursor-pointer ' + (isMe ? 'hover:bg-white/15' : 'hover:bg-slate-100') + '" title="تفاعل بإيموجي" aria-label="تفاعل بإيموجي">😊</button>' +
+                '<button type="button" data-tg-reply-msg="' + msgIdAttr + '" class="tc-tg-msg-menu-btn px-1 py-0.5 rounded-md text-xs font-black cursor-pointer ' + (isMe ? 'text-indigo-100 hover:bg-white/15' : 'text-slate-500 hover:bg-slate-100') + '" title="رد على الرسالة" aria-label="رد على الرسالة">↩</button>' +
+                '<button type="button" data-tg-msg-menu="' + msgIdAttr + '" class="tc-tg-msg-menu-btn px-1.5 py-0.5 rounded-md text-xs font-black cursor-pointer ' + (isMe ? 'text-indigo-100 hover:bg-white/15' : 'text-slate-500 hover:bg-slate-100') + '" aria-label="خيارات الرسالة">⋮</button>' +
+              '</div>');
+
+          return '<div class="flex ' + rowCls + ' ' + (isLocal ? 'items-center' : 'items-start') + ' gap-1.5" data-tg-msg-row="' + msgIdAttr + '">' +
+            '<div class="flex flex-col max-w-[82%] sm:max-w-[75%] ' + (isMe ? 'items-start' : 'items-end') + '">' +
               '<div class="' + bubbleCls + ' max-w-full" data-tg-msg-bubble="' + msgIdAttr + '">' +
                 reactBarHtml +
                 replyQuoteHtml +
@@ -11250,18 +11433,26 @@
                     '<span class="tc-tg-msg-time tabular-nums whitespace-nowrap" dir="rtl" title="توقيت العراق (بغداد)">' + timeStr + '</span>' +
                     ticksHtml +
                   '</div>' +
-                  '<div class="flex items-center gap-0.5 shrink-0">' +
-                    '<button type="button" data-tg-open-react="' + msgIdAttr + '" class="tc-tg-msg-menu-btn px-1 py-0.5 rounded-md text-xs cursor-pointer ' + (isMe ? 'hover:bg-white/15' : 'hover:bg-slate-100') + '" title="تفاعل بإيموجي" aria-label="تفاعل بإيموجي">😊</button>' +
-                    '<button type="button" data-tg-reply-msg="' + msgIdAttr + '" class="tc-tg-msg-menu-btn px-1 py-0.5 rounded-md text-xs font-black cursor-pointer ' + (isMe ? 'text-indigo-100 hover:bg-white/15' : 'text-slate-500 hover:bg-slate-100') + '" title="رد على الرسالة" aria-label="رد على الرسالة">↩</button>' +
-                    '<button type="button" data-tg-msg-menu="' + msgIdAttr + '" class="tc-tg-msg-menu-btn px-1.5 py-0.5 rounded-md text-xs font-black cursor-pointer ' + (isMe ? 'text-indigo-100 hover:bg-white/15' : 'text-slate-500 hover:bg-slate-100') + '" aria-label="خيارات الرسالة">⋮</button>' +
-                  '</div>' +
+                  msgActionButtonsHtml +
                 '</div>' +
                 popoverHtml +
               '</div>' +
               reactionsHtml +
             '</div>' +
+            localControlsHtml +
           '</div>';
         }).join('');
+
+        messagesBox.querySelectorAll('[data-tg-retry-msg]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const localId = btn.getAttribute('data-tg-retry-msg');
+            const targetItem = tgFailedMessages.find(x => String(x.id) === String(localId));
+            if (targetItem && targetItem.status !== 'sending') {
+              attemptSendTgItem(targetItem);
+            }
+          });
+        });
 
         // ربط التفاعلات والرد والقفز للرسالة الأصلية والقائمة والضغط المطوّل
         messagesBox.querySelectorAll('[data-tg-msg-menu]').forEach(btn => {
@@ -11965,58 +12156,41 @@
           tgLastTypingTrueAt = 0;
           sendTypingStatus(false);
 
-          if (sendBtn) {
-            sendBtn.disabled = true;
-            sendBtn.textContent = 'جارٍ الإرسال...';
+          const replySnap = tgPendingReply ? { ...tgPendingReply } : null;
+          const isImgLocal = Boolean(fileToSend && isTgImageFile(fileToSend.type, fileToSend.name, ''));
+          let localPreviewUrl = '';
+          if (isImgLocal) {
+            try { localPreviewUrl = URL.createObjectURL(fileToSend); } catch (_) { localPreviewUrl = ''; }
           }
-          try {
-            const peerBlockedList = await tgFetchBlockedHandles(peerH);
-            if (Array.isArray(peerBlockedList) && peerBlockedList.includes(myH)) {
-              showComposerErr('لا يمكنك مراسلة هذا الشخص');
-              return;
-            }
-            let fileMeta = null;
-            if (fileToSend) {
-              if (uploadStatus) uploadStatus.textContent = 'جارٍ رفع الملف...';
-              fileMeta = await tgUploadFile(fileToSend, tgActiveRoom.roomKey);
-            }
-            const expiresAt = isTgDisappearEnabled(tgActiveRoom.roomKey)
-              ? new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
-              : null;
+          const outgoingItem = {
+            _isLocal: true,
+            id: 'local_fail_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            room_key: tgActiveRoom.roomKey,
+            sender_handle: myH,
+            receiver_handle: peerH,
+            body: body || '',
+            file: fileToSend || null,
+            file_name: fileToSend ? fileToSend.name : null,
+            file_type: fileToSend ? fileToSend.type : null,
+            localPreviewUrl,
+            uploadedMeta: null,
+            reply_to_id: replySnap && replySnap.id ? replySnap.id : null,
+            reply_to_text: replySnap && replySnap.text ? replySnap.text : null,
+            reply_to_sender: replySnap && replySnap.sender ? replySnap.sender : null,
+            disappear: isTgDisappearEnabled(tgActiveRoom.roomKey),
+            created_at: new Date().toISOString(),
+            status: 'sending',
+            error: ''
+          };
 
-            const payload = {
-              room_key: tgActiveRoom.roomKey,
-              sender_handle: myH,
-              receiver_handle: peerH,
-              body: body || '',
-              file_url: fileMeta ? fileMeta.file_url : null,
-              file_name: fileMeta ? fileMeta.file_name : null,
-              file_type: fileMeta ? fileMeta.file_type : null,
-              read_at: null,
-              deleted_for: [],
-              expires_at: expiresAt,
-              reactions: {},
-              reply_to_id: tgPendingReply && tgPendingReply.id ? tgPendingReply.id : null,
-              reply_to_text: tgPendingReply && tgPendingReply.text ? tgPendingReply.text : null,
-              reply_to_sender: tgPendingReply && tgPendingReply.sender ? tgPendingReply.sender : null
-            };
-            await tgInsertMessage(payload);
-            if (msgInput) msgInput.value = '';
-            setAttachment(null);
-            setReplyTarget(null);
-            if (uploadStatus) uploadStatus.textContent = '';
-            await refreshActiveRoom({ silent: true, forceScroll: true });
-            refreshConversations({ silent: true });
-            if (msgInput) msgInput.focus();
-          } catch (err) {
-            if (uploadStatus) uploadStatus.textContent = '';
-            showComposerErr((err && err.message) ? err.message : 'تعذر الإرسال حالياً. تحقق من الاتصال وحاول مرة أخرى.');
-          } finally {
-            if (sendBtn) {
-              sendBtn.disabled = false;
-              sendBtn.textContent = 'إرسال';
-            }
-          }
+          tgFailedMessages.push(outgoingItem);
+          if (msgInput) msgInput.value = '';
+          setAttachment(null);
+          setReplyTarget(null);
+          renderRoomMessages(tgCurrentRoomMsgs, { forceScroll: true });
+
+          const ok = await attemptSendTgItem(outgoingItem);
+          if (ok && msgInput) msgInput.focus();
         });
       }
 
@@ -13498,6 +13672,7 @@
     const sessionGeneratedImages = new Map(); // تخزين مؤقت في الذاكرة فقط (لا تُحفظ Base64 في localStorage)
     const sessionRetryPayloads = new Map(); // طلبات إعادة المحاولة بالذاكرة المؤقتة فقط (لا تُحفظ Base64 في localStorage)
     let editingMsgId = null;
+    let retryingMsgId = null;
     let confirmDeleteChatId = null;
     let confirmClearAllMemory = false;
 
@@ -14697,18 +14872,10 @@
           bubble.textContent = String(msg.text || '');
           row.appendChild(bubble);
 
-          const retrySpec = sessionRetryPayloads.get(msg.id);
-          if (retrySpec && !isLoading) {
-            const actions = document.createElement('div');
-            actions.className = 'ai-msg-actions';
-            const retryBtn = document.createElement('button');
-            retryBtn.type = 'button';
-            retryBtn.className = 'ai-action-btn ai-retry-btn';
-            retryBtn.textContent = '🔄 إعادة المحاولة';
-            retryBtn.addEventListener('click', () => retryFailedMessage(msg.id));
-            actions.appendChild(retryBtn);
-            row.appendChild(actions);
-          }
+          const actions = document.createElement('div');
+          actions.className = 'ai-msg-actions';
+          actions.appendChild(createAiRetryIconButton(msg.id, true));
+          row.appendChild(actions);
         } else if (msg.kind === 'generated-image') {
           const liveImgSrc = sessionGeneratedImages.get(msg.id) || '';
           const bubble = document.createElement('div');
@@ -14721,7 +14888,6 @@
             bubble.appendChild(imgEl);
             row.appendChild(bubble);
 
-            // زر تحميل الصورة فقط تحت الصورة المولّدة
             const actions = document.createElement('div');
             actions.className = 'ai-msg-actions';
             const dlBtn = document.createElement('button');
@@ -14730,11 +14896,17 @@
             dlBtn.textContent = 'تحميل الصورة';
             dlBtn.addEventListener('click', () => triggerGeneratedImageDownload(liveImgSrc, msg.imagePrompt));
             actions.appendChild(dlBtn);
+            actions.appendChild(createAiRetryIconButton(msg.id, false));
             row.appendChild(actions);
           } else {
             bubble.className = 'ai-msg-bot max-w-[90%] lg:max-w-[82%] rounded-2xl px-4 py-3 text-sm font-semibold shadow-sm break-words';
             bubble.textContent = String(msg.text || '');
             row.appendChild(bubble);
+
+            const actions = document.createElement('div');
+            actions.className = 'ai-msg-actions';
+            actions.appendChild(createAiRetryIconButton(msg.id, false));
+            row.appendChild(actions);
           }
         } else {
           const bubble = document.createElement('div');
@@ -14743,7 +14915,7 @@
           bindCodeCopyButtons(bubble);
           row.appendChild(bubble);
 
-          // زر نسخ فقط تحت كل رد
+          // زر نسخ + أيقونة إعادة المحاولة فقط تحت كل رد (لا تُخفى أبداً)
           const actions = document.createElement('div');
           actions.className = 'ai-msg-actions';
 
@@ -14759,6 +14931,7 @@
           });
 
           actions.appendChild(copyBtn);
+          actions.appendChild(createAiRetryIconButton(msg.id, false));
           row.appendChild(actions);
         }
 
@@ -15341,18 +15514,133 @@
       return false;
     }
 
-    function pushAssistantReply(chatId, text, model) {
+    function createAiRetryIconButton(msgId, isErrorStyle) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = isErrorStyle
+        ? 'ai-action-btn ai-retry-btn ai-retry-icon-btn'
+        : 'ai-action-btn ai-retry-icon-btn';
+      btn.setAttribute('title', 'إعادة المحاولة');
+      btn.setAttribute('aria-label', 'إعادة المحاولة');
+      const spinning = Boolean(isLoading && retryingMsgId === msgId);
+      btn.disabled = Boolean(isLoading);
+      btn.innerHTML =
+        '<svg class="w-3.5 h-3.5' + (spinning ? ' animate-spin tc-spin-icon' : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M21 12a9 9 0 1 1-2.64-6.36"/>' +
+          '<path d="M21 3v6h-6"/>' +
+        '</svg>';
+      btn.addEventListener('click', () => retryFailedMessage(msgId));
+      return btn;
+    }
+
+    function buildRetryMetaFromSpec(spec) {
+      if (!spec || typeof spec !== 'object') return null;
+      if (spec.kind === 'image') {
+        return {
+          kind: 'image',
+          prompt: String(spec.prompt || ''),
+          imageModel: String(spec.imageModel || 'flux')
+        };
+      }
+      return {
+        kind: 'chat',
+        question: String(spec.question || ''),
+        model: String(spec.model || DEFAULT_MODEL),
+        siteBookObj: spec.siteBookObj ? { title: spec.siteBookObj.title, url: spec.siteBookObj.url } : null
+      };
+    }
+
+    function insertOrReplaceChatMessage(chatId, msgObj, retrySpec, replaceMsgId) {
       const targetChat = chats.find(c => c.id === chatId);
+      if (retrySpec) {
+        // يُحفظ في الذاكرة المؤقتة فقط ولا يُخزّن Base64 في localStorage
+        sessionRetryPayloads.set(msgObj.id, retrySpec);
+      }
       if (targetChat) {
-        targetChat.messages.push({ id: makeId('bot'), role: 'assistant', text: String(text || '') });
-        if (model) targetChat.model = model;
+        const repIdx = replaceMsgId
+          ? targetChat.messages.findIndex(m => m.id === replaceMsgId)
+          : -1;
+        if (repIdx >= 0) {
+          sessionRetryPayloads.delete(replaceMsgId);
+          sessionGeneratedImages.delete(replaceMsgId);
+          targetChat.messages[repIdx] = msgObj;
+        } else {
+          targetChat.messages.push(msgObj);
+        }
+        if (retrySpec && retrySpec.model) targetChat.model = retrySpec.model;
         targetChat.updatedAt = Date.now();
         saveChats();
       }
       renderActiveChat();
     }
 
-    async function callAiBackend({ question, model, fileObj, siteBookObj, history, chatId }) {
+    function resolveRetrySpecForMessage(msgId) {
+      const cached = sessionRetryPayloads.get(msgId);
+      if (cached) return cached;
+      const chat = getActiveChat();
+      if (!chat || !Array.isArray(chat.messages)) return null;
+      const idx = chat.messages.findIndex(m => m.id === msgId);
+      if (idx === -1) return null;
+      const msg = chat.messages[idx];
+      if (msg.retryMeta && typeof msg.retryMeta === 'object') {
+        if (msg.retryMeta.kind === 'image' && msg.retryMeta.prompt) {
+          return {
+            kind: 'image',
+            prompt: msg.retryMeta.prompt,
+            imageModel: msg.retryMeta.imageModel || ((imageModelSelect && imageModelSelect.value) ? imageModelSelect.value : 'flux'),
+            chatId: chat.id
+          };
+        }
+        if (msg.retryMeta.question) {
+          return {
+            kind: 'chat',
+            question: msg.retryMeta.question,
+            model: msg.retryMeta.model || chat.model || DEFAULT_MODEL,
+            fileObj: null,
+            siteBookObj: msg.retryMeta.siteBookObj || null,
+            history: buildHistoryPayload(chat, idx),
+            chatId: chat.id
+          };
+        }
+      }
+      if (msg.kind === 'generated-image' && msg.imagePrompt) {
+        return {
+          kind: 'image',
+          prompt: String(msg.imagePrompt),
+          imageModel: (imageModelSelect && imageModelSelect.value) ? imageModelSelect.value : 'flux',
+          chatId: chat.id
+        };
+      }
+      for (let k = idx - 1; k >= 0; k--) {
+        const prev = chat.messages[k];
+        if (prev && prev.role === 'user') {
+          const qText = String(prev.rawText !== undefined ? prev.rawText : prev.text || '').trim();
+          if (qText) {
+            return {
+              kind: 'chat',
+              question: qText,
+              model: chat.model || (modelSelect && modelSelect.value ? modelSelect.value : DEFAULT_MODEL),
+              fileObj: null,
+              siteBookObj: null,
+              history: buildHistoryPayload(chat, k),
+              chatId: chat.id
+            };
+          }
+        }
+      }
+      return null;
+    }
+
+    function pushAssistantReply(chatId, text, model, retrySpec, replaceMsgId) {
+      const botId = makeId('bot');
+      const spec = retrySpec || null;
+      const msgObj = { id: botId, role: 'assistant', text: String(text || '') };
+      const meta = buildRetryMetaFromSpec(spec);
+      if (meta) msgObj.retryMeta = meta;
+      insertOrReplaceChatMessage(chatId, msgObj, spec, replaceMsgId);
+    }
+
+    async function callAiBackend({ question, model, fileObj, siteBookObj, history, chatId, replaceMsgId }) {
       // قفل الخصوصية: لا تُرسل أي بيانات خاصة بالمالك أو الرمز السري أو الإحصائيات أو البلاغات أو محادثات الطلاب الآخرين
       const siteContext = buildSiteContext();
       const bodyPayload = {
@@ -15381,6 +15669,22 @@
         }
       }
 
+      const chatRetrySpec = {
+        kind: 'chat',
+        question,
+        model,
+        fileObj: fileObj ? {
+          name: fileObj.name,
+          mimeType: fileObj.mimeType,
+          data: fileObj.data,
+          size: fileObj.size,
+          isImage: fileObj.isImage
+        } : null,
+        siteBookObj: siteBookObj ? { ...siteBookObj } : null,
+        history: Array.isArray(history) ? history.slice() : [],
+        chatId
+      };
+
       const isSiteQ = isSiteRelatedQuestion(question);
       const isStudyQ = !isSiteQ && isStudyExamQuestion(question);
 
@@ -15396,7 +15700,7 @@
         if (isStudyQ && !fileObj && !siteBookObj && !bookContext) {
           activeController = null;
           setLoadingState(false);
-          pushAssistantReply(chatId, STUDY_UPLOAD_PROMPT_TEXT, model);
+          pushAssistantReply(chatId, STUDY_UPLOAD_PROMPT_TEXT, model, chatRetrySpec, replaceMsgId);
           return;
         }
 
@@ -15430,47 +15734,31 @@
         // معالجة blocked-no-source: للسؤال غير الدراسي رد لطيف وطبيعي بدلاً من تنبيه منع الإجابة
         if (isBlockedNoSourcePayload(data, rawAnswer)) {
           if (isStudyQ) {
-            pushAssistantReply(chatId, STUDY_UPLOAD_PROMPT_TEXT, model);
+            pushAssistantReply(chatId, STUDY_UPLOAD_PROMPT_TEXT, model, chatRetrySpec, replaceMsgId);
           } else if (isSiteQ) {
-            pushAssistantReply(chatId, NON_STUDY_BLOCKED_SITE_REPLY, model);
+            pushAssistantReply(chatId, NON_STUDY_BLOCKED_SITE_REPLY, model, chatRetrySpec, replaceMsgId);
           } else {
-            pushAssistantReply(chatId, NON_STUDY_BLOCKED_CHAT_REPLY, model);
+            pushAssistantReply(chatId, NON_STUDY_BLOCKED_CHAT_REPLY, model, chatRetrySpec, replaceMsgId);
           }
           return;
         }
 
-        const targetChat = chats.find(c => c.id === chatId);
-        const chatRetrySpec = {
-          kind: 'chat',
-          question,
-          model,
-          fileObj: fileObj ? {
-            name: fileObj.name,
-            mimeType: fileObj.mimeType,
-            data: fileObj.data,
-            size: fileObj.size,
-            isImage: fileObj.isImage
-          } : null,
-          siteBookObj: siteBookObj ? { ...siteBookObj } : null,
-          history: Array.isArray(history) ? history.slice() : [],
-          chatId
-        };
         if (!res.ok) {
           const serverErr = data && typeof data === 'object' ? (data.error || data.message || '') : '';
           const errMsg = res.status === 413
             ? 'حجم الملف المرفق كبير جداً على الخادم. جرّب ضغط ملف الـ PDF أو إرسال صور الصفحات بدلاً منه.'
             : (serverErr ? `حدث خطأ: ${String(serverErr)}` : 'تعذر الحصول على إجابة حالياً. يرجى المحاولة مرة أخرى بعد قليل.');
-          pushRetryableError(chatId, errMsg, chatRetrySpec);
+          pushRetryableError(chatId, errMsg, chatRetrySpec, replaceMsgId);
           return;
         }
 
         const answer = rawAnswer;
         if (answer) {
-          pushAssistantReply(chatId, answer, model);
+          pushAssistantReply(chatId, answer, model, chatRetrySpec, replaceMsgId);
         } else if (data && typeof data === 'object' && data.error) {
-          pushRetryableError(chatId, `حدث خطأ: ${String(data.error)}`, chatRetrySpec);
+          pushRetryableError(chatId, `حدث خطأ: ${String(data.error)}`, chatRetrySpec, replaceMsgId);
         } else {
-          pushRetryableError(chatId, 'لم تصل إجابة من الذكاء الاصطناعي. يرجى المحاولة مرة أخرى.', chatRetrySpec);
+          pushRetryableError(chatId, 'لم تصل إجابة من الذكاء الاصطناعي. يرجى المحاولة مرة أخرى.', chatRetrySpec, replaceMsgId);
         }
       } catch (err) {
         if (err && err.name === 'AbortError') return;
@@ -15478,66 +15766,46 @@
         activeController = null;
         setLoadingState(false);
         const errMsg = 'تعذر الاتصال بالذكاء الاصطناعي. تأكد من اتصال الإنترنت وحاول مرة أخرى.';
-        pushRetryableError(chatId, errMsg, {
-          kind: 'chat',
-          question,
-          model,
-          fileObj: fileObj ? {
-            name: fileObj.name,
-            mimeType: fileObj.mimeType,
-            data: fileObj.data,
-            size: fileObj.size,
-            isImage: fileObj.isImage
-          } : null,
-          siteBookObj: siteBookObj ? { ...siteBookObj } : null,
-          history: Array.isArray(history) ? history.slice() : [],
-          chatId
-        });
+        pushRetryableError(chatId, errMsg, chatRetrySpec, replaceMsgId);
       }
     }
 
-    function pushRetryableError(chatId, message, retrySpec) {
-      const targetChat = chats.find(c => c.id === chatId);
+    function pushRetryableError(chatId, message, retrySpec, replaceMsgId) {
       const errId = makeId('err');
-      if (retrySpec) {
-        // يُحفظ في الذاكرة المؤقتة فقط ولا يُخزّن Base64 في localStorage
-        sessionRetryPayloads.set(errId, retrySpec);
-      }
-      if (targetChat) {
-        targetChat.messages.push({ id: errId, role: 'error', text: String(message || '') });
-        targetChat.updatedAt = Date.now();
-        saveChats();
-      }
-      renderActiveChat();
+      const msgObj = { id: errId, role: 'error', text: String(message || '') };
+      const meta = buildRetryMetaFromSpec(retrySpec);
+      if (meta) msgObj.retryMeta = meta;
+      insertOrReplaceChatMessage(chatId, msgObj, retrySpec, replaceMsgId);
     }
 
-    async function retryFailedMessage(errMsgId) {
+    async function retryFailedMessage(msgId) {
       if (isLoading) return;
-      const spec = sessionRetryPayloads.get(errMsgId);
+      const spec = resolveRetrySpecForMessage(msgId);
       if (!spec) return;
-      sessionRetryPayloads.delete(errMsgId);
-      const targetChat = chats.find(c => c.id === spec.chatId);
-      if (targetChat) {
-        targetChat.messages = targetChat.messages.filter(m => m.id !== errMsgId);
-        targetChat.updatedAt = Date.now();
-        saveChats();
-      }
+      retryingMsgId = msgId;
       renderActiveChat();
-      if (spec.kind === 'image') {
-        await generateAiImage(spec.prompt, {
-          overrideModel: spec.imageModel,
-          skipUserMessage: true,
-          targetChatId: spec.chatId
-        });
-      } else {
-        await callAiBackend({
-          question: spec.question,
-          model: spec.model,
-          fileObj: spec.fileObj,
-          siteBookObj: spec.siteBookObj,
-          history: spec.history,
-          chatId: spec.chatId
-        });
+      try {
+        if (spec.kind === 'image') {
+          await generateAiImage(spec.prompt, {
+            overrideModel: spec.imageModel,
+            skipUserMessage: true,
+            targetChatId: spec.chatId,
+            replaceMsgId: msgId
+          });
+        } else {
+          await callAiBackend({
+            question: spec.question,
+            model: spec.model,
+            fileObj: spec.fileObj,
+            siteBookObj: spec.siteBookObj,
+            history: spec.history,
+            chatId: spec.chatId,
+            replaceMsgId: msgId
+          });
+        }
+      } finally {
+        retryingMsgId = null;
+        renderActiveChat();
       }
     }
 
@@ -15618,8 +15886,8 @@
         });
     }
 
-    function pushImageGenError(chatId, message, retrySpec) {
-      pushRetryableError(chatId, message, retrySpec);
+    function pushImageGenError(chatId, message, retrySpec, replaceMsgId) {
+      pushRetryableError(chatId, message, retrySpec, replaceMsgId);
     }
 
     async function generateAiImage(rawPrompt, opts = {}) {
@@ -15631,6 +15899,7 @@
       if (isLoading) return;
 
       const skipUserMessage = Boolean(opts && opts.skipUserMessage);
+      const replaceMsgId = (opts && opts.replaceMsgId) ? String(opts.replaceMsgId) : null;
       const selectedImageModel = (opts && opts.overrideModel)
         ? String(opts.overrideModel)
         : ((imageModelSelect && imageModelSelect.value) ? imageModelSelect.value : 'flux');
@@ -15698,7 +15967,7 @@
         if (!res.ok) {
           const serverErr = data && typeof data === 'object' ? String(data.error || data.message || '').trim() : '';
           const errMsg = serverErr || 'تعذر توليد الصورة حالياً. يرجى المحاولة مرة أخرى بعد قليل.';
-          pushImageGenError(chat.id, errMsg, imgRetrySpec);
+          pushImageGenError(chat.id, errMsg, imgRetrySpec, replaceMsgId);
           return;
         }
 
@@ -15706,32 +15975,28 @@
         if (!imgSrc) {
           const serverErr = data && typeof data === 'object' ? String(data.error || data.message || '').trim() : '';
           const errMsg = serverErr || 'لم تصل صورة من الخدمة. يرجى المحاولة مرة أخرى بوصف أوضح.';
-          pushImageGenError(chat.id, errMsg, imgRetrySpec);
+          pushImageGenError(chat.id, errMsg, imgRetrySpec, replaceMsgId);
           return;
         }
 
         const msgId = makeId('img');
         sessionGeneratedImages.set(msgId, imgSrc);
-        const targetChat = chats.find(c => c.id === chat.id);
-        if (targetChat) {
-          // نحفظ النص فقط في localStorage بدون حفظ بيانات Base64 حتى لا يمتلئ التخزين
-          targetChat.messages.push({
-            id: msgId,
-            role: 'assistant',
-            kind: 'generated-image',
-            text: `[صورة مولّدة: ${prompt}]`,
-            imagePrompt: prompt
-          });
-          targetChat.updatedAt = Date.now();
-          saveChats();
-        }
-        renderActiveChat();
+        // نحفظ النص فقط في localStorage بدون حفظ بيانات Base64 حتى لا يمتلئ التخزين
+        const imgMsgObj = {
+          id: msgId,
+          role: 'assistant',
+          kind: 'generated-image',
+          text: `[صورة مولّدة: ${prompt}]`,
+          imagePrompt: prompt,
+          retryMeta: buildRetryMetaFromSpec(imgRetrySpec)
+        };
+        insertOrReplaceChatMessage(chat.id, imgMsgObj, imgRetrySpec, replaceMsgId);
       } catch (err) {
         if (err && err.name === 'AbortError') return;
         if (activeController !== controller) return;
         activeController = null;
         setLoadingState(false);
-        pushImageGenError(chat.id, 'تعذر الاتصال بخدمة توليد الصور. تأكد من اتصال الإنترنت وحاول مرة أخرى.', imgRetrySpec);
+        pushImageGenError(chat.id, 'تعذر الاتصال بخدمة توليد الصور. تأكد من اتصال الإنترنت وحاول مرة أخرى.', imgRetrySpec, replaceMsgId);
       }
     }
 
@@ -15801,7 +16066,15 @@
       if (!newlyAttachedFile && trimmed) {
         const instantGreeting = getInstantGreetingReply(trimmed);
         if (instantGreeting) {
-          pushAssistantReply(chat.id, instantGreeting, model);
+          pushAssistantReply(chat.id, instantGreeting, model, {
+            kind: 'chat',
+            question,
+            model,
+            fileObj: null,
+            siteBookObj: siteBookToSend ? { ...siteBookToSend } : null,
+            history: historyBefore,
+            chatId: chat.id
+          });
           return;
         }
       }
