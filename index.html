@@ -2463,6 +2463,26 @@
       border-top-color: rgba(129, 140, 248, 0.42) !important;
       color: #e0e7ff !important;
     }
+    #tgEditBar {
+      background-color: #fffbeb;
+      border-top: 1px solid #fcd34d;
+      color: #78350f;
+    }
+    html.dark #studentReportModal #tgEditBar {
+      background-color: rgba(245, 158, 11, 0.16) !important;
+      border-top-color: rgba(251, 191, 36, 0.42) !important;
+      color: #fef3c7 !important;
+    }
+    html.dark #studentReportModal #tgEditBar .tc-tg-edit-title {
+      color: #fcd34d !important;
+    }
+    .tc-tg-edited-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      opacity: 0.78;
+      font-style: italic;
+      white-space: nowrap;
+    }
     html.dark #studentReportModal mark.tc-tg-search-hit {
       background-color: #facc15 !important;
       color: #0f172a !important;
@@ -5079,6 +5099,15 @@
             <div id="tgReplyBarSnippet" class="text-[11px] font-bold opacity-90 truncate"></div>
           </div>
           <button id="tgCancelReplyBtn" type="button" class="w-6 h-6 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-sm font-black cursor-pointer shrink-0 flex items-center justify-center" aria-label="إلغاء الرد">×</button>
+        </div>
+
+        <!-- شريط تعديل الرسالة -->
+        <div id="tgEditBar" class="hidden shrink-0 px-3 py-2 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0 flex-1 ps-2" style="border-inline-start: 3px solid #f59e0b;">
+            <div class="text-[10.5px] font-black text-amber-700 tc-tg-edit-title truncate">تعديل الرسالة</div>
+            <div id="tgEditBarSnippet" class="text-[11px] font-bold opacity-90 truncate"></div>
+          </div>
+          <button id="tgCancelEditBtn" type="button" class="w-6 h-6 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-sm font-black cursor-pointer shrink-0 flex items-center justify-center" aria-label="إلغاء التعديل">×</button>
         </div>
 
         <!-- شريط الإرسال (مقسم لصفّين مرنين لضمان عدم انضغاط الكتابة أبداً) -->
@@ -8779,9 +8808,9 @@
       'كرة': ['⚽','🏀','🏐','🎾'], 'أكل': ['food'], 'طعام': ['food'], 'قهوة': ['☕','🍵'], 'كيك': ['🎂','🍰','🧁'],
       'ورد': ['🌹','🌺','🌸','🌼','🌻','🌷','💐'], 'حيوان': ['nature'], 'أسد': ['🦁'], 'قط': ['🐱','🐈','😺','😻']
     };
-    const TG_MSG_COLS_EXT = 'id, room_key, sender_handle, receiver_handle, body, file_url, file_name, file_type, read_at, deleted_for, expires_at, created_at, reactions, reply_to_id, reply_to_text, reply_to_sender';
+    const TG_MSG_COLS_EXT = 'id, room_key, sender_handle, receiver_handle, body, file_url, file_name, file_type, read_at, deleted_for, expires_at, created_at, edited_at, reactions, reply_to_id, reply_to_text, reply_to_sender';
     const TG_MSG_COLS_BASE = 'id, room_key, sender_handle, receiver_handle, body, file_url, file_name, file_type, read_at, deleted_for, expires_at, created_at';
-    const TG_MSG_COLS_EXT_REST = 'id,room_key,sender_handle,receiver_handle,body,file_url,file_name,file_type,read_at,deleted_for,expires_at,created_at,reactions,reply_to_id,reply_to_text,reply_to_sender';
+    const TG_MSG_COLS_EXT_REST = 'id,room_key,sender_handle,receiver_handle,body,file_url,file_name,file_type,read_at,deleted_for,expires_at,created_at,edited_at,reactions,reply_to_id,reply_to_text,reply_to_sender';
     const TG_MSG_COLS_BASE_REST = 'id,room_key,sender_handle,receiver_handle,body,file_url,file_name,file_type,read_at,deleted_for,expires_at,created_at';
     let tgRoomPollTimer = null;
     let tgBgUnreadTimer = null;
@@ -8790,6 +8819,7 @@
     let tgActiveReactBarId = null;
     let tgCustomReactTargetId = null;
     let tgPendingReply = null;
+    let tgPendingEdit = null;
     let tgCurrentRoomMsgs = [];
     let tgFavEmojis = [];
     let tgSearchOpen = false;
@@ -9763,7 +9793,7 @@
           .or('sender_handle.eq.' + h + ',receiver_handle.eq.' + h)
           .order('created_at', { ascending: true })
           .limit(1000);
-        if (res.error && /reactions|reply_to_/i.test(res.error.message || '')) {
+        if (res.error && /reactions|reply_to_|edited_at/i.test(res.error.message || '')) {
           res = await sbClient
             .from('chat_messages')
             .select(TG_MSG_COLS_BASE)
@@ -9816,7 +9846,7 @@
           .select(TG_MSG_COLS_EXT)
           .eq('room_key', roomKey)
           .order('created_at', { ascending: true });
-        if (res.error && /reactions|reply_to_/i.test(res.error.message || '')) {
+        if (res.error && /reactions|reply_to_|edited_at/i.test(res.error.message || '')) {
           res = await sbClient
             .from('chat_messages')
             .select(TG_MSG_COLS_BASE)
@@ -9928,7 +9958,7 @@
           .from('chat_messages')
           .insert([payload])
           .select(TG_MSG_COLS_EXT);
-        if (res.error && /reactions|reply_to_/i.test(res.error.message || '')) {
+        if (res.error && /reactions|reply_to_|edited_at/i.test(res.error.message || '')) {
           const fallbackPayload = { ...payload };
           delete fallbackPayload.reactions;
           delete fallbackPayload.reply_to_id;
@@ -9998,6 +10028,45 @@
         throw new Error('HTTP ' + res.status);
       }
       return true;
+    }
+
+    async function tgUpdateMessageBody(msgId, newBody) {
+      if (!msgId) throw new Error('معرّف الرسالة غير صالح.');
+      const cleanBody = String(newBody || '').trim();
+      if (!cleanBody) throw new Error('لا يمكن حفظ رسالة فارغة.');
+      const editedAtIso = new Date().toISOString();
+      if (sbClient) {
+        let res = await sbClient
+          .from('chat_messages')
+          .update({ body: cleanBody, edited_at: editedAtIso })
+          .eq('id', msgId);
+        if (res.error && /edited_at/i.test(res.error.message || '')) {
+          res = await sbClient
+            .from('chat_messages')
+            .update({ body: cleanBody })
+            .eq('id', msgId);
+          if (res.error) throw res.error;
+          return { body: cleanBody, edited_at: editedAtIso, columnMissing: true };
+        }
+        if (res.error) throw res.error;
+        return { body: cleanBody, edited_at: editedAtIso, columnMissing: false };
+      }
+      let res = await fetch(SUPABASE_URL + '/rest/v1/chat_messages?id=eq.' + encodeURIComponent(msgId), {
+        method: 'PATCH',
+        headers: getTgRestHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
+        body: JSON.stringify({ body: cleanBody, edited_at: editedAtIso })
+      });
+      if (!res.ok && res.status === 400) {
+        res = await fetch(SUPABASE_URL + '/rest/v1/chat_messages?id=eq.' + encodeURIComponent(msgId), {
+          method: 'PATCH',
+          headers: getTgRestHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
+          body: JSON.stringify({ body: cleanBody })
+        });
+        if (!res.ok) throw new Error('تعذر تعديل الرسالة (HTTP ' + res.status + ').');
+        return { body: cleanBody, edited_at: editedAtIso, columnMissing: true };
+      }
+      if (!res.ok) throw new Error('تعذر تعديل الرسالة (HTTP ' + res.status + ').');
+      return { body: cleanBody, edited_at: editedAtIso, columnMissing: false };
     }
 
     async function tgDeleteForMe(msg, myHandle) {
@@ -10315,6 +10384,10 @@
       const replyBarSender = document.getElementById('tgReplyBarSender');
       const replyBarSnippet = document.getElementById('tgReplyBarSnippet');
       const cancelReplyBtn = document.getElementById('tgCancelReplyBtn');
+
+      const editBar = document.getElementById('tgEditBar');
+      const editBarSnippet = document.getElementById('tgEditBarSnippet');
+      const cancelEditBtn = document.getElementById('tgCancelEditBtn');
 
       const emojiPickerOverlay = document.getElementById('tgEmojiPickerOverlay');
       const emojiPickerTitle = document.getElementById('tgEmojiPickerTitle');
@@ -10803,6 +10876,38 @@
         }
       }
 
+      function setEditTarget(msg, opts) {
+        const clearInput = Boolean(opts && opts.clearInput);
+        if (!msg) {
+          tgPendingEdit = null;
+          if (editBar) editBar.classList.add('hidden');
+          if (editBarSnippet) editBarSnippet.textContent = '';
+          if (sendBtn && !sendBtn.disabled) sendBtn.textContent = 'إرسال';
+          if (attachBtn) attachBtn.disabled = false;
+          if (clearInput && msgInput) msgInput.value = '';
+          return;
+        }
+        const origBody = String(msg.body || '').trim();
+        if (!origBody || msg.id == null) return;
+        if (tgPendingReply) setReplyTarget(null);
+        setAttachment(null);
+        hideComposerErr();
+        tgPendingEdit = { id: String(msg.id), origBody };
+        const snippet = origBody.length > 90 ? (origBody.slice(0, 90) + '...') : origBody;
+        if (editBarSnippet) editBarSnippet.textContent = snippet;
+        if (editBar) editBar.classList.remove('hidden');
+        if (sendBtn) sendBtn.textContent = 'حفظ';
+        if (attachBtn) attachBtn.disabled = true;
+        if (msgInput) {
+          msgInput.value = String(msg.body || '');
+          setTimeout(() => {
+            msgInput.focus();
+            try { msgInput.setSelectionRange(msgInput.value.length, msgInput.value.length); } catch (_) {}
+          }, 30);
+        }
+      }
+      if (cancelEditBtn) cancelEditBtn.addEventListener('click', () => setEditTarget(null, { clearInput: true }));
+
       function setReplyTarget(msg) {
         if (!msg) {
           tgPendingReply = null;
@@ -10811,6 +10916,7 @@
           if (replyBarSnippet) replyBarSnippet.textContent = '';
           return;
         }
+        if (tgPendingEdit) setEditTarget(null, { clearInput: true });
         const senderH = normalizeTgHandle(msg.sender_handle);
         const senderName = (tgProfile && senderH === normalizeTgHandle(tgProfile.handle))
           ? (tgProfile.display_name || 'أنا')
@@ -11402,9 +11508,15 @@
               '</div>'
             : '';
 
+          const canEdit = !isLocal && isMe && Boolean(String(m.body || '').trim());
+          const editedLabelHtml = (!isLocal && m.edited_at)
+            ? '<span class="tc-tg-edited-label" title="تم تعديل هذه الرسالة">معدّلة</span>'
+            : '';
+
           const menuOpen = !isLocal && String(tgActiveMsgMenuId) === String(m.id);
           const popoverHtml = menuOpen
             ? '<div class="tc-tg-msg-popover absolute top-full ' + (isMe ? 'right-0' : 'left-0') + ' mt-1 w-44 rounded-xl p-1 flex flex-col gap-0.5">' +
+                (canEdit ? '<button type="button" data-tg-edit-msg="' + msgIdAttr + '" class="w-full text-right px-2.5 py-1.5 rounded-lg hover:bg-amber-50 text-amber-700 text-[11px] font-extrabold cursor-pointer">✏️ تعديل</button>' : '') +
                 '<button type="button" data-tg-reply-msg="' + msgIdAttr + '" class="w-full text-right px-2.5 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-700 text-[11px] font-extrabold cursor-pointer">↩ رد على الرسالة</button>' +
                 '<button type="button" data-tg-open-react="' + msgIdAttr + '" class="w-full text-right px-2.5 py-1.5 rounded-lg hover:bg-amber-50 text-amber-700 text-[11px] font-extrabold cursor-pointer">😊 تفاعل بإيموجي</button>' +
                 '<button type="button" data-tg-del-me="' + msgIdAttr + '" class="w-full text-right px-2.5 py-1.5 rounded-lg hover:bg-slate-100 text-slate-800 text-[11px] font-extrabold cursor-pointer">حذف لدي فقط</button>' +
@@ -11415,6 +11527,7 @@
           const msgActionButtonsHtml = isLocal
             ? ''
             : ('<div class="flex items-center gap-0.5 shrink-0">' +
+                (canEdit ? '<button type="button" data-tg-edit-msg="' + msgIdAttr + '" class="tc-tg-msg-menu-btn px-1 py-0.5 rounded-md text-[11px] cursor-pointer text-indigo-100 hover:bg-white/15" title="تعديل" aria-label="تعديل">✏️</button>' : '') +
                 '<button type="button" data-tg-open-react="' + msgIdAttr + '" class="tc-tg-msg-menu-btn px-1 py-0.5 rounded-md text-xs cursor-pointer ' + (isMe ? 'hover:bg-white/15' : 'hover:bg-slate-100') + '" title="تفاعل بإيموجي" aria-label="تفاعل بإيموجي">😊</button>' +
                 '<button type="button" data-tg-reply-msg="' + msgIdAttr + '" class="tc-tg-msg-menu-btn px-1 py-0.5 rounded-md text-xs font-black cursor-pointer ' + (isMe ? 'text-indigo-100 hover:bg-white/15' : 'text-slate-500 hover:bg-slate-100') + '" title="رد على الرسالة" aria-label="رد على الرسالة">↩</button>' +
                 '<button type="button" data-tg-msg-menu="' + msgIdAttr + '" class="tc-tg-msg-menu-btn px-1.5 py-0.5 rounded-md text-xs font-black cursor-pointer ' + (isMe ? 'text-indigo-100 hover:bg-white/15' : 'text-slate-500 hover:bg-slate-100') + '" aria-label="خيارات الرسالة">⋮</button>' +
@@ -11430,6 +11543,7 @@
                 '<div class="flex items-center justify-between gap-2 mt-1">' +
                   '<div class="flex items-center gap-1.5 text-[10.5px] font-bold leading-none ' + (isMe ? 'text-indigo-100/95' : 'text-slate-600') + '">' +
                     expireBadge +
+                    editedLabelHtml +
                     '<span class="tc-tg-msg-time tabular-nums whitespace-nowrap" dir="rtl" title="توقيت العراق (بغداد)">' + timeStr + '</span>' +
                     ticksHtml +
                   '</div>' +
@@ -11450,6 +11564,20 @@
             const targetItem = tgFailedMessages.find(x => String(x.id) === String(localId));
             if (targetItem && targetItem.status !== 'sending') {
               attemptSendTgItem(targetItem);
+            }
+          });
+        });
+
+        messagesBox.querySelectorAll('[data-tg-edit-msg]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-tg-edit-msg');
+            const m = byId.get(String(id));
+            tgActiveMsgMenuId = null;
+            tgActiveReactBarId = null;
+            if (m && normalizeTgHandle(m.sender_handle) === myH && String(m.body || '').trim()) {
+              setEditTarget(m);
+              renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
             }
           });
         });
@@ -11697,6 +11825,18 @@
             renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
           }
         });
+        ch.on('broadcast', { event: 'edit' }, (msg) => {
+          if (!tgActiveRoom || tgActiveRoom.roomKey !== roomKey) return;
+          const payload = (msg && msg.payload) ? msg.payload : msg;
+          if (!payload || !payload.message_id || typeof payload.body !== 'string') return;
+          const target = tgCurrentRoomMsgs.find(x => String(x.id) === String(payload.message_id));
+          if (target) {
+            target.body = payload.body;
+            target.edited_at = payload.edited_at || new Date().toISOString();
+            renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+            refreshConversations({ silent: true });
+          }
+        });
         try { ch.subscribe(); } catch (_) {}
         tgTypingChannel = ch;
       }
@@ -11863,6 +12003,7 @@
         tgActiveMsgMenuId = null;
         tgActiveReactBarId = null;
         tgCurrentRoomMsgs = [];
+        setEditTarget(null, { clearInput: true });
         setReplyTarget(null);
         closeRoomSearch();
         closeCustomReactOverlay();
@@ -11909,6 +12050,7 @@
         closeRoomSearch();
         closeCustomReactOverlay();
         closeFavEmojiOverlay();
+        setEditTarget(null, { clearInput: true });
         setReplyTarget(null);
         tgActiveRoom = null;
         tgActiveMsgMenuId = null;
@@ -12156,6 +12298,52 @@
           tgLastTypingTrueAt = 0;
           sendTypingStatus(false);
 
+          if (tgPendingEdit && tgPendingEdit.id) {
+            if (!body) {
+              showComposerErr('لا يمكن حفظ رسالة فارغة.');
+              return;
+            }
+            if (body === String(tgPendingEdit.origBody || '').trim()) {
+              setEditTarget(null, { clearInput: true });
+              return;
+            }
+            const editId = tgPendingEdit.id;
+            if (sendBtn) {
+              sendBtn.disabled = true;
+              sendBtn.textContent = 'جارٍ الحفظ...';
+            }
+            try {
+              const updated = await tgUpdateMessageBody(editId, body);
+              const localTarget = tgCurrentRoomMsgs.find(x => String(x.id) === String(editId));
+              if (localTarget) {
+                localTarget.body = updated.body;
+                localTarget.edited_at = updated.edited_at;
+              }
+              if (tgTypingChannel && tgTypingChannelRoom === tgActiveRoom.roomKey) {
+                try {
+                  tgTypingChannel.send({
+                    type: 'broadcast',
+                    event: 'edit',
+                    payload: { message_id: editId, body: updated.body, edited_at: updated.edited_at }
+                  });
+                } catch (_) {}
+              }
+              setEditTarget(null, { clearInput: true });
+              renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+              refreshConversations({ silent: true });
+              showToast('تم تعديل الرسالة ✓');
+              if (msgInput) msgInput.focus();
+            } catch (err) {
+              showComposerErr((err && err.message) ? err.message : 'تعذر تعديل الرسالة حالياً. حاول مرة أخرى.');
+            } finally {
+              if (sendBtn) {
+                sendBtn.disabled = false;
+                sendBtn.textContent = tgPendingEdit ? 'حفظ' : 'إرسال';
+              }
+            }
+            return;
+          }
+
           const replySnap = tgPendingReply ? { ...tgPendingReply } : null;
           const isImgLocal = Boolean(fileToSend && isTgImageFile(fileToSend.type, fileToSend.name, ''));
           let localPreviewUrl = '';
@@ -12236,6 +12424,7 @@
         closeRoomSearch();
         closeCustomReactOverlay();
         closeFavEmojiOverlay();
+        setEditTarget(null, { clearInput: true });
         setReplyTarget(null);
         stopRoomPolling();
         closeAddContact();
