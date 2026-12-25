@@ -2487,6 +2487,40 @@
       background-color: #facc15 !important;
       color: #0f172a !important;
     }
+    html.dark #tcWebViewDownloadModal .tc-wv-card {
+      background-color: #131c31 !important;
+      border-color: rgba(148, 163, 184, 0.35) !important;
+      color: #f8fafc !important;
+    }
+    html.dark #tcWebViewDownloadModal .tc-wv-desc {
+      color: #cbd5e1 !important;
+    }
+    html.dark #tcWebViewDownloadModal .tc-wv-copy-btn {
+      background-color: #1e293b !important;
+      border-color: rgba(148, 163, 184, 0.35) !important;
+      color: #e2e8f0 !important;
+    }
+    .tc-tg-media-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.26rem 0.62rem;
+      border-radius: 0.62rem;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.25;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .tc-tg-sending-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
     .tc-tg-avatar-img {
       object-fit: cover;
       image-rendering: auto;
@@ -5212,11 +5246,41 @@
   <div id="tgAvatarLightbox" class="hidden fixed inset-0 z-[120] bg-slate-950/92 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer" role="dialog" aria-modal="true" aria-label="معاينة صورة البروفايل">
     <button id="tgLightboxCloseBtn" type="button" class="fixed top-4 right-4 z-[125] w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 flex items-center justify-center text-xl font-black cursor-pointer transition" aria-label="إغلاق">×</button>
     <div class="max-w-[96vw] max-h-[92vh] flex flex-col items-center gap-3">
-      <img id="tgLightboxImg" src="" alt="صورة البروفايل" class="tc-tg-lightbox-img max-h-[80vh] max-w-[94vw] w-auto h-auto object-contain rounded-2xl shadow-2xl cursor-default" />
-      <a id="tgLightboxFullLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-extrabold transition cursor-pointer">
-        <span>فتح الصورة بالحجم الكامل</span>
-        <span aria-hidden="true">↗</span>
-      </a>
+      <img id="tgLightboxImg" src="" alt="صورة البروفايل" class="tc-tg-lightbox-img max-h-[76vh] max-w-[94vw] w-auto h-auto object-contain rounded-2xl shadow-2xl cursor-default" />
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <a id="tgLightboxDlLink" href="#" download="image.png" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer shadow-sm">
+          <span>⬇ تنزيل</span>
+        </a>
+        <button id="tgLightboxShareBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer shadow-sm">
+          <span>↗ مشاركة</span>
+        </button>
+        <a id="tgLightboxFullLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-extrabold transition cursor-pointer">
+          <span>فتح الصورة بالحجم الكامل</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تنبيه متصفح التطبيقات الداخلي عند التنزيل -->
+  <div id="tcWebViewDownloadModal" class="hidden fixed inset-0 z-[140] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="tcWvModalTitle">
+    <div class="tc-wv-card bg-white border border-slate-200 rounded-3xl shadow-2xl w-full max-w-sm p-5 space-y-3.5 text-center">
+      <div class="flex items-center justify-between gap-2">
+        <h4 id="tcWvModalTitle" class="text-sm sm:text-base font-black text-slate-900">التنزيل من متصفح التطبيق</h4>
+        <button id="tcWvCloseBtn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center justify-center cursor-pointer shrink-0 tc-wv-copy-btn" aria-label="إغلاق">×</button>
+      </div>
+      <p class="tc-wv-desc text-xs sm:text-sm font-bold text-slate-600 leading-relaxed">
+        أنت تفتح الموقع داخل متصفح تطبيق داخلي قد يمنع تنزيل الملفات أو الصور. افتح الرابط في Chrome أو انسخه للتنزيل بجودته الأصلية.
+      </p>
+      <div class="flex flex-col gap-2 pt-1">
+        <a id="tcWvChromeLink" href="#" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm transition">
+          <span>فتح في كروم</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button id="tcWvCopyBtn" type="button" class="tc-wv-copy-btn w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-extrabold cursor-pointer transition">
+          <span>نسخ الرابط</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -8920,14 +8984,157 @@
     }
 
     let tgLightboxKeyBound = false;
+    let tcWvActiveUrl = '';
+    let tcWvBound = false;
+
+    function tcIsInAppBrowser() {
+      const ua = navigator.userAgent || '';
+      return /;\s*wv\b|FBAN|FBAV|FB_IAB|Messenger|Instagram|Telegram|WhatsApp|Viber|Discord|LinkedIn|Pinterest|MicroMessenger|BytedanceWebview|Musical_ly|TikTok|Snapchat|Line\/|Twitter/i.test(ua);
+    }
+
+    function tcIsAndroidDevice() {
+      return /Android/i.test(navigator.userAgent || '');
+    }
+
+    function tcGuessFilenameFromUrl(rawUrl, fallbackName) {
+      const fb = String(fallbackName || '').trim();
+      if (fb) return fb.replace(/[\\/:*?"<>|]/g, '-');
+      try {
+        const clean = String(rawUrl || '').split('?')[0].split('#')[0];
+        const seg = clean.substring(clean.lastIndexOf('/') + 1);
+        if (seg) return decodeURIComponent(seg).replace(/[\\/:*?"<>|]/g, '-');
+      } catch (_) {}
+      return 'file';
+    }
+
+    function buildDirectDownloadUrl(rawUrl, fileName) {
+      const url = String(rawUrl || '').trim();
+      if (!url) return '';
+      if (/^(data:|blob:)/i.test(url)) return url;
+      const cleanName = tcGuessFilenameFromUrl(url, fileName || 'download');
+      const baseDlUrl = url.replace(/([?&])download=[^&]*/i, '$1').replace(/[?&]$/, '');
+      const sep = baseDlUrl.includes('?') ? '&' : '?';
+      return `${baseDlUrl}${sep}download=${encodeURIComponent(cleanName)}`;
+    }
+
+    function tcBuildChromeIntentUrl(targetUrl) {
+      const fallbackHref = window.location.href;
+      const raw = /^https?:\/\//i.test(String(targetUrl || '')) ? String(targetUrl) : fallbackHref;
+      const clean = raw.replace(/^https?:\/\//i, '');
+      let scheme = 'https';
+      try { scheme = (new URL(raw).protocol || 'https:').replace(':', ''); } catch (_) {}
+      return `intent://${clean}#Intent;scheme=${scheme};package=com.android.chrome;end`;
+    }
+
+    function closeTcWebViewModal() {
+      const modal = document.getElementById('tcWebViewDownloadModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function tcOpenWebViewModal(rawDownloadUrl) {
+      const modal = document.getElementById('tcWebViewDownloadModal');
+      const chromeLink = document.getElementById('tcWvChromeLink');
+      const copyBtn = document.getElementById('tcWvCopyBtn');
+      const closeBtn = document.getElementById('tcWvCloseBtn');
+      if (!modal) return;
+      const targetUrl = /^https?:\/\//i.test(String(rawDownloadUrl || '')) ? String(rawDownloadUrl) : window.location.href;
+      tcWvActiveUrl = targetUrl;
+      if (chromeLink) {
+        if (tcIsAndroidDevice()) {
+          chromeLink.setAttribute('href', tcBuildChromeIntentUrl(targetUrl));
+          chromeLink.classList.remove('hidden');
+        } else {
+          chromeLink.setAttribute('href', targetUrl);
+          chromeLink.classList.add('hidden');
+        }
+      }
+      if (!tcWvBound) {
+        tcWvBound = true;
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeTcWebViewModal(); });
+        if (closeBtn) closeBtn.addEventListener('click', closeTcWebViewModal);
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            if (typeof copyText === 'function') {
+              copyText(tcWvActiveUrl || window.location.href, 'تم نسخ الرابط');
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(tcWvActiveUrl || window.location.href).then(() => {
+                if (typeof showToast === 'function') showToast('تم نسخ الرابط');
+              }).catch(() => {});
+            }
+          });
+        }
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeTcWebViewModal();
+        });
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function tcDataUrlToFile(dataUrl, fileName) {
+      try {
+        const parts = String(dataUrl || '').split(',');
+        const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/png';
+        const bin = atob(parts[1]);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new File([bytes], fileName || 'image.png', { type: mime });
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function tcShareMedia({ url, fileName, title }) {
+      const rawUrl = String(url || '').trim();
+      const shareTitle = String(title || fileName || 'مشاركة').trim();
+      const safeName = tcGuessFilenameFromUrl(rawUrl, fileName || 'image.png');
+      if (!rawUrl) return;
+
+      const copyFallback = () => {
+        if (/^https?:\/\//i.test(rawUrl)) {
+          if (typeof copyText === 'function') {
+            copyText(rawUrl, 'تم نسخ الرابط');
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(rawUrl).then(() => {
+              if (typeof showToast === 'function') showToast('تم نسخ الرابط');
+            }).catch(() => {});
+          }
+        } else if (typeof showToast === 'function') {
+          showToast('المشاركة غير مدعومة في هذا المتصفح، اضغط تنزيل لحفظ الصورة.');
+        }
+      };
+
+      if (navigator.share) {
+        try {
+          if (/^data:image\//i.test(rawUrl)) {
+            const fileObj = tcDataUrlToFile(rawUrl, safeName);
+            if (fileObj && (!navigator.canShare || navigator.canShare({ files: [fileObj] }))) {
+              await navigator.share({ title: shareTitle, files: [fileObj] });
+              return;
+            }
+          } else {
+            await navigator.share({ title: shareTitle, url: rawUrl });
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      copyFallback();
+    }
+
+    let tgLightboxActiveUrl = '';
+    let tgLightboxActiveName = 'image.png';
 
     function closeTgAvatarLightbox() {
       const box = document.getElementById('tgAvatarLightbox');
       const img = document.getElementById('tgLightboxImg');
       const fullLink = document.getElementById('tgLightboxFullLink');
+      const dlLink = document.getElementById('tgLightboxDlLink');
+      tgLightboxActiveUrl = '';
       if (box) box.classList.add('hidden');
       if (img) img.removeAttribute('src');
       if (fullLink) fullLink.setAttribute('href', '#');
+      if (dlLink) dlLink.setAttribute('href', '#');
     }
 
     function openTgAvatarLightbox(avatarUrl) {
@@ -8936,11 +9143,22 @@
       const box = document.getElementById('tgAvatarLightbox');
       const img = document.getElementById('tgLightboxImg');
       const fullLink = document.getElementById('tgLightboxFullLink');
+      const dlLink = document.getElementById('tgLightboxDlLink');
+      const shareBtn = document.getElementById('tgLightboxShareBtn');
       const closeBtn = document.getElementById('tgLightboxCloseBtn');
       if (!box || !img) return;
 
+      const guessedName = tcGuessFilenameFromUrl(cleanUrl, 'profile.png');
+      const dlUrl = buildDirectDownloadUrl(cleanUrl, guessedName);
+      tgLightboxActiveUrl = cleanUrl;
+      tgLightboxActiveName = guessedName;
+
       img.src = cleanUrl;
       if (fullLink) fullLink.setAttribute('href', cleanUrl);
+      if (dlLink) {
+        dlLink.setAttribute('href', dlUrl);
+        dlLink.setAttribute('download', guessedName);
+      }
 
       if (!box.dataset.bound) {
         box.dataset.bound = '1';
@@ -8949,6 +9167,22 @@
         });
         img.addEventListener('click', (e) => e.stopPropagation());
         if (fullLink) fullLink.addEventListener('click', (e) => e.stopPropagation());
+        if (dlLink) {
+          dlLink.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (tcIsInAppBrowser()) {
+              e.preventDefault();
+              const curDl = buildDirectDownloadUrl(tgLightboxActiveUrl, tgLightboxActiveName);
+              tcOpenWebViewModal(curDl);
+            }
+          });
+        }
+        if (shareBtn) {
+          shareBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            tcShareMedia({ url: tgLightboxActiveUrl, fileName: tgLightboxActiveName, title: tgLightboxActiveName });
+          });
+        }
         if (closeBtn) closeBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           closeTgAvatarLightbox();
@@ -11343,7 +11577,8 @@
           }
           if (item.file && !item.uploadedMeta) {
             if (uploadStatus && tgActiveRoom && tgActiveRoom.roomKey === item.room_key) {
-              uploadStatus.textContent = 'جارٍ رفع الملف...';
+              const isImgSend = isTgImageFile(item.file_type, item.file_name, '');
+              uploadStatus.textContent = isImgSend ? 'جارٍ إرسال الصورة...' : 'جارٍ إرسال الملف...';
             }
             item.uploadedMeta = await tgUploadFile(item.file, item.room_key);
           }
@@ -11431,19 +11666,24 @@
 
           let attachmentHtml = '';
           const previewFileUrl = isLocal ? (m.localPreviewUrl || (m.uploadedMeta && m.uploadedMeta.file_url) || '') : (m.file_url || '');
+          const isAttImage = isTgImageFile(m.file_type, m.file_name, previewFileUrl);
           if (previewFileUrl || (isLocal && m.file_name)) {
-            const rawName = m.file_name || 'ملف';
+            const rawName = m.file_name || (isAttImage ? 'image.png' : 'file');
             const safeName = escapeReportHtml(rawName);
             const highlightedName = escapeAndHighlightTgText(rawName, q);
-            if (isTgImageFile(m.file_type, m.file_name, previewFileUrl) && previewFileUrl) {
-              const safeUrl = escapeReportHtml(previewFileUrl);
+            if (isAttImage && previewFileUrl) {
+              const safeRawUrl = escapeReportHtml(previewFileUrl);
+              const safeDlUrl = escapeReportHtml(buildDirectDownloadUrl(previewFileUrl, rawName));
               attachmentHtml = isLocal
-                ? ('<div class="mb-1.5"><img src="' + safeUrl + '" alt="' + safeName + '" class="max-h-60 w-auto max-w-full object-contain rounded-xl bg-black/5 border border-black/10" /></div>')
+                ? ('<div class="mb-1.5"><img src="' + safeRawUrl + '" alt="' + safeName + '" class="max-h-60 w-auto max-w-full object-contain rounded-xl bg-black/5 border border-black/10" /></div>')
                 : ('<div class="mb-1.5 space-y-1.5">' +
-                    '<a href="' + safeUrl + '" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl border border-black/10">' +
-                      '<img src="' + safeUrl + '" alt="' + safeName + '" loading="lazy" class="max-h-60 w-auto max-w-full object-contain rounded-xl bg-black/5" />' +
+                    '<a href="' + safeRawUrl + '" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl border border-black/10">' +
+                      '<img src="' + safeRawUrl + '" alt="' + safeName + '" loading="lazy" class="max-h-60 w-auto max-w-full object-contain rounded-xl bg-black/5" />' +
                     '</a>' +
-                    '<a href="' + safeUrl + '" download="' + safeName + '" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/15 hover:bg-black/25 text-[11px] font-extrabold transition-colors">⬇ تحميل الصورة</a>' +
+                    '<div class="flex flex-wrap items-center gap-1.5">' +
+                      '<a href="' + safeDlUrl + '" download="' + safeName + '" rel="noopener" data-tg-dl-url="' + safeDlUrl + '" class="tc-tg-media-btn bg-black/18 hover:bg-black/30">⬇ تنزيل</a>' +
+                      '<button type="button" data-tg-share-url="' + safeRawUrl + '" data-tg-share-name="' + safeName + '" class="tc-tg-media-btn bg-black/12 hover:bg-black/25">↗ مشاركة</button>' +
+                    '</div>' +
                   '</div>');
             } else if (isLocal) {
               attachmentHtml = '<div class="tc-tg-file-card mb-1.5 rounded-xl px-2.5 py-2 flex items-center gap-2">' +
@@ -11451,14 +11691,27 @@
                 '<div class="min-w-0 flex-1 text-xs font-extrabold truncate">' + safeName + '</div>' +
               '</div>';
             } else {
-              const safeUrl = escapeReportHtml(previewFileUrl);
-              attachmentHtml = '<div class="tc-tg-file-card mb-1.5 rounded-xl px-2.5 py-2 flex items-center gap-2">' +
-                '<span class="text-base shrink-0">📄</span>' +
-                '<div class="min-w-0 flex-1 text-xs font-extrabold truncate">' + highlightedName + '</div>' +
-                '<a href="' + safeUrl + '" download="' + safeName + '" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-[10px] font-black shrink-0">تحميل</a>' +
+              const safeRawUrl = escapeReportHtml(previewFileUrl);
+              const safeDlUrl = escapeReportHtml(buildDirectDownloadUrl(previewFileUrl, rawName));
+              attachmentHtml = '<div class="tc-tg-file-card mb-1.5 rounded-xl px-2.5 py-2 space-y-1.5">' +
+                '<div class="flex items-center gap-2 min-w-0">' +
+                  '<span class="text-base shrink-0">📄</span>' +
+                  '<div class="min-w-0 flex-1 text-xs font-extrabold truncate">' + highlightedName + '</div>' +
+                '</div>' +
+                '<div class="flex flex-wrap items-center gap-1.5">' +
+                  '<a href="' + safeDlUrl + '" download="' + safeName + '" rel="noopener" data-tg-dl-url="' + safeDlUrl + '" class="tc-tg-media-btn bg-emerald-500 hover:bg-emerald-600 text-white">⬇ تنزيل</a>' +
+                  '<button type="button" data-tg-share-url="' + safeRawUrl + '" data-tg-share-name="' + safeName + '" class="tc-tg-media-btn bg-black/12 hover:bg-black/25">↗ مشاركة</button>' +
+                '</div>' +
               '</div>';
             }
           }
+
+          const localSendingLabelHtml = isLocalSending
+            ? ('<div class="tc-tg-sending-status mt-1 text-indigo-100">' +
+                '<span>' + ((m.file || m.file_name) ? (isAttImage ? 'جارٍ إرسال الصورة' : 'جارٍ إرسال الملف') : 'جارٍ الإرسال') + '</span>' +
+                '<span class="tc-tg-typing-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>' +
+              '</div>')
+            : '';
 
           const bodyHtml = m.body
             ? '<div class="text-xs sm:text-sm font-semibold whitespace-pre-wrap leading-relaxed">' + escapeAndHighlightTgText(m.body, isLocal ? '' : q) + '</div>'
@@ -11540,6 +11793,7 @@
                 replyQuoteHtml +
                 attachmentHtml +
                 bodyHtml +
+                localSendingLabelHtml +
                 '<div class="flex items-center justify-between gap-2 mt-1">' +
                   '<div class="flex items-center gap-1.5 text-[10.5px] font-bold leading-none ' + (isMe ? 'text-indigo-100/95' : 'text-slate-600') + '">' +
                     expireBadge +
@@ -11565,6 +11819,27 @@
             if (targetItem && targetItem.status !== 'sending') {
               attemptSendTgItem(targetItem);
             }
+          });
+        });
+
+        messagesBox.querySelectorAll('[data-tg-dl-url]').forEach(link => {
+          link.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (tcIsInAppBrowser()) {
+              e.preventDefault();
+              tcOpenWebViewModal(link.getAttribute('data-tg-dl-url') || link.getAttribute('href'));
+            }
+          });
+        });
+
+        messagesBox.querySelectorAll('[data-tg-share-url]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            tcShareMedia({
+              url: btn.getAttribute('data-tg-share-url'),
+              fileName: btn.getAttribute('data-tg-share-name') || 'file',
+              title: btn.getAttribute('data-tg-share-name') || 'مشاركة'
+            });
           });
         });
 
@@ -15079,12 +15354,29 @@
 
             const actions = document.createElement('div');
             actions.className = 'ai-msg-actions';
-            const dlBtn = document.createElement('button');
-            dlBtn.type = 'button';
-            dlBtn.className = 'ai-action-btn';
-            dlBtn.textContent = 'تحميل الصورة';
-            dlBtn.addEventListener('click', () => triggerGeneratedImageDownload(liveImgSrc, msg.imagePrompt));
-            actions.appendChild(dlBtn);
+            const imgFilename = buildGeneratedImageFilename(liveImgSrc);
+            const imgDlUrl = buildDirectDownloadUrl(liveImgSrc, imgFilename);
+            const dlLink = document.createElement('a');
+            dlLink.href = imgDlUrl;
+            dlLink.download = imgFilename;
+            dlLink.rel = 'noopener';
+            dlLink.className = 'ai-action-btn';
+            dlLink.textContent = '⬇ تنزيل';
+            dlLink.addEventListener('click', (e) => {
+              if (tcIsInAppBrowser() && /^https?:\/\//i.test(imgDlUrl)) {
+                e.preventDefault();
+                tcOpenWebViewModal(imgDlUrl);
+              }
+            });
+            const shareBtn = document.createElement('button');
+            shareBtn.type = 'button';
+            shareBtn.className = 'ai-action-btn';
+            shareBtn.textContent = '↗ مشاركة';
+            shareBtn.addEventListener('click', () => {
+              tcShareMedia({ url: liveImgSrc, fileName: imgFilename, title: msg.imagePrompt || 'صورة مولّدة' });
+            });
+            actions.appendChild(dlLink);
+            actions.appendChild(shareBtn);
             actions.appendChild(createAiRetryIconButton(msg.id, false));
             row.appendChild(actions);
           } else {
