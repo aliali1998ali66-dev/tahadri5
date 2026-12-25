@@ -2409,20 +2409,51 @@
       background-color: #facc15 !important;
       color: #0f172a !important;
     }
-    html.dark #studentReportModal #tgFavEmojiOverlay .tc-tg-add-modal-card,
-    html.dark #studentReportModal #tgCustomReactOverlay .tc-tg-add-modal-card {
+    html.dark #studentReportModal #tgEmojiPickerOverlay .tc-tg-add-modal-card {
       background-color: #131c31 !important;
       border-color: rgba(148, 163, 184, 0.35) !important;
       color: #f8fafc !important;
     }
-    html.dark #studentReportModal #tgFavEmojiOverlay h4,
-    html.dark #studentReportModal #tgCustomReactOverlay h4 {
+    html.dark #studentReportModal #tgEmojiPickerOverlay h4 {
       color: #f8fafc !important;
     }
     html.dark #studentReportModal .tc-tg-fav-chip {
       background-color: #1e293b !important;
       border-color: rgba(148, 163, 184, 0.35) !important;
       color: #f8fafc !important;
+    }
+    html.dark #studentReportModal #tgEmojiPickerTabs .tc-tg-ep-tab {
+      background-color: #1e293b !important;
+      border-color: rgba(148, 163, 184, 0.3) !important;
+      color: #e2e8f0 !important;
+    }
+    html.dark #studentReportModal #tgEmojiPickerTabs .tc-tg-ep-tab.is-active {
+      background-color: #4f46e5 !important;
+      border-color: #818cf8 !important;
+      color: #ffffff !important;
+    }
+    html.dark #studentReportModal #tgEmojiPickerGrid .tc-tg-ep-btn:hover {
+      background-color: rgba(99, 102, 241, 0.28) !important;
+    }
+    html.dark #studentReportModal #tgEmojiPickerGrid .tc-tg-ep-btn.is-selected {
+      background-color: rgba(99, 102, 241, 0.35) !important;
+      border-color: #818cf8 !important;
+    }
+    html.dark #studentReportModal #tgEmojiPickerSelectedBar {
+      background-color: #0f172a !important;
+      border-color: rgba(148, 163, 184, 0.28) !important;
+    }
+    html.dark #studentReportModal #tgEmojiPickerSearch {
+      background-color: #0f172a !important;
+      border-color: rgba(148, 163, 184, 0.32) !important;
+      color: #f8fafc !important;
+    }
+    html.dark #studentReportModal #tgEmojiPickerGridWrap {
+      background-color: #0b1120 !important;
+      border-color: rgba(148, 163, 184, 0.22) !important;
+    }
+    html.dark #studentReportModal #tgEmojiPickerCatLabel {
+      color: #cbd5e1 !important;
     }
     html.dark #studentReportModal .tc-tg-composer {
       background-color: #131c31 !important;
@@ -4992,40 +5023,50 @@
         </form>
       </div>
 
-      <!-- نافذة صغيرة لإضافة أي إيموجي من الكيبورد للتفاعل -->
-      <div id="tgCustomReactOverlay" class="hidden absolute inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="tc-tg-add-modal-card bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xs p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="text-sm font-black text-slate-900">اختر أي إيموجي من الكيبورد</h4>
-            <button id="tgCloseCustomReactBtn" type="button" class="text-slate-500 hover:text-slate-800 font-black text-base cursor-pointer">✕</button>
+      <!-- قائمة الإيموجيات المرئية المصنّفة (للتفاعل المباشر وتخصيص المفضلة) -->
+      <div id="tgEmojiPickerOverlay" class="hidden absolute inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="tc-tg-add-modal-card bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 w-full sm:max-w-md max-h-[86dvh] sm:max-h-[600px] flex flex-col overflow-hidden">
+          <!-- رأس القائمة -->
+          <div class="px-4 py-3 border-b border-slate-200/80 flex items-center justify-between gap-2 shrink-0">
+            <h4 id="tgEmojiPickerTitle" class="text-sm font-black text-slate-900 truncate">اختر إيموجي للتفاعل</h4>
+            <button id="tgEmojiPickerCloseBtn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center justify-center cursor-pointer shrink-0 tc-tg-soft-btn" aria-label="إغلاق">✕</button>
           </div>
-          <form id="tgCustomReactForm" class="space-y-2.5" novalidate>
-            <input id="tgCustomReactInput" type="text" maxlength="16" autocomplete="off" placeholder="اضغط هنا واختر أي إيموجي 😊" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-center text-2xl font-bold focus:border-indigo-600 focus:outline-none" />
-            <div class="flex items-center justify-between gap-2">
-              <button id="tgOpenFavFromReactBtn" type="button" class="tc-tg-soft-btn px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] font-extrabold cursor-pointer">تخصيص المفضلة</button>
-              <button type="submit" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">تفاعل</button>
-            </div>
-          </form>
-        </div>
-      </div>
 
-      <!-- نافذة تخصيص الإيموجيات المفضلة -->
-      <div id="tgFavEmojiOverlay" class="hidden absolute inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="tc-tg-add-modal-card bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="text-sm font-black text-slate-900">تخصيص الإيموجيات المفضلة</h4>
-            <button id="tgCloseFavEmojiTopBtn" type="button" class="text-slate-500 hover:text-slate-800 font-black text-base cursor-pointer">✕</button>
+          <!-- شريط الإيموجيات المفضلة المختارة حالياً (يظهر في وضع التخصيص) -->
+          <div id="tgEmojiPickerSelectedBar" class="hidden px-3.5 py-2.5 bg-indigo-50/70 border-b border-indigo-200/70 space-y-1.5 shrink-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold text-indigo-800 tc-tg-muted">المفضلة المختارة حالياً</span>
+              <span id="tgEmojiPickerSelCount" class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-black">0</span>
+            </div>
+            <div id="tgEmojiPickerSelChips" class="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto"></div>
           </div>
-          <p class="tc-tg-muted text-[11px] font-bold text-slate-500">أضف أو احذف الإيموجيات التي تريد تثبيتها في شريط التفاعل السريع. تُحفظ تلقائياً على جهازك.</p>
-          <form id="tgFavEmojiAddForm" class="flex items-center gap-1.5" novalidate>
-            <input id="tgFavEmojiInput" type="text" maxlength="16" autocomplete="off" placeholder="اكتب/اختر إيموجي..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-center text-lg font-bold focus:border-indigo-600 focus:outline-none" />
-            <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer shrink-0">إضافة</button>
-          </form>
-          <div id="tgFavEmojiError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-1.5 text-[11px] font-extrabold text-rose-700"></div>
-          <div id="tgFavEmojiChips" class="flex flex-wrap gap-1.5 min-h-[38px]"></div>
-          <div class="flex items-center justify-between gap-2 pt-1">
-            <button id="tgResetFavEmojiBtn" type="button" class="tc-tg-soft-btn px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] font-extrabold cursor-pointer">استعادة الافتراضية</button>
-            <button id="tgCloseFavEmojiBtn" type="button" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">تم</button>
+
+          <!-- شريط البحث + تبويبات الأقسام -->
+          <div class="px-3.5 pt-2.5 pb-2 space-y-2 shrink-0">
+            <div class="relative flex items-center">
+              <span class="absolute right-3 text-xs pointer-events-none" aria-hidden="true">🔍</span>
+              <input id="tgEmojiPickerSearch" type="search" autocomplete="off" placeholder="ابحث عن إيموجي (قلب، ضحك، نار، عراق...)" class="w-full ps-8 pe-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-slate-900 focus:border-indigo-600 focus:outline-none" />
+            </div>
+            <div id="tgEmojiPickerTabs" class="flex items-center gap-1.5 overflow-x-auto pb-0.5" style="scrollbar-width: none;"></div>
+          </div>
+
+          <!-- شبكة الإيموجيات القابلة للتمرير -->
+          <div id="tgEmojiPickerGridWrap" class="flex-1 min-h-0 overflow-y-auto px-3.5 py-2.5 bg-slate-50/70 border-y border-slate-200/70 space-y-2">
+            <div id="tgEmojiPickerCatLabel" class="text-[11px] font-extrabold text-slate-600">وجوه ومشاعر</div>
+            <div id="tgEmojiPickerGrid" class="grid grid-cols-7 sm:grid-cols-8 gap-1"></div>
+          </div>
+
+          <!-- شريط الخطأ + أزرار الأسفل -->
+          <div id="tgEmojiPickerError" class="hidden mx-3.5 mt-2 rounded-xl bg-rose-50 border border-rose-200 px-3 py-1.5 text-[11px] font-extrabold text-rose-700 shrink-0"></div>
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 shrink-0" style="padding-bottom: max(10px, env(safe-area-inset-bottom));">
+            <div id="tgEmojiPickerReactFooter" class="flex items-center justify-between gap-2 w-full">
+              <button id="tgEmojiSwitchToFavBtn" type="button" class="tc-tg-soft-btn px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-extrabold cursor-pointer">تخصيص المفضلة</button>
+              <button id="tgEmojiPickerCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">إغلاق</button>
+            </div>
+            <div id="tgEmojiPickerFavFooter" class="hidden flex items-center justify-between gap-2 w-full">
+              <button id="tgEmojiPickerResetBtn" type="button" class="tc-tg-soft-btn px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-extrabold cursor-pointer">استعادة الافتراضية</button>
+              <button id="tgEmojiPickerSaveBtn" type="button" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm">حفظ</button>
+            </div>
           </div>
         </div>
       </div>
@@ -8607,6 +8648,55 @@
     const TG_BLOCKED_KEY = 'tahadri_tg_blocked_v1';
     const TG_FAV_EMOJIS_KEY = 'tahadri_tg_fav_emojis_v1';
     const TG_DEFAULT_FAV_EMOJIS = ['❤️', '👍', '😂', '😮', '🙏', '🔥'];
+    const TG_EMOJI_CATALOG = [
+      {
+        id: 'faces', icon: '😀', label: 'وجوه ومشاعر',
+        emojis: ['😀','😃','😄','😁','😆','😅','🤣','😂','🙂','🙃','😉','😊','😇','🥰','😍','🤩','😘','😗','☺️','😚','😙','🥲','😋','😛','😜','🤪','😝','🤑','🤗','🤭','🤫','🤔','🫡','🤐','🤨','😐','😑','😶','😏','😒','🙄','😬','🤥','😌','😔','😪','🤤','😴','😷','🤒','🤕','🤢','🤮','🤧','🥵','🥶','🥴','😵','🤯','🤠','🥳','🥸','😎','🤓','🧐','😕','🫤','😟','🙁','☹️','😮','😯','😲','😳','🥺','🥹','😦','😧','😨','😰','😥','😢','😭','😱','😖','😣','😞','😓','😩','😫','🥱','😤','😡','😠','🤬','😈','👿','💀','🤡','👻','👽','🤖','😺','😸','😹','😻','😼','😽','🙀','😿','😾']
+      },
+      {
+        id: 'hearts', icon: '❤️', label: 'قلوب ومشاعر',
+        emojis: ['❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','🩷','🩵','🩶','💔','❣️','💕','💞','💓','💗','💖','💘','💝','💟','❤️‍🔥','❤️‍🩹','💌','💋','💯','💢','💥','💫','💦','💨','🕳️','💬','👁️‍🗨️','🗨️','🗯️','💭','💤','🫂','🌹','💐']
+      },
+      {
+        id: 'hands', icon: '👍', label: 'إيماءات يد',
+        emojis: ['👍','👎','👌','🤌','🤏','✌️','🤞','🫰','🤟','🤘','🤙','👈','👉','👆','🖕','👇','☝️','🫵','👋','🤚','🖐️','✋','🖖','🫱','🫲','🫳','🫴','👏','🙌','🫶','👐','🤲','🤝','🙏','✍️','💅','🤳','💪','🦾','🦵','🦶','👂','👀','🧠']
+      },
+      {
+        id: 'symbols', icon: '🎉', label: 'احتفالات ورموز',
+        emojis: ['🎉','🎊','🥳','🎈','🎁','🎀','🎆','🎇','✨','🌟','⭐','🌠','🔥','⚡','☀️','🌈','🌙','🏆','🥇','🥈','🥉','🏅','🎖️','👑','💎','✅','☑️','✔️','❌','⭕','❗','❓','‼️','⁉️','🔔','🎵','🎶','📣','🎯','🚀','🪄','♾️','🔒','🔓','📌','📍','⚠️','♻️','➕','➖','💡','🕯️']
+      },
+      {
+        id: 'nature', icon: '🦁', label: 'حيوانات وطبيعة',
+        emojis: ['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🙈','🙉','🙊','🐔','🐧','🐦','🦆','🦅','🦉','🦇','🐺','🐴','🦄','🐝','🦋','🐌','🐞','🐢','🐍','🦎','🐙','🦑','🐬','🐳','🦈','🐊','🐘','🦒','🐪','🐎','🦌','🐕','🐈','🌹','🥀','🌺','🌸','🌼','🌻','🌷','🌱','🌲','🌳','🌴','🌵','🍀','🍁','🍂','🌊']
+      },
+      {
+        id: 'food', icon: '🍔', label: 'أطعمة ومشروبات',
+        emojis: ['🍎','🍐','🍊','🍋','🍌','🍉','🍇','🍓','🫐','🍈','🍒','🍑','🥭','🍍','🥥','🥝','🍅','🥑','🌽','🥕','🥔','🍞','🥐','🥖','🥨','🧀','🥚','🍳','🥞','🧇','🍗','🍖','🌭','🍔','🍟','🍕','🥪','🌮','🌯','🥙','🍝','🍜','🍲','🍛','🍣','🍱','🍚','🍦','🍨','🍧','🍩','🍪','🎂','🍰','🧁','🍫','🍬','🍭','🍯','☕','🍵','🥤','🧃','🥛']
+      },
+      {
+        id: 'objects', icon: '⚽', label: 'أنشطة وأشياء',
+        emojis: ['⚽','🏀','🏈','⚾','🎾','🏐','🎱','🏓','🏸','🥊','🥋','🎮','🎲','🧩','🎨','🎭','🎬','🎤','🎧','🎹','🎸','🥁','📚','📖','📝','✏️','🖊️','📐','📏','🎒','🎓','💻','🖥️','⌨️','📱','☎️','📷','📹','📺','⏰','⌛','💰','💵','💳','🛒','🚗','🚕','🚌','🚑','✈️','🚢','🏠','🕌','🏫','🏥','⚽','🏆','🔑','🛠️','🧲']
+      },
+      {
+        id: 'flags', icon: '🇮🇶', label: 'أعلام',
+        emojis: ['🇮🇶','🇸🇦','🇦🇪','🇰🇼','🇶🇦','🇧🇭','🇴🇲','🇯🇴','🇱🇧','🇸🇾','🇵🇸','🇪🇬','🇱🇾','🇹🇳','🇩🇿','🇲🇦','🇸🇩','🇾🇪','🇲🇷','🇸🇴','🇩🇯','🇰🇲','🇹🇷','🇮🇷','🇵🇰','🇮🇳','🇺🇸','🇬🇧','🇫🇷','🇩🇪','🇮🇹','🇪🇸','🇵🇹','🇧🇷','🇦🇷','🇯🇵','🇰🇷','🇨🇳','🇷🇺','🇨🇦','🇦🇺','🇳🇱','🇸🇪','🇳🇴','🇨🇭','🇬🇷','🇲🇽','🇺🇦']
+      }
+    ];
+    const TG_EMOJI_KEYWORDS = {
+      'قلب': ['hearts'], 'حب': ['hearts'], 'heart': ['hearts'], 'love': ['hearts'],
+      'ضحك': ['😂','🤣','😄','😁','😆','😹'], 'laugh': ['😂','🤣','😄'], 'smile': ['😀','😃','😄','😊','🙂'],
+      'حزن': ['😢','😭','😔','😞','🙁','☹️','🥺','💔'], 'بكاء': ['😢','😭','😿'], 'sad': ['😢','😭','😔'],
+      'غضب': ['😡','😠','🤬','😤','💢'], 'angry': ['😡','😠','🤬'],
+      'ممتاز': ['👍','👌','💯','✅','🏆','👑'], 'صح': ['✅','☑️','✔️'], 'ok': ['👌','👍','✅'], 'like': ['👍','❤️'],
+      'نار': ['🔥','❤️‍🔥','💥','⚡'], 'fire': ['🔥','❤️‍🔥'], 'شكر': ['🙏','🤲','🌹','💐'], 'دعاء': ['🙏','🤲','🕌'],
+      'احتفال': ['🎉','🎊','🥳','🎈','🎆','🎇'], 'party': ['🎉','🎊','🥳'], 'عيد': ['🎉','🎊','🎁','🎈','🎂'],
+      'نجمة': ['⭐','🌟','✨','🌠','💫'], 'star': ['⭐','🌟','✨'],
+      'يد': ['hands'], 'hand': ['hands'], 'تصفيق': ['👏','🙌'],
+      'عراق': ['🇮🇶'], 'iraq': ['🇮🇶'], 'علم': ['flags'], 'flag': ['flags'], 'فلسطين': ['🇵🇸'], 'سعودية': ['🇸🇦'], 'مصر': ['🇪🇬'],
+      'كتاب': ['📚','📖','📝','🎓','🏫'], 'دراسة': ['📚','📖','📝','✏️','🎓','💻'], 'book': ['📚','📖'],
+      'كرة': ['⚽','🏀','🏐','🎾'], 'أكل': ['food'], 'طعام': ['food'], 'قهوة': ['☕','🍵'], 'كيك': ['🎂','🍰','🧁'],
+      'ورد': ['🌹','🌺','🌸','🌼','🌻','🌷','💐'], 'حيوان': ['nature'], 'أسد': ['🦁'], 'قط': ['🐱','🐈','😺','😻']
+    };
     const TG_MSG_COLS_EXT = 'id, room_key, sender_handle, receiver_handle, body, file_url, file_name, file_type, read_at, deleted_for, expires_at, created_at, reactions, reply_to_id, reply_to_text, reply_to_sender';
     const TG_MSG_COLS_BASE = 'id, room_key, sender_handle, receiver_handle, body, file_url, file_name, file_type, read_at, deleted_for, expires_at, created_at';
     const TG_MSG_COLS_EXT_REST = 'id,room_key,sender_handle,receiver_handle,body,file_url,file_name,file_type,read_at,deleted_for,expires_at,created_at,reactions,reply_to_id,reply_to_text,reply_to_sender';
@@ -10068,20 +10158,24 @@
       const replyBarSnippet = document.getElementById('tgReplyBarSnippet');
       const cancelReplyBtn = document.getElementById('tgCancelReplyBtn');
 
-      const customReactOverlay = document.getElementById('tgCustomReactOverlay');
-      const customReactForm = document.getElementById('tgCustomReactForm');
-      const customReactInput = document.getElementById('tgCustomReactInput');
-      const closeCustomReactBtn = document.getElementById('tgCloseCustomReactBtn');
-      const openFavFromReactBtn = document.getElementById('tgOpenFavFromReactBtn');
-
-      const favEmojiOverlay = document.getElementById('tgFavEmojiOverlay');
-      const favEmojiAddForm = document.getElementById('tgFavEmojiAddForm');
-      const favEmojiInput = document.getElementById('tgFavEmojiInput');
-      const favEmojiError = document.getElementById('tgFavEmojiError');
-      const favEmojiChips = document.getElementById('tgFavEmojiChips');
-      const resetFavEmojiBtn = document.getElementById('tgResetFavEmojiBtn');
-      const closeFavEmojiBtn = document.getElementById('tgCloseFavEmojiBtn');
-      const closeFavEmojiTopBtn = document.getElementById('tgCloseFavEmojiTopBtn');
+      const emojiPickerOverlay = document.getElementById('tgEmojiPickerOverlay');
+      const emojiPickerTitle = document.getElementById('tgEmojiPickerTitle');
+      const emojiPickerCloseBtn = document.getElementById('tgEmojiPickerCloseBtn');
+      const emojiPickerSelectedBar = document.getElementById('tgEmojiPickerSelectedBar');
+      const emojiPickerSelCount = document.getElementById('tgEmojiPickerSelCount');
+      const emojiPickerSelChips = document.getElementById('tgEmojiPickerSelChips');
+      const emojiPickerSearch = document.getElementById('tgEmojiPickerSearch');
+      const emojiPickerTabs = document.getElementById('tgEmojiPickerTabs');
+      const emojiPickerGridWrap = document.getElementById('tgEmojiPickerGridWrap');
+      const emojiPickerCatLabel = document.getElementById('tgEmojiPickerCatLabel');
+      const emojiPickerGrid = document.getElementById('tgEmojiPickerGrid');
+      const emojiPickerError = document.getElementById('tgEmojiPickerError');
+      const emojiPickerReactFooter = document.getElementById('tgEmojiPickerReactFooter');
+      const emojiSwitchToFavBtn = document.getElementById('tgEmojiSwitchToFavBtn');
+      const emojiPickerCancelBtn = document.getElementById('tgEmojiPickerCancelBtn');
+      const emojiPickerFavFooter = document.getElementById('tgEmojiPickerFavFooter');
+      const emojiPickerResetBtn = document.getElementById('tgEmojiPickerResetBtn');
+      const emojiPickerSaveBtn = document.getElementById('tgEmojiPickerSaveBtn');
 
       const composerForm = document.getElementById('tgComposerForm');
       const composerError = document.getElementById('tgComposerError');
@@ -10596,113 +10690,218 @@
         return true;
       }
 
-      function renderFavEmojiChips() {
-        if (!favEmojiChips) return;
-        const list = (tgFavEmojis && tgFavEmojis.length) ? tgFavEmojis : TG_DEFAULT_FAV_EMOJIS.slice();
-        favEmojiChips.innerHTML = list.map((em, i) =>
-          '<span class="tc-tg-fav-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-300 text-sm font-bold">' +
-            '<span>' + escapeReportHtml(em) + '</span>' +
-            '<button type="button" data-tg-rm-fav="' + i + '" class="w-4 h-4 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-black leading-none flex items-center justify-center cursor-pointer" aria-label="حذف الإيموجي">×</button>' +
-          '</span>'
-        ).join('');
-        favEmojiChips.querySelectorAll('[data-tg-rm-fav]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.getAttribute('data-tg-rm-fav'));
-            const next = tgFavEmojis.slice();
-            next.splice(idx, 1);
-            if (!next.length) {
-              if (favEmojiError) {
-                favEmojiError.textContent = 'أبقِ إيموجياً واحداً على الأقل في المفضلة (أو اضغط «استعادة الافتراضية»).';
-                favEmojiError.classList.remove('hidden');
+      let tgEmojiPickerMode = 'react'; // 'react' | 'favorites'
+      let tgEmojiPickerActiveCat = 'faces';
+      let tgEmojiDraftFavs = [];
+
+      function getEmojisForPicker() {
+        const q = String(emojiPickerSearch ? emojiPickerSearch.value : '').trim().toLowerCase();
+        if (q) {
+          const matchedSet = new Set();
+          for (const [kw, vals] of Object.entries(TG_EMOJI_KEYWORDS)) {
+            if (kw.includes(q) || q.includes(kw)) {
+              for (const v of vals) {
+                const catMatch = TG_EMOJI_CATALOG.find(c => c.id === v);
+                if (catMatch) catMatch.emojis.forEach(e => matchedSet.add(e));
+                else matchedSet.add(v);
               }
-              return;
             }
-            if (favEmojiError) favEmojiError.classList.add('hidden');
-            saveTgFavEmojis(next);
-            renderFavEmojiChips();
-            renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+          }
+          for (const cat of TG_EMOJI_CATALOG) {
+            if (cat.label.toLowerCase().includes(q)) {
+              cat.emojis.forEach(e => matchedSet.add(e));
+            }
+            for (const em of cat.emojis) {
+              if (em.includes(q)) matchedSet.add(em);
+            }
+          }
+          return { label: 'نتائج البحث (' + matchedSet.size + ')', list: Array.from(matchedSet) };
+        }
+        if (tgEmojiPickerActiveCat === 'all') {
+          const all = [];
+          const seen = new Set();
+          for (const cat of TG_EMOJI_CATALOG) {
+            for (const em of cat.emojis) {
+              if (!seen.has(em)) { seen.add(em); all.push(em); }
+            }
+          }
+          return { label: 'جميع الإيموجيات (' + all.length + ')', list: all };
+        }
+        const cat = TG_EMOJI_CATALOG.find(c => c.id === tgEmojiPickerActiveCat) || TG_EMOJI_CATALOG[0];
+        const uniq = Array.from(new Set(cat.emojis));
+        return { label: cat.label, list: uniq };
+      }
+
+      function renderEmojiPickerSelectedBar() {
+        if (!emojiPickerSelectedBar || !emojiPickerSelChips) return;
+        const isFav = tgEmojiPickerMode === 'favorites';
+        emojiPickerSelectedBar.classList.toggle('hidden', !isFav);
+        if (!isFav) return;
+        if (emojiPickerSelCount) emojiPickerSelCount.textContent = String(tgEmojiDraftFavs.length);
+        if (!tgEmojiDraftFavs.length) {
+          emojiPickerSelChips.innerHTML = '<span class="tc-tg-muted text-[11px] font-bold text-slate-500">اضغط على الإيموجيات بالأسفل لتحديدها.</span>';
+          return;
+        }
+        emojiPickerSelChips.innerHTML = tgEmojiDraftFavs.map((em, idx) =>
+          '<button type="button" data-tg-ep-rm-draft="' + idx + '" class="tc-tg-fav-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-indigo-300 text-base leading-tight cursor-pointer hover:bg-rose-50" title="إزالة من المفضلة">' +
+            '<span>' + escapeReportHtml(em) + '</span>' +
+            '<span class="text-[10px] font-black text-rose-600">×</span>' +
+          '</button>'
+        ).join('');
+        emojiPickerSelChips.querySelectorAll('[data-tg-ep-rm-draft]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-tg-ep-rm-draft'));
+            tgEmojiDraftFavs.splice(idx, 1);
+            if (emojiPickerError) emojiPickerError.classList.add('hidden');
+            renderEmojiPickerSelectedBar();
+            renderEmojiPickerGrid();
           });
         });
       }
 
-      function openFavEmojiOverlay() {
-        if (favEmojiError) { favEmojiError.textContent = ''; favEmojiError.classList.add('hidden'); }
-        if (favEmojiInput) favEmojiInput.value = '';
-        renderFavEmojiChips();
-        if (favEmojiOverlay) favEmojiOverlay.classList.remove('hidden');
+      function renderEmojiPickerTabs() {
+        if (!emojiPickerTabs) return;
+        const tabs = [{ id: 'all', icon: '🔎', label: 'الكل' }, ...TG_EMOJI_CATALOG.map(c => ({ id: c.id, icon: c.icon, label: c.label }))];
+        const hasQ = Boolean(emojiPickerSearch && emojiPickerSearch.value.trim());
+        emojiPickerTabs.innerHTML = tabs.map(t => {
+          const active = !hasQ && tgEmojiPickerActiveCat === t.id;
+          return '<button type="button" data-tg-ep-tab="' + t.id + '" title="' + escapeReportHtml(t.label) + '" aria-label="' + escapeReportHtml(t.label) + '" class="tc-tg-ep-tab shrink-0 h-8 px-2.5 rounded-xl border text-xs font-extrabold cursor-pointer flex items-center gap-1 transition-colors ' + (active ? 'is-active bg-indigo-600 text-white border-indigo-600' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200') + '">' +
+            '<span class="text-sm leading-none">' + t.icon + '</span>' +
+            (t.id === 'all' ? '<span>الكل</span>' : '') +
+          '</button>';
+        }).join('');
+        emojiPickerTabs.querySelectorAll('[data-tg-ep-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            tgEmojiPickerActiveCat = btn.getAttribute('data-tg-ep-tab') || 'faces';
+            if (emojiPickerSearch) emojiPickerSearch.value = '';
+            renderEmojiPickerTabs();
+            renderEmojiPickerGrid();
+            if (emojiPickerGridWrap) emojiPickerGridWrap.scrollTop = 0;
+          });
+        });
       }
-      function closeFavEmojiOverlay() {
-        if (favEmojiOverlay) favEmojiOverlay.classList.add('hidden');
+
+      function renderEmojiPickerGrid() {
+        if (!emojiPickerGrid) return;
+        const { label, list } = getEmojisForPicker();
+        if (emojiPickerCatLabel) emojiPickerCatLabel.textContent = label;
+        if (!list.length) {
+          emojiPickerGrid.innerHTML = '<div class="col-span-full text-center text-xs font-bold text-slate-500 tc-tg-muted py-8">لا توجد نتائج مطابقة. جرّب كلمة أخرى مثل: قلب، ضحك، نار، عراق.</div>';
+          return;
+        }
+        const isFav = tgEmojiPickerMode === 'favorites';
+        const draftSet = isFav ? new Set(tgEmojiDraftFavs) : null;
+        emojiPickerGrid.innerHTML = list.map(em => {
+          const sel = isFav && draftSet.has(em);
+          const safeEm = escapeReportHtml(em);
+          return '<button type="button" data-tg-ep-pick="' + safeEm + '" class="tc-tg-ep-btn relative aspect-square rounded-xl border flex items-center justify-center text-2xl leading-none cursor-pointer transition-all hover:scale-110 ' + (sel ? 'is-selected bg-indigo-100 border-indigo-500 ring-2 ring-indigo-400/50' : 'border-transparent hover:bg-indigo-50') + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
+            '<span>' + safeEm + '</span>' +
+            (sel ? '<span class="absolute -top-1 -left-1 w-4 h-4 rounded-full bg-indigo-600 text-white text-[9px] font-black flex items-center justify-center shadow">✓</span>' : '') +
+          '</button>';
+        }).join('');
+        emojiPickerGrid.querySelectorAll('[data-tg-ep-pick]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const em = btn.getAttribute('data-tg-ep-pick');
+            if (!em) return;
+            if (tgEmojiPickerMode === 'favorites') {
+              const idx = tgEmojiDraftFavs.indexOf(em);
+              if (idx >= 0) {
+                tgEmojiDraftFavs.splice(idx, 1);
+              } else {
+                if (tgEmojiDraftFavs.length >= 24) {
+                  if (emojiPickerError) {
+                    emojiPickerError.textContent = 'الحد الأقصى للمفضلة هو 24 إيموجياً.';
+                    emojiPickerError.classList.remove('hidden');
+                  }
+                  return;
+                }
+                tgEmojiDraftFavs.push(em);
+              }
+              if (emojiPickerError) emojiPickerError.classList.add('hidden');
+              renderEmojiPickerSelectedBar();
+              renderEmojiPickerGrid();
+            } else {
+              const targetId = tgCustomReactTargetId;
+              closeEmojiPicker();
+              if (targetId) await toggleReactionOnMessage(targetId, em);
+            }
+          });
+        });
       }
-      function openCustomReactOverlay(msgId) {
-        tgCustomReactTargetId = msgId ? String(msgId) : null;
-        if (customReactInput) customReactInput.value = '';
-        if (customReactOverlay) customReactOverlay.classList.remove('hidden');
-        setTimeout(() => { if (customReactInput) customReactInput.focus(); }, 40);
+
+      function openEmojiPicker(mode, msgId) {
+        tgEmojiPickerMode = mode === 'favorites' ? 'favorites' : 'react';
+        if (mode !== 'favorites') tgCustomReactTargetId = msgId ? String(msgId) : null;
+        if (emojiPickerError) { emojiPickerError.textContent = ''; emojiPickerError.classList.add('hidden'); }
+        if (emojiPickerSearch) emojiPickerSearch.value = '';
+        if (tgEmojiPickerMode === 'favorites') {
+          tgEmojiDraftFavs = ((tgFavEmojis && tgFavEmojis.length) ? tgFavEmojis : TG_DEFAULT_FAV_EMOJIS).slice();
+          if (emojiPickerTitle) emojiPickerTitle.textContent = 'تخصيص الإيموجيات المفضلة';
+          if (emojiPickerReactFooter) emojiPickerReactFooter.classList.add('hidden');
+          if (emojiPickerFavFooter) emojiPickerFavFooter.classList.remove('hidden');
+        } else {
+          if (emojiPickerTitle) emojiPickerTitle.textContent = 'اختر إيموجي للتفاعل';
+          if (emojiPickerReactFooter) emojiPickerReactFooter.classList.remove('hidden');
+          if (emojiPickerFavFooter) emojiPickerFavFooter.classList.add('hidden');
+        }
+        renderEmojiPickerSelectedBar();
+        renderEmojiPickerTabs();
+        renderEmojiPickerGrid();
+        if (emojiPickerGridWrap) emojiPickerGridWrap.scrollTop = 0;
+        if (emojiPickerOverlay) emojiPickerOverlay.classList.remove('hidden');
       }
-      function closeCustomReactOverlay() {
+
+      function closeEmojiPicker() {
         tgCustomReactTargetId = null;
-        if (customReactOverlay) customReactOverlay.classList.add('hidden');
+        if (emojiPickerOverlay) emojiPickerOverlay.classList.add('hidden');
       }
 
-      if (closeCustomReactBtn) closeCustomReactBtn.addEventListener('click', closeCustomReactOverlay);
-      if (customReactOverlay) {
-        customReactOverlay.addEventListener('click', (e) => {
-          if (e.target === customReactOverlay) closeCustomReactOverlay();
-        });
-      }
-      if (openFavFromReactBtn) {
-        openFavFromReactBtn.addEventListener('click', () => {
-          closeCustomReactOverlay();
-          openFavEmojiOverlay();
-        });
-      }
-      if (customReactForm) {
-        customReactForm.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const em = extractFirstEmoji(customReactInput ? customReactInput.value : '');
-          const targetId = tgCustomReactTargetId;
-          closeCustomReactOverlay();
-          if (!em || !targetId) return;
-          await toggleReactionOnMessage(targetId, em);
-        });
-      }
+      // أغلفة متوافقة مع المستدعين الحاليين
+      function openFavEmojiOverlay() { openEmojiPicker('favorites'); }
+      function closeFavEmojiOverlay() { closeEmojiPicker(); }
+      function openCustomReactOverlay(msgId) { openEmojiPicker('react', msgId); }
+      function closeCustomReactOverlay() { closeEmojiPicker(); }
 
-      if (closeFavEmojiBtn) closeFavEmojiBtn.addEventListener('click', closeFavEmojiOverlay);
-      if (closeFavEmojiTopBtn) closeFavEmojiTopBtn.addEventListener('click', closeFavEmojiOverlay);
-      if (favEmojiOverlay) {
-        favEmojiOverlay.addEventListener('click', (e) => {
-          if (e.target === favEmojiOverlay) closeFavEmojiOverlay();
+      if (emojiPickerCloseBtn) emojiPickerCloseBtn.addEventListener('click', closeEmojiPicker);
+      if (emojiPickerCancelBtn) emojiPickerCancelBtn.addEventListener('click', closeEmojiPicker);
+      if (emojiPickerOverlay) {
+        emojiPickerOverlay.addEventListener('click', (e) => {
+          if (e.target === emojiPickerOverlay) closeEmojiPicker();
         });
       }
-      if (favEmojiAddForm) {
-        favEmojiAddForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          if (favEmojiError) favEmojiError.classList.add('hidden');
-          const em = extractFirstEmoji(favEmojiInput ? favEmojiInput.value : '');
-          if (!em) {
-            if (favEmojiError) {
-              favEmojiError.textContent = 'اكتب أو اختر إيموجياً من كيبورد الهاتف أولاً.';
-              favEmojiError.classList.remove('hidden');
+      if (emojiSwitchToFavBtn) {
+        emojiSwitchToFavBtn.addEventListener('click', () => {
+          openEmojiPicker('favorites');
+        });
+      }
+      if (emojiPickerSearch) {
+        emojiPickerSearch.addEventListener('input', () => {
+          renderEmojiPickerTabs();
+          renderEmojiPickerGrid();
+          if (emojiPickerGridWrap) emojiPickerGridWrap.scrollTop = 0;
+        });
+      }
+      if (emojiPickerResetBtn) {
+        emojiPickerResetBtn.addEventListener('click', () => {
+          tgEmojiDraftFavs = TG_DEFAULT_FAV_EMOJIS.slice();
+          if (emojiPickerError) emojiPickerError.classList.add('hidden');
+          renderEmojiPickerSelectedBar();
+          renderEmojiPickerGrid();
+        });
+      }
+      if (emojiPickerSaveBtn) {
+        emojiPickerSaveBtn.addEventListener('click', () => {
+          if (!tgEmojiDraftFavs.length) {
+            if (emojiPickerError) {
+              emojiPickerError.textContent = 'اختر إيموجياً واحداً على الأقل قبل الحفظ (أو اضغط «استعادة الافتراضية»).';
+              emojiPickerError.classList.remove('hidden');
             }
             return;
           }
-          if (!tgFavEmojis.includes(em)) {
-            saveTgFavEmojis([...tgFavEmojis, em]);
-          }
-          if (favEmojiInput) favEmojiInput.value = '';
-          renderFavEmojiChips();
+          saveTgFavEmojis(tgEmojiDraftFavs);
+          closeEmojiPicker();
           renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
-          showToast('تم حفظ الإيموجي في المفضلة ✓');
-        });
-      }
-      if (resetFavEmojiBtn) {
-        resetFavEmojiBtn.addEventListener('click', () => {
-          if (favEmojiError) favEmojiError.classList.add('hidden');
-          saveTgFavEmojis(TG_DEFAULT_FAV_EMOJIS.slice());
-          renderFavEmojiChips();
-          renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
-          showToast('تمت استعادة الإيموجيات الافتراضية ✓');
+          showToast('تم حفظ الإيموجيات المفضلة ✓');
         });
       }
 
