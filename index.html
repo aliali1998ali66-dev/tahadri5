@@ -4562,7 +4562,7 @@
                 <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
-                <span>حفظ نتيجتي كصورة</span>
+                <span>حفظ كصورة</span>
               </button>
               <button id="calcAiPlanBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer transition-all">
                 <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -7591,35 +7591,370 @@
       return canvas;
     }
 
+    function generateExemptionCardImage() {
+      const W = 1080;
+      const pad = 56;
+      const innerW = W - pad * 2;
+      const isDark = document.documentElement.classList.contains('dark');
+      const bg = isDark ? '#0b1120' : '#f1f5f9';
+      const cardBg = isDark ? '#131c31' : '#ffffff';
+      const subBoxBg = isDark ? '#0f172a' : '#f8fafc';
+      const textMain = isDark ? '#f8fafc' : '#0f172a';
+      const textSub = isDark ? '#cbd5e1' : '#475569';
+      const textMuted = isDark ? '#94a3b8' : '#64748b';
+      const borderCol = isDark ? '#26334d' : '#e2e8f0';
+
+      const wrapText = (ctx, text, maxW) => {
+        if (typeof wrapCanvasLines === 'function') return wrapCanvasLines(ctx, text, maxW);
+        const words = String(text || '').split(/\s+/).filter(Boolean);
+        if (!words.length) return [];
+        const out = [];
+        let line = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const test = line + ' ' + words[i];
+          if (ctx.measureText(test).width <= maxW) line = test;
+          else { out.push(line); line = words[i]; }
+        }
+        out.push(line);
+        return out;
+      };
+
+      const totalSubjects = grades.length;
+      const evaluated = grades.map((g, idx) => {
+        const avg = rowAvg(g);
+        const minReq = getSubjectMinForGeneral(g.name);
+        return { idx: idx + 1, name: g.name, g1: g.g1, g2: g.g2, g3: g.g3, avg, minReq };
+      });
+      const completed = evaluated.filter(x => x.avg !== null);
+      const individual = completed.filter(x => x.avg >= 90);
+      const belowMin = completed.filter(x => x.avg < x.minReq);
+      const overall = completed.length > 0
+        ? completed.reduce((s, x) => s + x.avg, 0) / completed.length
+        : null;
+
+      let statusLabel = 'الإعفاء الفردي: لا توجد مادة مكتملة بلغت 90% بعد.';
+      let statusTone = 'neutral';
+      let indivLine = `أدخل الدرجات الثلاث لكل المواد لإظهار نتيجة الإعفاء العام. اكتملت درجات 0 من ${totalSubjects} مواد.`;
+
+      if (completed.length > 0) {
+        if (individual.length > 0) {
+          indivLine = `الإعفاء الفردي (90+): ${individual.map(x => x.name).join('، ')}`;
+        } else {
+          indivLine = `اكتملت درجات ${completed.length} من ${totalSubjects} مواد. لم تبلغ أي مادة 90% للإعفاء الفردي بعد.`;
+        }
+        if (completed.length < totalSubjects) {
+          statusLabel = `أكمل درجات بقية المواد (${completed.length} من ${totalSubjects}) لتحديد نتيجة الإعفاء العام.`;
+          statusTone = 'warn';
+        } else if (overall >= 85 && belowMin.length === 0) {
+          statusLabel = 'مبروك! أنت ضمن الإعفاء العام 🎉';
+          statusTone = 'good';
+        } else if (belowMin.length > 0) {
+          statusLabel = `لم يتحقق الإعفاء العام لوجود مواد أقل من الحد الأدنى: ${belowMin.map(x => `${x.name} (الحد ${x.minReq})`).join('، ')}`;
+          statusTone = 'bad';
+        } else {
+          statusLabel = `المعدل العام ${overall.toFixed(2)}% أقل من 85% المطلوبة للإعفاء العام.`;
+          statusTone = 'bad';
+        }
+      }
+
+      const mCanvas = document.createElement('canvas');
+      const mctx = mCanvas.getContext('2d');
+      mctx.font = '700 24px "Cairo", sans-serif';
+      const statusLines = wrapText(mctx, statusLabel, innerW - 108);
+      mctx.font = '600 22px "Cairo", sans-serif';
+      const indivLines = wrapText(mctx, indivLine, innerW - 88);
+
+      const headerH = 136;
+      const summaryStatusH = 34 + statusLines.length * 36;
+      const summaryH = 166 + summaryStatusH + 22 + indivLines.length * 34 + 28;
+      const rowCardH = 160;
+      const rowGap = 18;
+      const totalH = pad + headerH + 26 + summaryH + 24 + (evaluated.length * (rowCardH + rowGap)) + 78;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = Math.max(totalH, 640);
+      const ctx = canvas.getContext('2d');
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+
+      // Background
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, canvas.height);
+
+      // Header gradient card (exact match to generatePrepCardImage)
+      const grad = ctx.createLinearGradient(W, 0, 0, 170);
+      grad.addColorStop(0, '#4f46e5');
+      grad.addColorStop(1, '#7c3aed');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, innerW, headerH, 28);
+      ctx.fill();
+
+      ctx.fillStyle = '#e0e7ff';
+      ctx.font = '600 24px "Cairo", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('تحضيري — خامس أدبي', W - pad - 34, pad + 52);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 42px "Cairo", sans-serif';
+      ctx.fillText('نتيجة حاسبة الإعفاء', W - pad - 34, pad + 106);
+
+      // Compact count pill inside header (left)
+      const countPillText = `${completed.length} / ${totalSubjects} مواد مكتملة`;
+      ctx.font = '700 21px "Cairo", sans-serif';
+      const countPillW = Math.max(190, ctx.measureText(countPillText).width + 44);
+      ctx.fillStyle = 'rgba(255,255,255,0.18)';
+      ctx.beginPath();
+      ctx.roundRect(pad + 30, pad + 44, countPillW, 48, 24);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.fillText(countPillText, pad + 30 + countPillW / 2, pad + 75);
+
+      // Summary card
+      let y = pad + headerH + 26;
+      ctx.fillStyle = cardBg;
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(pad, y, innerW, summaryH, 24);
+      ctx.fill();
+      ctx.stroke();
+
+      // Overall average on right
+      ctx.textAlign = 'right';
+      ctx.fillStyle = textSub;
+      ctx.font = '700 22px "Cairo", sans-serif';
+      ctx.fillText('المعدل العام', W - pad - 34, y + 48);
+
+      const avgColor = overall === null
+        ? textMuted
+        : (overall >= 85 && belowMin.length === 0 ? (isDark ? '#34d399' : '#059669') : (overall >= 75 ? (isDark ? '#fbbf24' : '#d97706') : (isDark ? '#fb7185' : '#e11d48')));
+      ctx.fillStyle = avgColor;
+      ctx.font = '800 54px "Cairo", sans-serif';
+      ctx.fillText(overall === null ? '—' : `${overall.toFixed(2)}%`, W - pad - 34, y + 108);
+
+      // Two clean stat chips on left
+      const chipW = 212;
+      const chipH = 78;
+      const drawStatChip = (x, label, val, accentBg, accentColor) => {
+        ctx.fillStyle = accentBg;
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(x, y + 32, chipW, chipH, 16);
+        ctx.fill();
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = textSub;
+        ctx.font = '600 18px "Cairo", sans-serif';
+        ctx.fillText(label, x + chipW / 2, y + 60);
+        ctx.fillStyle = accentColor;
+        ctx.font = '800 26px "Cairo", sans-serif';
+        ctx.fillText(val, x + chipW / 2, y + 95);
+      };
+      drawStatChip(
+        pad + 34,
+        'الإعفاء الفردي',
+        `${individual.length} من ${totalSubjects}`,
+        isDark ? 'rgba(16,185,129,0.14)' : '#ecfdf5',
+        isDark ? '#6ee7b7' : '#047857'
+      );
+      drawStatChip(
+        pad + 34 + chipW + 14,
+        'المواد المكتملة',
+        `${completed.length} من ${totalSubjects}`,
+        isDark ? 'rgba(99,102,241,0.16)' : '#eef2ff',
+        isDark ? '#a5b4fc' : '#4338ca'
+      );
+
+      // Progress bar
+      const barX = pad + 34;
+      const barY = y + 132;
+      const barW = innerW - 68;
+      const barH = 14;
+      ctx.fillStyle = isDark ? '#1e293b' : '#e2e8f0';
+      ctx.beginPath();
+      ctx.roundRect(barX, barY, barW, barH, 7);
+      ctx.fill();
+      if (overall !== null && overall > 0) {
+        const fillW = Math.max(14, (Math.max(0, Math.min(100, overall)) / 100) * barW);
+        const pGrad = ctx.createLinearGradient(barX + barW, barY, barX, barY);
+        if (overall >= 85 && belowMin.length === 0) {
+          pGrad.addColorStop(0, '#10b981'); pGrad.addColorStop(1, '#059669');
+        } else if (overall >= 75) {
+          pGrad.addColorStop(0, '#f59e0b'); pGrad.addColorStop(1, '#ea580c');
+        } else {
+          pGrad.addColorStop(0, '#f43f5e'); pGrad.addColorStop(1, '#e11d48');
+        }
+        ctx.fillStyle = pGrad;
+        ctx.beginPath();
+        ctx.roundRect(barX + barW - fillW, barY, fillW, barH, 7);
+        ctx.fill();
+      }
+
+      // Status banner inside summary card
+      const toneStyles = {
+        good: { bg: isDark ? 'rgba(16,185,129,0.16)' : '#ecfdf5', bd: isDark ? 'rgba(52,211,153,0.45)' : '#a7f3d0', fg: isDark ? '#6ee7b7' : '#065f46' },
+        warn: { bg: isDark ? 'rgba(245,158,11,0.16)' : '#fffbeb', bd: isDark ? 'rgba(251,191,36,0.45)' : '#fde68a', fg: isDark ? '#fcd34d' : '#92400e' },
+        bad: { bg: isDark ? 'rgba(244,63,94,0.16)' : '#fff1f2', bd: isDark ? 'rgba(251,113,133,0.45)' : '#fecdd3', fg: isDark ? '#fda4af' : '#9f1239' },
+        neutral: { bg: subBoxBg, bd: borderCol, fg: textSub }
+      };
+      const st = toneStyles[statusTone];
+      const stY = y + 166;
+      ctx.fillStyle = st.bg;
+      ctx.strokeStyle = st.bd;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(pad + 34, stY, innerW - 68, summaryStatusH, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = st.fg;
+      ctx.font = '700 24px "Cairo", sans-serif';
+      statusLines.forEach((line, i) => {
+        ctx.fillText(line, W / 2, stY + 40 + i * 36);
+      });
+
+      // Individual exemption line
+      ctx.textAlign = 'center';
+      ctx.fillStyle = individual.length > 0 ? (isDark ? '#6ee7b7' : '#047857') : textSub;
+      ctx.font = individual.length > 0 ? '700 22px "Cairo", sans-serif' : '600 22px "Cairo", sans-serif';
+      const indStartY = stY + summaryStatusH + 38;
+      indivLines.forEach((line, i) => {
+        ctx.fillText(line, W / 2, indStartY + i * 34);
+      });
+
+      y += summaryH + 24;
+
+      // Clean white subject cards (exact same card aesthetic as generatePrepCardImage)
+      const gridGap = 14;
+      const cellW = (innerW - 60 - gridGap * 3) / 4;
+      const cellH = 66;
+
+      evaluated.forEach(item => {
+        ctx.fillStyle = cardBg;
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(pad, y, innerW, rowCardH, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        // Number badge on right (matching generatePrepCardImage)
+        ctx.fillStyle = isDark ? 'rgba(99,102,241,0.22)' : '#eef2ff';
+        ctx.beginPath();
+        ctx.roundRect(W - pad - 72, y + 20, 44, 44, 14);
+        ctx.fill();
+        ctx.fillStyle = isDark ? '#a5b4fc' : '#4338ca';
+        ctx.textAlign = 'center';
+        ctx.font = '700 22px "Cairo", sans-serif';
+        ctx.fillText(String(item.idx), W - pad - 50, y + 50);
+
+        // Subject name
+        ctx.textAlign = 'right';
+        ctx.fillStyle = textMain;
+        ctx.font = '800 28px "Cairo", sans-serif';
+        ctx.fillText(item.name, W - pad - 88, y + 51);
+
+        // Subject status pill on left
+        if (item.avg !== null) {
+          let pillText = 'مكتملة';
+          let pBg = isDark ? '#1e293b' : '#f1f5f9';
+          let pFg = textSub;
+          if (item.avg >= 90) {
+            pillText = '✓ إعفاء فردي';
+            pBg = isDark ? 'rgba(16,185,129,0.22)' : '#d1fae5';
+            pFg = isDark ? '#6ee7b7' : '#065f46';
+          } else if (item.avg < item.minReq) {
+            pillText = `أقل من الحد (${item.minReq})`;
+            pBg = isDark ? 'rgba(244,63,94,0.22)' : '#ffe4e6';
+            pFg = isDark ? '#fda4af' : '#be123c';
+          } else if (item.avg >= 85) {
+            pillText = 'ضمن معدل الإعفاء';
+            pBg = isDark ? 'rgba(16,185,129,0.16)' : '#ecfdf5';
+            pFg = isDark ? '#6ee7b7' : '#047857';
+          }
+          ctx.font = '700 19px "Cairo", sans-serif';
+          const pw = Math.max(110, ctx.measureText(pillText).width + 32);
+          ctx.fillStyle = pBg;
+          ctx.beginPath();
+          ctx.roundRect(pad + 30, y + 24, pw, 38, 19);
+          ctx.fill();
+          ctx.fillStyle = pFg;
+          ctx.textAlign = 'center';
+          ctx.fillText(pillText, pad + 30 + pw / 2, y + 50);
+        }
+
+        // 4 clean grade mini-boxes (RTL right-to-left)
+        const avgRounded = item.avg === null ? '—' : String(Math.round(item.avg));
+        let avgBoxBg = subBoxBg;
+        let avgBoxBd = borderCol;
+        let avgBoxFg = textMuted;
+        if (item.avg !== null) {
+          if (item.avg >= 90 || (item.avg >= 85 && item.avg >= item.minReq)) {
+            avgBoxBg = isDark ? 'rgba(16,185,129,0.18)' : '#ecfdf5';
+            avgBoxBd = isDark ? 'rgba(52,211,153,0.45)' : '#a7f3d0';
+            avgBoxFg = isDark ? '#6ee7b7' : '#047857';
+          } else if (item.avg >= item.minReq) {
+            avgBoxBg = isDark ? 'rgba(245,158,11,0.18)' : '#fffbeb';
+            avgBoxBd = isDark ? 'rgba(251,191,36,0.45)' : '#fde68a';
+            avgBoxFg = isDark ? '#fcd34d' : '#b45309';
+          } else {
+            avgBoxBg = isDark ? 'rgba(244,63,94,0.18)' : '#fff1f2';
+            avgBoxBd = isDark ? 'rgba(251,113,133,0.45)' : '#fecdd3';
+            avgBoxFg = isDark ? '#fda4af' : '#be123c';
+          }
+        }
+
+        const fields = [
+          { label: 'النصف الأول', val: item.g1 !== '' ? item.g1 : '—', bg: subBoxBg, bd: borderCol, fg: textMain },
+          { label: 'نصف السنة', val: item.g2 !== '' ? item.g2 : '—', bg: subBoxBg, bd: borderCol, fg: textMain },
+          { label: 'النصف الثاني', val: item.g3 !== '' ? item.g3 : '—', bg: subBoxBg, bd: borderCol, fg: textMain },
+          { label: 'السعي', val: avgRounded, bg: avgBoxBg, bd: avgBoxBd, fg: avgBoxFg }
+        ];
+
+        const boxY = y + 76;
+        fields.forEach((f, fi) => {
+          // Place index 0 on the rightmost side (RTL)
+          const boxX = W - pad - 30 - cellW - fi * (cellW + gridGap);
+          ctx.fillStyle = f.bg;
+          ctx.strokeStyle = f.bd;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(boxX, boxY, cellW, cellH, 14);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = textMuted;
+          ctx.font = '600 17px "Cairo", sans-serif';
+          ctx.fillText(f.label, boxX + cellW / 2, boxY + 24);
+
+          ctx.fillStyle = f.fg;
+          ctx.font = '800 26px "Cairo", sans-serif';
+          ctx.fillText(String(f.val), boxX + cellW / 2, boxY + 55);
+        });
+
+        y += rowCardH + rowGap;
+      });
+
+      // Footer (exact match to generatePrepCardImage)
+      ctx.textAlign = 'center';
+      ctx.fillStyle = textMuted;
+      ctx.font = '600 24px "Cairo", sans-serif';
+      ctx.fillText('بالتوفيق للجميع • تحضيري — خامس أدبي', W / 2, y + 36);
+
+      return canvas.toDataURL('image/png');
+    }
+
     async function captureCalcResultDataUrl() {
-      const target = document.getElementById('calculatorCaptureCard');
-      if (!target) throw new Error('calculatorCaptureCard not found');
       if (document.fonts && document.fonts.ready) {
         await document.fonts.ready.catch(() => {});
       }
-      const isDark = document.documentElement.classList.contains('dark');
-      let canvas;
-      try {
-        const h2c = await loadHtml2CanvasLib();
-        const scale = Math.min(3, Math.max(2, window.devicePixelRatio || 2));
-        canvas = await h2c(target, {
-          scale,
-          useCORS: true,
-          backgroundColor: isDark ? '#0b102e' : '#f8fafc',
-          ignoreElements: el => Boolean(el && el.hasAttribute && el.hasAttribute('data-html2canvas-ignore')),
-          onclone: clonedDoc => {
-            clonedDoc.querySelectorAll('#calculatorCaptureCard input.calc-input').forEach(inp => {
-              const valDiv = clonedDoc.createElement('div');
-              valDiv.textContent = inp.value !== '' ? inp.value : '—';
-              valDiv.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:100%;height:30px;font-weight:800;font-size:13px;font-family:Cairo,sans-serif;color:' + (isDark ? '#f8fafc' : '#0f172a') + ';';
-              if (inp.parentNode) inp.parentNode.replaceChild(valDiv, inp);
-            });
-          }
-        });
-      } catch (_) {
-        canvas = renderCalcFallbackCanvas();
-      }
-      return canvas.toDataURL('image/png');
+      return generateExemptionCardImage();
     }
     window.__tahadriCaptureCalcCardDataUrl = captureCalcResultDataUrl;
 
@@ -7650,10 +7985,10 @@
               successToast: 'تم حفظ نتيجتك كصورة ✓',
               autodlMode: 'exemption',
               dayId: '',
-              autoDownload: !inApp
+              autoDownload: false
             };
             if (inApp && isAndroidHttp) {
-              flow.openImageModal({ ...modalOpts, autoDownload: false });
+              flow.openImageModal(modalOpts);
               setTimeout(() => flow.redirectToChromeForDownload('exemption', ''), 120);
             } else {
               flow.openImageModal(modalOpts);
@@ -7671,7 +8006,7 @@
           showToast('تعذر حفظ الصورة حالياً، حاول مرة أخرى.');
         } finally {
           saveCalcImageBtn.disabled = false;
-          if (origLabel) origLabel.textContent = prevText || 'حفظ نتيجتي كصورة';
+          if (origLabel) origLabel.textContent = prevText || 'حفظ كصورة';
         }
       });
     }
