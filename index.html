@@ -2409,6 +2409,15 @@
       background-color: #facc15 !important;
       color: #0f172a !important;
     }
+    .tc-tg-avatar-img {
+      object-fit: cover;
+      image-rendering: auto;
+      filter: none;
+    }
+    .tc-tg-lightbox-img {
+      image-rendering: auto;
+      filter: none;
+    }
     html.dark #studentReportModal #tgEmojiPickerOverlay .tc-tg-add-modal-card {
       background-color: #131c31 !important;
       border-color: rgba(148, 163, 184, 0.35) !important;
@@ -5105,9 +5114,16 @@
     </div>
   </div>
 
-  <!-- نافذة معاينة صورة البروفايل (الصورة فقط) -->
+  <!-- نافذة معاينة صورة البروفايل بالحجم الكامل -->
   <div id="tgAvatarLightbox" class="hidden fixed inset-0 z-[120] bg-slate-950/92 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer" role="dialog" aria-modal="true" aria-label="معاينة صورة البروفايل">
-    <img id="tgLightboxImg" src="" alt="صورة البروفايل" class="max-h-[88vh] max-w-[94vw] w-auto h-auto object-contain rounded-2xl shadow-2xl" />
+    <button id="tgLightboxCloseBtn" type="button" class="fixed top-4 right-4 z-[125] w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 flex items-center justify-center text-xl font-black cursor-pointer transition" aria-label="إغلاق">×</button>
+    <div class="max-w-[96vw] max-h-[92vh] flex flex-col items-center gap-3">
+      <img id="tgLightboxImg" src="" alt="صورة البروفايل" class="tc-tg-lightbox-img max-h-[80vh] max-w-[94vw] w-auto h-auto object-contain rounded-2xl shadow-2xl cursor-default" />
+      <a id="tgLightboxFullLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-extrabold transition cursor-pointer">
+        <span>فتح الصورة بالحجم الكامل</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </div>
 
   <!-- زر الذكاء الاصطناعي العائم (لا يظهر في حفظ كصورة) -->
@@ -8812,8 +8828,10 @@
     function closeTgAvatarLightbox() {
       const box = document.getElementById('tgAvatarLightbox');
       const img = document.getElementById('tgLightboxImg');
+      const fullLink = document.getElementById('tgLightboxFullLink');
       if (box) box.classList.add('hidden');
       if (img) img.removeAttribute('src');
+      if (fullLink) fullLink.setAttribute('href', '#');
     }
 
     function openTgAvatarLightbox(avatarUrl) {
@@ -8821,13 +8839,24 @@
       if (!isValidTgAvatarUrl(cleanUrl)) return;
       const box = document.getElementById('tgAvatarLightbox');
       const img = document.getElementById('tgLightboxImg');
+      const fullLink = document.getElementById('tgLightboxFullLink');
+      const closeBtn = document.getElementById('tgLightboxCloseBtn');
       if (!box || !img) return;
 
       img.src = cleanUrl;
+      if (fullLink) fullLink.setAttribute('href', cleanUrl);
 
       if (!box.dataset.bound) {
         box.dataset.bound = '1';
-        box.addEventListener('click', closeTgAvatarLightbox);
+        box.addEventListener('click', (e) => {
+          if (e.target === box) closeTgAvatarLightbox();
+        });
+        img.addEventListener('click', (e) => e.stopPropagation());
+        if (fullLink) fullLink.addEventListener('click', (e) => e.stopPropagation());
+        if (closeBtn) closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeTgAvatarLightbox();
+        });
       }
       if (!tgLightboxKeyBound) {
         tgLightboxKeyBound = true;
@@ -8848,8 +8877,9 @@
         const img = document.createElement('img');
         img.src = cleanUrl;
         img.alt = fb;
-        img.className = 'w-full h-full object-cover rounded-full block';
+        img.className = 'tc-tg-avatar-img w-full h-full object-cover rounded-full block';
         img.loading = 'lazy';
+        img.decoding = 'sync';
         img.onerror = () => {
           el.textContent = fb;
           el.classList.remove('cursor-pointer', 'ring-2', 'ring-white/40');
@@ -8893,7 +8923,7 @@
       const cleanUrl = String(avatarUrl || '').trim();
       if (isValidTgAvatarUrl(cleanUrl)) {
         const safeUrl = escapeReportHtml(cleanUrl);
-        return '<img src="' + safeUrl + '" alt="' + fb + '" loading="lazy" class="w-full h-full object-cover rounded-full block" onerror="this.remove();this.parentNode.textContent=\'' + fb.replace(/'/g, '') + '\';" />';
+        return '<img src="' + safeUrl + '" alt="' + fb + '" loading="lazy" decoding="sync" class="tc-tg-avatar-img w-full h-full object-cover rounded-full block" onerror="this.remove();this.parentNode.textContent=\'' + fb.replace(/'/g, '') + '\';" />';
       }
       return fb;
     }
@@ -8911,52 +8941,107 @@
       if (mime === 'image/svg+xml') return 'svg';
       if (mime === 'image/heic') return 'heic';
       if (mime === 'image/heif') return 'heif';
-      return 'jpg';
+      if (mime === 'image/jpeg' || mime === 'image/jpg') return 'jpg';
+      return 'png';
+    }
+
+    function sanitizeTgAvatarFileName(file) {
+      const orig = String((file && file.name) || '').trim();
+      const safeExt = getRawImageExtension(file);
+      if (!orig) return 'avatar.' + safeExt;
+      const dotIdx = orig.lastIndexOf('.');
+      const rawBase = dotIdx > 0 ? orig.slice(0, dotIdx) : orig;
+      const rawExt = dotIdx > 0 ? orig.slice(dotIdx + 1) : safeExt;
+      const cleanBase = rawBase.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48) || 'avatar';
+      const cleanExt = rawExt.toLowerCase().replace(/[^a-z0-9]/g, '') || safeExt;
+      return cleanBase + '.' + cleanExt;
+    }
+
+    function isTgRawImageFile(file) {
+      if (!file) return false;
+      const mime = String(file.type || '').toLowerCase();
+      if (mime.startsWith('image/')) return true;
+      const name = String(file.name || '').toLowerCase();
+      return /\.(png|jpe?g|webp|gif|bmp|avif|heic|heif|svg)$/i.test(name);
     }
 
     async function tgUploadAvatar(file, handle) {
-      if (!file || !String(file.type || '').startsWith('image/')) {
+      if (!isTgRawImageFile(file)) {
         throw new Error('يرجى اختيار ملف صورة صالح.');
       }
       if (file.size > TG_MAX_FILE_BYTES) {
         throw new Error('حجم الصورة يتجاوز الحد المسموح (50 MB).');
       }
       const cleanHandle = normalizeTgHandle(handle) || 'user';
-      const safeExt = getRawImageExtension(file);
-      const contentType = String(file.type || 'image/jpeg').trim() || 'image/jpeg';
-      const path = 'avatars/' + cleanHandle + '_' + Date.now() + '.' + safeExt;
+      const contentType = (file && file.type) ? String(file.type).trim() : 'image/png';
+      const path = 'avatars/' + cleanHandle + '_' + Date.now() + '_' + sanitizeTgAvatarFileName(file);
 
+      // رفع الملف الأصلي (raw File) مباشرة بايت ببايت بدون أي ضغط أو تغيير أبعاد أو تحويل صيغة
       if (sbClient && sbClient.storage) {
         const { error } = await sbClient.storage
           .from('chat_uploads')
-          .upload(path, file, { contentType, upsert: false });
-        if (error) throw error;
+          .upload(path, file, {
+            contentType: contentType,
+            cacheControl: '3600',
+            upsert: true
+          });
+        if (error) {
+          throw new Error((error && error.message) ? ('فشل رفع الصورة إلى Supabase Storage: ' + error.message) : 'فشل رفع الصورة إلى Supabase Storage.');
+        }
         const { data: pubData } = sbClient.storage.from('chat_uploads').getPublicUrl(path);
-        return (pubData && pubData.publicUrl)
-          ? pubData.publicUrl
+        const publicUrl = (pubData && pubData.publicUrl)
+          ? String(pubData.publicUrl).trim()
           : (SUPABASE_URL + '/storage/v1/object/public/chat_uploads/' + path);
+        if (!isValidTgAvatarUrl(publicUrl)) {
+          throw new Error('تعذر جلب الرابط العام المباشر للصورة.');
+        }
+        return publicUrl;
       }
 
       const res = await fetch(SUPABASE_URL + '/storage/v1/object/chat_uploads/' + path, {
         method: 'POST',
-        headers: getTgRestHeaders({ 'Content-Type': contentType }),
+        headers: getTgRestHeaders({
+          'Content-Type': contentType,
+          'Cache-Control': 'max-age=3600',
+          'x-upsert': 'true'
+        }),
         body: file
       });
-      if (!res.ok) throw new Error('تعذر رفع الصورة (HTTP ' + res.status + ').');
+      if (!res.ok) {
+        let errDetail = 'HTTP ' + res.status;
+        try {
+          const rawTxt = await res.text();
+          if (rawTxt) {
+            try {
+              const parsed = JSON.parse(rawTxt);
+              errDetail = parsed.message || parsed.error || rawTxt;
+            } catch (_) {
+              errDetail = rawTxt;
+            }
+          }
+        } catch (_) {}
+        throw new Error('فشل رفع الصورة إلى Supabase Storage: ' + errDetail);
+      }
       return SUPABASE_URL + '/storage/v1/object/public/chat_uploads/' + path;
     }
 
     async function tgSaveAvatarUrl(handle, avatarUrl, displayName, isOwnerFlag) {
       const cleanHandle = normalizeTgHandle(handle);
       if (!cleanHandle) throw new Error('معرّف غير صالح.');
-      const cleanUrl = avatarUrl ? String(avatarUrl).trim() : null;
+      const rawUrl = avatarUrl ? String(avatarUrl).trim() : '';
+      if (rawUrl && !isValidTgAvatarUrl(rawUrl)) {
+        throw new Error('رابط الصورة غير صالح (يجب أن يكون رابطاً مباشراً من Supabase Storage).');
+      }
+      const cleanUrl = rawUrl || null;
       const cleanName = String(displayName || '').trim() || (isOwnerFlag ? TG_DEFAULT_OWNER.display_name : 'طالب');
       const payload = { handle: cleanHandle, display_name: cleanName, avatar_url: cleanUrl };
       if (typeof isOwnerFlag === 'boolean') payload.is_owner = isOwnerFlag;
 
       if (sbClient) {
         const { error } = await sbClient.from('chat_profiles').upsert(payload, { onConflict: 'handle' });
-        if (error) throw error;
+        if (error) {
+          throw new Error((error && error.message) ? ('فشل حفظ رابط الصورة في chat_profiles: ' + error.message) : 'فشل حفظ رابط الصورة في chat_profiles.');
+        }
       } else {
         const r = await fetch(SUPABASE_URL + '/rest/v1/chat_profiles?on_conflict=handle', {
           method: 'POST',
@@ -8966,7 +9051,14 @@
           }),
           body: JSON.stringify(payload)
         });
-        if (!r.ok) throw new Error('HTTP ' + r.status);
+        if (!r.ok) {
+          let errDetail = 'HTTP ' + r.status;
+          try {
+            const rawTxt = await r.text();
+            if (rawTxt) errDetail = rawTxt;
+          } catch (_) {}
+          throw new Error('فشل حفظ رابط الصورة في chat_profiles: ' + errDetail);
+        }
       }
       if (cleanUrl) tgAvatarsMap.set(cleanHandle, cleanUrl);
       else tgAvatarsMap.delete(cleanHandle);
@@ -9327,10 +9419,10 @@
       return tgOwnerProfile;
     }
 
-    async function tgLookupProfile(handle) {
+    async function tgLookupProfile(handle, forceFresh) {
       const cleanHandle = normalizeTgHandle(handle);
       if (!cleanHandle) return null;
-      if (tgProfilesMap.has(cleanHandle) && tgAvatarsMap.has(cleanHandle)) {
+      if (!forceFresh && tgProfilesMap.has(cleanHandle) && tgAvatarsMap.has(cleanHandle)) {
         return {
           handle: cleanHandle,
           display_name: tgProfilesMap.get(cleanHandle),
@@ -9996,7 +10088,7 @@
             refreshOwnerChatProfileUI();
             showMsg('تمت إزالة صورة بروفايل المالك والرجوع للحرف الأول.', false);
           } catch (err) {
-            showMsg('تعذر إزالة صورة المالك.', true);
+            showMsg((err && err.message) ? err.message : 'تعذر إزالة صورة المالك.', true);
           } finally {
             rmAvBtn.disabled = false;
           }
@@ -10291,7 +10383,7 @@
         tgUpsertProfile(tgProfile.handle, tgProfile.display_name).then(() => {
           return tgLookupProfile(tgProfile.handle);
         }).then(prof => {
-          if (prof && isValidTgAvatarUrl(prof.avatar_url) && !tgProfile.avatar_url) {
+          if (prof && isValidTgAvatarUrl(prof.avatar_url) && prof.avatar_url !== tgProfile.avatar_url) {
             tgProfile.avatar_url = prof.avatar_url;
             persistLocalProfileIfEnabled();
             renderMyAvatarUI();
@@ -10362,7 +10454,7 @@
             if (profileStatus) profileStatus.textContent = 'تمت إزالة الصورة';
             showToast('تمت إزالة صورة البروفايل');
           } catch (err) {
-            showProfileErr('تعذر إزالة الصورة حالياً.');
+            showProfileErr((err && err.message) ? err.message : 'تعذر إزالة الصورة حالياً.');
           } finally {
             removeMyAvatarBtn.disabled = false;
           }
@@ -11606,7 +11698,7 @@
         await refreshActiveRoom({ forceScroll: true });
         refreshConversations({ silent: true });
 
-        tgLookupProfile(cleanPeer).then(prof => {
+        tgLookupProfile(cleanPeer, true).then(prof => {
           if (prof && tgActiveRoom && tgActiveRoom.peerHandle === cleanPeer) {
             if (prof.display_name) {
               tgActiveRoom.peerName = prof.display_name;
