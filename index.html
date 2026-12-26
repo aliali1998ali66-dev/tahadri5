@@ -4551,7 +4551,8 @@
           <span id="prepAudioVoice" class="text-[10.5px] font-bold opacity-75 hidden sm:inline truncate"></span>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button id="prepAudioPauseBtn" type="button" class="px-3 py-1 rounded-lg bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold cursor-pointer">إيقاف مؤقت</button>
+          <button id="prepAudioSpeedBtn" type="button" dir="ltr" title="سرعة التشغيل" aria-label="سرعة التشغيل" class="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold cursor-pointer tabular-nums">1x</button>
+          <button id="prepAudioPauseBtn" type="button" class="px-3 py-1 rounded-lg bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold cursor-pointer disabled:opacity-45">إيقاف مؤقت</button>
           <button id="prepAudioStopBtn" type="button" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">إيقاف</button>
         </div>
       </div>
@@ -21064,41 +21065,82 @@
   })();
   </script>
 
-  <!-- ===== ميزة «اسمع التحاضير 🔊» باستخدام window.speechSynthesis ===== -->
+  <!-- ===== ميزة «اسمع التحاضير 🔊» باستخدام خدمة الصوت العربي السحابية المباشرة ===== -->
   <script id="tahadri-prep-speech-js">
   (function () {
+    const TTS_ENDPOINT = 'https://jgaphrwdhfyfnmfwzktz.supabase.co/functions/v1/arabic-tts';
     const listenBtn = document.getElementById('listenPrepBtn');
     const bar = document.getElementById('prepAudioBar');
     const statusEl = document.getElementById('prepAudioStatus');
     const voiceEl = document.getElementById('prepAudioVoice');
+    const speedBtn = document.getElementById('prepAudioSpeedBtn');
     const pauseBtn = document.getElementById('prepAudioPauseBtn');
     const stopBtn = document.getElementById('prepAudioStopBtn');
     if (!listenBtn || !bar) return;
 
-    let isPaused = false;
-    let currentUtter = null;
+    let currentAudio = null;
+    let currentObjectUrl = null;
+    let currentAbort = null;
+    let playbackRate = 1;
+    let isLoading = false;
 
-    function pickBestArabicVoice() {
-      if (!('speechSynthesis' in window)) return null;
-      const voices = window.speechSynthesis.getVoices() || [];
-      const exactIq = voices.find(v => /^ar[-_]IQ$/i.test(v.lang || ''));
-      if (exactIq) return exactIq;
-      const anyIq = voices.find(v => /ar[-_]iq|iraq|العراق/i.test(`${v.lang} ${v.name}`));
-      if (anyIq) return anyIq;
-      const preferred = voices.find(v => /^ar[-_](SA|EG|AE|JO|KW|QA|LB|SY)/i.test(v.lang || ''));
-      if (preferred) return preferred;
-      return voices.find(v => /^ar/i.test(v.lang || '')) || null;
+    function notifyUser(msg) {
+      if (typeof showToast === 'function') showToast(msg);
     }
 
-    function stopSpeech() {
-      isPaused = false;
-      currentUtter = null;
-      try {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      } catch (_) {}
-      bar.classList.add('hidden');
-      if (pauseBtn) pauseBtn.textContent = 'إيقاف مؤقت';
-      if (statusEl) statusEl.textContent = 'جارٍ قراءة التحاضير...';
+    function revokeCurrentUrl() {
+      if (currentObjectUrl) {
+        try { URL.revokeObjectURL(currentObjectUrl); } catch (_) {}
+        currentObjectUrl = null;
+      }
+    }
+
+    function cleanupAudio() {
+      if (currentAbort) {
+        try { currentAbort.abort(); } catch (_) {}
+        currentAbort = null;
+      }
+      if (currentAudio) {
+        try {
+          currentAudio.onplay = null;
+          currentAudio.onpause = null;
+          currentAudio.onended = null;
+          currentAudio.onerror = null;
+          currentAudio.pause();
+          currentAudio.removeAttribute('src');
+          currentAudio.load();
+        } catch (_) {}
+        currentAudio = null;
+      }
+      revokeCurrentUrl();
+    }
+
+    function stopSpeech(hideBar) {
+      isLoading = false;
+      cleanupAudio();
+      if (hideBar !== false) bar.classList.add('hidden');
+      if (listenBtn) listenBtn.disabled = false;
+      if (pauseBtn) {
+        pauseBtn.disabled = false;
+        pauseBtn.textContent = 'إيقاف مؤقت';
+      }
+      if (voiceEl) voiceEl.textContent = '';
+      if (statusEl && hideBar !== false) statusEl.textContent = 'جارٍ تجهيز الصوت العربي...';
+    }
+
+    function showAudioError(msg) {
+      const text = msg || 'تعذر تجهيز الصوت العربي حالياً، حاول مرة أخرى.';
+      isLoading = false;
+      cleanupAudio();
+      if (listenBtn) listenBtn.disabled = false;
+      if (pauseBtn) {
+        pauseBtn.disabled = true;
+        pauseBtn.textContent = 'إيقاف مؤقت';
+      }
+      if (voiceEl) voiceEl.textContent = '';
+      if (statusEl) statusEl.textContent = text;
+      bar.classList.remove('hidden');
+      notifyUser(text);
     }
 
     function buildPrepSpeechText() {
@@ -21137,93 +21179,168 @@
         if (et || em) parts.push(`أقرب امتحان قادم: ${et} ${em} ${ep}.`);
       }
 
-      return parts.join(' ');
+      return parts.join(' ').trim();
     }
 
-    function startReading() {
-      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-        if (typeof showToast === 'function') showToast('متصفحك لا يدعم القراءة الصوتية.');
-        return;
+    async function fetchTtsBlob(text, signal) {
+      const doPost = (extraHeaders) => fetch(TTS_ENDPOINT, {
+        method: 'POST',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, extraHeaders || {}),
+        body: JSON.stringify({ text }),
+        signal
+      });
+      let res = await doPost();
+      if (res.status === 401 && typeof SUPABASE_KEY === 'string' && SUPABASE_KEY) {
+        res = await doPost({ 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` });
       }
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        const rawErr = String((errData && (errData.error || errData.message)) || '').trim();
+        if (res.status === 429) {
+          throw new Error('تم تجاوز حد الطلبات المؤقت لخدمة الصوت، حاول بعد لحظات.');
+        }
+        if (/[\u0600-\u06FF]/.test(rawErr)) {
+          throw new Error(rawErr);
+        }
+        throw new Error('تعذر توليد الصوت العربي من الخادم حالياً، حاول مرة أخرى.');
+      }
+      const contentType = String(res.headers.get('content-type') || '').toLowerCase();
+      if (contentType.includes('application/json')) {
+        const errData = await res.json().catch(() => ({}));
+        const rawErr = String((errData && (errData.error || errData.message)) || '').trim();
+        throw new Error(/[\u0600-\u06FF]/.test(rawErr) ? rawErr : 'لم يُرجع الخادم ملف صوتي صالح.');
+      }
+      const blob = await res.blob();
+      if (!blob || blob.size === 0) {
+        throw new Error('تم استلام ملف صوتي فارغ، حاول مرة أخرى.');
+      }
+      return blob.type && blob.type.startsWith('audio/')
+        ? blob
+        : new Blob([blob], { type: 'audio/mpeg' });
+    }
+
+    async function startReading() {
       const text = buildPrepSpeechText();
-      if (!text.trim()) {
-        if (typeof showToast === 'function') showToast('لا توجد تحاضير لقراءتها حالياً.');
+      if (!text) {
+        notifyUser('لا توجد تحاضير لقراءتها حالياً.');
+        return;
+      }
+      if (!navigator.onLine) {
+        showAudioError('لا يوجد اتصال بالإنترنت لتشغيل الصوت العربي.');
         return;
       }
 
-      stopSpeech();
-      const utter = new SpeechSynthesisUtterance(text);
-      const voice = pickBestArabicVoice();
-      if (voice) {
-        utter.voice = voice;
-        utter.lang = voice.lang || 'ar-IQ';
-        if (voiceEl) voiceEl.textContent = `(${voice.name})`;
-      } else {
-        utter.lang = 'ar-IQ';
-        if (voiceEl) voiceEl.textContent = '';
-      }
-      utter.rate = 0.96;
-      utter.pitch = 1;
-
-      utter.onstart = () => {
-        bar.classList.remove('hidden');
-        if (statusEl) statusEl.textContent = 'جارٍ قراءة التحاضير...';
-      };
-      utter.onpause = () => {
-        isPaused = true;
-        if (pauseBtn) pauseBtn.textContent = 'متابعة';
-        if (statusEl) statusEl.textContent = 'متوقف مؤقتاً';
-      };
-      utter.onresume = () => {
-        isPaused = false;
-        if (pauseBtn) pauseBtn.textContent = 'إيقاف مؤقت';
-        if (statusEl) statusEl.textContent = 'جارٍ قراءة التحاضير...';
-      };
-      utter.onend = () => stopSpeech();
-      utter.onerror = () => {
-        stopSpeech();
-        if (typeof showToast === 'function') showToast('تعذر تشغيل الصوت العربي على هذا الجهاز.');
-      };
-
-      currentUtter = utter;
+      // Clean up any previous playback/URL and start fresh
+      stopSpeech(false);
+      isLoading = true;
       bar.classList.remove('hidden');
-      if (statusEl) statusEl.textContent = 'جارٍ قراءة التحاضير...';
-      if (pauseBtn) pauseBtn.textContent = 'إيقاف مؤقت';
-      window.speechSynthesis.speak(utter);
+      if (statusEl) statusEl.textContent = 'جارٍ تجهيز الصوت العربي...';
+      if (voiceEl) voiceEl.textContent = '';
+      if (pauseBtn) {
+        pauseBtn.disabled = true;
+        pauseBtn.textContent = 'إيقاف مؤقت';
+      }
+      if (speedBtn) speedBtn.textContent = playbackRate === 1.25 ? '1.25x' : '1x';
+      listenBtn.disabled = true;
+
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      currentAbort = controller;
+      const timeoutId = controller ? setTimeout(() => { try { controller.abort(); } catch (_) {} }, 45000) : null;
+
+      try {
+        const audioBlob = await fetchTtsBlob(text, controller ? controller.signal : undefined);
+        if (currentAbort !== controller) return; // cancelled or restarted
+
+        revokeCurrentUrl();
+        const url = URL.createObjectURL(audioBlob);
+        currentObjectUrl = url;
+
+        const audio = new Audio(url);
+        audio.preload = 'auto';
+        audio.playbackRate = playbackRate;
+        currentAudio = audio;
+
+        audio.onplay = () => {
+          isLoading = false;
+          if (statusEl) statusEl.textContent = 'جارٍ قراءة التحاضير...';
+          if (pauseBtn) {
+            pauseBtn.disabled = false;
+            pauseBtn.textContent = 'إيقاف مؤقت';
+          }
+        };
+        audio.onpause = () => {
+          if (audio.ended || !currentAudio) return;
+          if (pauseBtn) pauseBtn.textContent = 'متابعة';
+          if (statusEl) statusEl.textContent = 'متوقف مؤقتاً';
+        };
+        audio.onended = () => {
+          stopSpeech(true);
+        };
+        audio.onerror = () => {
+          showAudioError('تعذر تشغيل الملف الصوتي العربي على هذا المتصفح.');
+        };
+
+        await audio.play();
+        if (currentAbort === controller) currentAbort = null;
+        isLoading = false;
+        listenBtn.disabled = false;
+        if (pauseBtn) pauseBtn.disabled = false;
+        if (statusEl) statusEl.textContent = 'جارٍ قراءة التحاضير...';
+      } catch (err) {
+        if (currentAbort !== controller) return; // user stopped or started a new one
+        if (err && err.name === 'AbortError') {
+          showAudioError('انتهت مهلة تجهيز الصوت العربي، حاول مرة أخرى.');
+          return;
+        }
+        if (err && err.name === 'NotAllowedError') {
+          showAudioError('اضغط زر «اسمع التحاضير» مرة أخرى للسماح بتشغيل الصوت.');
+          return;
+        }
+        const msg = err && err.message && /[\u0600-\u06FF]/.test(err.message)
+          ? err.message
+          : 'تعذر تجهيز الصوت العربي حالياً، تحقق من اتصال الإنترنت وحاول مجدداً.';
+        showAudioError(msg);
+      } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+        if (currentAbort === controller) currentAbort = null;
+        isLoading = false;
+        if (listenBtn) listenBtn.disabled = false;
+      }
     }
 
     listenBtn.addEventListener('click', startReading);
+
     if (pauseBtn) {
       pauseBtn.addEventListener('click', () => {
-        if (!('speechSynthesis' in window) || !currentUtter) return;
-        if (window.speechSynthesis.paused || isPaused) {
-          window.speechSynthesis.resume();
-          isPaused = false;
-          pauseBtn.textContent = 'إيقاف مؤقت';
-          if (statusEl) statusEl.textContent = 'جارٍ قراءة التحاضير...';
+        if (!currentAudio || isLoading) return;
+        if (currentAudio.paused) {
+          currentAudio.playbackRate = playbackRate;
+          currentAudio.play().catch(() => {
+            showAudioError('تعذر متابعة تشغيل الصوت.');
+          });
         } else {
-          window.speechSynthesis.pause();
-          isPaused = true;
-          pauseBtn.textContent = 'متابعة';
-          if (statusEl) statusEl.textContent = 'متوقف مؤقتاً';
+          currentAudio.pause();
         }
       });
     }
-    if (stopBtn) stopBtn.addEventListener('click', stopSpeech);
 
-    // Preload voices on browsers that populate asynchronously
-    try {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.getVoices();
-        window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch (_) {} };
-      }
-    } catch (_) {}
+    if (speedBtn) {
+      speedBtn.addEventListener('click', () => {
+        playbackRate = playbackRate === 1 ? 1.25 : 1;
+        speedBtn.textContent = playbackRate === 1.25 ? '1.25x' : '1x';
+        if (currentAudio) {
+          currentAudio.playbackRate = playbackRate;
+        }
+      });
+    }
 
-    // Stop speech when switching day tabs or leaving page
+    if (stopBtn) stopBtn.addEventListener('click', () => stopSpeech(true));
+
+    // Stop audio & revoke object URL when switching day tabs or leaving page
     const dayTabs = document.getElementById('dayTabs');
-    if (dayTabs) dayTabs.addEventListener('click', () => { if (currentUtter) stopSpeech(); });
-    window.addEventListener('pagehide', stopSpeech);
-    window.addEventListener('beforeunload', stopSpeech);
+    if (dayTabs) dayTabs.addEventListener('click', () => { if (currentAudio || isLoading) stopSpeech(true); });
+    window.addEventListener('pagehide', () => stopSpeech(true));
+    window.addEventListener('beforeunload', () => stopSpeech(true));
   })();
   </script>
 </body>
