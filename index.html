@@ -4542,6 +4542,52 @@
       color: #fde68a !important;
       border-bottom-color: rgba(251, 191, 36, 0.35) !important;
     }
+    .ai-provider-tabs {
+      background-color: #e2e8f0;
+      border: 1px solid #cbd5e1;
+    }
+    .ai-provider-tab {
+      color: #334155;
+      background-color: transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ai-provider-tab:hover:not(:disabled):not(.is-active) {
+      color: #0f172a;
+      background-color: rgba(255, 255, 255, 0.55);
+    }
+    .ai-provider-tab.is-active.is-gemini {
+      background-color: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(79, 70, 229, 0.35);
+    }
+    .ai-provider-tab.is-active.is-groq {
+      background-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(5, 150, 105, 0.35);
+    }
+    .ai-provider-tab:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    html.dark .ai-provider-tabs {
+      background-color: #1e293b !important;
+      border-color: rgba(148, 163, 184, 0.32) !important;
+    }
+    html.dark .ai-provider-tab {
+      color: #cbd5e1 !important;
+    }
+    html.dark .ai-provider-tab:hover:not(:disabled):not(.is-active) {
+      color: #f8fafc !important;
+      background-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    html.dark .ai-provider-tab.is-active.is-gemini {
+      background-color: #4f46e5 !important;
+      color: #ffffff !important;
+    }
+    html.dark .ai-provider-tab.is-active.is-groq {
+      background-color: #059669 !important;
+      color: #ffffff !important;
+    }
     #aiSiteBookSearchInput {
       background-color: #f8fafc;
       color: #0f172a;
@@ -6266,19 +6312,18 @@
         </div>
       </div>
 
-      <!-- شريط اختيار الموديل -->
-      <div class="ai-model-bar px-3 sm:px-4 py-2 flex items-center justify-between gap-2 shrink-0">
-        <label for="aiModelSelect" class="ai-model-label text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0">النموذج:</label>
-        <select id="aiModelSelect" dir="rtl" class="flex-1 min-w-0 max-w-md px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold cursor-pointer">
-          <option value="gemini-3.5-flash-lite" selected>Gemini 3.5 Flash-Lite (الافتراضي — أكبر رصيد يومي)</option>
-          <option value="openai/gpt-oss-120b">Groq · GPT-OSS 120B (ذكي وسريع)</option>
-          <option value="qwen/qwen3.8-27b">Groq · Qwen 3.8 27B (سريع جداً)</option>
-          <option value="openai/gpt-oss-20b">Groq · GPT-OSS 20B (خفيف وسريع)</option>
-          <optgroup label="نماذج Gemini إضافية">
-            <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite — خفيف وسريع</option>
-            <option value="gemini-3.8-flash">Gemini 3.8 Flash — ذكي ومتوازن</option>
-            <option value="gemini-helium">Gemini Helium — أقوى موديل</option>
-          </optgroup>
+      <!-- شريط اختيار المزوّد والنموذج (مفصولان تماماً: Gemini / Groq) -->
+      <div class="ai-model-bar px-3 sm:px-4 py-2 flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+        <span class="ai-model-label text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0">النموذج:</span>
+        <div class="ai-provider-tabs inline-flex items-center gap-1 p-0.5 rounded-xl shrink-0" role="tablist" aria-label="اختيار مزوّد الذكاء الاصطناعي">
+          <button id="aiProviderGeminiBtn" type="button" role="tab" aria-selected="true" class="ai-provider-tab is-active is-gemini px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Gemini</button>
+          <button id="aiProviderGroqBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-groq px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Groq</button>
+        </div>
+        <select id="aiModelSelect" aria-label="اختر النموذج" dir="rtl" class="flex-1 min-w-[165px] max-w-md px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold cursor-pointer">
+          <option value="gemini-3.5-flash-lite" selected>Gemini 3.5 Flash-Lite — أكبر رصيد يومي</option>
+          <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite — خفيف وسريع</option>
+          <option value="gemini-3.8-flash">Gemini 3.8 Flash — ذكي ومتوازن</option>
+          <option value="gemini-helium">Gemini Helium — أقوى موديل</option>
         </select>
       </div>
 
@@ -15657,6 +15702,8 @@
     const memoryStatusText = document.getElementById('aiMemoryStatusText');
     const clearMemoryWrap = document.getElementById('aiClearMemoryWrap');
     const modelSelect = document.getElementById('aiModelSelect');
+    const providerGeminiBtn = document.getElementById('aiProviderGeminiBtn');
+    const providerGroqBtn = document.getElementById('aiProviderGroqBtn');
     const groqAttachNotice = document.getElementById('aiGroqAttachNotice');
     const groqAttachNoticeText = document.getElementById('aiGroqAttachNoticeText');
     const switchToGeminiBtn = document.getElementById('aiSwitchToGeminiBtn');
@@ -15687,12 +15734,24 @@
     const GROQ_ENDPOINT = `${SUPABASE_URL}/functions/v1/groq-assistant`;
     const IMAGE_GEN_ENDPOINT = `${SUPABASE_URL}/functions/v1/generate-image`;
     const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+    const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
     const MODEL_STORAGE_KEY = 'tahadri_ai_selected_model_v1';
-    const GROQ_MODEL_IDS = new Set([
-      'openai/gpt-oss-120b',
-      'qwen/qwen3.8-27b',
-      'openai/gpt-oss-20b'
-    ]);
+    const PROVIDER_STORAGE_KEY = 'tahadri_ai_selected_provider_v1';
+    const GEMINI_MODEL_STORAGE_KEY = 'tahadri_ai_gemini_model_v1';
+    const GROQ_MODEL_STORAGE_KEY = 'tahadri_ai_groq_model_v1';
+    const GEMINI_MODELS = [
+      { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite — أكبر رصيد يومي' },
+      { id: 'gemini-3.1-flash-lite', label: 'Gemini 3.1 Flash-Lite — خفيف وسريع' },
+      { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash — ذكي ومتوازن' },
+      { id: 'gemini-helium', label: 'Gemini Helium — أقوى موديل' }
+    ];
+    const GROQ_MODELS = [
+      { id: 'openai/gpt-oss-120b', label: 'GPT-OSS 120B — ذكي وسريع' },
+      { id: 'qwen/qwen3.8-27b', label: 'Qwen 3.8 27B — سريع جداً' },
+      { id: 'openai/gpt-oss-20b', label: 'GPT-OSS 20B — خفيف وسريع' }
+    ];
+    const GEMINI_MODEL_IDS = new Set(GEMINI_MODELS.map(m => m.id));
+    const GROQ_MODEL_IDS = new Set(GROQ_MODELS.map(m => m.id));
     const MAX_FILE_BYTES = 50 * 1024 * 1024;
     const CHATS_STORAGE_KEY = 'tahadri_ai_chats_v1';
     const ACTIVE_CHAT_KEY = 'tahadri_ai_active_chat_v1';
@@ -15702,8 +15761,67 @@
     const MAX_HISTORY_SEND = 12;
     const WELCOME_TEXT = 'أهلاً بك! أنا الذكاء الاصطناعي لطلاب الخامس الأدبي. اسألني أي سؤال عن دروسك، أو أرفق صورة/PDF/TXT، ومحادثاتك محفوظة تلقائياً على جهازك.';
 
+    let currentProvider = 'gemini';
+
     function isGroqModel(modelId) {
       return GROQ_MODEL_IDS.has(String(modelId || ''));
+    }
+    function getProviderForModel(modelId) {
+      return isGroqModel(modelId) ? 'groq' : 'gemini';
+    }
+    function getModelsForProvider(provider) {
+      return provider === 'groq' ? GROQ_MODELS : GEMINI_MODELS;
+    }
+    function getDefaultModelForProvider(provider) {
+      return provider === 'groq' ? DEFAULT_GROQ_MODEL : DEFAULT_MODEL;
+    }
+    function getSavedModelForProvider(provider) {
+      const key = provider === 'groq' ? GROQ_MODEL_STORAGE_KEY : GEMINI_MODEL_STORAGE_KEY;
+      const validIds = provider === 'groq' ? GROQ_MODEL_IDS : GEMINI_MODEL_IDS;
+      const raw = loadStringStorage(key, '');
+      if (raw && validIds.has(raw)) return raw;
+      return getDefaultModelForProvider(provider);
+    }
+    function saveProviderAndModel(provider, modelId) {
+      const cleanProv = provider === 'groq' ? 'groq' : 'gemini';
+      const validIds = cleanProv === 'groq' ? GROQ_MODEL_IDS : GEMINI_MODEL_IDS;
+      const cleanModel = validIds.has(String(modelId || '')) ? String(modelId) : getDefaultModelForProvider(cleanProv);
+      try {
+        localStorage.setItem(PROVIDER_STORAGE_KEY, cleanProv);
+        localStorage.setItem(cleanProv === 'groq' ? GROQ_MODEL_STORAGE_KEY : GEMINI_MODEL_STORAGE_KEY, cleanModel);
+        localStorage.setItem(MODEL_STORAGE_KEY, cleanModel);
+      } catch (_) {}
+    }
+    function syncProviderTabButtons(provider) {
+      const isGroq = provider === 'groq';
+      if (providerGeminiBtn) {
+        providerGeminiBtn.classList.toggle('is-active', !isGroq);
+        providerGeminiBtn.setAttribute('aria-selected', !isGroq ? 'true' : 'false');
+      }
+      if (providerGroqBtn) {
+        providerGroqBtn.classList.toggle('is-active', isGroq);
+        providerGroqBtn.setAttribute('aria-selected', isGroq ? 'true' : 'false');
+      }
+    }
+    function populateModelSelectForProvider(provider, desiredModel) {
+      if (!modelSelect) return getDefaultModelForProvider(provider);
+      const cleanProv = provider === 'groq' ? 'groq' : 'gemini';
+      const models = getModelsForProvider(cleanProv);
+      const validIds = cleanProv === 'groq' ? GROQ_MODEL_IDS : GEMINI_MODEL_IDS;
+      const targetModel = validIds.has(String(desiredModel || ''))
+        ? String(desiredModel)
+        : getSavedModelForProvider(cleanProv);
+
+      modelSelect.innerHTML = '';
+      models.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = item.label;
+        if (item.id === targetModel) opt.selected = true;
+        modelSelect.appendChild(opt);
+      });
+      modelSelect.value = targetModel;
+      return targetModel;
     }
     function getModelBadgeLabel(modelId) {
       const m = String(modelId || '');
@@ -15726,28 +15844,34 @@
       return list.filter(item => item.id !== m);
     }
     function getSelectedModel() {
-      return (modelSelect && modelSelect.value) ? modelSelect.value : DEFAULT_MODEL;
+      if (modelSelect && modelSelect.value) return modelSelect.value;
+      return getSavedModelForProvider(currentProvider);
     }
     function saveSelectedModel(modelId) {
-      try {
-        if (modelId) localStorage.setItem(MODEL_STORAGE_KEY, String(modelId));
-      } catch (_) {}
+      const prov = getProviderForModel(modelId);
+      saveProviderAndModel(prov, modelId);
     }
-    function applySelectedModel(modelId, syncActiveChat) {
-      const target = String(modelId || DEFAULT_MODEL);
-      if (modelSelect) {
-        const hasOpt = Array.from(modelSelect.options).some(o => o.value === target);
-        if (hasOpt) modelSelect.value = target;
-      }
-      saveSelectedModel(target);
+    function applyProvider(provider, desiredModel, syncActiveChat, persist = true) {
+      const cleanProv = provider === 'groq' ? 'groq' : 'gemini';
+      currentProvider = cleanProv;
+      syncProviderTabButtons(cleanProv);
+      const finalModel = populateModelSelectForProvider(cleanProv, desiredModel);
+      if (persist) saveProviderAndModel(cleanProv, finalModel);
       if (syncActiveChat) {
         const chat = getActiveChat();
         if (chat) {
-          chat.model = target;
+          chat.model = finalModel;
           saveChats();
         }
       }
       syncGroqAttachNoticeForCurrentState();
+    }
+    function applySelectedModel(modelId, syncActiveChat, persist = true) {
+      const raw = String(modelId || DEFAULT_MODEL);
+      const prov = getProviderForModel(raw);
+      const validIds = prov === 'groq' ? GROQ_MODEL_IDS : GEMINI_MODEL_IDS;
+      const target = validIds.has(raw) ? raw : getDefaultModelForProvider(prov);
+      applyProvider(prov, target, syncActiveChat, persist);
     }
     function showGroqAttachNotice(customText) {
       if (!groqAttachNotice) return;
@@ -15787,11 +15911,21 @@
     let memoryEnabled = loadStringStorage(MEMORY_ENABLED_KEY, 'true') !== 'false';
     let activeChatId = loadStringStorage(ACTIVE_CHAT_KEY, '');
 
-    if (modelSelect) {
-      const savedModel = loadStringStorage(MODEL_STORAGE_KEY, DEFAULT_MODEL);
-      const hasSavedOpt = Array.from(modelSelect.options).some(o => o.value === savedModel);
-      modelSelect.value = hasSavedOpt ? savedModel : DEFAULT_MODEL;
-    }
+    (function initSavedProviderAndModel() {
+      const savedProvRaw = loadStringStorage(PROVIDER_STORAGE_KEY, '');
+      const legacyModel = loadStringStorage(MODEL_STORAGE_KEY, '');
+      const initialProv = savedProvRaw === 'groq'
+        ? 'groq'
+        : (savedProvRaw === 'gemini'
+          ? 'gemini'
+          : (isGroqModel(legacyModel) ? 'groq' : 'gemini'));
+      const initialModel = savedProvRaw
+        ? getSavedModelForProvider(initialProv)
+        : (legacyModel && (GEMINI_MODEL_IDS.has(legacyModel) || GROQ_MODEL_IDS.has(legacyModel))
+          ? legacyModel
+          : getSavedModelForProvider(initialProv));
+      applyProvider(initialProv, initialModel, false, false);
+    })();
 
     let isLoading = false;
     let activeController = null;
@@ -16164,9 +16298,8 @@
           editingMsgId = null;
           activeChatId = chat.id;
           saveActiveChatId();
-          if (modelSelect && chat.model) {
-            const hasOpt = Array.from(modelSelect.options).some(o => o.value === chat.model);
-            if (hasOpt) modelSelect.value = chat.model;
+          if (chat.model && (GEMINI_MODEL_IDS.has(chat.model) || GROQ_MODEL_IDS.has(chat.model))) {
+            applySelectedModel(chat.model, false, false);
           }
           togglePanel(null);
           renderActiveChat();
@@ -17141,6 +17274,8 @@
       if (imageModeCancelBtn) imageModeCancelBtn.disabled = loading;
       if (imageModelSelect) imageModelSelect.disabled = loading;
       if (modelSelect) modelSelect.disabled = loading;
+      if (providerGeminiBtn) providerGeminiBtn.disabled = loading;
+      if (providerGroqBtn) providerGroqBtn.disabled = loading;
       quickButtons.forEach(btn => { btn.disabled = loading; });
 
       if (loading) {
@@ -18544,9 +18679,21 @@
       });
     }
 
+    if (providerGeminiBtn) {
+      providerGeminiBtn.addEventListener('click', () => {
+        if (isLoading) return;
+        applyProvider('gemini', getSavedModelForProvider('gemini'), true, true);
+      });
+    }
+    if (providerGroqBtn) {
+      providerGroqBtn.addEventListener('click', () => {
+        if (isLoading) return;
+        applyProvider('groq', getSavedModelForProvider('groq'), true, true);
+      });
+    }
     if (modelSelect) {
       modelSelect.addEventListener('change', () => {
-        saveSelectedModel(modelSelect.value);
+        saveProviderAndModel(currentProvider, modelSelect.value);
         const chat = getActiveChat();
         if (chat) {
           chat.model = modelSelect.value;
@@ -18557,7 +18704,7 @@
     }
     if (switchToGeminiBtn) {
       switchToGeminiBtn.addEventListener('click', () => {
-        applySelectedModel(DEFAULT_MODEL, true);
+        applyProvider('gemini', getSavedModelForProvider('gemini'), true, true);
         hideGroqAttachNotice();
       });
     }
