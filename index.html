@@ -946,6 +946,16 @@
       border-color: rgba(148, 163, 184, 0.30) !important;
       color: #e2e8f0 !important;
     }
+    html.dark #converterStudioModal .studio-cloud-image-notice {
+      background: rgba(120, 53, 15, 0.30) !important;
+      border-color: rgba(251, 191, 36, 0.42) !important;
+      color: #fde68a !important;
+    }
+    html.dark #converterStudioModal .studio-cloud-history-item {
+      background: #0b1224 !important;
+      border-color: rgba(148, 163, 184, 0.24) !important;
+      color: #f1f5f9 !important;
+    }
     html.dark #prepAudioBar {
       background: rgba(30, 27, 75, 0.85) !important;
       border-color: rgba(129, 140, 248, 0.40) !important;
@@ -17886,9 +17896,9 @@
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <h3 class="text-base sm:text-lg font-black truncate">استوديو التحويل</h3>
-            <span class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/30 text-[10.5px] font-bold whitespace-nowrap">100% داخل متصفحك</span>
+            <span id="studioHeaderBadge" class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/30 text-[10.5px] font-bold whitespace-nowrap">100% داخل متصفحك</span>
           </div>
-          <p class="text-[11px] sm:text-xs text-indigo-100 font-semibold mt-0.5 truncate">تحويل مجاني وفوري بدون رفع أي ملف إلى السيرفر</p>
+          <p id="studioHeaderSubtitle" class="text-[11px] sm:text-xs text-indigo-100 font-semibold mt-0.5 truncate">تحويل مجاني وفوري بدون رفع أي ملف إلى السيرفر</p>
         </div>
         <button id="closeStudioModalBtn" type="button" aria-label="إغلاق" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xl font-bold flex items-center justify-center shrink-0 cursor-pointer transition-colors">×</button>
       </div>
@@ -18087,8 +18097,13 @@
           <label class="studio-dropzone block rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/50 hover:bg-indigo-50 p-6 text-center cursor-pointer transition-colors">
             <input id="sCloudFileInput" type="file" class="hidden" />
             <div class="text-sm font-black studio-heading text-indigo-900">اضغط لاختيار ملف للتحويل السحابي</div>
-            <div class="text-[11.5px] font-semibold studio-muted text-slate-500 mt-1">مستندات Office، عروض، جداول، PDF، صور، صوت، فيديو، أو أرشيف — الحد الأقصى 15 ميجابايت</div>
+            <div class="text-[11.5px] font-semibold studio-muted text-slate-500 mt-1">مستندات Office، عروض، جداول، PDF، صور، صوت، فيديو، أو أرشيف — الحد الأقصى 50 ميجابايت</div>
           </label>
+
+          <div id="sCloudImageNotice" class="studio-cloud-image-notice hidden rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-amber-900">
+            <span>حوّل الصور مجاناً وبلا حدود من تبويب (صور ← صورة) بدون استهلاك رصيد اليوم</span>
+            <button id="sCloudGoImgTabBtn" type="button" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-extrabold whitespace-nowrap cursor-pointer transition-colors">افتح (صور ← صورة)</button>
+          </div>
 
           <div id="sCloudFileMeta" class="hidden rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
@@ -18138,8 +18153,8 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
-            <button id="sCloudConvertBtn" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">تحويل الملف</button>
-            <span class="text-[11px] font-bold studio-muted text-slate-500">يتم الرفع والتحويل بأمان عبر الخادم السحابي.</span>
+            <button id="sCloudConvertBtn" type="button" disabled class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">تحويل الملف</button>
+            <span id="sCloudActionHint" class="text-[11px] font-bold studio-muted text-slate-500">اختر ملفاً للبدء — يُرفع مباشرةً حتى 50 ميجابايت.</span>
           </div>
 
           <div id="sCloudLoadingBox" class="studio-cloud-loading hidden rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-3.5 flex items-center gap-3 text-indigo-900">
@@ -18148,8 +18163,8 @@
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
             </svg>
             <div>
-              <div class="text-xs sm:text-sm font-extrabold">جارٍ التحويل السحابي...</div>
-              <div class="text-[11px] font-semibold opacity-80">يرجى الانتظار بضع ثوانٍ وعدم إغلاق النافذة.</div>
+              <div id="sCloudLoadingTitle" class="text-xs sm:text-sm font-extrabold">جارٍ رفع الملف...</div>
+              <div id="sCloudLoadingSub" class="text-[11px] font-semibold opacity-80">يرجى الانتظار وعدم إغلاق النافذة.</div>
             </div>
           </div>
 
@@ -18169,12 +18184,20 @@
               <button id="sCloudChromeBtn" type="button" class="hidden px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-colors">فتح في Chrome</button>
             </div>
           </div>
+
+          <div id="sCloudHistoryBox" class="studio-panel hidden rounded-2xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-extrabold studio-heading text-slate-800">آخر التحويلات في هذه الجلسة</div>
+              <span class="text-[10.5px] font-bold studio-muted text-slate-500">آخر 5 ملفات</span>
+            </div>
+            <div id="sCloudHistoryList" class="space-y-2"></div>
+          </div>
         </div>
       </div>
 
       <!-- Footer -->
       <div class="studio-footer px-4 sm:px-6 py-3 border-t border-slate-200 flex items-center justify-between gap-2 text-[11px] font-bold studio-muted text-slate-500 shrink-0">
-        <span>جميع الملفات تُعالج محلياً على جهازك فقط.</span>
+        <span id="studioFooterNote">جميع الملفات تُعالج محلياً على جهازك فقط.</span>
         <button id="closeStudioFooterBtn" type="button" class="px-4 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">إغلاق</button>
       </div>
     </div>
@@ -18483,24 +18506,44 @@
     if (openInChromeBtn) openInChromeBtn.addEventListener('click', openStudioInChrome);
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
-    // Tabs switching
+    // Tabs switching + dynamic header/footer badge
+    const headerBadgeEl = document.getElementById('studioHeaderBadge');
+    const headerSubtitleEl = document.getElementById('studioHeaderSubtitle');
+    const footerNoteEl = document.getElementById('studioFooterNote');
     const tabBtns = Array.from(modal.querySelectorAll('[data-studio-tab]'));
     const tabPanels = Array.from(modal.querySelectorAll('[data-studio-panel]'));
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.studioTab;
-        tabBtns.forEach(b => {
-          const active = b.dataset.studioTab === key;
-          b.classList.toggle('is-active', active);
-          b.classList.toggle('bg-indigo-600', active);
-          b.classList.toggle('text-white', active);
-          b.classList.toggle('border-indigo-600', active);
-          b.classList.toggle('bg-white', !active);
-          b.classList.toggle('text-slate-700', !active);
-          b.classList.toggle('border-slate-200', !active);
-        });
-        tabPanels.forEach(p => p.classList.toggle('hidden', p.dataset.studioPanel !== key));
+    function updateStudioChromeForTab(key) {
+      const isCloud = key === 'cloud';
+      if (headerBadgeEl) {
+        headerBadgeEl.textContent = isCloud ? 'تحويل سحابي آمن · CloudConvert' : '100% داخل متصفحك';
+      }
+      if (headerSubtitleEl) {
+        headerSubtitleEl.textContent = isCloud
+          ? 'يُرفع الملف مؤقتاً للتحويل فقط عبر اتصال مشفّر.'
+          : 'تحويل مجاني وفوري بدون رفع أي ملف إلى السيرفر';
+      }
+      if (footerNoteEl) {
+        footerNoteEl.textContent = isCloud
+          ? 'يُرفع الملف مؤقتاً للتحويل فقط عبر اتصال مشفّر.'
+          : 'جميع الملفات تُعالج محلياً على جهازك فقط.';
+      }
+    }
+    function activateStudioTab(key) {
+      tabBtns.forEach(b => {
+        const active = b.dataset.studioTab === key;
+        b.classList.toggle('is-active', active);
+        b.classList.toggle('bg-indigo-600', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-indigo-600', active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('text-slate-700', !active);
+        b.classList.toggle('border-slate-200', !active);
       });
+      tabPanels.forEach(p => p.classList.toggle('hidden', p.dataset.studioPanel !== key));
+      updateStudioChromeForTab(key);
+    }
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => activateStudioTab(btn.dataset.studioTab));
     });
 
     // ---- TAB 1: Images -> Image ----
@@ -18916,12 +18959,20 @@
       });
     }
 
-    // ---- TAB 5: Cloud Office / File Conversion (Supabase Edge Function) ----
+    // ---- TAB 5: Cloud Office / File Conversion (Direct Upload import/upload via Supabase Edge Function) ----
     const CLOUD_ENDPOINT = 'https://jgaphrwdhfyfnmfwzktz.supabase.co/functions/v1/convert-file';
-    const MAX_CLOUD_BYTES = 15 * 1024 * 1024;
+    const MAX_CLOUD_BYTES = 50 * 1024 * 1024;
+    const CLOUD_HISTORY_KEY = 'tahadri_cloud_history_v1';
+    const MAX_CLOUD_HISTORY = 5;
+    const IMAGE_EXT_RE = /^(png|jpe?g|webp|bmp|gif|avif|ico|tiff?|heic|heif|svg)$/i;
+    const POLL_INTERVAL_MS = 2000;
+    const MAX_POLL_ATTEMPTS = 90;
+
     const cCreditsBadge = document.getElementById('sCloudCreditsBadge');
     const cRefreshCreditsBtn = document.getElementById('sCloudRefreshCreditsBtn');
     const cFileInput = document.getElementById('sCloudFileInput');
+    const cImageNotice = document.getElementById('sCloudImageNotice');
+    const cGoImgTabBtn = document.getElementById('sCloudGoImgTabBtn');
     const cFileMeta = document.getElementById('sCloudFileMeta');
     const cFileName = document.getElementById('sCloudFileName');
     const cFileSize = document.getElementById('sCloudFileSize');
@@ -18929,7 +18980,10 @@
     const cFormatSelect = document.getElementById('sCloudFormatSelect');
     const cCustomFormat = document.getElementById('sCloudCustomFormat');
     const cConvertBtn = document.getElementById('sCloudConvertBtn');
+    const cActionHint = document.getElementById('sCloudActionHint');
     const cLoadingBox = document.getElementById('sCloudLoadingBox');
+    const cLoadingTitle = document.getElementById('sCloudLoadingTitle');
+    const cLoadingSub = document.getElementById('sCloudLoadingSub');
     const cErrorBox = document.getElementById('sCloudErrorBox');
     const cResultBox = document.getElementById('sCloudResultBox');
     const cResultName = document.getElementById('sCloudResultName');
@@ -18937,11 +18991,15 @@
     const cDownloadBtn = document.getElementById('sCloudDownloadBtn');
     const cShareBtn = document.getElementById('sCloudShareBtn');
     const cChromeBtn = document.getElementById('sCloudChromeBtn');
+    const cHistoryBox = document.getElementById('sCloudHistoryBox');
+    const cHistoryList = document.getElementById('sCloudHistoryList');
 
     let cSelectedFile = null;
     let cLastResult = null;
     let cCreditsLoadedOnce = false;
+    let cRemainingCredits = null;
     let cIsConverting = false;
+    let cSessionHistory = [];
 
     function isSafeHttpUrl(url) {
       try {
@@ -18967,6 +19025,43 @@
       }
     }
 
+    function normalizeFormatExt(val) {
+      const cleaned = String(val || '').replace(/\s+/g, '').replace(/^\.+/, '').toLowerCase();
+      if (cleaned === 'jpeg') return 'jpg';
+      if (cleaned === 'tif') return 'tiff';
+      return cleaned;
+    }
+
+    function getFileExtension(name) {
+      const s = String(name || '');
+      const idx = s.lastIndexOf('.');
+      if (idx <= 0 || idx === s.length - 1) return '';
+      return normalizeFormatExt(s.slice(idx + 1));
+    }
+
+    function cleanCustomFormatValue(raw) {
+      return String(raw || '').replace(/\s+/g, '').replace(/^\.+/, '').toLowerCase();
+    }
+
+    function getTargetFormat() {
+      const custom = cleanCustomFormatValue(cCustomFormat ? cCustomFormat.value : '');
+      if (custom) return custom;
+      return cleanCustomFormatValue(cFormatSelect ? cFormatSelect.value : 'pdf') || 'pdf';
+    }
+
+    function isImageFile(file) {
+      if (!file) return false;
+      if (file.type && /^image\//i.test(file.type)) return true;
+      return IMAGE_EXT_RE.test(getFileExtension(file.name));
+    }
+
+    function setCloudLoading(visible, title, sub) {
+      if (!cLoadingBox) return;
+      if (title && cLoadingTitle) cLoadingTitle.textContent = title;
+      if (sub && cLoadingSub) cLoadingSub.textContent = sub;
+      cLoadingBox.classList.toggle('hidden', !visible);
+    }
+
     function showCloudError(msg) {
       if (!cErrorBox) return;
       cErrorBox.textContent = msg || 'حدث خطأ غير متوقع أثناء التحويل السحابي، حاول مرة أخرى.';
@@ -18977,6 +19072,35 @@
       if (!cErrorBox) return;
       cErrorBox.textContent = '';
       cErrorBox.classList.add('hidden');
+    }
+
+    function updateCloudConvertState() {
+      if (!cConvertBtn) return;
+      const customRaw = cleanCustomFormatValue(cCustomFormat ? cCustomFormat.value : '');
+      const targetFmt = normalizeFormatExt(getTargetFormat());
+      const sourceExt = cSelectedFile ? getFileExtension(cSelectedFile.name) : '';
+      const sameFormat = Boolean(cSelectedFile && sourceExt && targetFmt && sourceExt === targetFmt);
+      const customInvalid = Boolean(customRaw && !/^[a-z0-9]{1,12}$/.test(customRaw));
+      const noCredits = cRemainingCredits === 0;
+      const fileTooBig = Boolean(cSelectedFile && cSelectedFile.size > MAX_CLOUD_BYTES);
+
+      const shouldDisable = cIsConverting || !cSelectedFile || sameFormat || noCredits || customInvalid || fileTooBig;
+      cConvertBtn.disabled = shouldDisable;
+
+      if (!cActionHint) return;
+      if (cIsConverting) {
+        cActionHint.textContent = 'جارٍ تنفيذ الطلب...';
+      } else if (noCredits) {
+        cActionHint.textContent = 'انتهى رصيد التحويلات السحابية اليومي (0 متبقي).';
+      } else if (!cSelectedFile) {
+        cActionHint.textContent = 'اختر ملفاً للبدء — يُرفع مباشرةً حتى 50 ميجابايت.';
+      } else if (customInvalid) {
+        cActionHint.textContent = 'الصيغة اليدوية غير صالحة — اكتب أحرفاً وأرقاماً فقط مثل mp3 أو docx.';
+      } else if (sameFormat) {
+        cActionHint.textContent = `صيغة الملف (${sourceExt.toUpperCase()}) مطابقة للصيغة المطلوبة — اختر صيغة أخرى.`;
+      } else {
+        cActionHint.textContent = `جاهز للتحويل إلى ${targetFmt.toUpperCase()}.`;
+      }
     }
 
     function extractCreditsInfo(data) {
@@ -18996,6 +19120,7 @@
     function renderCreditsBadge(info, fallbackText) {
       if (!cCreditsBadge) return;
       if (info) {
+        cRemainingCredits = info.remaining;
         cCreditsBadge.textContent = `المتبقي اليوم: ${info.remaining} / ${info.limit}`;
         cCreditsBadge.classList.toggle('is-empty', info.remaining <= 0);
         cCreditsBadge.classList.toggle('bg-red-50', info.remaining <= 0);
@@ -19009,6 +19134,83 @@
         cCreditsBadge.classList.remove('is-empty', 'bg-red-50', 'text-red-700', 'border-red-200');
         cCreditsBadge.classList.add('bg-indigo-50', 'text-indigo-800', 'border-indigo-200');
       }
+      updateCloudConvertState();
+    }
+
+    function loadCloudHistory() {
+      try {
+        const raw = window.sessionStorage.getItem(CLOUD_HISTORY_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          cSessionHistory = parsed
+            .filter(item => item && typeof item === 'object' && isSafeHttpUrl(item.url))
+            .slice(0, MAX_CLOUD_HISTORY);
+        }
+      } catch (_) {}
+    }
+
+    function saveCloudHistory() {
+      try {
+        window.sessionStorage.setItem(CLOUD_HISTORY_KEY, JSON.stringify(cSessionHistory.slice(0, MAX_CLOUD_HISTORY)));
+      } catch (_) {}
+    }
+
+    function renderCloudHistory() {
+      if (!cHistoryBox || !cHistoryList) return;
+      cHistoryList.innerHTML = '';
+      if (!cSessionHistory.length) {
+        cHistoryBox.classList.add('hidden');
+        return;
+      }
+      cSessionHistory.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'studio-cloud-history-item rounded-xl border border-slate-200 bg-white px-3 py-2 flex items-center justify-between gap-2.5';
+
+        const info = document.createElement('div');
+        info.className = 'min-w-0 flex-1';
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'text-xs font-extrabold studio-heading text-slate-800 truncate';
+        nameEl.setAttribute('dir', 'auto');
+        nameEl.textContent = item.filename || 'ملف محوّل';
+
+        const metaEl = document.createElement('div');
+        metaEl.className = 'text-[10.5px] font-bold studio-muted text-slate-500 mt-0.5';
+        const parts = [];
+        if (item.outputFormat) parts.push(String(item.outputFormat).toUpperCase());
+        if (item.size > 0) parts.push(fmtBytes(item.size));
+        metaEl.textContent = parts.join(' · ') || 'جاهز للتنزيل';
+
+        info.appendChild(nameEl);
+        info.appendChild(metaEl);
+
+        const dl = document.createElement('a');
+        dl.href = item.url;
+        dl.target = '_blank';
+        dl.rel = 'noopener noreferrer';
+        dl.setAttribute('download', item.filename || 'converted-file');
+        dl.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold whitespace-nowrap shrink-0 transition-colors';
+        dl.textContent = 'تنزيل';
+        dl.addEventListener('click', (e) => {
+          if (isInApp() && isAndroid() && typeof tcOpenWebViewModal === 'function') {
+            e.preventDefault();
+            tcOpenWebViewModal(item.url);
+          }
+        });
+
+        row.appendChild(info);
+        row.appendChild(dl);
+        cHistoryList.appendChild(row);
+      });
+      cHistoryBox.classList.remove('hidden');
+    }
+
+    function pushCloudHistory(entry) {
+      if (!entry || !isSafeHttpUrl(entry.url)) return;
+      cSessionHistory = [entry, ...cSessionHistory.filter(x => x.url !== entry.url)].slice(0, MAX_CLOUD_HISTORY);
+      saveCloudHistory();
+      renderCloudHistory();
     }
 
     async function postCloudEndpoint(payload, timeoutMs) {
@@ -19052,21 +19254,21 @@
 
     function mapCloudErrorArabic(status, data, err) {
       if (err && err.name === 'AbortError') {
-        return 'انتهت مهلة الاتصال أثناء التحويل السحابي. جرّب ملفاً أصغر أو حاول مرة أخرى.';
+        return 'انتهت مهلة الاتصال أثناء العملية السحابية. جرّب ملفاً أصغر أو حاول مرة أخرى.';
       }
       if (!navigator.onLine) {
         return 'لا يوجد اتصال بالإنترنت حالياً. تحقق من الشبكة وحاول مرة أخرى.';
       }
-      const rawMsg = String((data && (data.error || data.message || data.details)) || '').trim();
+      const rawMsg = String((data && (data.error || data.message || data.details || data.errorMessage)) || '').trim();
       const lower = rawMsg.toLowerCase();
       if (status === 429 || /quota|credit|limit|exhaust|daily|رصيد|حد/.test(lower)) {
         return 'انتهى رصيد التحويلات السحابية المجانية لهذا اليوم (10 تحويلات). يمكنك متابعة تحويل الصور وتعديل PDF محلياً وبلا حدود.';
       }
-      if (status === 413 || /too large|size|15\s*mb|حجم/.test(lower)) {
-        return 'حجم الملف أكبر من الحد المسموح (15 ميجابايت). اختر ملفاً أصغر وحاول مجدداً.';
+      if (status === 413 || /too large|size|50\s*mb|حجم/.test(lower)) {
+        return 'حجم الملف أكبر من الحد المسموح (50 ميجابايت). اختر ملفاً أصغر وحاول مجدداً.';
       }
       if (/unsupported|invalid format|cannot convert|not supported|format|صيغة|غير مدعوم/.test(lower) || status === 415) {
-        return 'صيغة الملف أو التحويل المطلوب غير مدعومة. جرّب صيغة أخرى مثل PDF أو DOCX أو JPG.';
+        return 'صيغة الملف أو التحويل المطلوب غير مدعومة. جرّب صيغة أخرى مثل PDF أو DOCX أو PPTX.';
       }
       if (status === 400 || status === 422) {
         if (/[\u0600-\u06FF]/.test(rawMsg)) return rawMsg;
@@ -19082,17 +19284,8 @@
       return 'تعذر إتمام التحويل السحابي حالياً، حاول مرة أخرى.';
     }
 
-    function readFileAsRawBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const result = String(reader.result || '');
-          const commaIdx = result.indexOf(',');
-          resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
-        };
-        reader.onerror = () => reject(new Error('تعذر قراءة الملف المختار.'));
-        reader.readAsDataURL(file);
-      });
+    function waitMs(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
     }
 
     function clearCloudSelection() {
@@ -19101,7 +19294,32 @@
       if (cFileMeta) cFileMeta.classList.add('hidden');
       if (cFileName) cFileName.textContent = '';
       if (cFileSize) cFileSize.textContent = '';
+      if (cImageNotice) cImageNotice.classList.add('hidden');
+      updateCloudConvertState();
     }
+
+    function showCloudResult(resObj) {
+      cLastResult = resObj;
+      if (cResultName) cResultName.textContent = resObj.filename;
+      if (cResultSize) {
+        cResultSize.textContent = resObj.size > 0
+          ? `حجم الملف الناتج: ${fmtBytes(resObj.size)}`
+          : `الصيغة الناتجة: ${String(resObj.outputFormat || '').toUpperCase()}`;
+      }
+      if (cDownloadBtn) {
+        cDownloadBtn.href = resObj.url;
+        cDownloadBtn.setAttribute('download', resObj.filename);
+      }
+      if (cShareBtn) cShareBtn.classList.toggle('hidden', !navigator.share);
+      if (cChromeBtn) {
+        const showChrome = isInApp() && isAndroid() && /^https?:\/\//i.test(resObj.url);
+        cChromeBtn.classList.toggle('hidden', !showChrome);
+      }
+      if (cResultBox) cResultBox.classList.remove('hidden');
+    }
+
+    loadCloudHistory();
+    renderCloudHistory();
 
     if (cRefreshCreditsBtn) {
       cRefreshCreditsBtn.addEventListener('click', () => fetchCloudCredits(true));
@@ -19109,7 +19327,32 @@
 
     const cloudTabBtn = modal.querySelector('[data-studio-tab="cloud"]');
     if (cloudTabBtn) {
-      cloudTabBtn.addEventListener('click', () => fetchCloudCredits(false));
+      cloudTabBtn.addEventListener('click', () => {
+        fetchCloudCredits(false);
+        updateCloudConvertState();
+      });
+    }
+
+    if (cGoImgTabBtn) {
+      cGoImgTabBtn.addEventListener('click', () => activateStudioTab('img2img'));
+    }
+
+    if (cFormatSelect) {
+      cFormatSelect.addEventListener('change', () => {
+        hideCloudError();
+        updateCloudConvertState();
+      });
+    }
+
+    if (cCustomFormat) {
+      cCustomFormat.addEventListener('input', () => {
+        const cleaned = cleanCustomFormatValue(cCustomFormat.value);
+        if (cCustomFormat.value !== cleaned) {
+          cCustomFormat.value = cleaned;
+        }
+        hideCloudError();
+        updateCloudConvertState();
+      });
     }
 
     if (cFileInput) {
@@ -19123,13 +19366,15 @@
         }
         if (file.size > MAX_CLOUD_BYTES) {
           clearCloudSelection();
-          showCloudError(`حجم الملف (${fmtBytes(file.size)}) يتجاوز الحد الأقصى المسموح وهو 15 ميجابايت.`);
+          showCloudError(`حجم الملف (${fmtBytes(file.size)}) يتجاوز الحد الأقصى المسموح وهو 50 ميجابايت.`);
           return;
         }
         cSelectedFile = file;
         if (cFileName) cFileName.textContent = file.name;
         if (cFileSize) cFileSize.textContent = fmtBytes(file.size);
         if (cFileMeta) cFileMeta.classList.remove('hidden');
+        if (cImageNotice) cImageNotice.classList.toggle('hidden', !isImageFile(file));
+        updateCloudConvertState();
       });
     }
 
@@ -19194,83 +19439,148 @@
 
         if (!cSelectedFile) {
           showCloudError('اختر ملفاً أولاً قبل بدء التحويل.');
+          updateCloudConvertState();
           return;
         }
         if (cSelectedFile.size > MAX_CLOUD_BYTES) {
-          showCloudError(`حجم الملف (${fmtBytes(cSelectedFile.size)}) يتجاوز الحد الأقصى المسموح وهو 15 ميجابايت.`);
+          showCloudError(`حجم الملف (${fmtBytes(cSelectedFile.size)}) يتجاوز الحد الأقصى المسموح وهو 50 ميجابايت.`);
+          updateCloudConvertState();
+          return;
+        }
+        if (cRemainingCredits === 0) {
+          showCloudError('انتهى رصيد التحويلات السحابية المجانية لهذا اليوم (10 تحويلات).');
+          updateCloudConvertState();
           return;
         }
 
-        const rawCustom = String((cCustomFormat && cCustomFormat.value) || '').trim().replace(/^\.+/, '').toLowerCase();
-        let outputFormat = rawCustom || String((cFormatSelect && cFormatSelect.value) || 'pdf').trim().toLowerCase();
+        const customCleaned = cleanCustomFormatValue(cCustomFormat ? cCustomFormat.value : '');
+        if (cCustomFormat && cCustomFormat.value !== customCleaned) {
+          cCustomFormat.value = customCleaned;
+        }
+        const outputFormat = customCleaned || cleanCustomFormatValue(cFormatSelect ? cFormatSelect.value : 'pdf') || 'pdf';
         if (!/^[a-z0-9]{1,12}$/.test(outputFormat)) {
           showCloudError('الصيغة المكتوبة غير صالحة. أدخل امتداداً مثل pdf أو docx أو mp3 أو tiff.');
+          updateCloudConvertState();
+          return;
+        }
+        const srcExt = getFileExtension(cSelectedFile.name);
+        if (srcExt && srcExt === normalizeFormatExt(outputFormat)) {
+          showCloudError(`صيغة الملف (${srcExt.toUpperCase()}) مطابقة للصيغة المطلوبة. اختر صيغة مختلفة.`);
+          updateCloudConvertState();
           return;
         }
 
         cIsConverting = true;
-        cConvertBtn.disabled = true;
-        if (cLoadingBox) cLoadingBox.classList.remove('hidden');
+        updateCloudConvertState();
+        setCloudLoading(true, 'جارٍ رفع الملف...', 'يتم تجهيز مساحة رفع آمنة ومباشرة عبر اتصال مشفّر.');
 
         try {
-          const fileBase64 = await readFileAsRawBase64(cSelectedFile);
-          if (!fileBase64) {
-            throw new Error('تعذر قراءة بيانات الملف المختار.');
-          }
-          const res = await postCloudEndpoint({
-            filename: cSelectedFile.name,
-            outputFormat,
-            fileBase64
-          }, 120000);
-
-          const data = await res.json().catch(() => ({}));
-          const updatedCredits = extractCreditsInfo(data);
-          if (updatedCredits) {
-            renderCreditsBadge(updatedCredits);
+          // 1) Start job and obtain direct upload URL + form parameters
+          const startRes = await postCloudEndpoint({
+            action: 'start',
+            outputFormat
+          }, 30000);
+          const startData = await startRes.json().catch(() => ({}));
+          const startCredits = extractCreditsInfo(startData);
+          if (startCredits) {
+            renderCreditsBadge(startCredits);
             cCreditsLoadedOnce = true;
           }
-
-          if (!res.ok || data.error) {
-            showCloudError(mapCloudErrorArabic(res.status, data, null));
+          if (!startRes.ok || startData.error) {
+            showCloudError(mapCloudErrorArabic(startRes.status, startData, null));
             return;
           }
 
-          const downloadUrl = data.downloadUrl || data.url || data.fileUrl || '';
+          const jobId = startData.jobId || startData.id || '';
+          const uploadUrl = startData.uploadUrl || '';
+          const uploadParameters = startData.uploadParameters;
+          if (!jobId || !isSafeHttpUrl(uploadUrl) || !uploadParameters || typeof uploadParameters !== 'object') {
+            showCloudError('تعذر تجهيز رابط الرفع المباشر من الخادم السحابي. حاول مرة أخرى.');
+            return;
+          }
+
+          // 2) Build FormData: append ALL uploadParameters FIRST, then file LAST
+          const formData = new FormData();
+          Object.keys(uploadParameters).forEach(key => {
+            const val = uploadParameters[key];
+            if (val !== undefined && val !== null) {
+              formData.append(key, String(val));
+            }
+          });
+          formData.append('file', cSelectedFile);
+
+          setCloudLoading(true, 'جارٍ رفع الملف...', `جارٍ رفع ${cSelectedFile.name} (${fmtBytes(cSelectedFile.size)}) مباشرةً...`);
+          const uploadRes = await fetch(uploadUrl, {
+            method: 'POST',
+            body: formData
+          });
+          if (!uploadRes.ok) {
+            showCloudError(uploadRes.status === 413
+              ? 'حجم الملف أكبر من الحد المسموح (50 ميجابايت).'
+              : 'تعذر رفع الملف إلى خادم التحويل السحابي. تحقق من الإنترنت وحاول مرة أخرى.');
+            return;
+          }
+
+          // 3) Poll status every 2 seconds
+          setCloudLoading(true, 'جارٍ التحويل السحابي...', 'يرجى الانتظار بضع ثوانٍ وعدم إغلاق النافذة.');
+          let finishedData = null;
+          for (let attempt = 0; attempt < MAX_POLL_ATTEMPTS; attempt++) {
+            await waitMs(POLL_INTERVAL_MS);
+            const statusRes = await postCloudEndpoint({
+              action: 'status',
+              jobId
+            }, 25000);
+            const statusData = await statusRes.json().catch(() => ({}));
+            if (!statusRes.ok) {
+              showCloudError(mapCloudErrorArabic(statusRes.status, statusData, null));
+              return;
+            }
+            const statusVal = String(statusData.status || '').toLowerCase();
+            if (statusVal === 'finished') {
+              finishedData = statusData;
+              break;
+            }
+            if (statusVal === 'error' || statusVal === 'failed' || statusData.error) {
+              showCloudError(mapCloudErrorArabic(400, statusData, null));
+              return;
+            }
+          }
+
+          if (!finishedData) {
+            showCloudError('استغرق التحويل السحابي وقتاً أطول من المعتاد. حاول مرة أخرى بعد قليل.');
+            return;
+          }
+
+          const downloadUrl = finishedData.downloadUrl || finishedData.url || finishedData.fileUrl || '';
           if (!isSafeHttpUrl(downloadUrl)) {
-            showCloudError('اكتمل الطلب لكن لم يُرجع رابط تنزيل صالح. حاول مرة أخرى.');
+            showCloudError('انتهى التحويل لكن لم يُرجع رابط تنزيل صالح. حاول مرة أخرى.');
             return;
           }
 
-          const outName = String(data.filename || data.fileName || data.outputFilename || `${baseName(cSelectedFile.name)}.${outputFormat}`);
-          const outSizeBytes = Number(data.size || data.fileSize || data.bytes || 0);
-          cLastResult = { url: downloadUrl, filename: outName, size: outSizeBytes };
-
-          if (cResultName) cResultName.textContent = outName;
-          if (cResultSize) cResultSize.textContent = outSizeBytes > 0 ? `حجم الملف الناتج: ${fmtBytes(outSizeBytes)}` : `الصيغة الناتجة: ${outputFormat.toUpperCase()}`;
-          if (cDownloadBtn) {
-            cDownloadBtn.href = downloadUrl;
-            cDownloadBtn.setAttribute('download', outName);
-          }
-          if (cShareBtn) cShareBtn.classList.toggle('hidden', !navigator.share);
-          if (cChromeBtn) {
-            const showChrome = isInApp() && isAndroid() && /^https?:\/\//i.test(downloadUrl);
-            cChromeBtn.classList.toggle('hidden', !showChrome);
-          }
-          if (cResultBox) cResultBox.classList.remove('hidden');
-
+          const outName = String(finishedData.filename || finishedData.fileName || finishedData.outputFilename || `${baseName(cSelectedFile.name)}.${outputFormat}`);
+          const outSizeBytes = Number(finishedData.size || finishedData.fileSize || finishedData.bytes || 0);
+          const resultObj = {
+            url: downloadUrl,
+            filename: outName,
+            size: outSizeBytes,
+            outputFormat,
+            createdAt: Date.now()
+          };
+          showCloudResult(resultObj);
+          pushCloudHistory(resultObj);
           notify(`تم تحويل الملف إلى ${outputFormat.toUpperCase()} ✓`);
-          if (!updatedCredits) {
-            fetchCloudCredits(true);
-          }
+          await fetchCloudCredits(true);
         } catch (err) {
           showCloudError(mapCloudErrorArabic(0, null, err));
         } finally {
           cIsConverting = false;
-          cConvertBtn.disabled = false;
-          if (cLoadingBox) cLoadingBox.classList.add('hidden');
+          setCloudLoading(false);
+          updateCloudConvertState();
         }
       });
     }
+
+    updateCloudConvertState();
 
     // Auto-open if redirected into Chrome with ?open=studio
     try {
