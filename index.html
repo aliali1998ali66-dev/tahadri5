@@ -21826,7 +21826,15 @@
         })
       );
 
-      card.append(top, thumbWrap, actRow1, actRow2, actRow3);
+      const previewBtn = mkMiniBtn(
+        'معاينة',
+        'معاينة الصفحة كاملة مع التكبير والتنقل',
+        'w-full bg-sky-50 hover:bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-200 border border-sky-200 dark:border-sky-500/30',
+        false,
+        () => openPePageFullPreview(p, idx + 1)
+      );
+
+      card.append(top, thumbWrap, actRow1, actRow2, actRow3, previewBtn);
       return card;
     }
 
