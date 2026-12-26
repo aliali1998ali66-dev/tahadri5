@@ -711,16 +711,16 @@
       filter: brightness(1.08);
     }
 
-    /* Glowing Feature Portal Cards (8 cards: 4 top + 4 bottom evenly balanced) */
+    /* Glowing Feature Portal Cards (10 cards: 5 top + 5 bottom evenly balanced) */
     .tc-portal-grid {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 14px;
       margin-top: 18px;
     }
     .tc-portal-grid > .tc-portal-card,
     .tc-portal-grid > .tc-portal-card:nth-child(n+5) {
-      grid-column: span 3;
+      grid-column: span 1;
     }
 
     .tc-portal-card {
@@ -857,6 +857,105 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34), 0 0 24px rgba(139, 92, 246, 0.28);
     }
     .tc-card-reader:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), 0 0 34px rgba(56, 189, 248, 0.48); }
+
+    .tc-card-studio {
+      background: radial-gradient(circle at 50% 0%, rgba(192, 132, 252, 0.40), transparent 64%), linear-gradient(165deg, rgba(46, 26, 98, 0.90), rgba(16, 28, 72, 0.96));
+      border: 1px solid rgba(125, 211, 252, 0.62);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34), 0 0 24px rgba(56, 189, 248, 0.26);
+    }
+    .tc-card-studio:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), 0 0 34px rgba(168, 85, 247, 0.50); }
+
+    /* Converter Studio Modal & Prep Audio Controls (Light + Dark) */
+    #converterStudioModal .studio-shell {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+    html.dark #converterStudioModal .studio-shell {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: rgba(129, 140, 248, 0.30);
+    }
+    html.dark #converterStudioModal .studio-header,
+    html.dark #converterStudioModal .studio-tabs-bar,
+    html.dark #converterStudioModal .studio-footer {
+      border-color: rgba(148, 163, 184, 0.20) !important;
+    }
+    html.dark #converterStudioModal .studio-panel,
+    html.dark #converterStudioModal .studio-item {
+      background: #16223c !important;
+      border-color: rgba(148, 163, 184, 0.24) !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark #converterStudioModal .studio-dropzone {
+      background: rgba(30, 41, 82, 0.55) !important;
+      border-color: rgba(129, 140, 248, 0.52) !important;
+      color: #e2e8f0 !important;
+    }
+    html.dark #converterStudioModal input[type="text"],
+    html.dark #converterStudioModal input[type="number"],
+    html.dark #converterStudioModal select,
+    html.dark #converterStudioModal textarea {
+      background: #0b1224 !important;
+      border-color: rgba(148, 163, 184, 0.32) !important;
+      color: #f8fafc !important;
+    }
+    html.dark #converterStudioModal .studio-tab-btn:not(.is-active) {
+      background: rgba(30, 41, 59, 0.72) !important;
+      color: #cbd5e1 !important;
+      border-color: rgba(148, 163, 184, 0.24) !important;
+    }
+    html.dark #converterStudioModal .studio-muted {
+      color: #94a3b8 !important;
+    }
+    html.dark #converterStudioModal .studio-heading {
+      color: #f8fafc !important;
+    }
+    html.dark #converterStudioModal .studio-cloud-badge {
+      background: rgba(79, 70, 229, 0.28) !important;
+      border-color: rgba(129, 140, 248, 0.45) !important;
+      color: #e0e7ff !important;
+    }
+    html.dark #converterStudioModal .studio-cloud-badge.is-empty {
+      background: rgba(220, 38, 38, 0.24) !important;
+      border-color: rgba(248, 113, 113, 0.50) !important;
+      color: #fecaca !important;
+    }
+    html.dark #converterStudioModal .studio-cloud-loading {
+      background: rgba(49, 46, 129, 0.35) !important;
+      border-color: rgba(129, 140, 248, 0.42) !important;
+      color: #e0e7ff !important;
+    }
+    html.dark #converterStudioModal .studio-cloud-error {
+      background: rgba(127, 29, 29, 0.35) !important;
+      border-color: rgba(248, 113, 113, 0.45) !important;
+      color: #fecaca !important;
+    }
+    html.dark #converterStudioModal .studio-cloud-result {
+      background: rgba(6, 78, 59, 0.30) !important;
+      border-color: rgba(52, 211, 153, 0.42) !important;
+      color: #d1fae5 !important;
+    }
+    html.dark #converterStudioModal #sCloudFileMeta {
+      background: #0b1224 !important;
+      border-color: rgba(148, 163, 184, 0.28) !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark #converterStudioModal #sCloudRefreshCreditsBtn {
+      background: rgba(30, 41, 59, 0.85) !important;
+      border-color: rgba(148, 163, 184, 0.30) !important;
+      color: #e2e8f0 !important;
+    }
+    html.dark #prepAudioBar {
+      background: rgba(30, 27, 75, 0.85) !important;
+      border-color: rgba(129, 140, 248, 0.40) !important;
+      color: #e0e7ff !important;
+    }
+    html.dark #listenPrepBtn {
+      background: rgba(16, 185, 129, 0.16) !important;
+      border-color: rgba(52, 211, 153, 0.40) !important;
+      color: #6ee7b7 !important;
+    }
 
     html:not(.dark) .tc-portal-card {
       color: #ffffff;
@@ -3879,6 +3978,10 @@
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2 6.5A2.5 2.5 0 014.5 4H10a2 2 0 012 2v14a2.5 2.5 0 00-2-1.5H4.5A2.5 2.5 0 012 16V6.5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 6.5A2.5 2.5 0 0019.5 4H14a2 2 0 00-2 2v14a2.5 2.5 0 012-1.5h5.5A2.5 2.5 0 0022 16V6.5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 4v7l1.5-1.2L19 11V4"/></svg>
         <span>قارئ تحضيري</span>
       </a>
+      <button id="sidebarStudioBtn" type="button" class="tc-nav-link">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h14M17 8l4 4m0 0l-4 4"/></svg>
+        <span>استوديو التحويل</span>
+      </button>
       <button id="sidebarSettingsBtn" type="button" class="tc-nav-link">
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         <span>الإعدادات</span>
@@ -4219,6 +4322,57 @@
           <div class="tc-portal-desc">تصفّح الكتب بسرعة بدون تحميل</div>
           <span class="tc-portal-btn">افتح القارئ ←</span>
         </a>
+
+        <!-- استوديو التحويل -->
+        <button id="portalStudioCard" type="button" class="tc-portal-card tc-card-studio">
+          <div class="tc-portal-icon" aria-hidden="true">
+            <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="gStudioDoc" x1="8" y1="20" x2="29" y2="45" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f0abfc" stop-opacity="0.95"/>
+                  <stop offset="0.55" stop-color="#a78bfa" stop-opacity="0.88"/>
+                  <stop offset="1" stop-color="#64748b" stop-opacity="0.82"/>
+                </linearGradient>
+                <linearGradient id="gStudioImgFrame" x1="34" y1="20" x2="57" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#bae6fd" stop-opacity="0.95"/>
+                  <stop offset="0.55" stop-color="#38bdf8" stop-opacity="0.88"/>
+                  <stop offset="1" stop-color="#6366f1" stop-opacity="0.88"/>
+                </linearGradient>
+                <linearGradient id="gStudioMount" x1="36" y1="30" x2="53" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#e0f2fe"/>
+                  <stop offset="0.5" stop-color="#67e8f9"/>
+                  <stop offset="1" stop-color="#a78bfa"/>
+                </linearGradient>
+                <linearGradient id="gStudioArrowTop" x1="18" y1="10" x2="45" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#e879f9"/>
+                  <stop offset="0.55" stop-color="#818cf8"/>
+                  <stop offset="1" stop-color="#38bdf8"/>
+                </linearGradient>
+                <linearGradient id="gStudioArrowBot" x1="45" y1="46" x2="18" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38bdf8"/>
+                  <stop offset="0.55" stop-color="#818cf8"/>
+                  <stop offset="1" stop-color="#e879f9"/>
+                </linearGradient>
+              </defs>
+              <!-- السهم العلوي المنحني -->
+              <path d="M21 15.5c5.8-5.5 14.5-6.2 21-2l2.1-2.5 2.4 7.7-8-.4 1.8-2.2c-5.2-3.1-11.8-2.6-16.2 1.6-1.2 1.1-3.1.9-3.1-.2 0-.6.1-1.3 0-2z" fill="url(#gStudioArrowTop)" stroke="#e0f2fe" stroke-width="0.9" stroke-linejoin="round"/>
+              <!-- السهم السفلي المنحني -->
+              <path d="M43 48.5c-5.8 5.5-14.5 6.2-21 2l-2.1 2.5-2.4-7.7 8 .4-1.8 2.2c5.2 3.1 11.8 2.6 16.2-1.6 1.2-1.1 3.1-.9 3.1.2 0 .6-.1 1.3 0 2z" fill="url(#gStudioArrowBot)" stroke="#fae8ff" stroke-width="0.9" stroke-linejoin="round"/>
+              <!-- ورقة المستند اليسرى -->
+              <path d="M9 24.5a3.5 3.5 0 013.5-3.5H23l6 6v14.5A3.5 3.5 0 0125.5 45h-13A3.5 3.5 0 019 41.5v-17z" fill="url(#gStudioDoc)" stroke="#fae8ff" stroke-width="1.25" stroke-linejoin="round"/>
+              <path d="M23 21v4.5a1.5 1.5 0 001.5 1.5H29" fill="rgba(255,255,255,0.4)" stroke="#fae8ff" stroke-width="1.1" stroke-linejoin="round"/>
+              <path d="M13.5 29h7M13.5 33.5h11M13.5 38h8.5" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1.9" stroke-linecap="round"/>
+              <!-- إطار الصورة الأيمن -->
+              <rect x="35" y="21.5" width="20" height="22" rx="4" fill="url(#gStudioImgFrame)" stroke="#e0f2fe" stroke-width="1.35"/>
+              <rect x="37.5" y="24" width="15" height="17" rx="2.5" fill="rgba(30,27,75,0.35)" stroke="rgba(255,255,255,0.4)" stroke-width="0.9"/>
+              <circle cx="48.5" cy="28" r="2.2" fill="#f5d0fe"/>
+              <path d="M37.5 39.2l4.8-6.4 3.4 3.6 2.8-2.6 4 5.4v1.8h-15v-1.8z" fill="url(#gStudioMount)"/>
+            </svg>
+          </div>
+          <div class="tc-portal-title">استوديو التحويل</div>
+          <div class="tc-portal-desc">حوّل الصور والملفات وPDF بكل الصيغ مجاناً</div>
+          <span class="tc-portal-btn">ابدأ التحويل ←</span>
+        </button>
       </div>
 
       <!-- صف العرض السفلي: إحصائيات حقيقية + بانر تحفيزي + أخبار وملاحظات حية -->
@@ -4316,6 +4470,9 @@
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900">تحاضير الأسبوع</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
+          <button id="listenPrepBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer">
+            <span>اسمع التحاضير 🔊</span>
+          </button>
           <button id="toggleNoticeBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer">
             <svg class="w-4 h-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -4328,6 +4485,19 @@
             </svg>
             <span>عدل التحاضير</span>
           </button>
+        </div>
+      </div>
+
+      <!-- شريط التحكم الصوتي عند قراءة التحاضير -->
+      <div id="prepAudioBar" class="hidden mb-4 px-4 py-2.5 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-950 flex flex-wrap items-center justify-between gap-2.5 shadow-sm">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+          <span id="prepAudioStatus" class="text-xs font-extrabold truncate">جارٍ قراءة التحاضير...</span>
+          <span id="prepAudioVoice" class="text-[10.5px] font-bold opacity-75 hidden sm:inline truncate"></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="prepAudioPauseBtn" type="button" class="px-3 py-1 rounded-lg bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold cursor-pointer">إيقاف مؤقت</button>
+          <button id="prepAudioStopBtn" type="button" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">إيقاف</button>
         </div>
       </div>
 
@@ -17705,6 +17875,1577 @@
     }
 
     restoreSavedPageState();
+  })();
+  </script>
+
+  <!-- ===== استوديو التحويل المجاني (100% داخل المتصفح بدون رفع للسيرفر) ===== -->
+  <div id="converterStudioModal" class="hidden fixed inset-0 z-[105] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="studio-shell rounded-3xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden" dir="rtl">
+      <!-- Header -->
+      <div class="studio-header px-4 sm:px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3 shrink-0 bg-gradient-to-l from-indigo-700 via-violet-700 to-sky-700 text-white">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-base sm:text-lg font-black truncate">استوديو التحويل</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/30 text-[10.5px] font-bold whitespace-nowrap">100% داخل متصفحك</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-indigo-100 font-semibold mt-0.5 truncate">تحويل مجاني وفوري بدون رفع أي ملف إلى السيرفر</p>
+        </div>
+        <button id="closeStudioModalBtn" type="button" aria-label="إغلاق" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xl font-bold flex items-center justify-center shrink-0 cursor-pointer transition-colors">×</button>
+      </div>
+
+      <!-- In-App WebView Banner -->
+      <div id="studioWebViewBanner" class="hidden px-4 py-2.5 bg-amber-50 border-b border-amber-200 text-amber-950 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-bold shrink-0">
+        <span>أنت داخل متصفح تطبيق — للتنزيل المباشر بكل حرية افتح الأداة في Chrome أو شارك الملف الناتج.</span>
+        <button id="studioOpenInChromeBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold whitespace-nowrap cursor-pointer">فتح في Chrome</button>
+      </div>
+
+      <!-- Tabs Bar -->
+      <div class="studio-tabs-bar px-3 sm:px-5 py-3 border-b border-slate-200 flex flex-wrap gap-2 shrink-0 bg-slate-50/70 dark:bg-slate-900/60">
+        <button type="button" data-studio-tab="img2img" class="studio-tab-btn is-active px-3.5 py-2 rounded-xl text-xs font-extrabold border border-indigo-600 bg-indigo-600 text-white cursor-pointer transition-all">صور ← صورة</button>
+        <button type="button" data-studio-tab="img2pdf" class="studio-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer transition-all">صور ← PDF</button>
+        <button type="button" data-studio-tab="pdf2img" class="studio-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer transition-all">PDF ← صور</button>
+        <button type="button" data-studio-tab="txt2pdf" class="studio-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer transition-all">نص ← PDF عربي</button>
+        <button type="button" data-studio-tab="cloud" class="studio-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer transition-all">ملفات Office / سحابي</button>
+      </div>
+
+      <!-- Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+        <!-- TAB 1: صور ← أي صيغة صورة -->
+        <div id="studioTabImg2Img" data-studio-panel="img2img" class="space-y-4">
+          <label class="studio-dropzone block rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/50 hover:bg-indigo-50 p-6 text-center cursor-pointer transition-colors">
+            <input id="sImg2ImgInput" type="file" accept="image/*" multiple class="hidden" />
+            <div class="text-sm font-black studio-heading text-indigo-900">اضغط لاختيار صورة أو عدة صور</div>
+            <div class="text-[11.5px] font-semibold studio-muted text-slate-500 mt-1">يدعم PNG وJPG وWebP وBMP وGIF وAVIF (إن دعمها المتصفح)</div>
+          </label>
+
+          <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-50 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+              <label for="sImg2ImgFormat" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">الصيغة المطلوبة</label>
+              <select id="sImg2ImgFormat" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                <option value="image/webp">WebP (الأفضل للويب)</option>
+                <option value="image/png">PNG (بدون فقدان)</option>
+                <option value="image/jpeg">JPG / JPEG</option>
+                <option value="image/bmp">BMP (24-bit)</option>
+                <option value="image/gif">GIF</option>
+                <option id="sAvifOption" value="image/avif">AVIF</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="sImg2ImgQuality" class="text-xs font-extrabold studio-heading text-slate-700">الجودة</label>
+                <span id="sImg2ImgQualityVal" class="text-xs font-black text-indigo-600 dark:text-indigo-300 tabular-nums">90%</span>
+              </div>
+              <input id="sImg2ImgQuality" type="range" min="10" max="100" step="1" value="90" class="w-full accent-indigo-600" />
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-extrabold studio-heading text-slate-700 pb-2 cursor-pointer">
+              <input id="sImg2ImgOriginalQuality" type="checkbox" class="w-4 h-4 rounded accent-indigo-600" />
+              <span>جودة أصلية (100%)</span>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="sImg2ImgConvertBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer disabled:opacity-50">تحويل الصور الآن</button>
+            <button id="sImg2ImgZipBtn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">تنزيل الكل (ZIP)</button>
+            <button id="sImg2ImgClearBtn" type="button" class="hidden px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">مسح القائمة</button>
+            <span id="sImg2ImgStatus" class="text-xs font-bold studio-muted text-slate-500"></span>
+          </div>
+
+          <div id="sImg2ImgList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- TAB 2: صور ← PDF -->
+        <div id="studioTabImg2Pdf" data-studio-panel="img2pdf" class="hidden space-y-4">
+          <label class="studio-dropzone block rounded-2xl border-2 border-dashed border-violet-300 bg-violet-50/50 hover:bg-violet-50 p-6 text-center cursor-pointer transition-colors">
+            <input id="sImg2PdfInput" type="file" accept="image/*" multiple class="hidden" />
+            <div class="text-sm font-black studio-heading text-violet-900">اضغط لإضافة صورة أو عدة صور</div>
+            <div class="text-[11.5px] font-semibold studio-muted text-slate-500 mt-1">يمكنك إعادة ترتيب الصفحات قبل تصدير ملف PDF واحد مرتّب</div>
+          </label>
+
+          <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-50 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="sImg2PdfOrient" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">اتجاه الصفحات</label>
+              <select id="sImg2PdfOrient" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                <option value="auto">تلقائي (حسب أبعاد الصورة)</option>
+                <option value="portrait">عمودي (A4)</option>
+                <option value="landscape">أفقي (A4)</option>
+              </select>
+            </div>
+            <div>
+              <label for="sImg2PdfMargin" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">الهوامش</label>
+              <select id="sImg2PdfMargin" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                <option value="0">بدون هوامش</option>
+                <option value="10">هامش ناعم (10 ملم)</option>
+              </select>
+            </div>
+            <div>
+              <label for="sImg2PdfName" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">اسم ملف PDF</label>
+              <input id="sImg2PdfName" type="text" value="تحضيري-صور" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="sImg2PdfExportBtn" type="button" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer disabled:opacity-50">تصدير وتنزيل PDF</button>
+            <button id="sImg2PdfClearBtn" type="button" class="hidden px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">مسح الصفحات</button>
+            <span id="sImg2PdfStatus" class="text-xs font-bold studio-muted text-slate-500"></span>
+          </div>
+
+          <div id="sImg2PdfList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- TAB 3: PDF ← صور -->
+        <div id="studioTabPdf2Img" data-studio-panel="pdf2img" class="hidden space-y-4">
+          <label class="studio-dropzone block rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50/50 hover:bg-sky-50 p-6 text-center cursor-pointer transition-colors">
+            <input id="sPdf2ImgInput" type="file" accept="application/pdf,.pdf" class="hidden" />
+            <div class="text-sm font-black studio-heading text-sky-900">اضغط لاختيار ملف PDF</div>
+            <div id="sPdf2ImgFileLabel" class="text-[11.5px] font-semibold studio-muted text-slate-500 mt-1">سيتم تحويل جميع الصفحات إلى صور عالية الجودة داخل متصفحك</div>
+          </label>
+
+          <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-50 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+              <label for="sPdf2ImgFormat" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">صيغة الصور</label>
+              <select id="sPdf2ImgFormat" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                <option value="image/webp">WebP</option>
+                <option value="image/png">PNG</option>
+                <option value="image/jpeg">JPG</option>
+              </select>
+            </div>
+            <div>
+              <label for="sPdf2ImgScale" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">الدقة</label>
+              <select id="sPdf2ImgScale" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                <option value="1.5">عادية (1.5×)</option>
+                <option value="2" selected>عالية (2×)</option>
+                <option value="3">فائقة (3×)</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="sPdf2ImgQuality" class="text-xs font-extrabold studio-heading text-slate-700">جودة الضغط</label>
+                <span id="sPdf2ImgQualityVal" class="text-xs font-black text-sky-600 dark:text-sky-300 tabular-nums">90%</span>
+              </div>
+              <input id="sPdf2ImgQuality" type="range" min="10" max="100" step="1" value="90" class="w-full accent-sky-600" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="sPdf2ImgConvertBtn" type="button" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer disabled:opacity-50">تحويل PDF إلى صور</button>
+            <button id="sPdf2ImgZipBtn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">تنزيل جميع الصفحات (ZIP)</button>
+            <span id="sPdf2ImgStatus" class="text-xs font-bold studio-muted text-slate-500"></span>
+          </div>
+
+          <div id="sPdf2ImgProgressWrap" class="hidden w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div id="sPdf2ImgProgressBar" class="h-full bg-gradient-to-l from-sky-500 to-indigo-600 transition-all duration-200" style="width: 0%;"></div>
+          </div>
+
+          <div id="sPdf2ImgGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- TAB 4: نص ← PDF عربي مرتّب -->
+        <div id="studioTabTxt2Pdf" data-studio-panel="txt2pdf" class="hidden space-y-4">
+          <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-50 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="sTxt2PdfTitle" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">عنوان المستند (اختياري)</label>
+              <input id="sTxt2PdfTitle" type="text" placeholder="مثال: ملخص التاريخ — الفصل الأول" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900" />
+            </div>
+            <div>
+              <label for="sTxt2PdfSize" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">حجم الخط</label>
+              <select id="sTxt2PdfSize" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                <option value="14">صغير (14px)</option>
+                <option value="16" selected>متوسط (16px)</option>
+                <option value="19">كبير (19px)</option>
+              </select>
+            </div>
+            <div>
+              <label for="sTxt2PdfTheme" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">خلفية الصفحة</label>
+              <select id="sTxt2PdfTheme" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                <option value="white">أبيض نظيف</option>
+                <option value="cream">كريمي مريح للعين</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="sTxt2PdfBody" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">اكتب أو الصق النص العربي</label>
+            <textarea id="sTxt2PdfBody" rows="9" dir="rtl" placeholder="اكتب ملاحظاتك أو ملخصاتك هنا — سيتم تصديرها بخط Cairo واتجاه عربي RTL وبحروف متصلة صحيحة 100%..." class="w-full p-4 rounded-2xl border border-slate-300 bg-white text-sm font-semibold leading-relaxed text-slate-900 resize-y focus:border-indigo-600 focus:outline-none"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="sTxt2PdfExportBtn" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer disabled:opacity-50">تصدير وتنزيل PDF عربي</button>
+            <span id="sTxt2PdfStatus" class="text-xs font-bold studio-muted text-slate-500"></span>
+          </div>
+        </div>
+
+        <!-- TAB 5: ملفات Office / سحابي -->
+        <div id="studioTabCloud" data-studio-panel="cloud" class="hidden space-y-4">
+          <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-50 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="sCloudCreditsBadge" class="studio-cloud-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200">جارٍ التحقق من الرصيد...</span>
+              <button id="sCloudRefreshCreditsBtn" type="button" title="تحديث الرصيد" aria-label="تحديث الرصيد" class="w-7 h-7 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold inline-flex items-center justify-center cursor-pointer transition-colors">↻</button>
+            </div>
+            <p class="text-[11px] sm:text-xs font-bold studio-muted text-slate-600 leading-relaxed">المجاني اليومي: 10 تحويلات سحابية (أما الصور وتعديل PDF فهي محلية وبلا حدود)</p>
+          </div>
+
+          <label class="studio-dropzone block rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/50 hover:bg-indigo-50 p-6 text-center cursor-pointer transition-colors">
+            <input id="sCloudFileInput" type="file" class="hidden" />
+            <div class="text-sm font-black studio-heading text-indigo-900">اضغط لاختيار ملف للتحويل السحابي</div>
+            <div class="text-[11.5px] font-semibold studio-muted text-slate-500 mt-1">مستندات Office، عروض، جداول، PDF، صور، صوت، فيديو، أو أرشيف — الحد الأقصى 15 ميجابايت</div>
+          </label>
+
+          <div id="sCloudFileMeta" class="hidden rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div id="sCloudFileName" dir="auto" class="text-xs sm:text-sm font-extrabold studio-heading text-slate-800 truncate"></div>
+              <div id="sCloudFileSize" class="text-[11px] font-bold studio-muted text-slate-500 mt-0.5"></div>
+            </div>
+            <button id="sCloudClearFileBtn" type="button" aria-label="إزالة الملف" title="إزالة الملف" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-700 font-extrabold text-sm flex items-center justify-center shrink-0 cursor-pointer">×</button>
+          </div>
+
+          <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-50 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="sCloudFormatSelect" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">الصيغة المطلوبة</label>
+              <select id="sCloudFormatSelect" dir="ltr" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 text-left">
+                <optgroup label="Documents — المستندات">
+                  <option value="pdf">PDF</option>
+                  <option value="docx">DOCX</option>
+                  <option value="doc">DOC</option>
+                  <option value="odt">ODT</option>
+                  <option value="rtf">RTF</option>
+                  <option value="txt">TXT</option>
+                  <option value="epub">EPUB</option>
+                </optgroup>
+                <optgroup label="Presentations &amp; Sheets — العروض والجداول">
+                  <option value="pptx">PPTX</option>
+                  <option value="ppt">PPT</option>
+                  <option value="xlsx">XLSX</option>
+                  <option value="xls">XLS</option>
+                  <option value="csv">CSV</option>
+                </optgroup>
+                <optgroup label="Images &amp; Media — الصور والوسائط">
+                  <option value="jpg">JPG</option>
+                  <option value="png">PNG</option>
+                  <option value="webp">WebP</option>
+                  <option value="svg">SVG</option>
+                  <option value="mp3">MP3</option>
+                  <option value="mp4">MP4</option>
+                  <option value="gif">GIF</option>
+                  <option value="zip">ZIP</option>
+                </optgroup>
+              </select>
+            </div>
+            <div>
+              <label for="sCloudCustomFormat" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">أو اكتب صيغة أخرى يدوياً (اختياري)</label>
+              <input id="sCloudCustomFormat" type="text" dir="ltr" maxlength="16" placeholder="m4a, tiff, mobi, avi..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 text-left focus:border-indigo-600 focus:outline-none" />
+              <div class="text-[10.5px] font-semibold studio-muted text-slate-500 mt-1">تدعم أي صيغة يدعمها CloudConvert — تتجاوز القائمة إذا كُتبت.</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="sCloudConvertBtn" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">تحويل الملف</button>
+            <span class="text-[11px] font-bold studio-muted text-slate-500">يتم الرفع والتحويل بأمان عبر الخادم السحابي.</span>
+          </div>
+
+          <div id="sCloudLoadingBox" class="studio-cloud-loading hidden rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-3.5 flex items-center gap-3 text-indigo-900">
+            <svg class="w-5 h-5 animate-spin shrink-0 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold">جارٍ التحويل السحابي...</div>
+              <div class="text-[11px] font-semibold opacity-80">يرجى الانتظار بضع ثوانٍ وعدم إغلاق النافذة.</div>
+            </div>
+          </div>
+
+          <div id="sCloudErrorBox" class="studio-cloud-error hidden rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm font-bold text-red-800 leading-relaxed"></div>
+
+          <div id="sCloudResultBox" class="studio-cloud-result hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-emerald-700 mb-0.5">تم التحويل بنجاح ✓</div>
+                <div id="sCloudResultName" dir="auto" class="text-sm font-black text-emerald-950 break-words"></div>
+                <div id="sCloudResultSize" class="text-[11px] font-bold text-emerald-800/80 mt-0.5"></div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a id="sCloudDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" download class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-colors">تنزيل الملف</a>
+              <button id="sCloudShareBtn" type="button" class="hidden px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-colors">مشاركة</button>
+              <button id="sCloudChromeBtn" type="button" class="hidden px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-colors">فتح في Chrome</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="studio-footer px-4 sm:px-6 py-3 border-t border-slate-200 flex items-center justify-between gap-2 text-[11px] font-bold studio-muted text-slate-500 shrink-0">
+        <span>جميع الملفات تُعالج محلياً على جهازك فقط.</span>
+        <button id="closeStudioFooterBtn" type="button" class="px-4 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== محرك استوديو التحويل (100% داخل المتصفح) ===== -->
+  <script id="tahadri-converter-studio-js">
+  (function () {
+    const modal = document.getElementById('converterStudioModal');
+    const portalBtn = document.getElementById('portalStudioCard');
+    const sidebarBtn = document.getElementById('sidebarStudioBtn');
+    const closeBtn = document.getElementById('closeStudioModalBtn');
+    const closeFooterBtn = document.getElementById('closeStudioFooterBtn');
+    const webViewBanner = document.getElementById('studioWebViewBanner');
+    const openInChromeBtn = document.getElementById('studioOpenInChromeBtn');
+    if (!modal) return;
+
+    const libPromises = {};
+    function loadScriptOnce(url, globalCheck) {
+      if (globalCheck()) return Promise.resolve();
+      if (libPromises[url]) return libPromises[url];
+      libPromises[url] = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = url;
+        s.async = true;
+        s.onload = () => {
+          if (globalCheck()) resolve();
+          else { delete libPromises[url]; reject(new Error('Library unavailable: ' + url)); }
+        };
+        s.onerror = () => { delete libPromises[url]; reject(new Error('Failed to load: ' + url)); };
+        document.head.appendChild(s);
+      });
+      return libPromises[url];
+    }
+
+    const ensureJsPdf = () => loadScriptOnce('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js', () => Boolean(window.jspdf && window.jspdf.jsPDF));
+    const ensureJsZip = () => loadScriptOnce('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js', () => typeof window.JSZip === 'function');
+    const ensurePdfJs = () => loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', () => Boolean(window.pdfjsLib)).then(() => {
+      if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+    });
+    const ensureHtml2Pdf = () => loadScriptOnce('https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js', () => typeof window.html2pdf === 'function');
+
+    function isInApp() {
+      if (typeof tcIsInAppBrowser === 'function') return tcIsInAppBrowser();
+      return /;\s*wv\b|FBAN|FBAV|FB_IAB|Messenger|Instagram|Telegram|WhatsApp|Viber|Discord|BytedanceWebview|TikTok|Snapchat|Line\//i.test(navigator.userAgent || '');
+    }
+    function isAndroid() {
+      if (typeof tcIsAndroidDevice === 'function') return tcIsAndroidDevice();
+      return /Android/i.test(navigator.userAgent || '');
+    }
+    function openStudioInChrome() {
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('open', 'studio');
+        const target = u.toString();
+        const clean = target.replace(/^https?:\/\//i, '');
+        const scheme = (u.protocol || 'https:').replace(':', '');
+        window.location.href = `intent://${clean}#Intent;scheme=${scheme};package=com.android.chrome;end`;
+      } catch (_) {}
+    }
+
+    function escapeHtmlSafe(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function fmtBytes(bytes) {
+      if (!bytes || bytes < 1024) return `${bytes || 0} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+    function extForMime(mime) {
+      if (mime === 'image/jpeg') return 'jpg';
+      if (mime === 'image/png') return 'png';
+      if (mime === 'image/webp') return 'webp';
+      if (mime === 'image/bmp') return 'bmp';
+      if (mime === 'image/gif') return 'gif';
+      if (mime === 'image/avif') return 'avif';
+      return 'png';
+    }
+    function baseName(name) {
+      return String(name || 'file').replace(/\.[^.]+$/, '') || 'file';
+    }
+    function notify(msg) {
+      if (typeof showToast === 'function') showToast(msg);
+    }
+
+    async function downloadBlobSafe(blob, filename) {
+      if (!blob) return;
+      if (isInApp()) {
+        if (webViewBanner) webViewBanner.classList.remove('hidden');
+        try {
+          const f = new File([blob], filename, { type: blob.type || 'application/octet-stream' });
+          if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [f] }))) {
+            await navigator.share({ files: [f], title: filename });
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+        if (isAndroid() && /^https?:\/\//i.test(window.location.href)) {
+          notify('اضغط «فتح في Chrome» بالأعلى للتنزيل المباشر');
+          return;
+        }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        try { a.remove(); URL.revokeObjectURL(url); } catch (_) {}
+      }, 1500);
+      notify(`تم تنزيل ${filename} ✓`);
+    }
+
+    // Pure JS 24-bit Windows BMP encoder
+    function encodeCanvasToBmpBlob(canvas) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const ctx = canvas.getContext('2d');
+      const imgData = ctx.getImageData(0, 0, w, h).data;
+      const rowStride = (w * 3 + 3) & ~3;
+      const pixelDataSize = rowStride * h;
+      const fileSize = 54 + pixelDataSize;
+      const buf = new ArrayBuffer(fileSize);
+      const dv = new DataView(buf);
+      dv.setUint8(0, 0x42); dv.setUint8(1, 0x4D); // BM
+      dv.setUint32(2, fileSize, true);
+      dv.setUint32(10, 54, true);
+      dv.setUint32(14, 40, true);
+      dv.setInt32(18, w, true);
+      dv.setInt32(22, -h, true); // top-down
+      dv.setUint16(26, 1, true);
+      dv.setUint16(28, 24, true);
+      dv.setUint32(34, pixelDataSize, true);
+      for (let y = 0; y < h; y++) {
+        let rowOff = 54 + y * rowStride;
+        for (let x = 0; x < w; x++) {
+          const si = (y * w + x) * 4;
+          const a = imgData[si + 3] / 255;
+          const r = Math.round(imgData[si] * a + 255 * (1 - a));
+          const g = Math.round(imgData[si + 1] * a + 255 * (1 - a));
+          const b = Math.round(imgData[si + 2] * a + 255 * (1 - a));
+          dv.setUint8(rowOff++, b);
+          dv.setUint8(rowOff++, g);
+          dv.setUint8(rowOff++, r);
+        }
+      }
+      return new Blob([buf], { type: 'image/bmp' });
+    }
+
+    // Pure JS valid GIF89a encoder (6x6x6 web-safe palette + uncompressed LZW blocks)
+    function encodeCanvasToGifBlob(canvas) {
+      const w = Math.min(canvas.width, 1600);
+      const h = Math.min(canvas.height, 1600);
+      let srcCanvas = canvas;
+      if (canvas.width !== w || canvas.height !== h) {
+        srcCanvas = document.createElement('canvas');
+        const scale = Math.min(1600 / canvas.width, 1600 / canvas.height);
+        srcCanvas.width = Math.max(1, Math.round(canvas.width * scale));
+        srcCanvas.height = Math.max(1, Math.round(canvas.height * scale));
+        srcCanvas.getContext('2d').drawImage(canvas, 0, 0, srcCanvas.width, srcCanvas.height);
+      }
+      const cw = srcCanvas.width;
+      const ch = srcCanvas.height;
+      const data = srcCanvas.getContext('2d').getImageData(0, 0, cw, ch).data;
+      const out = [];
+      const pushStr = s => { for (let i = 0; i < s.length; i++) out.push(s.charCodeAt(i)); };
+      const pushU16 = v => { out.push(v & 255, (v >> 8) & 255); };
+
+      // Header + Logical Screen Descriptor (256-color GCT)
+      pushStr('GIF89a');
+      pushU16(cw);
+      pushU16(ch);
+      out.push(0xF7, 0x00, 0x00);
+
+      // Global Color Table: 6x6x6 = 216 colors + 40 zero entries
+      for (let r = 0; r < 6; r++) {
+        for (let g = 0; g < 6; g++) {
+          for (let b = 0; b < 6; b++) {
+            out.push(r * 51, g * 51, b * 51);
+          }
+        }
+      }
+      for (let i = 216; i < 256; i++) out.push(0, 0, 0);
+
+      // Image Descriptor
+      out.push(0x2C);
+      pushU16(0); pushU16(0); pushU16(cw); pushU16(ch);
+      out.push(0x00);
+
+      // LZW data using 9-bit literal codes with periodic clear code (256)
+      const minCodeSize = 8;
+      const clearCode = 256;
+      const eoiCode = 257;
+      out.push(minCodeSize);
+
+      const bytes = [];
+      let bitBuf = 0;
+      let bitCount = 0;
+      const writeCode = code => {
+        bitBuf |= code << bitCount;
+        bitCount += 9;
+        while (bitCount >= 8) {
+          bytes.push(bitBuf & 255);
+          bitBuf >>= 8;
+          bitCount -= 8;
+        }
+      };
+
+      writeCode(clearCode);
+      let sinceClear = 0;
+      for (let i = 0; i < cw * ch; i++) {
+        const si = i * 4;
+        const a = data[si + 3] / 255;
+        const r = Math.min(255, Math.round(data[si] * a + 255 * (1 - a)));
+        const g = Math.min(255, Math.round(data[si + 1] * a + 255 * (1 - a)));
+        const b = Math.min(255, Math.round(data[si + 2] * a + 255 * (1 - a)));
+        const idx = Math.round(r / 51) * 36 + Math.round(g / 51) * 6 + Math.round(b / 51);
+        writeCode(idx);
+        sinceClear++;
+        if (sinceClear >= 250) {
+          writeCode(clearCode);
+          sinceClear = 0;
+        }
+      }
+      writeCode(eoiCode);
+      if (bitCount > 0) bytes.push(bitBuf & 255);
+
+      for (let i = 0; i < bytes.length; i += 255) {
+        const chunk = bytes.slice(i, i + 255);
+        out.push(chunk.length);
+        for (let j = 0; j < chunk.length; j++) out.push(chunk[j]);
+      }
+      out.push(0x00, 0x3B);
+      return new Blob([new Uint8Array(out)], { type: 'image/gif' });
+    }
+
+    function encodeCanvas(canvas, mime, quality) {
+      return new Promise((resolve, reject) => {
+        if (mime === 'image/bmp') {
+          try { resolve(encodeCanvasToBmpBlob(canvas)); } catch (e) { reject(e); }
+          return;
+        }
+        if (mime === 'image/gif') {
+          try { resolve(encodeCanvasToGifBlob(canvas)); } catch (e) { reject(e); }
+          return;
+        }
+        if (mime === 'image/jpeg') {
+          const tmp = document.createElement('canvas');
+          tmp.width = canvas.width;
+          tmp.height = canvas.height;
+          const tctx = tmp.getContext('2d');
+          tctx.fillStyle = '#ffffff';
+          tctx.fillRect(0, 0, tmp.width, tmp.height);
+          tctx.drawImage(canvas, 0, 0);
+          tmp.toBlob(b => b ? resolve(b) : reject(new Error('JPG encode failed')), mime, quality);
+          return;
+        }
+        canvas.toBlob(b => b ? resolve(b) : reject(new Error('Encode failed for ' + mime)), mime, quality);
+      });
+    }
+
+    function loadImageElement(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('تعذر قراءة الصورة: ' + file.name)); };
+        img.src = url;
+      });
+    }
+
+    // Check AVIF encoding support dynamically
+    const avifOpt = document.getElementById('sAvifOption');
+    const avifSupported = (() => {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 1; c.height = 1;
+        return c.toDataURL('image/avif').startsWith('data:image/avif');
+      } catch (_) { return false; }
+    })();
+    if (avifOpt) {
+      avifOpt.textContent = avifSupported ? 'AVIF (مدعوم)' : 'AVIF (غير مدعوم بهذا المتصفح)';
+      avifOpt.disabled = !avifSupported;
+    }
+
+    function openModal() {
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      const inApp = isInApp();
+      if (webViewBanner) webViewBanner.classList.toggle('hidden', !inApp);
+      if (openInChromeBtn) openInChromeBtn.classList.toggle('hidden', !(inApp && isAndroid() && /^https?:\/\//i.test(window.location.href)));
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+    if (portalBtn) portalBtn.addEventListener('click', openModal);
+    if (sidebarBtn) sidebarBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (closeFooterBtn) closeFooterBtn.addEventListener('click', closeModal);
+    if (openInChromeBtn) openInChromeBtn.addEventListener('click', openStudioInChrome);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    // Tabs switching
+    const tabBtns = Array.from(modal.querySelectorAll('[data-studio-tab]'));
+    const tabPanels = Array.from(modal.querySelectorAll('[data-studio-panel]'));
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.studioTab;
+        tabBtns.forEach(b => {
+          const active = b.dataset.studioTab === key;
+          b.classList.toggle('is-active', active);
+          b.classList.toggle('bg-indigo-600', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border-indigo-600', active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('text-slate-700', !active);
+          b.classList.toggle('border-slate-200', !active);
+        });
+        tabPanels.forEach(p => p.classList.toggle('hidden', p.dataset.studioPanel !== key));
+      });
+    });
+
+    // ---- TAB 1: Images -> Image ----
+    const i2iInput = document.getElementById('sImg2ImgInput');
+    const i2iFormat = document.getElementById('sImg2ImgFormat');
+    const i2iQuality = document.getElementById('sImg2ImgQuality');
+    const i2iQualityVal = document.getElementById('sImg2ImgQualityVal');
+    const i2iOriginal = document.getElementById('sImg2ImgOriginalQuality');
+    const i2iConvertBtn = document.getElementById('sImg2ImgConvertBtn');
+    const i2iZipBtn = document.getElementById('sImg2ImgZipBtn');
+    const i2iClearBtn = document.getElementById('sImg2ImgClearBtn');
+    const i2iStatus = document.getElementById('sImg2ImgStatus');
+    const i2iList = document.getElementById('sImg2ImgList');
+
+    let i2iFiles = [];
+    let i2iResults = [];
+
+    function syncI2IQualityUi() {
+      const orig = i2iOriginal && i2iOriginal.checked;
+      if (i2iQuality) i2iQuality.disabled = orig;
+      if (i2iQualityVal) i2iQualityVal.textContent = orig ? 'أصلية (100%)' : `${i2iQuality.value}%`;
+    }
+    if (i2iQuality) i2iQuality.addEventListener('input', syncI2IQualityUi);
+    if (i2iOriginal) i2iOriginal.addEventListener('change', syncI2IQualityUi);
+
+    function renderI2IList() {
+      i2iList.innerHTML = '';
+      if (i2iClearBtn) i2iClearBtn.classList.toggle('hidden', i2iFiles.length === 0);
+      if (i2iZipBtn) i2iZipBtn.classList.toggle('hidden', i2iResults.length < 2);
+      const source = i2iResults.length > 0 ? i2iResults : i2iFiles.map(f => ({ file: f, blob: null }));
+      source.forEach((entry, idx) => {
+        const card = document.createElement('div');
+        card.className = 'studio-item rounded-2xl border border-slate-200 bg-white p-3 flex items-center gap-3';
+        const thumbUrl = URL.createObjectURL(entry.blob || entry.file);
+        const img = document.createElement('img');
+        img.src = thumbUrl;
+        img.className = 'w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0';
+        img.onload = () => setTimeout(() => URL.revokeObjectURL(thumbUrl), 1000);
+        const info = document.createElement('div');
+        info.className = 'min-w-0 flex-1 space-y-0.5';
+        const name = entry.outName || entry.file.name;
+        const meta = entry.blob
+          ? `${fmtBytes(entry.file.size)} ← ${fmtBytes(entry.blob.size)}`
+          : `${fmtBytes(entry.file.size)} · جاهزة للتحويل`;
+        info.innerHTML = `<div class="text-xs font-extrabold truncate">${escapeHtmlSafe(name)}</div><div class="text-[11px] font-semibold studio-muted text-slate-500">${escapeHtmlSafe(meta)}</div>`;
+        card.appendChild(img);
+        card.appendChild(info);
+        if (entry.blob) {
+          const dlBtn = document.createElement('button');
+          dlBtn.type = 'button';
+          dlBtn.className = 'px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold shrink-0 cursor-pointer';
+          dlBtn.textContent = 'تنزيل';
+          dlBtn.addEventListener('click', () => downloadBlobSafe(entry.blob, entry.outName));
+          card.appendChild(dlBtn);
+        } else {
+          const rmBtn = document.createElement('button');
+          rmBtn.type = 'button';
+          rmBtn.className = 'px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 text-xs font-black cursor-pointer';
+          rmBtn.textContent = '×';
+          rmBtn.addEventListener('click', () => { i2iFiles.splice(idx, 1); i2iResults = []; renderI2IList(); });
+          card.appendChild(rmBtn);
+        }
+        i2iList.appendChild(card);
+      });
+    }
+
+    if (i2iInput) {
+      i2iInput.addEventListener('change', () => {
+        const picked = Array.from(i2iInput.files || []).filter(f => f.type.startsWith('image/') || /\.(png|jpe?g|webp|bmp|gif|avif)$/i.test(f.name));
+        if (picked.length) {
+          i2iFiles = i2iFiles.concat(picked);
+          i2iResults = [];
+          renderI2IList();
+          if (i2iStatus) i2iStatus.textContent = `تم اختيار ${i2iFiles.length} صورة`;
+        }
+        i2iInput.value = '';
+      });
+    }
+    if (i2iClearBtn) i2iClearBtn.addEventListener('click', () => { i2iFiles = []; i2iResults = []; i2iStatus.textContent = ''; renderI2IList(); });
+    if (i2iConvertBtn) {
+      i2iConvertBtn.addEventListener('click', async () => {
+        if (!i2iFiles.length) { notify('اختر صورة واحدة على الأقل أولاً'); return; }
+        const mime = i2iFormat.value;
+        if (mime === 'image/avif' && !avifSupported) { notify('صيغة AVIF غير مدعومة في هذا المتصفح'); return; }
+        const q = i2iOriginal.checked ? 1 : Math.max(0.1, Math.min(1, Number(i2iQuality.value) / 100));
+        const ext = extForMime(mime);
+        i2iConvertBtn.disabled = true;
+        i2iResults = [];
+        try {
+          for (let i = 0; i < i2iFiles.length; i++) {
+            i2iStatus.textContent = `جارٍ تحويل ${i + 1} من ${i2iFiles.length}...`;
+            const file = i2iFiles[i];
+            const img = await loadImageElement(file);
+            const canvas = document.createElement('canvas');
+            canvas.width = img.naturalWidth || img.width;
+            canvas.height = img.naturalHeight || img.height;
+            canvas.getContext('2d').drawImage(img, 0, 0);
+            const blob = await encodeCanvas(canvas, mime, q);
+            i2iResults.push({ file, blob, outName: `${baseName(file.name)}.${ext}` });
+          }
+          i2iStatus.textContent = `تم تحويل ${i2iResults.length} صورة بنجاح ✓`;
+          renderI2IList();
+        } catch (err) {
+          i2iStatus.textContent = 'تعذر تحويل إحدى الصور، حاول بصيغة أخرى.';
+          notify(i2iStatus.textContent);
+        } finally {
+          i2iConvertBtn.disabled = false;
+        }
+      });
+    }
+    if (i2iZipBtn) {
+      i2iZipBtn.addEventListener('click', async () => {
+        if (!i2iResults.length) return;
+        i2iZipBtn.disabled = true;
+        try {
+          await ensureJsZip();
+          const zip = new window.JSZip();
+          i2iResults.forEach((r, idx) => {
+            const safe = `${String(idx + 1).padStart(2, '0')}-${r.outName}`;
+            zip.file(safe, r.blob);
+          });
+          const zipBlob = await zip.generateAsync({ type: 'blob' });
+          await downloadBlobSafe(zipBlob, 'تحضيري-صور-محوّلة.zip');
+        } catch (_) {
+          notify('تعذر إنشاء ملف ZIP حالياً');
+        } finally {
+          i2iZipBtn.disabled = false;
+        }
+      });
+    }
+
+    // ---- TAB 2: Images -> PDF ----
+    const i2pInput = document.getElementById('sImg2PdfInput');
+    const i2pOrient = document.getElementById('sImg2PdfOrient');
+    const i2pMargin = document.getElementById('sImg2PdfMargin');
+    const i2pName = document.getElementById('sImg2PdfName');
+    const i2pExportBtn = document.getElementById('sImg2PdfExportBtn');
+    const i2pClearBtn = document.getElementById('sImg2PdfClearBtn');
+    const i2pStatus = document.getElementById('sImg2PdfStatus');
+    const i2pList = document.getElementById('sImg2PdfList');
+    let i2pFiles = [];
+
+    function renderI2PList() {
+      i2pList.innerHTML = '';
+      if (i2pClearBtn) i2pClearBtn.classList.toggle('hidden', i2pFiles.length === 0);
+      i2pFiles.forEach((file, idx) => {
+        const row = document.createElement('div');
+        row.className = 'studio-item rounded-2xl border border-slate-200 bg-white p-2.5 flex items-center gap-3';
+        const thumbUrl = URL.createObjectURL(file);
+        const img = document.createElement('img');
+        img.src = thumbUrl;
+        img.className = 'w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0';
+        img.onload = () => setTimeout(() => URL.revokeObjectURL(thumbUrl), 1000);
+        const badge = document.createElement('span');
+        badge.className = 'w-7 h-7 rounded-lg bg-violet-100 text-violet-700 text-xs font-black flex items-center justify-center shrink-0';
+        badge.textContent = String(idx + 1);
+        const info = document.createElement('div');
+        info.className = 'min-w-0 flex-1';
+        info.innerHTML = `<div class="text-xs font-extrabold truncate">${escapeHtmlSafe(file.name)}</div><div class="text-[10.5px] font-semibold studio-muted text-slate-500">صفحة ${idx + 1} · ${fmtBytes(file.size)}</div>`;
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-1 shrink-0';
+        const upBtn = document.createElement('button');
+        upBtn.type = 'button'; upBtn.title = 'أعلى'; upBtn.disabled = idx === 0;
+        upBtn.className = 'px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black disabled:opacity-35 cursor-pointer';
+        upBtn.textContent = '↑';
+        upBtn.addEventListener('click', () => { const t = i2pFiles[idx - 1]; i2pFiles[idx - 1] = i2pFiles[idx]; i2pFiles[idx] = t; renderI2PList(); });
+        const downBtn = document.createElement('button');
+        downBtn.type = 'button'; downBtn.title = 'أسفل'; downBtn.disabled = idx === i2pFiles.length - 1;
+        downBtn.className = 'px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black disabled:opacity-35 cursor-pointer';
+        downBtn.textContent = '↓';
+        downBtn.addEventListener('click', () => { const t = i2pFiles[idx + 1]; i2pFiles[idx + 1] = i2pFiles[idx]; i2pFiles[idx] = t; renderI2PList(); });
+        const rmBtn = document.createElement('button');
+        rmBtn.type = 'button'; rmBtn.title = 'حذف';
+        rmBtn.className = 'px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-black cursor-pointer';
+        rmBtn.textContent = '×';
+        rmBtn.addEventListener('click', () => { i2pFiles.splice(idx, 1); renderI2PList(); });
+        actions.append(upBtn, downBtn, rmBtn);
+        row.append(badge, img, info, actions);
+        i2pList.appendChild(row);
+      });
+    }
+    if (i2pInput) {
+      i2pInput.addEventListener('change', () => {
+        const picked = Array.from(i2pInput.files || []).filter(f => f.type.startsWith('image/') || /\.(png|jpe?g|webp|bmp|gif|avif)$/i.test(f.name));
+        if (picked.length) {
+          i2pFiles = i2pFiles.concat(picked);
+          renderI2PList();
+          if (i2pStatus) i2pStatus.textContent = `${i2pFiles.length} صفحات جاهزة للتصدير`;
+        }
+        i2pInput.value = '';
+      });
+    }
+    if (i2pClearBtn) i2pClearBtn.addEventListener('click', () => { i2pFiles = []; i2pStatus.textContent = ''; renderI2PList(); });
+    if (i2pExportBtn) {
+      i2pExportBtn.addEventListener('click', async () => {
+        if (!i2pFiles.length) { notify('أضف صورة واحدة على الأقل أولاً'); return; }
+        i2pExportBtn.disabled = true;
+        try {
+          i2pStatus.textContent = 'جارٍ تجهيز أداة PDF...';
+          await ensureJsPdf();
+          const { jsPDF } = window.jspdf;
+          const orientMode = i2pOrient.value;
+          const margin = Number(i2pMargin.value) || 0;
+          let pdf = null;
+          for (let i = 0; i < i2pFiles.length; i++) {
+            i2pStatus.textContent = `إضافة صفحة ${i + 1} من ${i2pFiles.length}...`;
+            const img = await loadImageElement(i2pFiles[i]);
+            const iw = img.naturalWidth || img.width;
+            const ih = img.naturalHeight || img.height;
+            const c = document.createElement('canvas');
+            c.width = iw; c.height = ih;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, iw, ih);
+            ctx.drawImage(img, 0, 0);
+            const dataUrl = c.toDataURL('image/jpeg', 0.92);
+
+            const pageOrient = orientMode === 'auto' ? (iw > ih ? 'l' : 'p') : (orientMode === 'landscape' ? 'l' : 'p');
+            if (!pdf) pdf = new jsPDF({ orientation: pageOrient, unit: 'mm', format: 'a4' });
+            else pdf.addPage('a4', pageOrient);
+
+            const pw = pdf.internal.pageSize.getWidth() - margin * 2;
+            const ph = pdf.internal.pageSize.getHeight() - margin * 2;
+            const ratio = Math.min(pw / iw, ph / ih);
+            const rw = iw * ratio;
+            const rh = ih * ratio;
+            const rx = margin + (pw - rw) / 2;
+            const ry = margin + (ph - rh) / 2;
+            pdf.addImage(dataUrl, 'JPEG', rx, ry, rw, rh);
+          }
+          const pdfBlob = pdf.output('blob');
+          const outFile = `${(i2pName.value || 'تحضيري-صور').trim().replace(/\.pdf$/i, '')}.pdf`;
+          await downloadBlobSafe(pdfBlob, outFile);
+          i2pStatus.textContent = `تم إنشاء ${outFile} (${i2pFiles.length} صفحات) ✓`;
+        } catch (err) {
+          i2pStatus.textContent = 'تعذر إنشاء ملف PDF، تأكد من اتصال الإنترنت لتحميل المكتبة.';
+          notify(i2pStatus.textContent);
+        } finally {
+          i2pExportBtn.disabled = false;
+        }
+      });
+    }
+
+    // ---- TAB 3: PDF -> Images + ZIP ----
+    const p2iInput = document.getElementById('sPdf2ImgInput');
+    const p2iFileLabel = document.getElementById('sPdf2ImgFileLabel');
+    const p2iFormat = document.getElementById('sPdf2ImgFormat');
+    const p2iScale = document.getElementById('sPdf2ImgScale');
+    const p2iQuality = document.getElementById('sPdf2ImgQuality');
+    const p2iQualityVal = document.getElementById('sPdf2ImgQualityVal');
+    const p2iConvertBtn = document.getElementById('sPdf2ImgConvertBtn');
+    const p2iZipBtn = document.getElementById('sPdf2ImgZipBtn');
+    const p2iStatus = document.getElementById('sPdf2ImgStatus');
+    const p2iProgWrap = document.getElementById('sPdf2ImgProgressWrap');
+    const p2iProgBar = document.getElementById('sPdf2ImgProgressBar');
+    const p2iGrid = document.getElementById('sPdf2ImgGrid');
+
+    let p2iFile = null;
+    let p2iResults = [];
+    if (p2iQuality) p2iQuality.addEventListener('input', () => { p2iQualityVal.textContent = `${p2iQuality.value}%`; });
+    if (p2iInput) {
+      p2iInput.addEventListener('change', () => {
+        const f = p2iInput.files && p2iInput.files[0];
+        if (f) {
+          p2iFile = f;
+          p2iResults = [];
+          p2iGrid.innerHTML = '';
+          if (p2iZipBtn) p2iZipBtn.classList.add('hidden');
+          if (p2iFileLabel) p2iFileLabel.textContent = `الملف المختار: ${f.name} (${fmtBytes(f.size)})`;
+          if (p2iStatus) p2iStatus.textContent = 'جاهز للتحويل';
+        }
+        p2iInput.value = '';
+      });
+    }
+    if (p2iConvertBtn) {
+      p2iConvertBtn.addEventListener('click', async () => {
+        if (!p2iFile) { notify('اختر ملف PDF أولاً'); return; }
+        p2iConvertBtn.disabled = true;
+        p2iResults = [];
+        p2iGrid.innerHTML = '';
+        if (p2iZipBtn) p2iZipBtn.classList.add('hidden');
+        p2iProgWrap.classList.remove('hidden');
+        p2iProgBar.style.width = '5%';
+        try {
+          p2iStatus.textContent = 'جارٍ تحميل محرك PDF...';
+          await ensurePdfJs();
+          const buf = await p2iFile.arrayBuffer();
+          const doc = await window.pdfjsLib.getDocument({ data: buf }).promise;
+          const total = doc.numPages;
+          const mime = p2iFormat.value;
+          const ext = extForMime(mime);
+          const scale = Number(p2iScale.value) || 2;
+          const q = Math.max(0.1, Math.min(1, Number(p2iQuality.value) / 100));
+          const pdfBase = baseName(p2iFile.name);
+
+          for (let pageNo = 1; pageNo <= total; pageNo++) {
+            p2iStatus.textContent = `جارٍ تحويل صفحة ${pageNo} من ${total}...`;
+            p2iProgBar.style.width = `${Math.round((pageNo / total) * 100)}%`;
+            const page = await doc.getPage(pageNo);
+            const vp = page.getViewport({ scale });
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(vp.width);
+            canvas.height = Math.round(vp.height);
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+            const blob = await encodeCanvas(canvas, mime, q);
+            const outName = `${pdfBase}-page-${String(pageNo).padStart(2, '0')}.${ext}`;
+            p2iResults.push({ blob, outName, pageNo });
+
+            const card = document.createElement('div');
+            card.className = 'studio-item rounded-2xl border border-slate-200 bg-white p-2.5 space-y-2';
+            const tUrl = URL.createObjectURL(blob);
+            const img = document.createElement('img');
+            img.src = tUrl;
+            img.className = 'w-full h-36 object-contain rounded-xl bg-slate-50 border border-slate-200';
+            img.onload = () => setTimeout(() => URL.revokeObjectURL(tUrl), 1500);
+            const foot = document.createElement('div');
+            foot.className = 'flex items-center justify-between gap-2';
+            foot.innerHTML = `<span class="text-[11px] font-extrabold">صفحة ${pageNo}</span>`;
+            const dlBtn = document.createElement('button');
+            dlBtn.type = 'button';
+            dlBtn.className = 'px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-extrabold cursor-pointer';
+            dlBtn.textContent = 'تنزيل';
+            dlBtn.addEventListener('click', () => downloadBlobSafe(blob, outName));
+            foot.appendChild(dlBtn);
+            card.append(img, foot);
+            p2iGrid.appendChild(card);
+          }
+          p2iStatus.textContent = `تم تحويل ${total} صفحة بنجاح ✓`;
+          if (p2iZipBtn && total >= 1) p2iZipBtn.classList.remove('hidden');
+        } catch (err) {
+          p2iStatus.textContent = 'تعذر تحويل ملف PDF، تأكد أن الملف سليم وغير محمي بكلمة مرور.';
+          notify(p2iStatus.textContent);
+        } finally {
+          p2iConvertBtn.disabled = false;
+        }
+      });
+    }
+    if (p2iZipBtn) {
+      p2iZipBtn.addEventListener('click', async () => {
+        if (!p2iResults.length) return;
+        p2iZipBtn.disabled = true;
+        try {
+          await ensureJsZip();
+          const zip = new window.JSZip();
+          p2iResults.forEach(r => zip.file(r.outName, r.blob));
+          const zipBlob = await zip.generateAsync({ type: 'blob' });
+          await downloadBlobSafe(zipBlob, `${baseName(p2iFile ? p2iFile.name : 'pdf')}-images.zip`);
+        } catch (_) {
+          notify('تعذر إنشاء ملف ZIP حالياً');
+        } finally {
+          p2iZipBtn.disabled = false;
+        }
+      });
+    }
+
+    // ---- TAB 4: Arabic Text -> RTL PDF (html2pdf.js + Cairo) ----
+    const t2pTitle = document.getElementById('sTxt2PdfTitle');
+    const t2pSize = document.getElementById('sTxt2PdfSize');
+    const t2pTheme = document.getElementById('sTxt2PdfTheme');
+    const t2pBody = document.getElementById('sTxt2PdfBody');
+    const t2pExportBtn = document.getElementById('sTxt2PdfExportBtn');
+    const t2pStatus = document.getElementById('sTxt2PdfStatus');
+
+    if (t2pExportBtn) {
+      t2pExportBtn.addEventListener('click', async () => {
+        const body = String(t2pBody.value || '').trim();
+        const title = String(t2pTitle.value || '').trim();
+        if (!body && !title) { notify('اكتب نصاً أو ملاحظة أولاً'); return; }
+        t2pExportBtn.disabled = true;
+        let holder = null;
+        try {
+          t2pStatus.textContent = 'جارٍ تجهيز الخط والمحرك...';
+          if (document.fonts && document.fonts.ready) await document.fonts.ready.catch(() => {});
+          await ensureHtml2Pdf();
+
+          const fontSize = Number(t2pSize.value) || 16;
+          const isCream = t2pTheme.value === 'cream';
+          const bgHex = isCream ? '#fffbeb' : '#ffffff';
+
+          holder = document.createElement('div');
+          holder.setAttribute('dir', 'rtl');
+          holder.style.cssText = `position:fixed;right:-9999px;top:0;width:720px;padding:38px 42px;background:${bgHex};color:#0f172a;font-family:"Cairo",sans-serif;direction:rtl;text-align:right;line-height:1.85;box-sizing:border-box;`;
+          const titleHtml = title
+            ? `<div style="border-bottom:2px solid #4f46e5;padding-bottom:12px;margin-bottom:20px;font-size:${fontSize + 7}px;font-weight:800;color:#312e81;">${escapeHtmlSafe(title)}</div>`
+            : '';
+          const bodyHtml = `<div style="font-size:${fontSize}px;font-weight:600;white-space:pre-wrap;word-break:break-word;color:#0f172a;">${escapeHtmlSafe(body)}</div>`;
+          const footHtml = `<div style="margin-top:34px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:11px;font-weight:700;color:#64748b;text-align:center;">تحضيري — خامس أدبي</div>`;
+          holder.innerHTML = titleHtml + bodyHtml + footHtml;
+          document.body.appendChild(holder);
+
+          t2pStatus.textContent = 'جارٍ إنشاء ملف PDF العربي...';
+          const fileName = `${(title || 'تحضيري-ملاحظات').slice(0, 40).replace(/[\\/:*?"<>|]/g, '-')}.pdf`;
+          const pdfBlob = await window.html2pdf()
+            .set({
+              margin: [10, 8, 10, 8],
+              filename: fileName,
+              image: { type: 'jpeg', quality: 0.96 },
+              html2canvas: { scale: 2, useCORS: true, backgroundColor: bgHex },
+              jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            })
+            .from(holder)
+            .outputPdf('blob');
+
+          await downloadBlobSafe(pdfBlob, fileName);
+          t2pStatus.textContent = `تم تصدير ${fileName} ✓`;
+        } catch (_) {
+          t2pStatus.textContent = 'تعذر إنشاء ملف PDF العربي حالياً، حاول مرة أخرى.';
+          notify(t2pStatus.textContent);
+        } finally {
+          if (holder && holder.parentNode) holder.parentNode.removeChild(holder);
+          t2pExportBtn.disabled = false;
+        }
+      });
+    }
+
+    // ---- TAB 5: Cloud Office / File Conversion (Supabase Edge Function) ----
+    const CLOUD_ENDPOINT = 'https://jgaphrwdhfyfnmfwzktz.supabase.co/functions/v1/convert-file';
+    const MAX_CLOUD_BYTES = 15 * 1024 * 1024;
+    const cCreditsBadge = document.getElementById('sCloudCreditsBadge');
+    const cRefreshCreditsBtn = document.getElementById('sCloudRefreshCreditsBtn');
+    const cFileInput = document.getElementById('sCloudFileInput');
+    const cFileMeta = document.getElementById('sCloudFileMeta');
+    const cFileName = document.getElementById('sCloudFileName');
+    const cFileSize = document.getElementById('sCloudFileSize');
+    const cClearFileBtn = document.getElementById('sCloudClearFileBtn');
+    const cFormatSelect = document.getElementById('sCloudFormatSelect');
+    const cCustomFormat = document.getElementById('sCloudCustomFormat');
+    const cConvertBtn = document.getElementById('sCloudConvertBtn');
+    const cLoadingBox = document.getElementById('sCloudLoadingBox');
+    const cErrorBox = document.getElementById('sCloudErrorBox');
+    const cResultBox = document.getElementById('sCloudResultBox');
+    const cResultName = document.getElementById('sCloudResultName');
+    const cResultSize = document.getElementById('sCloudResultSize');
+    const cDownloadBtn = document.getElementById('sCloudDownloadBtn');
+    const cShareBtn = document.getElementById('sCloudShareBtn');
+    const cChromeBtn = document.getElementById('sCloudChromeBtn');
+
+    let cSelectedFile = null;
+    let cLastResult = null;
+    let cCreditsLoadedOnce = false;
+    let cIsConverting = false;
+
+    function isSafeHttpUrl(url) {
+      try {
+        const parsed = new URL(String(url || ''));
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function openSafeUrlInChrome(url) {
+      if (!isSafeHttpUrl(url)) {
+        openStudioInChrome();
+        return;
+      }
+      try {
+        const u = new URL(url);
+        const clean = u.toString().replace(/^https?:\/\//i, '');
+        const scheme = (u.protocol || 'https:').replace(':', '');
+        window.location.href = `intent://${clean}#Intent;scheme=${scheme};package=com.android.chrome;end`;
+      } catch (_) {
+        openStudioInChrome();
+      }
+    }
+
+    function showCloudError(msg) {
+      if (!cErrorBox) return;
+      cErrorBox.textContent = msg || 'حدث خطأ غير متوقع أثناء التحويل السحابي، حاول مرة أخرى.';
+      cErrorBox.classList.remove('hidden');
+    }
+
+    function hideCloudError() {
+      if (!cErrorBox) return;
+      cErrorBox.textContent = '';
+      cErrorBox.classList.add('hidden');
+    }
+
+    function extractCreditsInfo(data) {
+      if (!data || typeof data !== 'object') return null;
+      const numVal = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : (typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : null));
+      let remaining = numVal(data.remaining ?? data.creditsRemaining ?? data.remainingCredits ?? data.left ?? data.credits_left ?? data.credits);
+      let limit = numVal(data.limit ?? data.dailyLimit ?? data.daily_limit ?? data.max ?? data.total);
+      const used = numVal(data.used ?? data.usedToday ?? data.count);
+      if (remaining === null && limit !== null && used !== null) {
+        remaining = Math.max(0, limit - used);
+      }
+      if (limit === null) limit = 10;
+      if (remaining === null) return null;
+      return { remaining: Math.max(0, Math.floor(remaining)), limit: Math.max(1, Math.floor(limit)) };
+    }
+
+    function renderCreditsBadge(info, fallbackText) {
+      if (!cCreditsBadge) return;
+      if (info) {
+        cCreditsBadge.textContent = `المتبقي اليوم: ${info.remaining} / ${info.limit}`;
+        cCreditsBadge.classList.toggle('is-empty', info.remaining <= 0);
+        cCreditsBadge.classList.toggle('bg-red-50', info.remaining <= 0);
+        cCreditsBadge.classList.toggle('text-red-700', info.remaining <= 0);
+        cCreditsBadge.classList.toggle('border-red-200', info.remaining <= 0);
+        cCreditsBadge.classList.toggle('bg-indigo-50', info.remaining > 0);
+        cCreditsBadge.classList.toggle('text-indigo-800', info.remaining > 0);
+        cCreditsBadge.classList.toggle('border-indigo-200', info.remaining > 0);
+      } else {
+        cCreditsBadge.textContent = fallbackText || 'تعذر قراءة الرصيد الآن';
+        cCreditsBadge.classList.remove('is-empty', 'bg-red-50', 'text-red-700', 'border-red-200');
+        cCreditsBadge.classList.add('bg-indigo-50', 'text-indigo-800', 'border-indigo-200');
+      }
+    }
+
+    async function postCloudEndpoint(payload, timeoutMs) {
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = controller && timeoutMs ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      const doFetch = (extraHeaders) => fetch(CLOUD_ENDPOINT, {
+        method: 'POST',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, extraHeaders || {}),
+        body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined
+      });
+      try {
+        let res = await doFetch();
+        if (res.status === 401 && typeof SUPABASE_KEY === 'string' && SUPABASE_KEY) {
+          res = await doFetch({ 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` });
+        }
+        return res;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    async function fetchCloudCredits(force) {
+      if (!cCreditsBadge) return;
+      if (cCreditsLoadedOnce && !force) return;
+      cCreditsBadge.textContent = 'جارٍ التحقق من الرصيد...';
+      try {
+        const res = await postCloudEndpoint({ action: 'credits' }, 15000);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          renderCreditsBadge(null, 'المجاني اليومي: 10 تحويلات');
+          return;
+        }
+        const info = extractCreditsInfo(data);
+        renderCreditsBadge(info, 'المجاني اليومي: 10 تحويلات');
+        cCreditsLoadedOnce = true;
+      } catch (_) {
+        renderCreditsBadge(null, 'تعذر التحقق من الرصيد');
+      }
+    }
+
+    function mapCloudErrorArabic(status, data, err) {
+      if (err && err.name === 'AbortError') {
+        return 'انتهت مهلة الاتصال أثناء التحويل السحابي. جرّب ملفاً أصغر أو حاول مرة أخرى.';
+      }
+      if (!navigator.onLine) {
+        return 'لا يوجد اتصال بالإنترنت حالياً. تحقق من الشبكة وحاول مرة أخرى.';
+      }
+      const rawMsg = String((data && (data.error || data.message || data.details)) || '').trim();
+      const lower = rawMsg.toLowerCase();
+      if (status === 429 || /quota|credit|limit|exhaust|daily|رصيد|حد/.test(lower)) {
+        return 'انتهى رصيد التحويلات السحابية المجانية لهذا اليوم (10 تحويلات). يمكنك متابعة تحويل الصور وتعديل PDF محلياً وبلا حدود.';
+      }
+      if (status === 413 || /too large|size|15\s*mb|حجم/.test(lower)) {
+        return 'حجم الملف أكبر من الحد المسموح (15 ميجابايت). اختر ملفاً أصغر وحاول مجدداً.';
+      }
+      if (/unsupported|invalid format|cannot convert|not supported|format|صيغة|غير مدعوم/.test(lower) || status === 415) {
+        return 'صيغة الملف أو التحويل المطلوب غير مدعومة. جرّب صيغة أخرى مثل PDF أو DOCX أو JPG.';
+      }
+      if (status === 400 || status === 422) {
+        if (/[\u0600-\u06FF]/.test(rawMsg)) return rawMsg;
+        return 'تأكد من صحة الملف والصيغة المطلوبة ثم حاول مرة أخرى.';
+      }
+      if (status >= 500) {
+        return 'واجه الخادم السحابي مشكلة مؤقتة أثناء التحويل. حاول مرة أخرى بعد قليل.';
+      }
+      if (rawMsg && /[\u0600-\u06FF]/.test(rawMsg)) return rawMsg;
+      if (err && /failed to fetch|network/i.test(String(err.message || ''))) {
+        return 'تعذر الاتصال بخدمة التحويل السحابي. تحقق من اتصال الإنترنت وحاول مجدداً.';
+      }
+      return 'تعذر إتمام التحويل السحابي حالياً، حاول مرة أخرى.';
+    }
+
+    function readFileAsRawBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const commaIdx = result.indexOf(',');
+          resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
+        };
+        reader.onerror = () => reject(new Error('تعذر قراءة الملف المختار.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function clearCloudSelection() {
+      cSelectedFile = null;
+      if (cFileInput) cFileInput.value = '';
+      if (cFileMeta) cFileMeta.classList.add('hidden');
+      if (cFileName) cFileName.textContent = '';
+      if (cFileSize) cFileSize.textContent = '';
+    }
+
+    if (cRefreshCreditsBtn) {
+      cRefreshCreditsBtn.addEventListener('click', () => fetchCloudCredits(true));
+    }
+
+    const cloudTabBtn = modal.querySelector('[data-studio-tab="cloud"]');
+    if (cloudTabBtn) {
+      cloudTabBtn.addEventListener('click', () => fetchCloudCredits(false));
+    }
+
+    if (cFileInput) {
+      cFileInput.addEventListener('change', () => {
+        hideCloudError();
+        if (cResultBox) cResultBox.classList.add('hidden');
+        const file = cFileInput.files && cFileInput.files[0];
+        if (!file) {
+          clearCloudSelection();
+          return;
+        }
+        if (file.size > MAX_CLOUD_BYTES) {
+          clearCloudSelection();
+          showCloudError(`حجم الملف (${fmtBytes(file.size)}) يتجاوز الحد الأقصى المسموح وهو 15 ميجابايت.`);
+          return;
+        }
+        cSelectedFile = file;
+        if (cFileName) cFileName.textContent = file.name;
+        if (cFileSize) cFileSize.textContent = fmtBytes(file.size);
+        if (cFileMeta) cFileMeta.classList.remove('hidden');
+      });
+    }
+
+    if (cClearFileBtn) {
+      cClearFileBtn.addEventListener('click', () => {
+        clearCloudSelection();
+        hideCloudError();
+      });
+    }
+
+    if (cDownloadBtn) {
+      cDownloadBtn.addEventListener('click', (e) => {
+        if (!cLastResult || !isSafeHttpUrl(cLastResult.url)) {
+          e.preventDefault();
+          return;
+        }
+        if (isInApp() && isAndroid() && typeof tcOpenWebViewModal === 'function') {
+          e.preventDefault();
+          tcOpenWebViewModal(cLastResult.url);
+        }
+      });
+    }
+
+    if (cShareBtn) {
+      cShareBtn.addEventListener('click', async () => {
+        if (!cLastResult || !isSafeHttpUrl(cLastResult.url)) return;
+        try {
+          if (navigator.share) {
+            await navigator.share({
+              title: cLastResult.filename || 'ملف محوّل - تحضيري',
+              url: cLastResult.url
+            });
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(cLastResult.url);
+            notify('تم نسخ رابط الملف المحوّل ✓');
+          }
+        } catch (_) {}
+      });
+    }
+
+    if (cChromeBtn) {
+      cChromeBtn.addEventListener('click', () => {
+        if (cLastResult && isSafeHttpUrl(cLastResult.url)) {
+          openSafeUrlInChrome(cLastResult.url);
+        } else {
+          openStudioInChrome();
+        }
+      });
+    }
+
+    if (cConvertBtn) {
+      cConvertBtn.addEventListener('click', async () => {
+        if (cIsConverting) return;
+        hideCloudError();
+        if (cResultBox) cResultBox.classList.add('hidden');
+
+        if (!cSelectedFile) {
+          showCloudError('اختر ملفاً أولاً قبل بدء التحويل.');
+          return;
+        }
+        if (cSelectedFile.size > MAX_CLOUD_BYTES) {
+          showCloudError(`حجم الملف (${fmtBytes(cSelectedFile.size)}) يتجاوز الحد الأقصى المسموح وهو 15 ميجابايت.`);
+          return;
+        }
+
+        const rawCustom = String((cCustomFormat && cCustomFormat.value) || '').trim().replace(/^\.+/, '').toLowerCase();
+        let outputFormat = rawCustom || String((cFormatSelect && cFormatSelect.value) || 'pdf').trim().toLowerCase();
+        if (!/^[a-z0-9]{1,12}$/.test(outputFormat)) {
+          showCloudError('الصيغة المكتوبة غير صالحة. أدخل امتداداً مثل pdf أو docx أو mp3 أو tiff.');
+          return;
+        }
+
+        cIsConverting = true;
+        cConvertBtn.disabled = true;
+        if (cLoadingBox) cLoadingBox.classList.remove('hidden');
+
+        try {
+          const fileBase64 = await readFileAsRawBase64(cSelectedFile);
+          if (!fileBase64) {
+            throw new Error('تعذر قراءة بيانات الملف المختار.');
+          }
+          const res = await postCloudEndpoint({
+            filename: cSelectedFile.name,
+            outputFormat,
+            fileBase64
+          }, 120000);
+
+          const data = await res.json().catch(() => ({}));
+          const updatedCredits = extractCreditsInfo(data);
+          if (updatedCredits) {
+            renderCreditsBadge(updatedCredits);
+            cCreditsLoadedOnce = true;
+          }
+
+          if (!res.ok || data.error) {
+            showCloudError(mapCloudErrorArabic(res.status, data, null));
+            return;
+          }
+
+          const downloadUrl = data.downloadUrl || data.url || data.fileUrl || '';
+          if (!isSafeHttpUrl(downloadUrl)) {
+            showCloudError('اكتمل الطلب لكن لم يُرجع رابط تنزيل صالح. حاول مرة أخرى.');
+            return;
+          }
+
+          const outName = String(data.filename || data.fileName || data.outputFilename || `${baseName(cSelectedFile.name)}.${outputFormat}`);
+          const outSizeBytes = Number(data.size || data.fileSize || data.bytes || 0);
+          cLastResult = { url: downloadUrl, filename: outName, size: outSizeBytes };
+
+          if (cResultName) cResultName.textContent = outName;
+          if (cResultSize) cResultSize.textContent = outSizeBytes > 0 ? `حجم الملف الناتج: ${fmtBytes(outSizeBytes)}` : `الصيغة الناتجة: ${outputFormat.toUpperCase()}`;
+          if (cDownloadBtn) {
+            cDownloadBtn.href = downloadUrl;
+            cDownloadBtn.setAttribute('download', outName);
+          }
+          if (cShareBtn) cShareBtn.classList.toggle('hidden', !navigator.share);
+          if (cChromeBtn) {
+            const showChrome = isInApp() && isAndroid() && /^https?:\/\//i.test(downloadUrl);
+            cChromeBtn.classList.toggle('hidden', !showChrome);
+          }
+          if (cResultBox) cResultBox.classList.remove('hidden');
+
+          notify(`تم تحويل الملف إلى ${outputFormat.toUpperCase()} ✓`);
+          if (!updatedCredits) {
+            fetchCloudCredits(true);
+          }
+        } catch (err) {
+          showCloudError(mapCloudErrorArabic(0, null, err));
+        } finally {
+          cIsConverting = false;
+          cConvertBtn.disabled = false;
+          if (cLoadingBox) cLoadingBox.classList.add('hidden');
+        }
+      });
+    }
+
+    // Auto-open if redirected into Chrome with ?open=studio
+    try {
+      const sp = new URLSearchParams(window.location.search || '');
+      if (sp.get('open') === 'studio') {
+        openModal();
+        sp.delete('open');
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete('open');
+        window.history.replaceState({}, '', cleanUrl.pathname + (cleanUrl.search || '') + (cleanUrl.hash || ''));
+      }
+    } catch (_) {}
+  })();
+  </script>
+
+  <!-- ===== ميزة «اسمع التحاضير 🔊» باستخدام window.speechSynthesis ===== -->
+  <script id="tahadri-prep-speech-js">
+  (function () {
+    const listenBtn = document.getElementById('listenPrepBtn');
+    const bar = document.getElementById('prepAudioBar');
+    const statusEl = document.getElementById('prepAudioStatus');
+    const voiceEl = document.getElementById('prepAudioVoice');
+    const pauseBtn = document.getElementById('prepAudioPauseBtn');
+    const stopBtn = document.getElementById('prepAudioStopBtn');
+    if (!listenBtn || !bar) return;
+
+    let isPaused = false;
+    let currentUtter = null;
+
+    function pickBestArabicVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const exactIq = voices.find(v => /^ar[-_]IQ$/i.test(v.lang || ''));
+      if (exactIq) return exactIq;
+      const anyIq = voices.find(v => /ar[-_]iq|iraq|العراق/i.test(`${v.lang} ${v.name}`));
+      if (anyIq) return anyIq;
+      const preferred = voices.find(v => /^ar[-_](SA|EG|AE|JO|KW|QA|LB|SY)/i.test(v.lang || ''));
+      if (preferred) return preferred;
+      return voices.find(v => /^ar/i.test(v.lang || '')) || null;
+    }
+
+    function stopSpeech() {
+      isPaused = false;
+      currentUtter = null;
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (_) {}
+      bar.classList.add('hidden');
+      if (pauseBtn) pauseBtn.textContent = 'إيقاف مؤقت';
+      if (statusEl) statusEl.textContent = 'جارٍ قراءة التحاضير...';
+    }
+
+    function buildPrepSpeechText() {
+      const parts = [];
+      const day = (typeof siteData !== 'undefined' && Array.isArray(siteData.days))
+        ? (siteData.days.find(d => d.id === activeDayId) || siteData.days[0])
+        : null;
+
+      if (day) {
+        parts.push(`تحاضير يوم ${day.name || ''}${day.date ? '، الموافق ' + String(day.date).replace('/', ' على ') : ''}.`);
+        if (day.holiday || !Array.isArray(day.lessons) || day.lessons.length === 0) {
+          parts.push('لا توجد تحاضير اليوم، عطلة رسمية.');
+        } else {
+          day.lessons.forEach((l, idx) => {
+            const subj = String(l.subject || '').trim();
+            const txt = String(l.text || '').trim();
+            const exam = String(l.examTopics || '').trim();
+            let line = `الدرس رقم ${idx + 1}`;
+            if (subj) line += `، مادة ${subj}`;
+            if (txt) line += `: ${txt}`;
+            if (exam) line += `. المواضيع الداخلة بالامتحان: ${exam}`;
+            parts.push(line + '.');
+          });
+        }
+      }
+
+      const noticeEl = document.getElementById('noticeText');
+      const notice = noticeEl ? String(noticeEl.textContent || '').trim() : '';
+      if (notice) parts.push(`ملاحظة هامة: ${notice}.`);
+
+      const examCard = document.getElementById('nextExamCountdownCard');
+      if (examCard && !examCard.classList.contains('hidden')) {
+        const et = String((document.getElementById('nextExamTitle') || {}).textContent || '').trim();
+        const em = String((document.getElementById('nextExamMeta') || {}).textContent || '').trim();
+        const ep = String((document.getElementById('nextExamCountdownPill') || {}).textContent || '').trim();
+        if (et || em) parts.push(`أقرب امتحان قادم: ${et} ${em} ${ep}.`);
+      }
+
+      return parts.join(' ');
+    }
+
+    function startReading() {
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        if (typeof showToast === 'function') showToast('متصفحك لا يدعم القراءة الصوتية.');
+        return;
+      }
+      const text = buildPrepSpeechText();
+      if (!text.trim()) {
+        if (typeof showToast === 'function') showToast('لا توجد تحاضير لقراءتها حالياً.');
+        return;
+      }
+
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voice = pickBestArabicVoice();
+      if (voice) {
+        utter.voice = voice;
+        utter.lang = voice.lang || 'ar-IQ';
+        if (voiceEl) voiceEl.textContent = `(${voice.name})`;
+      } else {
+        utter.lang = 'ar-IQ';
+        if (voiceEl) voiceEl.textContent = '';
+      }
+      utter.rate = 0.96;
+      utter.pitch = 1;
+
+      utter.onstart = () => {
+        bar.classList.remove('hidden');
+        if (statusEl) statusEl.textContent = 'جارٍ قراءة التحاضير...';
+      };
+      utter.onpause = () => {
+        isPaused = true;
+        if (pauseBtn) pauseBtn.textContent = 'متابعة';
+        if (statusEl) statusEl.textContent = 'متوقف مؤقتاً';
+      };
+      utter.onresume = () => {
+        isPaused = false;
+        if (pauseBtn) pauseBtn.textContent = 'إيقاف مؤقت';
+        if (statusEl) statusEl.textContent = 'جارٍ قراءة التحاضير...';
+      };
+      utter.onend = () => stopSpeech();
+      utter.onerror = () => {
+        stopSpeech();
+        if (typeof showToast === 'function') showToast('تعذر تشغيل الصوت العربي على هذا الجهاز.');
+      };
+
+      currentUtter = utter;
+      bar.classList.remove('hidden');
+      if (statusEl) statusEl.textContent = 'جارٍ قراءة التحاضير...';
+      if (pauseBtn) pauseBtn.textContent = 'إيقاف مؤقت';
+      window.speechSynthesis.speak(utter);
+    }
+
+    listenBtn.addEventListener('click', startReading);
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', () => {
+        if (!('speechSynthesis' in window) || !currentUtter) return;
+        if (window.speechSynthesis.paused || isPaused) {
+          window.speechSynthesis.resume();
+          isPaused = false;
+          pauseBtn.textContent = 'إيقاف مؤقت';
+          if (statusEl) statusEl.textContent = 'جارٍ قراءة التحاضير...';
+        } else {
+          window.speechSynthesis.pause();
+          isPaused = true;
+          pauseBtn.textContent = 'متابعة';
+          if (statusEl) statusEl.textContent = 'متوقف مؤقتاً';
+        }
+      });
+    }
+    if (stopBtn) stopBtn.addEventListener('click', stopSpeech);
+
+    // Preload voices on browsers that populate asynchronously
+    try {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch (_) {} };
+      }
+    } catch (_) {}
+
+    // Stop speech when switching day tabs or leaving page
+    const dayTabs = document.getElementById('dayTabs');
+    if (dayTabs) dayTabs.addEventListener('click', () => { if (currentUtter) stopSpeech(); });
+    window.addEventListener('pagehide', stopSpeech);
+    window.addEventListener('beforeunload', stopSpeech);
   })();
   </script>
 </body>
