@@ -956,6 +956,51 @@
       border-color: rgba(148, 163, 184, 0.24) !important;
       color: #f1f5f9 !important;
     }
+    html.dark #converterStudioModal .studio-pdf-card {
+      background: #16223c !important;
+      border-color: rgba(148, 163, 184, 0.26) !important;
+      color: #f8fafc !important;
+    }
+    html.dark #converterStudioModal .studio-pdf-card.is-selected {
+      border-color: #818cf8 !important;
+      background: rgba(67, 56, 202, 0.28) !important;
+    }
+    html.dark #converterStudioModal .studio-pdf-card.is-dragover {
+      border-color: #38bdf8 !important;
+      background: rgba(14, 165, 233, 0.20) !important;
+    }
+    html.dark #converterStudioModal .studio-submodal-card {
+      background: #0f172a !important;
+      border-color: rgba(129, 140, 248, 0.35) !important;
+      color: #f8fafc !important;
+    }
+    html.dark #converterStudioModal .studio-pdf-notice {
+      background: rgba(120, 53, 15, 0.30) !important;
+      border-color: rgba(251, 191, 36, 0.42) !important;
+      color: #fde68a !important;
+    }
+    html.dark #converterStudioModal .studio-book-row {
+      background: #16223c !important;
+      border-color: rgba(148, 163, 184, 0.22) !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark #converterStudioModal .studio-book-row:hover {
+      background: rgba(67, 56, 202, 0.32) !important;
+      border-color: rgba(129, 140, 248, 0.48) !important;
+    }
+    html.dark #converterStudioModal .studio-thumb-bg {
+      background: #0b1224 !important;
+      border-color: rgba(148, 163, 184, 0.20) !important;
+    }
+    #converterStudioModal .studio-pdf-card.is-selected {
+      border-color: #4f46e5;
+      background: #eef2ff;
+    }
+    #converterStudioModal .studio-pdf-card.is-dragover {
+      border-color: #0284c7;
+      background: #e0f2fe;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25);
+    }
     html.dark #prepAudioBar {
       background: rgba(30, 27, 75, 0.85) !important;
       border-color: rgba(129, 140, 248, 0.40) !important;
@@ -17911,11 +17956,12 @@
 
       <!-- Tabs Bar -->
       <div class="studio-tabs-bar px-3 sm:px-5 py-3 border-b border-slate-200 flex flex-wrap gap-2 shrink-0 bg-slate-50/70 dark:bg-slate-900/60">
-        <button type="button" data-studio-tab="img2img" class="studio-tab-btn is-active px-3.5 py-2 rounded-xl text-xs font-extrabold border border-indigo-600 bg-indigo-600 text-white cursor-pointer transition-all">صور ← صورة</button>
-        <button type="button" data-studio-tab="img2pdf" class="studio-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer transition-all">صور ← PDF</button>
-        <button type="button" data-studio-tab="pdf2img" class="studio-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer transition-all">PDF ← صور</button>
-        <button type="button" data-studio-tab="txt2pdf" class="studio-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer transition-all">نص ← PDF عربي</button>
-        <button type="button" data-studio-tab="cloud" class="studio-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer transition-all">ملفات Office / سحابي</button>
+        <button type="button" data-studio-tab="img2img" class="studio-tab-btn is-active px-3 py-2 rounded-xl text-xs font-extrabold border border-indigo-600 bg-indigo-600 text-white cursor-pointer transition-all">صور ← صورة</button>
+        <button type="button" data-studio-tab="img2pdf" class="studio-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer transition-all">صور ← PDF</button>
+        <button type="button" data-studio-tab="pdf2img" class="studio-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer transition-all">PDF ← صور</button>
+        <button type="button" data-studio-tab="pdfedit" class="studio-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer transition-all">تعديل PDF</button>
+        <button type="button" data-studio-tab="txt2pdf" class="studio-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer transition-all">نص ← PDF عربي</button>
+        <button type="button" data-studio-tab="cloud" class="studio-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer transition-all">ملفات Office / سحابي</button>
       </div>
 
       <!-- Body -->
@@ -17923,10 +17969,18 @@
         <!-- TAB 1: صور ← أي صيغة صورة -->
         <div id="studioTabImg2Img" data-studio-panel="img2img" class="space-y-4">
           <label class="studio-dropzone block rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/50 hover:bg-indigo-50 p-6 text-center cursor-pointer transition-colors">
-            <input id="sImg2ImgInput" type="file" accept="image/*" multiple class="hidden" />
+            <input id="sImg2ImgInput" type="file" accept="image/*,.jpg,.jpeg,.jfif,.png,.webp,.avif,.heic,.heif,.tif,.tiff,.gif,.bmp,.svg,.ico,.pdf" multiple class="hidden" />
             <div class="text-sm font-black studio-heading text-indigo-900">اضغط لاختيار صورة أو عدة صور</div>
-            <div class="text-[11.5px] font-semibold studio-muted text-slate-500 mt-1">يدعم PNG وJPG وWebP وBMP وGIF وAVIF (إن دعمها المتصفح)</div>
+            <div class="text-[11.5px] font-semibold studio-muted text-slate-500 mt-1">يدعم JPG وJPEG وJFIF وPNG وWebP وAVIF وHEIC وTIFF وGIF وBMP وSVG وICO</div>
           </label>
+
+          <div id="sImg2ImgPdfNotice" class="studio-pdf-notice hidden rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-amber-900">
+            <span>اخترت ملف PDF! لتحويل صفحاته إلى صور أو تعديله استخدم التبويب المخصص:</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="sImg2ImgGoPdf2ImgBtn" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-extrabold cursor-pointer">PDF ← صور</button>
+              <button id="sImg2ImgGoPdfEditBtn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold cursor-pointer">تعديل PDF</button>
+            </div>
+          </div>
 
           <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-50 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
             <div>
@@ -17935,9 +17989,12 @@
                 <option value="image/webp">WebP (الأفضل للويب)</option>
                 <option value="image/png">PNG (بدون فقدان)</option>
                 <option value="image/jpeg">JPG / JPEG</option>
+                <option value="image/avif" id="sAvifOption">AVIF</option>
+                <option value="image/tiff">TIFF</option>
                 <option value="image/bmp">BMP (24-bit)</option>
                 <option value="image/gif">GIF</option>
-                <option id="sAvifOption" value="image/avif">AVIF</option>
+                <option value="image/svg+xml">SVG</option>
+                <option value="image/x-icon">ICO (أيقونة)</option>
               </select>
             </div>
             <div>
@@ -17955,7 +18012,8 @@
 
           <div class="flex flex-wrap items-center gap-2.5">
             <button id="sImg2ImgConvertBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer disabled:opacity-50">تحويل الصور الآن</button>
-            <button id="sImg2ImgZipBtn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">تنزيل الكل (ZIP)</button>
+            <button id="sImg2ImgCancelBtn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">إيقاف التحويل</button>
+            <button id="sImg2ImgZipBtn" type="button" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm">تنزيل الكل بملف ZIP واحد</button>
             <button id="sImg2ImgClearBtn" type="button" class="hidden px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">مسح القائمة</button>
             <span id="sImg2ImgStatus" class="text-xs font-bold studio-muted text-slate-500"></span>
           </div>
@@ -17966,18 +18024,26 @@
         <!-- TAB 2: صور ← PDF -->
         <div id="studioTabImg2Pdf" data-studio-panel="img2pdf" class="hidden space-y-4">
           <label class="studio-dropzone block rounded-2xl border-2 border-dashed border-violet-300 bg-violet-50/50 hover:bg-violet-50 p-6 text-center cursor-pointer transition-colors">
-            <input id="sImg2PdfInput" type="file" accept="image/*" multiple class="hidden" />
+            <input id="sImg2PdfInput" type="file" accept="image/*,.jpg,.jpeg,.jfif,.png,.webp,.avif,.heic,.heif,.tif,.tiff,.gif,.bmp,.svg,.ico" multiple class="hidden" />
             <div class="text-sm font-black studio-heading text-violet-900">اضغط لإضافة صورة أو عدة صور</div>
-            <div class="text-[11.5px] font-semibold studio-muted text-slate-500 mt-1">يمكنك إعادة ترتيب الصفحات قبل تصدير ملف PDF واحد مرتّب</div>
+            <div class="text-[11.5px] font-semibold studio-muted text-slate-500 mt-1">يمكنك إعادة ترتيب الصفحات باللمس (الأسهم) قبل تصدير ملف PDF واحد مرتّب</div>
           </label>
 
-          <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-50 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-50 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label for="sImg2PdfPageSize" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">حجم الصفحة</label>
+              <select id="sImg2PdfPageSize" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                <option value="a4">A4</option>
+                <option value="original">أبعاد الصورة الأصلية</option>
+                <option value="match_first">تطابق أول صورة</option>
+              </select>
+            </div>
             <div>
               <label for="sImg2PdfOrient" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">اتجاه الصفحات</label>
               <select id="sImg2PdfOrient" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
                 <option value="auto">تلقائي (حسب أبعاد الصورة)</option>
-                <option value="portrait">عمودي (A4)</option>
-                <option value="landscape">أفقي (A4)</option>
+                <option value="portrait">عمودي</option>
+                <option value="landscape">أفقي</option>
               </select>
             </div>
             <div>
@@ -17995,6 +18061,7 @@
 
           <div class="flex flex-wrap items-center gap-2.5">
             <button id="sImg2PdfExportBtn" type="button" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer disabled:opacity-50">تصدير وتنزيل PDF</button>
+            <button id="sImg2PdfCancelBtn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">إيقاف</button>
             <button id="sImg2PdfClearBtn" type="button" class="hidden px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">مسح الصفحات</button>
             <span id="sImg2PdfStatus" class="text-xs font-bold studio-muted text-slate-500"></span>
           </div>
@@ -18004,19 +18071,27 @@
 
         <!-- TAB 3: PDF ← صور -->
         <div id="studioTabPdf2Img" data-studio-panel="pdf2img" class="hidden space-y-4">
-          <label class="studio-dropzone block rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50/50 hover:bg-sky-50 p-6 text-center cursor-pointer transition-colors">
-            <input id="sPdf2ImgInput" type="file" accept="application/pdf,.pdf" class="hidden" />
-            <div class="text-sm font-black studio-heading text-sky-900">اضغط لاختيار ملف PDF</div>
-            <div id="sPdf2ImgFileLabel" class="text-[11.5px] font-semibold studio-muted text-slate-500 mt-1">سيتم تحويل جميع الصفحات إلى صور عالية الجودة داخل متصفحك</div>
-          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-stretch">
+            <label class="studio-dropzone sm:col-span-2 block rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50/50 hover:bg-sky-50 p-5 text-center cursor-pointer transition-colors">
+              <input id="sPdf2ImgInput" type="file" accept="application/pdf,.pdf" class="hidden" />
+              <div class="text-sm font-black studio-heading text-sky-900">اضغط لاختيار ملف PDF</div>
+              <div id="sPdf2ImgFileLabel" class="text-[11.5px] font-semibold studio-muted text-slate-500 mt-1">سيتم تحويل الصفحات إلى صور عالية الجودة داخل متصفحك</div>
+            </label>
+            <button id="sPdf2ImgPickBookBtn" type="button" class="rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/60 hover:bg-indigo-100/80 dark:bg-indigo-950/40 dark:border-indigo-500/40 p-4 text-center flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors">
+              <span class="text-sm font-black studio-heading text-indigo-800 dark:text-indigo-200">اختر كتاب من الموقع</span>
+              <span class="text-[11px] font-semibold studio-muted text-slate-500">تحميل مباشر من قسم الكتب والملازم</span>
+            </button>
+          </div>
 
-          <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-50 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-50 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
             <div>
               <label for="sPdf2ImgFormat" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">صيغة الصور</label>
               <select id="sPdf2ImgFormat" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
                 <option value="image/webp">WebP</option>
                 <option value="image/png">PNG</option>
                 <option value="image/jpeg">JPG</option>
+                <option value="image/avif" id="sPdfAvifOption">AVIF</option>
+                <option value="image/tiff">TIFF</option>
               </select>
             </div>
             <div>
@@ -18034,19 +18109,127 @@
               </div>
               <input id="sPdf2ImgQuality" type="range" min="10" max="100" step="1" value="90" class="w-full accent-sky-600" />
             </div>
+            <div>
+              <label for="sPdf2ImgRangeMode" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">نطاق الصفحات</label>
+              <select id="sPdf2ImgRangeMode" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                <option value="all">كل الصفحات</option>
+                <option value="range">نطاق محدد (من — إلى)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="sPdf2ImgRangeInputs" class="studio-panel hidden rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 flex flex-wrap items-center gap-3 text-xs font-bold">
+            <label class="inline-flex items-center gap-2 studio-heading text-slate-700">
+              <span>من صفحة</span>
+              <input id="sPdf2ImgFrom" type="number" min="1" value="1" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-extrabold text-center" />
+            </label>
+            <label class="inline-flex items-center gap-2 studio-heading text-slate-700">
+              <span>إلى صفحة</span>
+              <input id="sPdf2ImgTo" type="number" min="1" value="1" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-extrabold text-center" />
+            </label>
+            <span id="sPdf2ImgTotalHint" class="text-[11px] studio-muted text-slate-500"></span>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
             <button id="sPdf2ImgConvertBtn" type="button" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer disabled:opacity-50">تحويل PDF إلى صور</button>
-            <button id="sPdf2ImgZipBtn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">تنزيل جميع الصفحات (ZIP)</button>
+            <button id="sPdf2ImgCancelBtn" type="button" class="hidden px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm">إيقاف التحويل</button>
             <span id="sPdf2ImgStatus" class="text-xs font-bold studio-muted text-slate-500"></span>
           </div>
+
+          <button id="sPdf2ImgZipBtn" type="button" class="hidden w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-black shadow-md cursor-pointer transition-all">تنزيل الكل بملف ZIP واحد</button>
 
           <div id="sPdf2ImgProgressWrap" class="hidden w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
             <div id="sPdf2ImgProgressBar" class="h-full bg-gradient-to-l from-sky-500 to-indigo-600 transition-all duration-200" style="width: 0%;"></div>
           </div>
 
           <div id="sPdf2ImgGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- TAB 3B: تعديل PDF (محلي 100% عبر pdf-lib + pdfjs-dist) -->
+        <div id="studioTabPdfEdit" data-studio-panel="pdfedit" class="hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-stretch">
+            <label class="studio-dropzone sm:col-span-2 block rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/50 hover:bg-indigo-50 p-5 text-center cursor-pointer transition-colors">
+              <input id="sPdfEditInput" type="file" accept="application/pdf,.pdf" class="hidden" />
+              <div class="text-sm font-black studio-heading text-indigo-900">اضغط لفتح ملف PDF للتعديل</div>
+              <div id="sPdfEditFileLabel" class="text-[11.5px] font-semibold studio-muted text-slate-500 mt-1">حذف، ترتيب، تدوير، تكرار، إضافة صورة، استبدال صفحة، دمج، واستخراج — 100% محلياً</div>
+            </label>
+            <button id="sPdfEditPickBookBtn" type="button" class="rounded-2xl border-2 border-dashed border-violet-300 bg-violet-50/60 hover:bg-violet-100/80 dark:bg-violet-950/40 dark:border-violet-500/40 p-4 text-center flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors">
+              <span class="text-sm font-black studio-heading text-violet-800 dark:text-violet-200">اختر كتاب من الموقع</span>
+              <span class="text-[11px] font-semibold studio-muted text-slate-500">تعديل أي كتاب أو ملزمة مباشرةً</span>
+            </button>
+          </div>
+
+          <!-- Hidden utility inputs for PDF editor -->
+          <input id="sPdfEditMergeInput" type="file" accept="application/pdf,.pdf" class="hidden" />
+          <input id="sPdfEditAddImgInput" type="file" accept="image/*,.jpg,.jpeg,.jfif,.png,.webp,.avif,.heic,.heif,.tif,.tiff,.gif,.bmp,.svg,.ico" class="hidden" />
+          <input id="sPdfEditReplaceImgInput" type="file" accept="image/*,.jpg,.jpeg,.jfif,.png,.webp,.avif,.heic,.heif,.tif,.tiff,.gif,.bmp,.svg,.ico" class="hidden" />
+          <input id="sPdfEditReplacePdfInput" type="file" accept="application/pdf,.pdf" class="hidden" />
+
+          <!-- Editor Toolbar -->
+          <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-50 p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+                <span id="sPdfEditCountBadge" class="px-3 py-1 rounded-lg bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200">عدد الصفحات: 0</span>
+                <span id="sPdfEditSelBadge" class="px-3 py-1 rounded-lg bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-200">المحدد: 0</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="sPdfEditUndoBtn" type="button" disabled class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-200 text-xs font-extrabold disabled:opacity-40 cursor-pointer">↶ تراجع</button>
+                <button id="sPdfEditRedoBtn" type="button" disabled class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-200 text-xs font-extrabold disabled:opacity-40 cursor-pointer">↷ إعادة</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="sPdfEditAddImgBtn" type="button" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold cursor-pointer">إضافة صورة داخل PDF</button>
+              <button id="sPdfEditMergeBtn" type="button" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold cursor-pointer">دمج ملف PDF آخر</button>
+              <button id="sPdfEditSelectAllBtn" type="button" disabled class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-200 text-xs font-extrabold disabled:opacity-40 cursor-pointer">تحديد الكل</button>
+              <button id="sPdfEditExtractBtn" type="button" disabled class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold disabled:opacity-40 cursor-pointer">استخراج الصفحات المحددة</button>
+              <button id="sPdfEditDeleteSelBtn" type="button" disabled class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold disabled:opacity-40 cursor-pointer">حذف المحدد</button>
+            </div>
+          </div>
+
+          <!-- Inline Panel: Add Image into PDF -->
+          <div id="sPdfEditAddImgPanel" class="studio-panel hidden rounded-2xl border border-sky-200 bg-sky-50/70 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-black studio-heading text-sky-900">إضافة صورة داخل PDF (بنفس أبعاد صفحات الملف تلقائياً)</div>
+              <button id="sPdfEditAddImgCloseBtn" type="button" class="w-7 h-7 rounded-lg bg-white/80 hover:bg-slate-200 text-slate-700 font-black cursor-pointer">×</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="sPdfEditImgPlace" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1">موضع الإضافة</label>
+                <select id="sPdfEditImgPlace" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                  <option value="new_page">إضافة كصفحة جديدة</option>
+                  <option value="inside_page">دمج داخل صفحة مختارة</option>
+                </select>
+              </div>
+              <div>
+                <label for="sPdfEditImgFit" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1">طريقة الضبط</label>
+                <select id="sPdfEditImgFit" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                  <option value="contain">احتواء مع الحفاظ على النسبة</option>
+                  <option value="cover">ملء الصفحة بالكامل</option>
+                </select>
+              </div>
+              <div id="sPdfEditImgTargetWrap" class="hidden">
+                <label for="sPdfEditImgTargetPage" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1">رقم الصفحة المستهدفة</label>
+                <input id="sPdfEditImgTargetPage" type="number" min="1" value="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="sPdfEditChooseImgBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold cursor-pointer">اختيار صورة وإضافتها</button>
+              <span class="text-[11px] font-semibold studio-muted text-slate-600">تأخذ الصورة تلقائياً نفس حجم وأبعاد صفحات ملف الـ PDF.</span>
+            </div>
+          </div>
+
+          <div id="sPdfEditStatus" class="text-xs font-bold studio-muted text-slate-500"></div>
+
+          <!-- Final Save/Share/Chrome Actions -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="sPdfEditSaveBtn" type="button" disabled class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-emerald-600 hover:from-indigo-700 hover:to-emerald-700 text-white text-xs sm:text-sm font-extrabold disabled:opacity-45 cursor-pointer shadow-sm">حفظ وتنزيل PDF المعدّل</button>
+            <button id="sPdfEditShareBtn" type="button" disabled class="hidden px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold disabled:opacity-45 cursor-pointer">مشاركة</button>
+            <button id="sPdfEditChromeBtn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-extrabold cursor-pointer">فتح في Chrome</button>
+          </div>
+
+          <!-- Thumbnail Grid -->
+          <div id="sPdfEditGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
         </div>
 
         <!-- TAB 4: نص ← PDF عربي مرتّب -->
@@ -18157,15 +18340,18 @@
             <span id="sCloudActionHint" class="text-[11px] font-bold studio-muted text-slate-500">اختر ملفاً للبدء — يُرفع مباشرةً حتى 50 ميجابايت.</span>
           </div>
 
-          <div id="sCloudLoadingBox" class="studio-cloud-loading hidden rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-3.5 flex items-center gap-3 text-indigo-900">
-            <svg class="w-5 h-5 animate-spin shrink-0 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-            </svg>
-            <div>
-              <div id="sCloudLoadingTitle" class="text-xs sm:text-sm font-extrabold">جارٍ رفع الملف...</div>
-              <div id="sCloudLoadingSub" class="text-[11px] font-semibold opacity-80">يرجى الانتظار وعدم إغلاق النافذة.</div>
+          <div id="sCloudLoadingBox" class="studio-cloud-loading hidden rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 text-indigo-900">
+            <div class="flex items-center gap-3 min-w-0">
+              <svg class="w-5 h-5 animate-spin shrink-0 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+              <div class="min-w-0">
+                <div id="sCloudLoadingTitle" class="text-xs sm:text-sm font-extrabold">جارٍ رفع الملف...</div>
+                <div id="sCloudLoadingSub" class="text-[11px] font-semibold opacity-80">يرجى الانتظار وعدم إغلاق النافذة.</div>
+              </div>
             </div>
+            <button id="sCloudCancelBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold whitespace-nowrap cursor-pointer shrink-0">إلغاء</button>
           </div>
 
           <div id="sCloudErrorBox" class="studio-cloud-error hidden rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm font-bold text-red-800 leading-relaxed"></div>
@@ -18197,8 +18383,57 @@
 
       <!-- Footer -->
       <div class="studio-footer px-4 sm:px-6 py-3 border-t border-slate-200 flex items-center justify-between gap-2 text-[11px] font-bold studio-muted text-slate-500 shrink-0">
-        <span id="studioFooterNote">جميع الملفات تُعالج محلياً على جهازك فقط.</span>
+        <span id="studioFooterNote">جميع الملفات تعالج محلياً على جهازك فقط.</span>
         <button id="closeStudioFooterBtn" type="button" class="px-4 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">إغلاق</button>
+      </div>
+    </div>
+
+    <!-- Inline Sub-Modal: Pick a Book from the Site -->
+    <div id="studioBookPickerOverlay" class="hidden fixed inset-0 z-[115] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3">
+      <div class="studio-submodal-card rounded-3xl bg-white border border-slate-200 shadow-2xl max-w-lg w-full max-h-[80vh] flex flex-col overflow-hidden" dir="rtl">
+        <div class="px-4 py-3.5 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+          <h4 class="text-sm sm:text-base font-black studio-heading text-slate-900">اختر كتاباً أو ملزمة من الموقع</h4>
+          <button id="studioBookPickerCloseBtn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black cursor-pointer">×</button>
+        </div>
+        <div class="p-3 border-b border-slate-100 dark:border-slate-800">
+          <input id="studioBookPickerSearch" type="text" placeholder="ابحث باسم الكتاب أو المادة..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-indigo-600 focus:outline-none" />
+        </div>
+        <div id="studioBookPickerList" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
+      </div>
+    </div>
+
+    <!-- Inline Sub-Modal: Replace Page in PDF Editor -->
+    <div id="studioReplacePageOverlay" class="hidden fixed inset-0 z-[115] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3">
+      <div class="studio-submodal-card rounded-3xl bg-white border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden p-5 space-y-4" dir="rtl">
+        <div class="flex items-center justify-between gap-2">
+          <h4 id="studioReplacePageTitle" class="text-sm sm:text-base font-black studio-heading text-slate-900">استبدال صفحة</h4>
+          <button id="studioReplacePageCloseBtn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black cursor-pointer">×</button>
+        </div>
+        <p class="text-xs font-semibold studio-muted text-slate-600">تُحفظ أبعاد الصفحة الأصلية تلقائياً عند الاستبدال بصورة أو بصفحة من ملف PDF آخر.</p>
+        <div>
+          <label for="studioReplaceFitMode" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1">ضبط أبعاد الصورة (إن اخترت صورة)</label>
+          <select id="studioReplaceFitMode" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+            <option value="contain">احتواء مع الحفاظ على النسبة</option>
+            <option value="cover">ملء الصفحة بالكامل</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="studioReplaceWithImgBtn" type="button" class="py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold cursor-pointer">استبدال بصورة</button>
+          <button id="studioReplaceWithPdfBtn" type="button" class="py-2.5 px-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold cursor-pointer">استبدال بصفحة PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inline Sub-Modal: Pick Page Number when replacing with a multi-page PDF -->
+    <div id="studioPickPdfPageOverlay" class="hidden fixed inset-0 z-[116] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3">
+      <div class="studio-submodal-card rounded-3xl bg-white border border-slate-200 shadow-2xl max-w-sm w-full p-5 space-y-4" dir="rtl">
+        <h4 class="text-sm font-black studio-heading text-slate-900">اختر رقم الصفحة من ملف PDF</h4>
+        <div id="studioPickPdfPageInfo" class="text-xs font-bold studio-muted text-slate-600"></div>
+        <input id="studioPickPdfPageNum" type="number" min="1" value="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-center text-slate-900" />
+        <div class="flex items-center justify-end gap-2">
+          <button id="studioPickPdfPageCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">إلغاء</button>
+          <button id="studioPickPdfPageConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">تأكيد الاستبدال</button>
+        </div>
       </div>
     </div>
   </div>
@@ -18241,6 +18476,9 @@
       }
     });
     const ensureHtml2Pdf = () => loadScriptOnce('https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js', () => typeof window.html2pdf === 'function');
+    const ensurePdfLib = () => loadScriptOnce('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js', () => Boolean(window.PDFLib && window.PDFLib.PDFDocument));
+    const ensureHeic2Any = () => loadScriptOnce('https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js', () => typeof window.heic2any === 'function');
+    const ensureUtif = () => loadScriptOnce('https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.min.js', () => Boolean(window.UTIF && window.UTIF.decode));
 
     function isInApp() {
       if (typeof tcIsInAppBrowser === 'function') return tcIsInAppBrowser();
@@ -18276,7 +18514,23 @@
       if (mime === 'image/bmp') return 'bmp';
       if (mime === 'image/gif') return 'gif';
       if (mime === 'image/avif') return 'avif';
+      if (mime === 'image/tiff') return 'tiff';
+      if (mime === 'image/svg+xml') return 'svg';
+      if (mime === 'image/x-icon') return 'ico';
       return 'png';
+    }
+    function isPdfFileObj(f) {
+      return Boolean(f && (/application\/pdf/i.test(f.type || '') || /\.pdf$/i.test(f.name || '')));
+    }
+    function isSupportedImgObj(f) {
+      return Boolean(f && (/^image\//i.test(f.type || '') || /\.(png|jpe?g|jfif|webp|bmp|gif|avif|ico|tiff?|heic|heif|svg)$/i.test(f.name || '')));
+    }
+    function fmtSavingsText(beforeBytes, afterBytes) {
+      if (!beforeBytes || !afterBytes) return '';
+      const pct = Math.round(((beforeBytes - afterBytes) / beforeBytes) * 100);
+      if (pct > 0) return `توفير ${pct}%`;
+      if (pct < 0) return `زيادة ${Math.abs(pct)}%`;
+      return 'نفس الحجم';
     }
     function baseName(name) {
       return String(name || 'file').replace(/\.[^.]+$/, '') || 'file';
@@ -18439,6 +18693,106 @@
       return new Blob([new Uint8Array(out)], { type: 'image/gif' });
     }
 
+    // Pure JS uncompressed 32-bit RGBA baseline TIFF encoder fallback
+    function encodeRgbaToTiffBlob(rgba, w, h) {
+      const stripBytes = w * h * 4;
+      const ifdOffset = 8;
+      const numEntries = 10;
+      const ifdSize = 2 + numEntries * 12 + 4;
+      const bpsOffset = ifdOffset + ifdSize; // 8 bytes
+      const pixelOffset = bpsOffset + 8;
+      const buf = new ArrayBuffer(pixelOffset + stripBytes);
+      const dv = new DataView(buf);
+      // Little-endian TIFF header
+      dv.setUint8(0, 0x49); dv.setUint8(1, 0x49);
+      dv.setUint16(2, 42, true);
+      dv.setUint32(4, ifdOffset, true);
+      dv.setUint16(ifdOffset, numEntries, true);
+      let eo = ifdOffset + 2;
+      const writeTag = (tag, type, count, val) => {
+        dv.setUint16(eo, tag, true);
+        dv.setUint16(eo + 2, type, true);
+        dv.setUint32(eo + 4, count, true);
+        dv.setUint32(eo + 8, val, true);
+        eo += 12;
+      };
+      writeTag(256, 4, 1, w);             // ImageWidth
+      writeTag(257, 4, 1, h);             // ImageLength
+      writeTag(258, 3, 4, bpsOffset);     // BitsPerSample (8,8,8,8)
+      writeTag(259, 3, 1, 1);             // Compression (none)
+      writeTag(262, 3, 1, 2);             // PhotometricInterpretation (RGB)
+      writeTag(273, 4, 1, pixelOffset);   // StripOffsets
+      writeTag(277, 3, 1, 4);             // SamplesPerPixel
+      writeTag(278, 4, 1, h);             // RowsPerStrip
+      writeTag(279, 4, 1, stripBytes);    // StripByteCounts
+      writeTag(338, 3, 1, 2);             // ExtraSamples (unassociated alpha)
+      dv.setUint32(eo, 0, true);
+      dv.setUint16(bpsOffset, 8, true);
+      dv.setUint16(bpsOffset + 2, 8, true);
+      dv.setUint16(bpsOffset + 4, 8, true);
+      dv.setUint16(bpsOffset + 6, 8, true);
+      new Uint8Array(buf, pixelOffset).set(rgba);
+      return new Blob([buf], { type: 'image/tiff' });
+    }
+
+    async function encodeCanvasToTiffBlob(canvas) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const rgba = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+      try {
+        await ensureUtif();
+        if (window.UTIF && typeof window.UTIF.encodeImage === 'function') {
+          const ab = window.UTIF.encodeImage(rgba, w, h);
+          return new Blob([ab], { type: 'image/tiff' });
+        }
+      } catch (_) {}
+      return encodeRgbaToTiffBlob(rgba, w, h);
+    }
+
+    function encodeCanvasToSvgBlob(canvas) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const pngUri = canvas.toDataURL('image/png');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><image width="${w}" height="${h}" href="${pngUri}"/></svg>`;
+      return new Blob([svg], { type: 'image/svg+xml' });
+    }
+
+    function encodeCanvasToIcoBlob(canvas) {
+      return new Promise((resolve, reject) => {
+        const maxSide = 256;
+        const scale = Math.min(1, maxSide / Math.max(canvas.width || 1, canvas.height || 1));
+        const w = Math.max(1, Math.min(256, Math.round(canvas.width * scale)));
+        const h = Math.max(1, Math.min(256, Math.round(canvas.height * scale)));
+        const tmp = document.createElement('canvas');
+        tmp.width = w;
+        tmp.height = h;
+        tmp.getContext('2d').drawImage(canvas, 0, 0, w, h);
+        tmp.toBlob(async (pngBlob) => {
+          if (!pngBlob) { reject(new Error('ICO encode failed')); return; }
+          try {
+            const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
+            const buf = new ArrayBuffer(6 + 16 + pngBytes.byteLength);
+            const dv = new DataView(buf);
+            dv.setUint16(0, 0, true);
+            dv.setUint16(2, 1, true); // ICO type
+            dv.setUint16(4, 1, true); // 1 image
+            dv.setUint8(6, w >= 256 ? 0 : w);
+            dv.setUint8(7, h >= 256 ? 0 : h);
+            dv.setUint8(8, 0);
+            dv.setUint8(9, 0);
+            dv.setUint16(10, 1, true);
+            dv.setUint16(12, 32, true);
+            dv.setUint32(14, pngBytes.byteLength, true);
+            dv.setUint32(18, 22, true);
+            new Uint8Array(buf, 22).set(pngBytes);
+            resolve(new Blob([buf], { type: 'image/x-icon' }));
+          } catch (e) {
+            reject(e);
+          }
+        }, 'image/png');
+      });
+    }
+
     function encodeCanvas(canvas, mime, quality) {
       return new Promise((resolve, reject) => {
         if (mime === 'image/bmp') {
@@ -18447,6 +18801,18 @@
         }
         if (mime === 'image/gif') {
           try { resolve(encodeCanvasToGifBlob(canvas)); } catch (e) { reject(e); }
+          return;
+        }
+        if (mime === 'image/tiff') {
+          encodeCanvasToTiffBlob(canvas).then(resolve, reject);
+          return;
+        }
+        if (mime === 'image/svg+xml') {
+          try { resolve(encodeCanvasToSvgBlob(canvas)); } catch (e) { reject(e); }
+          return;
+        }
+        if (mime === 'image/x-icon') {
+          encodeCanvasToIcoBlob(canvas).then(resolve, reject);
           return;
         }
         if (mime === 'image/jpeg') {
@@ -18464,18 +18830,57 @@
       });
     }
 
-    function loadImageElement(file) {
+    function loadImageElement(fileOrBlob) {
       return new Promise((resolve, reject) => {
-        const url = URL.createObjectURL(file);
+        const url = URL.createObjectURL(fileOrBlob);
         const img = new Image();
         img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('تعذر قراءة الصورة: ' + file.name)); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('تعذر قراءة الصورة: ' + (fileOrBlob.name || ''))); };
         img.src = url;
       });
     }
 
-    // Check AVIF encoding support dynamically
-    const avifOpt = document.getElementById('sAvifOption');
+    // Unified decoder: handles HEIC/HEIF (heic2any), TIFF (utif), JPG/JPEG/JFIF, PNG, WebP, AVIF, GIF, BMP, SVG, ICO
+    async function decodeFileToCanvas(file) {
+      const nameLower = String(file.name || '').toLowerCase();
+      const typeLower = String(file.type || '').toLowerCase();
+      if (/\.heic$|\.heif$/.test(nameLower) || typeLower === 'image/heic' || typeLower === 'image/heif') {
+        await ensureHeic2Any();
+        const converted = await window.heic2any({ blob: file, toType: 'image/png' });
+        const pngBlob = Array.isArray(converted) ? converted[0] : converted;
+        const img = await loadImageElement(pngBlob);
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth || img.width || 1;
+        c.height = img.naturalHeight || img.height || 1;
+        c.getContext('2d').drawImage(img, 0, 0);
+        return c;
+      }
+      if (/\.tiff?$/.test(nameLower) || typeLower === 'image/tiff') {
+        await ensureUtif();
+        const buf = await file.arrayBuffer();
+        const ifds = window.UTIF.decode(buf);
+        if (!ifds || !ifds.length) throw new Error('تعذر قراءة ملف TIFF');
+        window.UTIF.decodeImage(buf, ifds[0]);
+        const rgba = window.UTIF.toRGBA8(ifds[0]);
+        const w = ifds[0].width || 1;
+        const h = ifds[0].height || 1;
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d');
+        const imgData = new ImageData(new Uint8ClampedArray(rgba.buffer, rgba.byteOffset, w * h * 4), w, h);
+        ctx.putImageData(imgData, 0, 0);
+        return c;
+      }
+      const img = await loadImageElement(file);
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, img.naturalWidth || img.width || 1);
+      c.height = Math.max(1, img.naturalHeight || img.height || 1);
+      c.getContext('2d').drawImage(img, 0, 0);
+      return c;
+    }
+
+    // Check AVIF encoding support dynamically for both dropdowns
     const avifSupported = (() => {
       try {
         const c = document.createElement('canvas');
@@ -18483,10 +18888,13 @@
         return c.toDataURL('image/avif').startsWith('data:image/avif');
       } catch (_) { return false; }
     })();
-    if (avifOpt) {
-      avifOpt.textContent = avifSupported ? 'AVIF (مدعوم)' : 'AVIF (غير مدعوم بهذا المتصفح)';
-      avifOpt.disabled = !avifSupported;
-    }
+    ['sAvifOption', 'sPdfAvifOption'].forEach(id => {
+      const opt = document.getElementById(id);
+      if (opt) {
+        opt.textContent = avifSupported ? 'AVIF (مدعوم)' : 'AVIF (غير مدعوم بهذا المتصفح)';
+        opt.disabled = !avifSupported;
+      }
+    });
 
     function openModal() {
       modal.classList.remove('hidden');
@@ -18525,7 +18933,7 @@
       if (footerNoteEl) {
         footerNoteEl.textContent = isCloud
           ? 'يُرفع الملف مؤقتاً للتحويل فقط عبر اتصال مشفّر.'
-          : 'جميع الملفات تُعالج محلياً على جهازك فقط.';
+          : 'جميع الملفات تعالج محلياً على جهازك فقط.';
       }
     }
     function activateStudioTab(key) {
@@ -18546,13 +18954,89 @@
       btn.addEventListener('click', () => activateStudioTab(btn.dataset.studioTab));
     });
 
-    // ---- TAB 1: Images -> Image ----
+    // ---- Shared Site Book Picker (used by PDF->Images & PDF Editor) ----
+    const bookPickerOverlay = document.getElementById('studioBookPickerOverlay');
+    const bookPickerCloseBtn = document.getElementById('studioBookPickerCloseBtn');
+    const bookPickerSearch = document.getElementById('studioBookPickerSearch');
+    const bookPickerList = document.getElementById('studioBookPickerList');
+    let onBookPickedCallback = null;
+
+    function getSitePdfBooks() {
+      const books = (typeof siteData !== 'undefined' && Array.isArray(siteData.books)) ? siteData.books : [];
+      return books.filter(b => b && b.url && /^https?:\/\//i.test(String(b.url)));
+    }
+    function renderBookPickerList() {
+      if (!bookPickerList) return;
+      const q = String((bookPickerSearch && bookPickerSearch.value) || '').trim().toLowerCase();
+      const items = getSitePdfBooks().filter(b => !q || String(b.title || '').toLowerCase().includes(q));
+      bookPickerList.innerHTML = '';
+      if (!items.length) {
+        const empty = document.createElement('div');
+        empty.className = 'text-center py-6 text-xs font-bold studio-muted text-slate-500';
+        empty.textContent = 'لا توجد كتب أو ملازم مطابقة متاحة للتحميل المباشر.';
+        bookPickerList.appendChild(empty);
+        return;
+      }
+      items.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'studio-book-row w-full text-right rounded-2xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition-colors';
+        const titleEl = document.createElement('span');
+        titleEl.className = 'text-xs sm:text-sm font-extrabold truncate';
+        titleEl.textContent = b.title || b.file || 'كتاب PDF';
+        const badge = document.createElement('span');
+        badge.className = 'px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-[10.5px] font-extrabold shrink-0';
+        badge.textContent = 'اختيار';
+        btn.append(titleEl, badge);
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          badge.textContent = 'جارٍ التحميل...';
+          try {
+            const rawUrl = String(b.url);
+            const cleanTitle = String(b.title || 'book').trim().replace(/[\\/:*?"<>|]/g, '-');
+            const fname = cleanTitle.toLowerCase().endsWith('.pdf') ? cleanTitle : `${cleanTitle}.pdf`;
+            const res = await fetch(rawUrl);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const blob = await res.blob();
+            const pdfFile = new File([blob], fname, { type: 'application/pdf' });
+            closeBookPicker();
+            if (typeof onBookPickedCallback === 'function') {
+              await onBookPickedCallback(pdfFile);
+            }
+          } catch (_) {
+            badge.textContent = 'تعذر التحميل';
+            notify('تعذر تحميل ملف الكتاب مباشرةً، يمكنك تنزيله أولاً ثم رفعه.');
+            setTimeout(() => { badge.textContent = 'اختيار'; btn.disabled = false; }, 1600);
+          }
+        });
+        bookPickerList.appendChild(btn);
+      });
+    }
+    function openBookPicker(cb) {
+      onBookPickedCallback = cb;
+      if (bookPickerSearch) bookPickerSearch.value = '';
+      renderBookPickerList();
+      if (bookPickerOverlay) bookPickerOverlay.classList.remove('hidden');
+    }
+    function closeBookPicker() {
+      if (bookPickerOverlay) bookPickerOverlay.classList.add('hidden');
+      onBookPickedCallback = null;
+    }
+    if (bookPickerCloseBtn) bookPickerCloseBtn.addEventListener('click', closeBookPicker);
+    if (bookPickerOverlay) bookPickerOverlay.addEventListener('click', (e) => { if (e.target === bookPickerOverlay) closeBookPicker(); });
+    if (bookPickerSearch) bookPickerSearch.addEventListener('input', renderBookPickerList);
+
+    // ---- TAB 1: Images -> Image (extended codecs + cancelRef + savings % + ZIP + PDF redirect) ----
     const i2iInput = document.getElementById('sImg2ImgInput');
+    const i2iPdfNotice = document.getElementById('sImg2ImgPdfNotice');
+    const i2iGoPdf2ImgBtn = document.getElementById('sImg2ImgGoPdf2ImgBtn');
+    const i2iGoPdfEditBtn = document.getElementById('sImg2ImgGoPdfEditBtn');
     const i2iFormat = document.getElementById('sImg2ImgFormat');
     const i2iQuality = document.getElementById('sImg2ImgQuality');
     const i2iQualityVal = document.getElementById('sImg2ImgQualityVal');
     const i2iOriginal = document.getElementById('sImg2ImgOriginalQuality');
     const i2iConvertBtn = document.getElementById('sImg2ImgConvertBtn');
+    const i2iCancelBtn = document.getElementById('sImg2ImgCancelBtn');
     const i2iZipBtn = document.getElementById('sImg2ImgZipBtn');
     const i2iClearBtn = document.getElementById('sImg2ImgClearBtn');
     const i2iStatus = document.getElementById('sImg2ImgStatus');
@@ -18560,6 +19044,8 @@
 
     let i2iFiles = [];
     let i2iResults = [];
+    let i2iDetectedPdf = null;
+    const i2iCancelRef = { cancelled: false };
 
     function syncI2IQualityUi() {
       const orig = i2iOriginal && i2iOriginal.checked;
@@ -18571,26 +19057,44 @@
 
     function renderI2IList() {
       i2iList.innerHTML = '';
-      if (i2iClearBtn) i2iClearBtn.classList.toggle('hidden', i2iFiles.length === 0);
+      if (i2iClearBtn) i2iClearBtn.classList.toggle('hidden', i2iFiles.length === 0 && i2iResults.length === 0);
       if (i2iZipBtn) i2iZipBtn.classList.toggle('hidden', i2iResults.length < 2);
       const source = i2iResults.length > 0 ? i2iResults : i2iFiles.map(f => ({ file: f, blob: null }));
       source.forEach((entry, idx) => {
         const card = document.createElement('div');
         card.className = 'studio-item rounded-2xl border border-slate-200 bg-white p-3 flex items-center gap-3';
-        const thumbUrl = URL.createObjectURL(entry.blob || entry.file);
+        const thumbUrl = URL.createObjectURL(entry.blob && !/tiff|heic|heif/i.test(entry.blob.type) ? entry.blob : entry.file);
         const img = document.createElement('img');
         img.src = thumbUrl;
-        img.className = 'w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0';
+        img.className = 'w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0 bg-slate-100';
         img.onload = () => setTimeout(() => URL.revokeObjectURL(thumbUrl), 1000);
+        img.onerror = () => { URL.revokeObjectURL(thumbUrl); };
         const info = document.createElement('div');
         info.className = 'min-w-0 flex-1 space-y-0.5';
-        const name = entry.outName || entry.file.name;
-        const meta = entry.blob
-          ? `${fmtBytes(entry.file.size)} ← ${fmtBytes(entry.blob.size)}`
-          : `${fmtBytes(entry.file.size)} · جاهزة للتحويل`;
-        info.innerHTML = `<div class="text-xs font-extrabold truncate">${escapeHtmlSafe(name)}</div><div class="text-[11px] font-semibold studio-muted text-slate-500">${escapeHtmlSafe(meta)}</div>`;
-        card.appendChild(img);
-        card.appendChild(info);
+        const nameEl = document.createElement('div');
+        nameEl.className = 'text-xs font-extrabold truncate';
+        nameEl.setAttribute('dir', 'auto');
+        nameEl.textContent = entry.outName || entry.file.name;
+        const metaEl = document.createElement('div');
+        metaEl.className = 'text-[11px] font-semibold studio-muted text-slate-500 flex flex-wrap items-center gap-1.5';
+        if (entry.blob) {
+          const spanSize = document.createElement('span');
+          spanSize.textContent = `${fmtBytes(entry.file.size)} ← ${fmtBytes(entry.blob.size)}`;
+          const badge = document.createElement('span');
+          const saved = entry.blob.size < entry.file.size;
+          const same = entry.blob.size === entry.file.size;
+          badge.className = same
+            ? 'px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-extrabold'
+            : (saved
+              ? 'px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-[10px] font-extrabold'
+              : 'px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 text-[10px] font-extrabold');
+          badge.textContent = fmtSavingsText(entry.file.size, entry.blob.size);
+          metaEl.append(spanSize, badge);
+        } else {
+          metaEl.textContent = `${fmtBytes(entry.file.size)} · جاهزة للتحويل`;
+        }
+        info.append(nameEl, metaEl);
+        card.append(img, info);
         if (entry.blob) {
           const dlBtn = document.createElement('button');
           dlBtn.type = 'button';
@@ -18612,7 +19116,13 @@
 
     if (i2iInput) {
       i2iInput.addEventListener('change', () => {
-        const picked = Array.from(i2iInput.files || []).filter(f => f.type.startsWith('image/') || /\.(png|jpe?g|webp|bmp|gif|avif)$/i.test(f.name));
+        const allPicked = Array.from(i2iInput.files || []);
+        const pdfFound = allPicked.find(isPdfFileObj);
+        if (pdfFound) {
+          i2iDetectedPdf = pdfFound;
+          if (i2iPdfNotice) i2iPdfNotice.classList.remove('hidden');
+        }
+        const picked = allPicked.filter(f => !isPdfFileObj(f) && isSupportedImgObj(f));
         if (picked.length) {
           i2iFiles = i2iFiles.concat(picked);
           i2iResults = [];
@@ -18622,7 +19132,37 @@
         i2iInput.value = '';
       });
     }
-    if (i2iClearBtn) i2iClearBtn.addEventListener('click', () => { i2iFiles = []; i2iResults = []; i2iStatus.textContent = ''; renderI2IList(); });
+    if (i2iGoPdf2ImgBtn) {
+      i2iGoPdf2ImgBtn.addEventListener('click', () => {
+        const f = i2iDetectedPdf;
+        if (i2iPdfNotice) i2iPdfNotice.classList.add('hidden');
+        activateStudioTab('pdf2img');
+        if (f) setP2IFile(f);
+      });
+    }
+    if (i2iGoPdfEditBtn) {
+      i2iGoPdfEditBtn.addEventListener('click', async () => {
+        const f = i2iDetectedPdf;
+        if (i2iPdfNotice) i2iPdfNotice.classList.add('hidden');
+        activateStudioTab('pdfedit');
+        if (f) await loadPdfIntoEditor(f, false);
+      });
+    }
+    if (i2iCancelBtn) {
+      i2iCancelBtn.addEventListener('click', () => {
+        i2iCancelRef.cancelled = true;
+        i2iCancelBtn.disabled = true;
+        if (i2iStatus) i2iStatus.textContent = 'جارٍ الإيقاف...';
+      });
+    }
+    if (i2iClearBtn) {
+      i2iClearBtn.addEventListener('click', () => {
+        i2iFiles = []; i2iResults = []; i2iDetectedPdf = null;
+        if (i2iPdfNotice) i2iPdfNotice.classList.add('hidden');
+        if (i2iStatus) i2iStatus.textContent = '';
+        renderI2IList();
+      });
+    }
     if (i2iConvertBtn) {
       i2iConvertBtn.addEventListener('click', async () => {
         if (!i2iFiles.length) { notify('اختر صورة واحدة على الأقل أولاً'); return; }
@@ -18630,27 +19170,33 @@
         if (mime === 'image/avif' && !avifSupported) { notify('صيغة AVIF غير مدعومة في هذا المتصفح'); return; }
         const q = i2iOriginal.checked ? 1 : Math.max(0.1, Math.min(1, Number(i2iQuality.value) / 100));
         const ext = extForMime(mime);
+        i2iCancelRef.cancelled = false;
         i2iConvertBtn.disabled = true;
+        if (i2iCancelBtn) { i2iCancelBtn.classList.remove('hidden'); i2iCancelBtn.disabled = false; }
         i2iResults = [];
         try {
           for (let i = 0; i < i2iFiles.length; i++) {
-            i2iStatus.textContent = `جارٍ تحويل ${i + 1} من ${i2iFiles.length}...`;
+            if (i2iCancelRef.cancelled) break;
+            if (i2iStatus) i2iStatus.textContent = `جارٍ تحويل ${i + 1} من ${i2iFiles.length}...`;
             const file = i2iFiles[i];
-            const img = await loadImageElement(file);
-            const canvas = document.createElement('canvas');
-            canvas.width = img.naturalWidth || img.width;
-            canvas.height = img.naturalHeight || img.height;
-            canvas.getContext('2d').drawImage(img, 0, 0);
+            const canvas = await decodeFileToCanvas(file);
+            if (i2iCancelRef.cancelled) break;
             const blob = await encodeCanvas(canvas, mime, q);
             i2iResults.push({ file, blob, outName: `${baseName(file.name)}.${ext}` });
+            renderI2IList();
           }
-          i2iStatus.textContent = `تم تحويل ${i2iResults.length} صورة بنجاح ✓`;
+          if (i2iCancelRef.cancelled) {
+            if (i2iStatus) i2iStatus.textContent = `تم الإيقاف — اكتمل تحويل ${i2iResults.length} من ${i2iFiles.length} صورة (قابلة للتنزيل).`;
+          } else {
+            if (i2iStatus) i2iStatus.textContent = `تم تحويل ${i2iResults.length} صورة بنجاح ✓`;
+          }
           renderI2IList();
         } catch (err) {
-          i2iStatus.textContent = 'تعذر تحويل إحدى الصور، حاول بصيغة أخرى.';
+          if (i2iStatus) i2iStatus.textContent = 'تعذر تحويل إحدى الصور، حاول بصيغة أخرى.';
           notify(i2iStatus.textContent);
         } finally {
           i2iConvertBtn.disabled = false;
+          if (i2iCancelBtn) i2iCancelBtn.classList.add('hidden');
         }
       });
     }
@@ -18662,7 +19208,7 @@
           await ensureJsZip();
           const zip = new window.JSZip();
           i2iResults.forEach((r, idx) => {
-            const safe = `${String(idx + 1).padStart(2, '0')}-${r.outName}`;
+            const safe = `${String(idx + 1).padStart(3, '0')}-${r.outName}`;
             zip.file(safe, r.blob);
           });
           const zipBlob = await zip.generateAsync({ type: 'blob' });
@@ -18675,16 +19221,19 @@
       });
     }
 
-    // ---- TAB 2: Images -> PDF ----
+    // ---- TAB 2: Images -> PDF (A4 / original / match_first + cancelRef + touch arrows) ----
     const i2pInput = document.getElementById('sImg2PdfInput');
+    const i2pPageSize = document.getElementById('sImg2PdfPageSize');
     const i2pOrient = document.getElementById('sImg2PdfOrient');
     const i2pMargin = document.getElementById('sImg2PdfMargin');
     const i2pName = document.getElementById('sImg2PdfName');
     const i2pExportBtn = document.getElementById('sImg2PdfExportBtn');
+    const i2pCancelBtn = document.getElementById('sImg2PdfCancelBtn');
     const i2pClearBtn = document.getElementById('sImg2PdfClearBtn');
     const i2pStatus = document.getElementById('sImg2PdfStatus');
     const i2pList = document.getElementById('sImg2PdfList');
     let i2pFiles = [];
+    const i2pCancelRef = { cancelled: false };
 
     function renderI2PList() {
       i2pList.innerHTML = '';
@@ -18695,29 +19244,37 @@
         const thumbUrl = URL.createObjectURL(file);
         const img = document.createElement('img');
         img.src = thumbUrl;
-        img.className = 'w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0';
+        img.className = 'w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0 bg-slate-100';
         img.onload = () => setTimeout(() => URL.revokeObjectURL(thumbUrl), 1000);
+        img.onerror = () => { URL.revokeObjectURL(thumbUrl); };
         const badge = document.createElement('span');
         badge.className = 'w-7 h-7 rounded-lg bg-violet-100 text-violet-700 text-xs font-black flex items-center justify-center shrink-0';
         badge.textContent = String(idx + 1);
         const info = document.createElement('div');
         info.className = 'min-w-0 flex-1';
-        info.innerHTML = `<div class="text-xs font-extrabold truncate">${escapeHtmlSafe(file.name)}</div><div class="text-[10.5px] font-semibold studio-muted text-slate-500">صفحة ${idx + 1} · ${fmtBytes(file.size)}</div>`;
+        const nameEl = document.createElement('div');
+        nameEl.className = 'text-xs font-extrabold truncate';
+        nameEl.setAttribute('dir', 'auto');
+        nameEl.textContent = file.name;
+        const metaEl = document.createElement('div');
+        metaEl.className = 'text-[10.5px] font-semibold studio-muted text-slate-500';
+        metaEl.textContent = `صفحة ${idx + 1} · ${fmtBytes(file.size)}`;
+        info.append(nameEl, metaEl);
         const actions = document.createElement('div');
         actions.className = 'flex items-center gap-1 shrink-0';
         const upBtn = document.createElement('button');
         upBtn.type = 'button'; upBtn.title = 'أعلى'; upBtn.disabled = idx === 0;
-        upBtn.className = 'px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black disabled:opacity-35 cursor-pointer';
+        upBtn.className = 'px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black disabled:opacity-35 cursor-pointer';
         upBtn.textContent = '↑';
         upBtn.addEventListener('click', () => { const t = i2pFiles[idx - 1]; i2pFiles[idx - 1] = i2pFiles[idx]; i2pFiles[idx] = t; renderI2PList(); });
         const downBtn = document.createElement('button');
         downBtn.type = 'button'; downBtn.title = 'أسفل'; downBtn.disabled = idx === i2pFiles.length - 1;
-        downBtn.className = 'px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black disabled:opacity-35 cursor-pointer';
+        downBtn.className = 'px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black disabled:opacity-35 cursor-pointer';
         downBtn.textContent = '↓';
         downBtn.addEventListener('click', () => { const t = i2pFiles[idx + 1]; i2pFiles[idx + 1] = i2pFiles[idx]; i2pFiles[idx] = t; renderI2PList(); });
         const rmBtn = document.createElement('button');
         rmBtn.type = 'button'; rmBtn.title = 'حذف';
-        rmBtn.className = 'px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-black cursor-pointer';
+        rmBtn.className = 'px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-black cursor-pointer';
         rmBtn.textContent = '×';
         rmBtn.addEventListener('click', () => { i2pFiles.splice(idx, 1); renderI2PList(); });
         actions.append(upBtn, downBtn, rmBtn);
@@ -18727,7 +19284,7 @@
     }
     if (i2pInput) {
       i2pInput.addEventListener('change', () => {
-        const picked = Array.from(i2pInput.files || []).filter(f => f.type.startsWith('image/') || /\.(png|jpe?g|webp|bmp|gif|avif)$/i.test(f.name));
+        const picked = Array.from(i2pInput.files || []).filter(isSupportedImgObj);
         if (picked.length) {
           i2pFiles = i2pFiles.concat(picked);
           renderI2PList();
@@ -18736,34 +19293,68 @@
         i2pInput.value = '';
       });
     }
-    if (i2pClearBtn) i2pClearBtn.addEventListener('click', () => { i2pFiles = []; i2pStatus.textContent = ''; renderI2PList(); });
+    if (i2pCancelBtn) {
+      i2pCancelBtn.addEventListener('click', () => {
+        i2pCancelRef.cancelled = true;
+        i2pCancelBtn.disabled = true;
+        if (i2pStatus) i2pStatus.textContent = 'جارٍ الإيقاف...';
+      });
+    }
+    if (i2pClearBtn) i2pClearBtn.addEventListener('click', () => { i2pFiles = []; if (i2pStatus) i2pStatus.textContent = ''; renderI2PList(); });
     if (i2pExportBtn) {
       i2pExportBtn.addEventListener('click', async () => {
         if (!i2pFiles.length) { notify('أضف صورة واحدة على الأقل أولاً'); return; }
+        i2pCancelRef.cancelled = false;
         i2pExportBtn.disabled = true;
+        if (i2pCancelBtn) { i2pCancelBtn.classList.remove('hidden'); i2pCancelBtn.disabled = false; }
         try {
-          i2pStatus.textContent = 'جارٍ تجهيز أداة PDF...';
+          if (i2pStatus) i2pStatus.textContent = 'جارٍ تجهيز أداة PDF...';
           await ensureJsPdf();
           const { jsPDF } = window.jspdf;
+          const sizeMode = (i2pPageSize && i2pPageSize.value) || 'a4';
           const orientMode = i2pOrient.value;
           const margin = Number(i2pMargin.value) || 0;
+          const pxToMm = 25.4 / 96;
+          let firstMm = null;
           let pdf = null;
           for (let i = 0; i < i2pFiles.length; i++) {
-            i2pStatus.textContent = `إضافة صفحة ${i + 1} من ${i2pFiles.length}...`;
-            const img = await loadImageElement(i2pFiles[i]);
-            const iw = img.naturalWidth || img.width;
-            const ih = img.naturalHeight || img.height;
+            if (i2pCancelRef.cancelled) break;
+            if (i2pStatus) i2pStatus.textContent = `إضافة صفحة ${i + 1} من ${i2pFiles.length}...`;
+            const srcCanvas = await decodeFileToCanvas(i2pFiles[i]);
+            if (i2pCancelRef.cancelled) break;
+            const iw = srcCanvas.width;
+            const ih = srcCanvas.height;
             const c = document.createElement('canvas');
             c.width = iw; c.height = ih;
             const ctx = c.getContext('2d');
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, iw, ih);
-            ctx.drawImage(img, 0, 0);
+            ctx.drawImage(srcCanvas, 0, 0);
             const dataUrl = c.toDataURL('image/jpeg', 0.92);
 
-            const pageOrient = orientMode === 'auto' ? (iw > ih ? 'l' : 'p') : (orientMode === 'landscape' ? 'l' : 'p');
-            if (!pdf) pdf = new jsPDF({ orientation: pageOrient, unit: 'mm', format: 'a4' });
-            else pdf.addPage('a4', pageOrient);
+            let fmt;
+            let pageOrient;
+            if (sizeMode === 'original') {
+              const mw = Math.max(20, iw * pxToMm + margin * 2);
+              const mh = Math.max(20, ih * pxToMm + margin * 2);
+              fmt = [mw, mh];
+              pageOrient = mw > mh ? 'l' : 'p';
+            } else if (sizeMode === 'match_first') {
+              if (!firstMm) {
+                firstMm = [Math.max(20, iw * pxToMm + margin * 2), Math.max(20, ih * pxToMm + margin * 2)];
+              }
+              fmt = [firstMm[0], firstMm[1]];
+              pageOrient = orientMode === 'auto' ? (firstMm[0] > firstMm[1] ? 'l' : 'p') : (orientMode === 'landscape' ? 'l' : 'p');
+              if ((pageOrient === 'l' && fmt[0] < fmt[1]) || (pageOrient === 'p' && fmt[0] > fmt[1])) {
+                fmt = [fmt[1], fmt[0]];
+              }
+            } else {
+              fmt = 'a4';
+              pageOrient = orientMode === 'auto' ? (iw > ih ? 'l' : 'p') : (orientMode === 'landscape' ? 'l' : 'p');
+            }
+
+            if (!pdf) pdf = new jsPDF({ orientation: pageOrient, unit: 'mm', format: fmt });
+            else pdf.addPage(fmt, pageOrient);
 
             const pw = pdf.internal.pageSize.getWidth() - margin * 2;
             const ph = pdf.internal.pageSize.getHeight() - margin * 2;
@@ -18774,27 +19365,39 @@
             const ry = margin + (ph - rh) / 2;
             pdf.addImage(dataUrl, 'JPEG', rx, ry, rw, rh);
           }
+          if (i2pCancelRef.cancelled || !pdf) {
+            if (i2pStatus) i2pStatus.textContent = 'تم إيقاف إنشاء ملف PDF.';
+            return;
+          }
           const pdfBlob = pdf.output('blob');
           const outFile = `${(i2pName.value || 'تحضيري-صور').trim().replace(/\.pdf$/i, '')}.pdf`;
           await downloadBlobSafe(pdfBlob, outFile);
-          i2pStatus.textContent = `تم إنشاء ${outFile} (${i2pFiles.length} صفحات) ✓`;
+          if (i2pStatus) i2pStatus.textContent = `تم إنشاء ${outFile} (${i2pFiles.length} صفحات) ✓`;
         } catch (err) {
-          i2pStatus.textContent = 'تعذر إنشاء ملف PDF، تأكد من اتصال الإنترنت لتحميل المكتبة.';
+          if (i2pStatus) i2pStatus.textContent = 'تعذر إنشاء ملف PDF، تأكد من اتصال الإنترنت لتحميل المكتبة.';
           notify(i2pStatus.textContent);
         } finally {
           i2pExportBtn.disabled = false;
+          if (i2pCancelBtn) i2pCancelBtn.classList.add('hidden');
         }
       });
     }
 
-    // ---- TAB 3: PDF -> Images + ZIP ----
+    // ---- TAB 3: PDF -> Images + ZIP (cancelRef + range + WebP/PNG/JPG/AVIF/TIFF + Book Picker) ----
     const p2iInput = document.getElementById('sPdf2ImgInput');
+    const p2iPickBookBtn = document.getElementById('sPdf2ImgPickBookBtn');
     const p2iFileLabel = document.getElementById('sPdf2ImgFileLabel');
     const p2iFormat = document.getElementById('sPdf2ImgFormat');
     const p2iScale = document.getElementById('sPdf2ImgScale');
     const p2iQuality = document.getElementById('sPdf2ImgQuality');
     const p2iQualityVal = document.getElementById('sPdf2ImgQualityVal');
+    const p2iRangeMode = document.getElementById('sPdf2ImgRangeMode');
+    const p2iRangeInputs = document.getElementById('sPdf2ImgRangeInputs');
+    const p2iFrom = document.getElementById('sPdf2ImgFrom');
+    const p2iTo = document.getElementById('sPdf2ImgTo');
+    const p2iTotalHint = document.getElementById('sPdf2ImgTotalHint');
     const p2iConvertBtn = document.getElementById('sPdf2ImgConvertBtn');
+    const p2iCancelBtn = document.getElementById('sPdf2ImgCancelBtn');
     const p2iZipBtn = document.getElementById('sPdf2ImgZipBtn');
     const p2iStatus = document.getElementById('sPdf2ImgStatus');
     const p2iProgWrap = document.getElementById('sPdf2ImgProgressWrap');
@@ -18802,82 +19405,148 @@
     const p2iGrid = document.getElementById('sPdf2ImgGrid');
 
     let p2iFile = null;
+    let p2iTotalPages = 0;
     let p2iResults = [];
+    const p2iCancelRef = { cancelled: false };
+
     if (p2iQuality) p2iQuality.addEventListener('input', () => { p2iQualityVal.textContent = `${p2iQuality.value}%`; });
+    if (p2iRangeMode) {
+      p2iRangeMode.addEventListener('change', () => {
+        if (p2iRangeInputs) p2iRangeInputs.classList.toggle('hidden', p2iRangeMode.value !== 'range');
+      });
+    }
+
+    async function setP2IFile(f) {
+      if (!f) return;
+      p2iFile = f;
+      p2iTotalPages = 0;
+      p2iResults = [];
+      if (p2iGrid) p2iGrid.innerHTML = '';
+      if (p2iZipBtn) p2iZipBtn.classList.add('hidden');
+      if (p2iFileLabel) p2iFileLabel.textContent = `الملف المختار: ${f.name} (${fmtBytes(f.size)})`;
+      if (p2iStatus) p2iStatus.textContent = 'جارٍ قراءة عدد الصفحات...';
+      try {
+        await ensurePdfJs();
+        const buf = await f.arrayBuffer();
+        const doc = await window.pdfjsLib.getDocument({ data: buf }).promise;
+        p2iTotalPages = doc.numPages;
+        if (p2iFrom) { p2iFrom.min = '1'; p2iFrom.max = String(p2iTotalPages); p2iFrom.value = '1'; }
+        if (p2iTo) { p2iTo.min = '1'; p2iTo.max = String(p2iTotalPages); p2iTo.value = String(p2iTotalPages); }
+        if (p2iTotalHint) p2iTotalHint.textContent = `إجمالي الصفحات: ${p2iTotalPages}`;
+        if (p2iStatus) p2iStatus.textContent = `جاهز للتحويل (${p2iTotalPages} صفحة)`;
+      } catch (_) {
+        if (p2iStatus) p2iStatus.textContent = 'تعذر قراءة الملف الآن — تأكد أنه ملف PDF سليم.';
+      }
+    }
+
     if (p2iInput) {
       p2iInput.addEventListener('change', () => {
         const f = p2iInput.files && p2iInput.files[0];
-        if (f) {
-          p2iFile = f;
-          p2iResults = [];
-          p2iGrid.innerHTML = '';
-          if (p2iZipBtn) p2iZipBtn.classList.add('hidden');
-          if (p2iFileLabel) p2iFileLabel.textContent = `الملف المختار: ${f.name} (${fmtBytes(f.size)})`;
-          if (p2iStatus) p2iStatus.textContent = 'جاهز للتحويل';
-        }
+        if (f) setP2IFile(f);
         p2iInput.value = '';
+      });
+    }
+    if (p2iPickBookBtn) {
+      p2iPickBookBtn.addEventListener('click', () => openBookPicker(async (file) => { await setP2IFile(file); }));
+    }
+    if (p2iCancelBtn) {
+      p2iCancelBtn.addEventListener('click', () => {
+        p2iCancelRef.cancelled = true;
+        p2iCancelBtn.disabled = true;
+        if (p2iStatus) p2iStatus.textContent = 'جارٍ إيقاف التحويل فوراً...';
       });
     }
     if (p2iConvertBtn) {
       p2iConvertBtn.addEventListener('click', async () => {
-        if (!p2iFile) { notify('اختر ملف PDF أولاً'); return; }
+        if (!p2iFile) { notify('اختر ملف PDF أو كتاباً من الموقع أولاً'); return; }
+        const mime = p2iFormat.value;
+        if (mime === 'image/avif' && !avifSupported) { notify('صيغة AVIF غير مدعومة في هذا المتصفح'); return; }
+        p2iCancelRef.cancelled = false;
         p2iConvertBtn.disabled = true;
+        if (p2iCancelBtn) { p2iCancelBtn.classList.remove('hidden'); p2iCancelBtn.disabled = false; }
         p2iResults = [];
         p2iGrid.innerHTML = '';
         if (p2iZipBtn) p2iZipBtn.classList.add('hidden');
         p2iProgWrap.classList.remove('hidden');
-        p2iProgBar.style.width = '5%';
+        p2iProgBar.style.width = '4%';
         try {
           p2iStatus.textContent = 'جارٍ تحميل محرك PDF...';
           await ensurePdfJs();
           const buf = await p2iFile.arrayBuffer();
           const doc = await window.pdfjsLib.getDocument({ data: buf }).promise;
           const total = doc.numPages;
-          const mime = p2iFormat.value;
+          p2iTotalPages = total;
+
+          let startPage = 1;
+          let endPage = total;
+          if (p2iRangeMode && p2iRangeMode.value === 'range') {
+            startPage = Math.max(1, Math.min(total, parseInt(p2iFrom.value, 10) || 1));
+            endPage = Math.max(startPage, Math.min(total, parseInt(p2iTo.value, 10) || total));
+            p2iFrom.value = String(startPage);
+            p2iTo.value = String(endPage);
+          }
+          const plannedCount = endPage - startPage + 1;
           const ext = extForMime(mime);
           const scale = Number(p2iScale.value) || 2;
           const q = Math.max(0.1, Math.min(1, Number(p2iQuality.value) / 100));
-          const pdfBase = baseName(p2iFile.name);
 
-          for (let pageNo = 1; pageNo <= total; pageNo++) {
-            p2iStatus.textContent = `جارٍ تحويل صفحة ${pageNo} من ${total}...`;
-            p2iProgBar.style.width = `${Math.round((pageNo / total) * 100)}%`;
+          for (let pageNo = startPage; pageNo <= endPage; pageNo++) {
+            if (p2iCancelRef.cancelled) break;
+            const doneCount = pageNo - startPage;
+            p2iStatus.textContent = `جارٍ تحويل صفحة ${pageNo} (${doneCount + 1} من ${plannedCount})...`;
+            p2iProgBar.style.width = `${Math.round(((doneCount + 1) / plannedCount) * 100)}%`;
             const page = await doc.getPage(pageNo);
+            if (p2iCancelRef.cancelled) break;
             const vp = page.getViewport({ scale });
             const canvas = document.createElement('canvas');
             canvas.width = Math.round(vp.width);
             canvas.height = Math.round(vp.height);
             await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+            if (p2iCancelRef.cancelled) break;
             const blob = await encodeCanvas(canvas, mime, q);
-            const outName = `${pdfBase}-page-${String(pageNo).padStart(2, '0')}.${ext}`;
+            const outName = `${String(pageNo).padStart(3, '0')}.${ext}`;
             p2iResults.push({ blob, outName, pageNo });
 
             const card = document.createElement('div');
             card.className = 'studio-item rounded-2xl border border-slate-200 bg-white p-2.5 space-y-2';
-            const tUrl = URL.createObjectURL(blob);
+            const tUrl = URL.createObjectURL(mime === 'image/tiff' ? blob : blob);
             const img = document.createElement('img');
-            img.src = tUrl;
-            img.className = 'w-full h-36 object-contain rounded-xl bg-slate-50 border border-slate-200';
-            img.onload = () => setTimeout(() => URL.revokeObjectURL(tUrl), 1500);
+            if (mime === 'image/tiff') {
+              img.src = canvas.toDataURL('image/webp', 0.72);
+            } else {
+              img.src = tUrl;
+              img.onload = () => setTimeout(() => URL.revokeObjectURL(tUrl), 1500);
+            }
+            img.className = 'w-full h-36 object-contain rounded-xl bg-slate-50 border border-slate-200 studio-thumb-bg';
             const foot = document.createElement('div');
             foot.className = 'flex items-center justify-between gap-2';
-            foot.innerHTML = `<span class="text-[11px] font-extrabold">صفحة ${pageNo}</span>`;
+            const lbl = document.createElement('span');
+            lbl.className = 'text-[11px] font-extrabold';
+            lbl.textContent = outName;
             const dlBtn = document.createElement('button');
             dlBtn.type = 'button';
             dlBtn.className = 'px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-extrabold cursor-pointer';
             dlBtn.textContent = 'تنزيل';
             dlBtn.addEventListener('click', () => downloadBlobSafe(blob, outName));
-            foot.appendChild(dlBtn);
+            foot.append(lbl, dlBtn);
             card.append(img, foot);
             p2iGrid.appendChild(card);
+
+            if (p2iZipBtn && p2iResults.length >= 1) p2iZipBtn.classList.remove('hidden');
           }
-          p2iStatus.textContent = `تم تحويل ${total} صفحة بنجاح ✓`;
-          if (p2iZipBtn && total >= 1) p2iZipBtn.classList.remove('hidden');
+
+          if (p2iCancelRef.cancelled) {
+            p2iStatus.textContent = `تم إيقاف التحويل — اكتملت ${p2iResults.length} صفحة وجاهزة للتنزيل.`;
+          } else {
+            p2iStatus.textContent = `تم تحويل ${p2iResults.length} صفحة بنجاح ✓`;
+          }
+          if (p2iZipBtn && p2iResults.length >= 1) p2iZipBtn.classList.remove('hidden');
         } catch (err) {
           p2iStatus.textContent = 'تعذر تحويل ملف PDF، تأكد أن الملف سليم وغير محمي بكلمة مرور.';
           notify(p2iStatus.textContent);
         } finally {
           p2iConvertBtn.disabled = false;
+          if (p2iCancelBtn) p2iCancelBtn.classList.add('hidden');
         }
       });
     }
@@ -18885,19 +19554,796 @@
       p2iZipBtn.addEventListener('click', async () => {
         if (!p2iResults.length) return;
         p2iZipBtn.disabled = true;
+        const origLabel = p2iZipBtn.textContent;
+        p2iZipBtn.textContent = 'جارٍ ضغط الملفات في ZIP...';
         try {
           await ensureJsZip();
           const zip = new window.JSZip();
-          p2iResults.forEach(r => zip.file(r.outName, r.blob));
+          p2iResults.forEach((r, idx) => {
+            const ext = r.outName.includes('.') ? r.outName.split('.').pop() : 'webp';
+            const zipEntryName = `${String(idx + 1).padStart(3, '0')}.${ext}`;
+            zip.file(zipEntryName, r.blob);
+          });
           const zipBlob = await zip.generateAsync({ type: 'blob' });
           await downloadBlobSafe(zipBlob, `${baseName(p2iFile ? p2iFile.name : 'pdf')}-images.zip`);
         } catch (_) {
           notify('تعذر إنشاء ملف ZIP حالياً');
         } finally {
           p2iZipBtn.disabled = false;
+          p2iZipBtn.textContent = origLabel;
         }
       });
     }
+
+    // ---- TAB 3B: PDF Editor (local 100% via pdf-lib + pdfjs-dist) ----
+    const peInput = document.getElementById('sPdfEditInput');
+    const pePickBookBtn = document.getElementById('sPdfEditPickBookBtn');
+    const peFileLabel = document.getElementById('sPdfEditFileLabel');
+    const peMergeInput = document.getElementById('sPdfEditMergeInput');
+    const peAddImgInput = document.getElementById('sPdfEditAddImgInput');
+    const peReplaceImgInput = document.getElementById('sPdfEditReplaceImgInput');
+    const peReplacePdfInput = document.getElementById('sPdfEditReplacePdfInput');
+    const peCountBadge = document.getElementById('sPdfEditCountBadge');
+    const peSelBadge = document.getElementById('sPdfEditSelBadge');
+    const peUndoBtn = document.getElementById('sPdfEditUndoBtn');
+    const peRedoBtn = document.getElementById('sPdfEditRedoBtn');
+    const peAddImgBtn = document.getElementById('sPdfEditAddImgBtn');
+    const peMergeBtn = document.getElementById('sPdfEditMergeBtn');
+    const peSelectAllBtn = document.getElementById('sPdfEditSelectAllBtn');
+    const peExtractBtn = document.getElementById('sPdfEditExtractBtn');
+    const peDeleteSelBtn = document.getElementById('sPdfEditDeleteSelBtn');
+    const peAddImgPanel = document.getElementById('sPdfEditAddImgPanel');
+    const peAddImgCloseBtn = document.getElementById('sPdfEditAddImgCloseBtn');
+    const peImgPlace = document.getElementById('sPdfEditImgPlace');
+    const peImgFit = document.getElementById('sPdfEditImgFit');
+    const peImgTargetWrap = document.getElementById('sPdfEditImgTargetWrap');
+    const peImgTargetPage = document.getElementById('sPdfEditImgTargetPage');
+    const peChooseImgBtn = document.getElementById('sPdfEditChooseImgBtn');
+    const peStatus = document.getElementById('sPdfEditStatus');
+    const peSaveBtn = document.getElementById('sPdfEditSaveBtn');
+    const peShareBtn = document.getElementById('sPdfEditShareBtn');
+    const peChromeBtn = document.getElementById('sPdfEditChromeBtn');
+    const peGrid = document.getElementById('sPdfEditGrid');
+
+    // Replace page sub-modals
+    const repOverlay = document.getElementById('studioReplacePageOverlay');
+    const repTitle = document.getElementById('studioReplacePageTitle');
+    const repCloseBtn = document.getElementById('studioReplacePageCloseBtn');
+    const repFitMode = document.getElementById('studioReplaceFitMode');
+    const repWithImgBtn = document.getElementById('studioReplaceWithImgBtn');
+    const repWithPdfBtn = document.getElementById('studioReplaceWithPdfBtn');
+    const pickPdfPageOverlay = document.getElementById('studioPickPdfPageOverlay');
+    const pickPdfPageInfo = document.getElementById('studioPickPdfPageInfo');
+    const pickPdfPageNum = document.getElementById('studioPickPdfPageNum');
+    const pickPdfPageCancelBtn = document.getElementById('studioPickPdfPageCancelBtn');
+    const pickPdfPageConfirmBtn = document.getElementById('studioPickPdfPageConfirmBtn');
+
+    let peSources = {}; // id -> { id, type: 'pdf'|'image', name, bytes?, imgDataUrl?, imgMime?, origW?, origH? }
+    let peSrcSeq = 0;
+    let pePageSeq = 0;
+    let pePages = []; // { uid, sourceId, sourcePageIndex, width, height, rotation, fitMode?, overlays?: [{sourceId, fitMode}], thumbUrl, selected }
+    let peUndoStack = [];
+    let peRedoStack = [];
+    let peMainName = 'ملف-معدل';
+    let peReplaceTargetUid = null;
+    let pePendingReplacePdf = null; // { sourceId, numPages }
+    let peDragIdx = -1;
+    let peLastExportedBlob = null;
+    let peLastExportedName = '';
+
+    function clonePePages(list) {
+      return list.map(p => ({
+        uid: p.uid,
+        sourceId: p.sourceId,
+        sourcePageIndex: p.sourcePageIndex,
+        width: p.width,
+        height: p.height,
+        rotation: p.rotation,
+        fitMode: p.fitMode || 'contain',
+        overlays: Array.isArray(p.overlays) ? p.overlays.map(o => ({ sourceId: o.sourceId, fitMode: o.fitMode })) : [],
+        thumbUrl: p.thumbUrl,
+        selected: Boolean(p.selected)
+      }));
+    }
+
+    function pushPeUndo() {
+      peUndoStack.push(clonePePages(pePages));
+      if (peUndoStack.length > 35) peUndoStack.shift();
+      peRedoStack = [];
+    }
+
+    function getReferencePageSize() {
+      const sel = pePages.find(p => p.selected);
+      if (sel) return { width: sel.width, height: sel.height };
+      if (pePages.length) return { width: pePages[0].width, height: pePages[0].height };
+      return { width: 595.28, height: 841.89 }; // A4 fallback in pt
+    }
+
+    function updatePeToolbar() {
+      const total = pePages.length;
+      const selCount = pePages.filter(p => p.selected).length;
+      if (peCountBadge) peCountBadge.textContent = `عدد الصفحات: ${total}`;
+      if (peSelBadge) peSelBadge.textContent = `المحدد: ${selCount}`;
+      if (peUndoBtn) peUndoBtn.disabled = peUndoStack.length === 0;
+      if (peRedoBtn) peRedoBtn.disabled = peRedoStack.length === 0;
+      if (peSelectAllBtn) {
+        peSelectAllBtn.disabled = total === 0;
+        peSelectAllBtn.textContent = (total > 0 && selCount === total) ? 'إلغاء التحديد' : 'تحديد الكل';
+      }
+      if (peExtractBtn) peExtractBtn.disabled = selCount === 0;
+      if (peDeleteSelBtn) peDeleteSelBtn.disabled = selCount === 0;
+      if (peSaveBtn) peSaveBtn.disabled = total === 0;
+      if (peShareBtn) {
+        peShareBtn.classList.toggle('hidden', !navigator.share);
+        peShareBtn.disabled = total === 0;
+      }
+      if (peChromeBtn) {
+        const showChrome = isInApp() && isAndroid() && total > 0;
+        peChromeBtn.classList.toggle('hidden', !showChrome);
+      }
+      if (peImgTargetPage) {
+        peImgTargetPage.max = String(Math.max(1, total));
+        if (Number(peImgTargetPage.value) > total && total > 0) peImgTargetPage.value = String(total);
+      }
+    }
+
+    function movePePage(fromIdx, toIdx) {
+      if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= pePages.length || toIdx >= pePages.length) return;
+      pushPeUndo();
+      const [item] = pePages.splice(fromIdx, 1);
+      pePages.splice(toIdx, 0, item);
+      renderPeGrid();
+    }
+
+    function renderPeGrid() {
+      updatePeToolbar();
+      if (!peGrid) return;
+      peGrid.innerHTML = '';
+      if (!pePages.length) {
+        const empty = document.createElement('div');
+        empty.className = 'col-span-full text-center py-8 text-xs font-bold studio-muted text-slate-500 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700';
+        empty.textContent = 'لا توجد صفحات حالياً — افتح ملف PDF أو اختر كتاباً من الموقع أو أضف صورة للبدء.';
+        peGrid.appendChild(empty);
+        return;
+      }
+
+      pePages.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = `studio-pdf-card studio-item rounded-2xl border-2 border-slate-200 bg-white p-2.5 flex flex-col gap-2 transition-all ${p.selected ? 'is-selected' : ''}`;
+        card.draggable = true;
+        card.addEventListener('dragstart', () => { peDragIdx = idx; card.style.opacity = '0.5'; });
+        card.addEventListener('dragend', () => { peDragIdx = -1; card.style.opacity = '1'; peGrid.querySelectorAll('.is-dragover').forEach(el => el.classList.remove('is-dragover')); });
+        card.addEventListener('dragover', (e) => { e.preventDefault(); if (peDragIdx !== -1 && peDragIdx !== idx) card.classList.add('is-dragover'); });
+        card.addEventListener('dragleave', () => { card.classList.remove('is-dragover'); });
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          card.classList.remove('is-dragover');
+          if (peDragIdx !== -1 && peDragIdx !== idx) {
+            movePePage(peDragIdx, idx);
+          }
+          peDragIdx = -1;
+        });
+
+        // Header: checkbox + page number
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-1.5';
+        const chkLbl = document.createElement('label');
+        chkLbl.className = 'inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-black';
+        const chk = document.createElement('input');
+        chk.type = 'checkbox';
+        chk.checked = Boolean(p.selected);
+        chk.className = 'w-4 h-4 accent-indigo-600 cursor-pointer';
+        chk.addEventListener('change', () => {
+          p.selected = chk.checked;
+          card.classList.toggle('is-selected', p.selected);
+          updatePeToolbar();
+        });
+        const numSpan = document.createElement('span');
+        numSpan.textContent = `صفحة ${idx + 1}`;
+        chkLbl.append(chk, numSpan);
+
+        const dimSpan = document.createElement('span');
+        dimSpan.className = 'text-[9.5px] font-bold studio-muted text-slate-400';
+        dimSpan.textContent = p.overlays && p.overlays.length ? '+صورة' : (p.rotation ? `${p.rotation}°` : '');
+        top.append(chkLbl, dimSpan);
+
+        // Thumbnail frame
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'studio-thumb-bg w-full h-36 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center overflow-hidden p-1 cursor-pointer';
+        thumbWrap.addEventListener('click', () => {
+          p.selected = !p.selected;
+          chk.checked = p.selected;
+          card.classList.toggle('is-selected', p.selected);
+          updatePeToolbar();
+        });
+        const img = document.createElement('img');
+        img.src = p.thumbUrl;
+        img.alt = `صفحة ${idx + 1}`;
+        img.className = 'max-w-full max-h-full object-contain transition-transform duration-200';
+        if (p.rotation) img.style.transform = `rotate(${p.rotation}deg)`;
+        thumbWrap.appendChild(img);
+
+        // Touch-friendly reorder & rotate & duplicate row
+        const actRow1 = document.createElement('div');
+        actRow1.className = 'grid grid-cols-4 gap-1';
+
+        const mkMiniBtn = (label, title, cls, disabled, onClick) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = label;
+          b.title = title;
+          b.disabled = Boolean(disabled);
+          b.className = `${cls} py-1.5 rounded-lg text-[11px] font-black disabled:opacity-30 cursor-pointer transition-colors`;
+          b.addEventListener('click', onClick);
+          return b;
+        };
+
+        // In RTL grid: Right arrow moves earlier (idx - 1), Left arrow moves later (idx + 1)
+        actRow1.append(
+          mkMiniBtn('→', 'تحريك لليمين (قبل)', 'bg-slate-100 hover:bg-slate-200 text-slate-700', idx === 0, () => movePePage(idx, idx - 1)),
+          mkMiniBtn('←', 'تحريك لليسار (بعد)', 'bg-slate-100 hover:bg-slate-200 text-slate-700', idx === pePages.length - 1, () => movePePage(idx, idx + 1)),
+          mkMiniBtn('↻', 'تدوير 90°', 'bg-sky-100 hover:bg-sky-200 text-sky-800', false, () => {
+            pushPeUndo();
+            p.rotation = (p.rotation + 90) % 360;
+            renderPeGrid();
+          }),
+          mkMiniBtn('نسخ', 'تكرار الصفحة', 'bg-indigo-100 hover:bg-indigo-200 text-indigo-800', false, () => {
+            pushPeUndo();
+            const copy = Object.assign({}, p, {
+              uid: 'pg_' + (++pePageSeq),
+              overlays: Array.isArray(p.overlays) ? p.overlays.map(o => ({ sourceId: o.sourceId, fitMode: o.fitMode })) : [],
+              selected: false
+            });
+            pePages.splice(idx + 1, 0, copy);
+            renderPeGrid();
+          })
+        );
+
+        // Replace & Delete row
+        const actRow2 = document.createElement('div');
+        actRow2.className = 'grid grid-cols-2 gap-1';
+        actRow2.append(
+          mkMiniBtn('استبدال صفحة', 'استبدال بصورة أو صفحة PDF', 'bg-violet-100 hover:bg-violet-200 text-violet-800', false, () => openReplaceModal(p.uid, idx + 1)),
+          mkMiniBtn('حذف', 'حذف الصفحة', 'bg-rose-50 hover:bg-rose-100 text-rose-700', false, () => {
+            pushPeUndo();
+            pePages.splice(idx, 1);
+            renderPeGrid();
+          })
+        );
+
+        card.append(top, thumbWrap, actRow1, actRow2);
+        peGrid.appendChild(card);
+      });
+    }
+
+    async function registerPdfSourceAndPages(file, isMerge) {
+      if (!file) return;
+      if (peStatus) peStatus.textContent = isMerge ? 'جارٍ دمج صفحات ملف PDF...' : 'جارٍ تحميل وعرض صفحات PDF...';
+      await Promise.all([ensurePdfJs(), ensurePdfLib()]);
+      const arrayBuf = await file.arrayBuffer();
+      const bytesForLib = new Uint8Array(arrayBuf.slice(0));
+      const libDoc = await window.PDFLib.PDFDocument.load(bytesForLib, { ignoreEncryption: true });
+      const pdfJsDoc = await window.pdfjsLib.getDocument({ data: arrayBuf.slice(0) }).promise;
+
+      const srcId = 'src_' + (++peSrcSeq);
+      peSources[srcId] = { id: srcId, type: 'pdf', name: file.name, bytes: bytesForLib };
+
+      const newPages = [];
+      const total = pdfJsDoc.numPages;
+      for (let pageNo = 1; pageNo <= total; pageNo++) {
+        if (peStatus) peStatus.textContent = `تجهيز معاينة صفحة ${pageNo} من ${total}...`;
+        const jsPage = await pdfJsDoc.getPage(pageNo);
+        const vp = jsPage.getViewport({ scale: 0.45 });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(vp.width));
+        canvas.height = Math.max(1, Math.round(vp.height));
+        await jsPage.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+        const thumbUrl = canvas.toDataURL('image/jpeg', 0.78);
+        const libPage = libDoc.getPage(pageNo - 1);
+        const sz = libPage.getSize();
+        newPages.push({
+          uid: 'pg_' + (++pePageSeq),
+          sourceId: srcId,
+          sourcePageIndex: pageNo - 1,
+          width: sz.width,
+          height: sz.height,
+          rotation: 0,
+          overlays: [],
+          thumbUrl,
+          selected: false
+        });
+      }
+      return { srcId, newPages, total };
+    }
+
+    async function loadPdfIntoEditor(file, isMerge) {
+      try {
+        const res = await registerPdfSourceAndPages(file, isMerge);
+        if (!res) return;
+        if (isMerge) {
+          pushPeUndo();
+          pePages = pePages.concat(res.newPages);
+          if (peStatus) peStatus.textContent = `تم دمج ${res.total} صفحة من ${file.name} ✓`;
+        } else {
+          peUndoStack = [];
+          peRedoStack = [];
+          pePages = res.newPages;
+          peMainName = baseName(file.name);
+          if (peFileLabel) peFileLabel.textContent = `الملف المفتوح: ${file.name} (${res.total} صفحة)`;
+          if (peStatus) peStatus.textContent = `تم تحميل ${res.total} صفحة بنجاح ✓`;
+        }
+        renderPeGrid();
+      } catch (err) {
+        if (peStatus) peStatus.textContent = 'تعذر فتح ملف PDF للتعديل — تأكد أن الملف سليم وغير محمي بكلمة مرور.';
+        notify(peStatus.textContent);
+      }
+    }
+
+    async function registerImageSource(file) {
+      const canvas = await decodeFileToCanvas(file);
+      const isPng = /png|webp|gif|svg|ico/i.test(file.type || file.name);
+      const mime = isPng ? 'image/png' : 'image/jpeg';
+      const dataUrl = canvas.toDataURL(mime, isPng ? undefined : 0.92);
+      const srcId = 'img_' + (++peSrcSeq);
+      peSources[srcId] = {
+        id: srcId,
+        type: 'image',
+        name: file.name,
+        canvas,
+        mime,
+        dataUrl,
+        origW: canvas.width,
+        origH: canvas.height
+      };
+      return peSources[srcId];
+    }
+
+    function composeImageFittedDataUrl(src, targetW, targetH, fitMode) {
+      // Returns PNG/JPEG dataUrl sized cleanly for cover (center-crop) or contain
+      const c = document.createElement('canvas');
+      const maxDim = 2200;
+      const ratioPt = targetW / targetH;
+      if (fitMode === 'cover') {
+        const outW = ratioPt >= 1 ? maxDim : Math.round(maxDim * ratioPt);
+        const outH = ratioPt >= 1 ? Math.round(maxDim / ratioPt) : maxDim;
+        c.width = Math.max(1, outW);
+        c.height = Math.max(1, outH);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, c.width, c.height);
+        const scale = Math.max(c.width / src.origW, c.height / src.origH);
+        const dw = src.origW * scale;
+        const dh = src.origH * scale;
+        ctx.drawImage(src.canvas, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+        return { dataUrl: c.toDataURL('image/jpeg', 0.92), mime: 'image/jpeg' };
+      }
+      return { dataUrl: src.dataUrl, mime: src.mime };
+    }
+
+    function makeImagePageThumbUrl(src, pageW, pageH, fitMode) {
+      const c = document.createElement('canvas');
+      const tw = 240;
+      const th = Math.max(120, Math.round(tw * (pageH / pageW)));
+      c.width = tw; c.height = th;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, tw, th);
+      const scale = fitMode === 'cover' ? Math.max(tw / src.origW, th / src.origH) : Math.min(tw / src.origW, th / src.origH);
+      const dw = src.origW * scale;
+      const dh = src.origH * scale;
+      ctx.drawImage(src.canvas, (tw - dw) / 2, (th - dh) / 2, dw, dh);
+      return c.toDataURL('image/jpeg', 0.8);
+    }
+
+    function makeOverlayThumbUrl(baseThumbUrl, imgSrc, pageW, pageH, fitMode) {
+      return new Promise((resolve) => {
+        const base = new Image();
+        base.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = base.naturalWidth || 240;
+          c.height = base.naturalHeight || 320;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(base, 0, 0);
+          const scale = fitMode === 'cover'
+            ? Math.max(c.width / imgSrc.origW, c.height / imgSrc.origH)
+            : Math.min(c.width / imgSrc.origW, c.height / imgSrc.origH);
+          const dw = imgSrc.origW * scale;
+          const dh = imgSrc.origH * scale;
+          ctx.drawImage(imgSrc.canvas, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+          resolve(c.toDataURL('image/jpeg', 0.8));
+        };
+        base.onerror = () => resolve(baseThumbUrl);
+        base.src = baseThumbUrl;
+      });
+    }
+
+    function dataUrlToUint8(dataUrl) {
+      const b64 = String(dataUrl).split(',')[1] || '';
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    async function buildEditedPdfBlob(pagesSubset) {
+      await ensurePdfLib();
+      const { PDFDocument, degrees } = window.PDFLib;
+      const outDoc = await PDFDocument.create();
+      const srcDocCache = {};
+
+      async function getLoadedSrcDoc(srcId) {
+        if (srcDocCache[srcId]) return srcDocCache[srcId];
+        const s = peSources[srcId];
+        if (!s || !s.bytes) throw new Error('Source missing');
+        const loaded = await PDFDocument.load(s.bytes, { ignoreEncryption: true });
+        srcDocCache[srcId] = loaded;
+        return loaded;
+      }
+
+      async function embedImgForPage(src, w, h, fitMode) {
+        const fitted = composeImageFittedDataUrl(src, w, h, fitMode);
+        const bytes = dataUrlToUint8(fitted.dataUrl);
+        return fitted.mime === 'image/png' ? outDoc.embedPng(bytes) : outDoc.embedJpg(bytes);
+      }
+
+      for (let i = 0; i < pagesSubset.length; i++) {
+        const p = pagesSubset[i];
+        const src = peSources[p.sourceId];
+        if (!src) continue;
+        let outPage;
+
+        if (src.type === 'pdf') {
+          const loaded = await getLoadedSrcDoc(src.id);
+          const [copied] = await outDoc.copyPages(loaded, [p.sourcePageIndex]);
+          const origSz = copied.getSize();
+          if (Math.abs(origSz.width - p.width) > 1 || Math.abs(origSz.height - p.height) > 1) {
+            // Preserve exact original target page dimensions when replacing with a different-sized PDF page
+            const targetPage = outDoc.addPage([p.width, p.height]);
+            const embedded = await outDoc.embedPage(copied);
+            const scale = Math.min(p.width / origSz.width, p.height / origSz.height);
+            const dw = origSz.width * scale;
+            const dh = origSz.height * scale;
+            targetPage.drawPage(embedded, { x: (p.width - dw) / 2, y: (p.height - dh) / 2, width: dw, height: dh });
+            outPage = targetPage;
+          } else {
+            outPage = outDoc.addPage(copied);
+          }
+          if (p.rotation) {
+            const cur = outPage.getRotation().angle || 0;
+            outPage.setRotation(degrees((cur + p.rotation) % 360));
+          }
+        } else {
+          outPage = outDoc.addPage([p.width, p.height]);
+          const embedded = await embedImgForPage(src, p.width, p.height, p.fitMode || 'contain');
+          const dims = embedded.size();
+          const scale = (p.fitMode === 'cover')
+            ? Math.max(p.width / dims.width, p.height / dims.height)
+            : Math.min(p.width / dims.width, p.height / dims.height);
+          const dw = dims.width * scale;
+          const dh = dims.height * scale;
+          outPage.drawImage(embedded, { x: (p.width - dw) / 2, y: (p.height - dh) / 2, width: dw, height: dh });
+          if (p.rotation) outPage.setRotation(degrees(p.rotation % 360));
+        }
+
+        if (Array.isArray(p.overlays) && p.overlays.length) {
+          const curSz = outPage.getSize();
+          for (const ov of p.overlays) {
+            const ovSrc = peSources[ov.sourceId];
+            if (!ovSrc) continue;
+            const embeddedOv = await embedImgForPage(ovSrc, curSz.width, curSz.height, ov.fitMode || 'contain');
+            const d = embeddedOv.size();
+            const scale = ov.fitMode === 'cover'
+              ? Math.max(curSz.width / d.width, curSz.height / d.height)
+              : Math.min(curSz.width / d.width, curSz.height / d.height);
+            const dw = d.width * scale;
+            const dh = d.height * scale;
+            outPage.drawImage(embeddedOv, { x: (curSz.width - dw) / 2, y: (curSz.height - dh) / 2, width: dw, height: dh });
+          }
+        }
+      }
+
+      const outBytes = await outDoc.save();
+      return new Blob([outBytes], { type: 'application/pdf' });
+    }
+
+    function openReplaceModal(uid, pageNum) {
+      peReplaceTargetUid = uid;
+      if (repTitle) repTitle.textContent = `استبدال صفحة ${pageNum}`;
+      if (repOverlay) repOverlay.classList.remove('hidden');
+    }
+    function closeReplaceModal() {
+      if (repOverlay) repOverlay.classList.add('hidden');
+    }
+    if (repCloseBtn) repCloseBtn.addEventListener('click', closeReplaceModal);
+    if (repOverlay) repOverlay.addEventListener('click', (e) => { if (e.target === repOverlay) closeReplaceModal(); });
+    if (repWithImgBtn) {
+      repWithImgBtn.addEventListener('click', () => {
+        closeReplaceModal();
+        if (peReplaceImgInput) peReplaceImgInput.click();
+      });
+    }
+    if (repWithPdfBtn) {
+      repWithPdfBtn.addEventListener('click', () => {
+        closeReplaceModal();
+        if (peReplacePdfInput) peReplacePdfInput.click();
+      });
+    }
+
+    async function applyReplaceWithPdfPage(sourceId, pageIndexZero) {
+      const targetIdx = pePages.findIndex(p => p.uid === peReplaceTargetUid);
+      if (targetIdx < 0) return;
+      const orig = pePages[targetIdx];
+      const src = peSources[sourceId];
+      if (!src || !src.bytes) return;
+      try {
+        await ensurePdfJs();
+        const pdfJsDoc = await window.pdfjsLib.getDocument({ data: src.bytes.slice(0) }).promise;
+        const jsPage = await pdfJsDoc.getPage(pageIndexZero + 1);
+        const vp = jsPage.getViewport({ scale: 0.45 });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(vp.width));
+        canvas.height = Math.max(1, Math.round(vp.height));
+        await jsPage.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+        pushPeUndo();
+        pePages[targetIdx] = {
+          uid: 'pg_' + (++pePageSeq),
+          sourceId,
+          sourcePageIndex: pageIndexZero,
+          width: orig.width,   // preserve exact original dimensions
+          height: orig.height,
+          rotation: 0,
+          overlays: [],
+          thumbUrl: canvas.toDataURL('image/jpeg', 0.78),
+          selected: orig.selected
+        };
+        if (peStatus) peStatus.textContent = `تم استبدال الصفحة ${targetIdx + 1} مع الحفاظ على أبعادها الأصلية ✓`;
+        renderPeGrid();
+      } catch (_) {
+        notify('تعذر استبدال الصفحة بملف PDF');
+      }
+    }
+
+    if (pickPdfPageCancelBtn) pickPdfPageCancelBtn.addEventListener('click', () => { pickPdfPageOverlay.classList.add('hidden'); pePendingReplacePdf = null; });
+    if (pickPdfPageConfirmBtn) {
+      pickPdfPageConfirmBtn.addEventListener('click', async () => {
+        if (!pePendingReplacePdf) return;
+        const n = Math.max(1, Math.min(pePendingReplacePdf.numPages, parseInt(pickPdfPageNum.value, 10) || 1));
+        const sid = pePendingReplacePdf.sourceId;
+        pePendingReplacePdf = null;
+        pickPdfPageOverlay.classList.add('hidden');
+        await applyReplaceWithPdfPage(sid, n - 1);
+      });
+    }
+
+    if (peInput) {
+      peInput.addEventListener('change', async () => {
+        const f = peInput.files && peInput.files[0];
+        if (f) await loadPdfIntoEditor(f, false);
+        peInput.value = '';
+      });
+    }
+    if (pePickBookBtn) {
+      pePickBookBtn.addEventListener('click', () => openBookPicker(async (file) => { await loadPdfIntoEditor(file, false); }));
+    }
+    if (peMergeBtn) peMergeBtn.addEventListener('click', () => { if (peMergeInput) peMergeInput.click(); });
+    if (peMergeInput) {
+      peMergeInput.addEventListener('change', async () => {
+        const f = peMergeInput.files && peMergeInput.files[0];
+        if (f) await loadPdfIntoEditor(f, true);
+        peMergeInput.value = '';
+      });
+    }
+    if (peUndoBtn) {
+      peUndoBtn.addEventListener('click', () => {
+        if (!peUndoStack.length) return;
+        peRedoStack.push(clonePePages(pePages));
+        pePages = peUndoStack.pop();
+        renderPeGrid();
+      });
+    }
+    if (peRedoBtn) {
+      peRedoBtn.addEventListener('click', () => {
+        if (!peRedoStack.length) return;
+        peUndoStack.push(clonePePages(pePages));
+        pePages = peRedoStack.pop();
+        renderPeGrid();
+      });
+    }
+    if (peSelectAllBtn) {
+      peSelectAllBtn.addEventListener('click', () => {
+        const allSel = pePages.length > 0 && pePages.every(p => p.selected);
+        pePages.forEach(p => { p.selected = !allSel; });
+        renderPeGrid();
+      });
+    }
+    if (peDeleteSelBtn) {
+      peDeleteSelBtn.addEventListener('click', () => {
+        const count = pePages.filter(p => p.selected).length;
+        if (!count) return;
+        pushPeUndo();
+        pePages = pePages.filter(p => !p.selected);
+        if (peStatus) peStatus.textContent = `تم حذف ${count} صفحة محددة.`;
+        renderPeGrid();
+      });
+    }
+    if (peExtractBtn) {
+      peExtractBtn.addEventListener('click', async () => {
+        const subset = pePages.filter(p => p.selected);
+        if (!subset.length) return;
+        peExtractBtn.disabled = true;
+        if (peStatus) peStatus.textContent = `جارٍ استخراج ${subset.length} صفحة كملف PDF مستقل...`;
+        try {
+          const blob = await buildEditedPdfBlob(subset);
+          const name = `${peMainName}-مستخرج.pdf`;
+          await downloadBlobSafe(blob, name);
+          if (peStatus) peStatus.textContent = `تم استخراج وتنزيل ${name} ✓`;
+        } catch (_) {
+          if (peStatus) peStatus.textContent = 'تعذر استخراج الصفحات المحددة.';
+          notify(peStatus.textContent);
+        } finally {
+          updatePeToolbar();
+        }
+      });
+    }
+    if (peAddImgBtn) {
+      peAddImgBtn.addEventListener('click', () => {
+        if (peAddImgPanel) peAddImgPanel.classList.toggle('hidden');
+      });
+    }
+    if (peAddImgCloseBtn) {
+      peAddImgCloseBtn.addEventListener('click', () => { if (peAddImgPanel) peAddImgPanel.classList.add('hidden'); });
+    }
+    if (peImgPlace) {
+      peImgPlace.addEventListener('change', () => {
+        if (peImgTargetWrap) peImgTargetWrap.classList.toggle('hidden', peImgPlace.value !== 'inside_page');
+      });
+    }
+    if (peChooseImgBtn) {
+      peChooseImgBtn.addEventListener('click', () => { if (peAddImgInput) peAddImgInput.click(); });
+    }
+    if (peAddImgInput) {
+      peAddImgInput.addEventListener('change', async () => {
+        const f = peAddImgInput.files && peAddImgInput.files[0];
+        peAddImgInput.value = '';
+        if (!f) return;
+        try {
+          if (peStatus) peStatus.textContent = 'جارٍ تجهيز الصورة بمقاس صفحات PDF...';
+          const src = await registerImageSource(f);
+          const place = peImgPlace ? peImgPlace.value : 'new_page';
+          const fitMode = peImgFit ? peImgFit.value : 'contain';
+
+          if (place === 'inside_page' && pePages.length > 0) {
+            const pIdx = Math.max(0, Math.min(pePages.length - 1, (parseInt(peImgTargetPage.value, 10) || 1) - 1));
+            const target = pePages[pIdx];
+            pushPeUndo();
+            target.overlays = (target.overlays || []).concat([{ sourceId: src.id, fitMode }]);
+            target.thumbUrl = await makeOverlayThumbUrl(target.thumbUrl, src, target.width, target.height, fitMode);
+            if (peStatus) peStatus.textContent = `تم إدراج الصورة داخل صفحة ${pIdx + 1} ✓`;
+          } else {
+            const ref = getReferencePageSize();
+            pushPeUndo();
+            pePages.push({
+              uid: 'pg_' + (++pePageSeq),
+              sourceId: src.id,
+              sourcePageIndex: 0,
+              width: ref.width,
+              height: ref.height,
+              rotation: 0,
+              fitMode,
+              overlays: [],
+              thumbUrl: makeImagePageThumbUrl(src, ref.width, ref.height, fitMode),
+              selected: false
+            });
+            if (peStatus) peStatus.textContent = `تمت إضافة الصورة كصفحة جديدة بنفس أبعاد ملف PDF ✓`;
+          }
+          if (peAddImgPanel) peAddImgPanel.classList.add('hidden');
+          renderPeGrid();
+        } catch (_) {
+          if (peStatus) peStatus.textContent = 'تعذر قراءة الصورة المختارة.';
+          notify(peStatus.textContent);
+        }
+      });
+    }
+    if (peReplaceImgInput) {
+      peReplaceImgInput.addEventListener('change', async () => {
+        const f = peReplaceImgInput.files && peReplaceImgInput.files[0];
+        peReplaceImgInput.value = '';
+        const targetIdx = pePages.findIndex(p => p.uid === peReplaceTargetUid);
+        if (!f || targetIdx < 0) return;
+        try {
+          const orig = pePages[targetIdx];
+          const src = await registerImageSource(f);
+          const fitMode = (repFitMode && repFitMode.value) || 'contain';
+          pushPeUndo();
+          pePages[targetIdx] = {
+            uid: 'pg_' + (++pePageSeq),
+            sourceId: src.id,
+            sourcePageIndex: 0,
+            width: orig.width,   // preserve exact original dimensions
+            height: orig.height,
+            rotation: 0,
+            fitMode,
+            overlays: [],
+            thumbUrl: makeImagePageThumbUrl(src, orig.width, orig.height, fitMode),
+            selected: orig.selected
+          };
+          if (peStatus) peStatus.textContent = `تم استبدال الصفحة ${targetIdx + 1} بالصورة مع الحفاظ على أبعادها ✓`;
+          renderPeGrid();
+        } catch (_) {
+          notify('تعذر استبدال الصفحة بهذه الصورة');
+        }
+      });
+    }
+    if (peReplacePdfInput) {
+      peReplacePdfInput.addEventListener('change', async () => {
+        const f = peReplacePdfInput.files && peReplacePdfInput.files[0];
+        peReplacePdfInput.value = '';
+        if (!f) return;
+        try {
+          await Promise.all([ensurePdfJs(), ensurePdfLib()]);
+          const ab = await f.arrayBuffer();
+          const bytes = new Uint8Array(ab.slice(0));
+          const jsDoc = await window.pdfjsLib.getDocument({ data: ab.slice(0) }).promise;
+          const sid = 'src_' + (++peSrcSeq);
+          peSources[sid] = { id: sid, type: 'pdf', name: f.name, bytes };
+          if (jsDoc.numPages === 1) {
+            await applyReplaceWithPdfPage(sid, 0);
+          } else {
+            pePendingReplacePdf = { sourceId: sid, numPages: jsDoc.numPages };
+            if (pickPdfPageInfo) pickPdfPageInfo.textContent = `الملف «${f.name}» يحتوي على ${jsDoc.numPages} صفحة — أدخل رقم الصفحة المطلوبة:`;
+            if (pickPdfPageNum) { pickPdfPageNum.min = '1'; pickPdfPageNum.max = String(jsDoc.numPages); pickPdfPageNum.value = '1'; }
+            if (pickPdfPageOverlay) pickPdfPageOverlay.classList.remove('hidden');
+          }
+        } catch (_) {
+          notify('تعذر فتح ملف PDF البديل');
+        }
+      });
+    }
+    if (peSaveBtn) {
+      peSaveBtn.addEventListener('click', async () => {
+        if (!pePages.length) return;
+        peSaveBtn.disabled = true;
+        if (peStatus) peStatus.textContent = 'جارٍ بناء وحفظ ملف PDF المعدّل...';
+        try {
+          const blob = await buildEditedPdfBlob(pePages);
+          const outName = `${peMainName}-معدّل.pdf`;
+          peLastExportedBlob = blob;
+          peLastExportedName = outName;
+          await downloadBlobSafe(blob, outName);
+          if (peStatus) peStatus.textContent = `تم حفظ وتنزيل ${outName} (${pePages.length} صفحة) ✓`;
+        } catch (err) {
+          if (peStatus) peStatus.textContent = 'تعذر حفظ ملف PDF المعدّل، حاول مرة أخرى.';
+          notify(peStatus.textContent);
+        } finally {
+          updatePeToolbar();
+        }
+      });
+    }
+    if (peShareBtn) {
+      peShareBtn.addEventListener('click', async () => {
+        if (!pePages.length) return;
+        peShareBtn.disabled = true;
+        try {
+          const blob = peLastExportedBlob || await buildEditedPdfBlob(pePages);
+          const outName = peLastExportedName || `${peMainName}-معدّل.pdf`;
+          const fileObj = new File([blob], outName, { type: 'application/pdf' });
+          if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [fileObj] }))) {
+            await navigator.share({ files: [fileObj], title: outName });
+          } else {
+            await downloadBlobSafe(blob, outName);
+          }
+        } catch (err) {
+          if (!err || err.name !== 'AbortError') notify('تعذرت مشاركة الملف حالياً');
+        } finally {
+          updatePeToolbar();
+        }
+      });
+    }
+    if (peChromeBtn) {
+      peChromeBtn.addEventListener('click', openStudioInChrome);
+    }
+
+    renderPeGrid();
 
     // ---- TAB 4: Arabic Text -> RTL PDF (html2pdf.js + Cairo) ----
     const t2pTitle = document.getElementById('sTxt2PdfTitle');
@@ -19471,6 +20917,17 @@
         }
 
         cIsConverting = true;
+        const cCancelBtnEl = document.getElementById('sCloudCancelBtn');
+        const cActiveAbort = typeof AbortController === 'function' ? new AbortController() : null;
+        let cCancelledByUser = false;
+        const onCancelCloudClick = () => {
+          cCancelledByUser = true;
+          if (cActiveAbort) { try { cActiveAbort.abort(); } catch (_) {} }
+        };
+        if (cCancelBtnEl) {
+          cCancelBtnEl.disabled = false;
+          cCancelBtnEl.addEventListener('click', onCancelCloudClick, { once: true });
+        }
         updateCloudConvertState();
         setCloudLoading(true, 'جارٍ رفع الملف...', 'يتم تجهيز مساحة رفع آمنة ومباشرة عبر اتصال مشفّر.');
 
@@ -19480,6 +20937,7 @@
             action: 'start',
             outputFormat
           }, 30000);
+          if (cCancelledByUser) { showCloudError('تم إلغاء التحويل السحابي.'); return; }
           const startData = await startRes.json().catch(() => ({}));
           const startCredits = extractCreditsInfo(startData);
           if (startCredits) {
@@ -19512,8 +20970,10 @@
           setCloudLoading(true, 'جارٍ رفع الملف...', `جارٍ رفع ${cSelectedFile.name} (${fmtBytes(cSelectedFile.size)}) مباشرةً...`);
           const uploadRes = await fetch(uploadUrl, {
             method: 'POST',
-            body: formData
+            body: formData,
+            signal: cActiveAbort ? cActiveAbort.signal : undefined
           });
+          if (cCancelledByUser) { showCloudError('تم إلغاء التحويل السحابي.'); return; }
           if (!uploadRes.ok) {
             showCloudError(uploadRes.status === 413
               ? 'حجم الملف أكبر من الحد المسموح (50 ميجابايت).'
@@ -19526,10 +20986,12 @@
           let finishedData = null;
           for (let attempt = 0; attempt < MAX_POLL_ATTEMPTS; attempt++) {
             await waitMs(POLL_INTERVAL_MS);
+            if (cCancelledByUser) { showCloudError('تم إلغاء التحويل السحابي.'); return; }
             const statusRes = await postCloudEndpoint({
               action: 'status',
               jobId
             }, 25000);
+            if (cCancelledByUser) { showCloudError('تم إلغاء التحويل السحابي.'); return; }
             const statusData = await statusRes.json().catch(() => ({}));
             if (!statusRes.ok) {
               showCloudError(mapCloudErrorArabic(statusRes.status, statusData, null));
@@ -19546,6 +21008,7 @@
             }
           }
 
+          if (cCancelledByUser) { showCloudError('تم إلغاء التحويل السحابي.'); return; }
           if (!finishedData) {
             showCloudError('استغرق التحويل السحابي وقتاً أطول من المعتاد. حاول مرة أخرى بعد قليل.');
             return;
@@ -19571,8 +21034,13 @@
           notify(`تم تحويل الملف إلى ${outputFormat.toUpperCase()} ✓`);
           await fetchCloudCredits(true);
         } catch (err) {
-          showCloudError(mapCloudErrorArabic(0, null, err));
+          if (cCancelledByUser) {
+            showCloudError('تم إلغاء التحويل السحابي.');
+          } else {
+            showCloudError(mapCloudErrorArabic(0, null, err));
+          }
         } finally {
+          if (cCancelBtnEl) cCancelBtnEl.removeEventListener('click', onCancelCloudClick);
           cIsConverting = false;
           setCloudLoading(false);
           updateCloudConvertState();
