@@ -4484,6 +4484,64 @@
       background-color: #1e293b;
       color: #f8fafc;
     }
+    .ai-model-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.14rem 0.48rem;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.3;
+      background-color: #eef2ff;
+      color: #4338ca;
+      border: 1px solid #c7d2fe;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .ai-model-badge.is-groq {
+      background-color: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+    html.dark .ai-model-badge {
+      background-color: rgba(99, 102, 241, 0.2) !important;
+      color: #c7d2fe !important;
+      border-color: rgba(129, 140, 248, 0.42) !important;
+    }
+    html.dark .ai-model-badge.is-groq {
+      background-color: rgba(16, 185, 129, 0.18) !important;
+      color: #6ee7b7 !important;
+      border-color: rgba(52, 211, 153, 0.42) !important;
+    }
+    .ai-rate-switch-btn {
+      background-color: #eef2ff;
+      color: #3730a3;
+      border-color: #a5b4fc;
+    }
+    .ai-rate-switch-btn:hover:not(:disabled) {
+      background-color: #e0e7ff;
+      color: #312e81;
+      border-color: #6366f1;
+    }
+    html.dark .ai-rate-switch-btn {
+      background-color: rgba(99, 102, 241, 0.24) !important;
+      color: #e0e7ff !important;
+      border-color: rgba(129, 140, 248, 0.5) !important;
+    }
+    html.dark .ai-rate-switch-btn:hover:not(:disabled) {
+      background-color: rgba(99, 102, 241, 0.38) !important;
+      color: #ffffff !important;
+    }
+    #aiGroqAttachNotice {
+      background-color: #fffbeb;
+      color: #78350f;
+      border-bottom: 1px solid #fde68a;
+    }
+    html.dark #aiGroqAttachNotice {
+      background-color: rgba(120, 53, 15, 0.34) !important;
+      color: #fde68a !important;
+      border-bottom-color: rgba(251, 191, 36, 0.35) !important;
+    }
     #aiSiteBookSearchInput {
       background-color: #f8fafc;
       color: #0f172a;
@@ -6210,13 +6268,27 @@
 
       <!-- شريط اختيار الموديل -->
       <div class="ai-model-bar px-3 sm:px-4 py-2 flex items-center justify-between gap-2 shrink-0">
-        <label for="aiModelSelect" class="ai-model-label text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0">الموديل:</label>
+        <label for="aiModelSelect" class="ai-model-label text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0">النموذج:</label>
         <select id="aiModelSelect" dir="rtl" class="flex-1 min-w-0 max-w-md px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold cursor-pointer">
-          <option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite — سريع وموصى به</option>
-          <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite — خفيف وسريع</option>
-          <option value="gemini-3.8-flash">gemini-3.8-flash — ذكي ومتوازن</option>
-          <option value="gemini-helium">gemini-helium — أقوى موديل</option>
+          <option value="gemini-3.5-flash-lite" selected>Gemini 3.5 Flash-Lite (الافتراضي — أكبر رصيد يومي)</option>
+          <option value="openai/gpt-oss-120b">Groq · GPT-OSS 120B (ذكي وسريع)</option>
+          <option value="qwen/qwen3.8-27b">Groq · Qwen 3.8 27B (سريع جداً)</option>
+          <option value="openai/gpt-oss-20b">Groq · GPT-OSS 20B (خفيف وسريع)</option>
+          <optgroup label="نماذج Gemini إضافية">
+            <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite — خفيف وسريع</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash — ذكي ومتوازن</option>
+            <option value="gemini-helium">Gemini Helium — أقوى موديل</option>
+          </optgroup>
         </select>
+      </div>
+
+      <!-- تنبيه لطيف عند محاولة إرفاق ملف/صورة أثناء اختيار Groq -->
+      <div id="aiGroqAttachNotice" class="hidden px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold shrink-0">
+        <span id="aiGroqAttachNoticeText">إرفاق الصور والملفات يعمل مع Gemini فقط حالياً.</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="aiSwitchToGeminiBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10.5px] font-extrabold whitespace-nowrap cursor-pointer">التحويل إلى Gemini</button>
+          <button id="aiDismissGroqNoticeBtn" type="button" aria-label="إخفاء التنبيه" class="px-1.5 py-0.5 rounded-md text-xs font-black cursor-pointer opacity-75 hover:opacity-100">×</button>
+        </div>
       </div>
 
       <!-- أزرار الدراسة السريعة -->
@@ -15585,6 +15657,10 @@
     const memoryStatusText = document.getElementById('aiMemoryStatusText');
     const clearMemoryWrap = document.getElementById('aiClearMemoryWrap');
     const modelSelect = document.getElementById('aiModelSelect');
+    const groqAttachNotice = document.getElementById('aiGroqAttachNotice');
+    const groqAttachNoticeText = document.getElementById('aiGroqAttachNoticeText');
+    const switchToGeminiBtn = document.getElementById('aiSwitchToGeminiBtn');
+    const dismissGroqNoticeBtn = document.getElementById('aiDismissGroqNoticeBtn');
     const messagesList = document.getElementById('aiMessagesList');
     const activeFileBar = document.getElementById('aiActiveFileBar');
     const attachmentPreview = document.getElementById('aiAttachmentPreview');
@@ -15608,8 +15684,15 @@
     if (!fab || !modal || !messagesList || !form || !input || !sendBtn) return;
 
     const AI_ENDPOINT = `${SUPABASE_URL}/functions/v1/ai-assistant`;
+    const GROQ_ENDPOINT = `${SUPABASE_URL}/functions/v1/groq-assistant`;
     const IMAGE_GEN_ENDPOINT = `${SUPABASE_URL}/functions/v1/generate-image`;
     const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+    const MODEL_STORAGE_KEY = 'tahadri_ai_selected_model_v1';
+    const GROQ_MODEL_IDS = new Set([
+      'openai/gpt-oss-120b',
+      'qwen/qwen3.8-27b',
+      'openai/gpt-oss-20b'
+    ]);
     const MAX_FILE_BYTES = 50 * 1024 * 1024;
     const CHATS_STORAGE_KEY = 'tahadri_ai_chats_v1';
     const ACTIVE_CHAT_KEY = 'tahadri_ai_active_chat_v1';
@@ -15619,12 +15702,96 @@
     const MAX_HISTORY_SEND = 12;
     const WELCOME_TEXT = 'أهلاً بك! أنا الذكاء الاصطناعي لطلاب الخامس الأدبي. اسألني أي سؤال عن دروسك، أو أرفق صورة/PDF/TXT، ومحادثاتك محفوظة تلقائياً على جهازك.';
 
+    function isGroqModel(modelId) {
+      return GROQ_MODEL_IDS.has(String(modelId || ''));
+    }
+    function getModelBadgeLabel(modelId) {
+      const m = String(modelId || '');
+      if (m === 'openai/gpt-oss-120b') return 'Groq 120B';
+      if (m === 'qwen/qwen3.8-27b') return 'Groq Qwen 27B';
+      if (m === 'openai/gpt-oss-20b') return 'Groq 20B';
+      if (m === 'gemini-3.1-flash-lite') return 'Gemini 3.1';
+      if (m === 'gemini-3.8-flash') return 'Gemini 3.8';
+      if (m === 'gemini-helium') return 'Gemini Helium';
+      return 'Gemini';
+    }
+    function getFallbackModelsFor(modelId) {
+      const m = String(modelId || DEFAULT_MODEL);
+      const list = [
+        { id: 'gemini-3.5-flash-lite', label: 'Gemini' },
+        { id: 'openai/gpt-oss-120b', label: 'Groq 120B' },
+        { id: 'qwen/qwen3.8-27b', label: 'Groq Qwen 27B' },
+        { id: 'openai/gpt-oss-20b', label: 'Groq 20B' }
+      ];
+      return list.filter(item => item.id !== m);
+    }
+    function getSelectedModel() {
+      return (modelSelect && modelSelect.value) ? modelSelect.value : DEFAULT_MODEL;
+    }
+    function saveSelectedModel(modelId) {
+      try {
+        if (modelId) localStorage.setItem(MODEL_STORAGE_KEY, String(modelId));
+      } catch (_) {}
+    }
+    function applySelectedModel(modelId, syncActiveChat) {
+      const target = String(modelId || DEFAULT_MODEL);
+      if (modelSelect) {
+        const hasOpt = Array.from(modelSelect.options).some(o => o.value === target);
+        if (hasOpt) modelSelect.value = target;
+      }
+      saveSelectedModel(target);
+      if (syncActiveChat) {
+        const chat = getActiveChat();
+        if (chat) {
+          chat.model = target;
+          saveChats();
+        }
+      }
+      syncGroqAttachNoticeForCurrentState();
+    }
+    function showGroqAttachNotice(customText) {
+      if (!groqAttachNotice) return;
+      if (groqAttachNoticeText) {
+        groqAttachNoticeText.textContent = customText || 'إرفاق الصور والملفات يعمل مع Gemini فقط حالياً.';
+      }
+      groqAttachNotice.classList.remove('hidden');
+    }
+    function hideGroqAttachNotice() {
+      if (!groqAttachNotice) return;
+      groqAttachNotice.classList.add('hidden');
+    }
+    function syncGroqAttachNoticeForCurrentState() {
+      const usingGroq = isGroqModel(getSelectedModel());
+      if (!usingGroq) {
+        hideGroqAttachNotice();
+        return;
+      }
+      if (pendingFile || activeSessionFile || activeSiteBook) {
+        showGroqAttachNotice('لديك صورة أو ملف/كتاب مرفق — إرفاق الملفات يعمل مع Gemini فقط حالياً.');
+      }
+    }
+    function isRateLimitPayload(status, data, serverErrText) {
+      if (Number(status) === 429) return true;
+      const errStr = String(
+        serverErrText ||
+        (data && typeof data === 'object' ? (data.error && (data.error.message || data.error.code || data.error.type) || data.error || data.message || '') : '') ||
+        ''
+      ).toLowerCase();
+      return /429|rate.?limit|quota|too many requests|limit exceeded|resource_exhausted|daily limit|الحد اليومي|نفد الرصيد/.test(errStr);
+    }
+
     let chats = loadJsonStorage(CHATS_STORAGE_KEY, []);
     if (!Array.isArray(chats)) chats = [];
     let memories = loadJsonStorage(MEMORY_STORAGE_KEY, []);
     if (!Array.isArray(memories)) memories = [];
     let memoryEnabled = loadStringStorage(MEMORY_ENABLED_KEY, 'true') !== 'false';
     let activeChatId = loadStringStorage(ACTIVE_CHAT_KEY, '');
+
+    if (modelSelect) {
+      const savedModel = loadStringStorage(MODEL_STORAGE_KEY, DEFAULT_MODEL);
+      const hasSavedOpt = Array.from(modelSelect.options).some(o => o.value === savedModel);
+      modelSelect.value = hasSavedOpt ? savedModel : DEFAULT_MODEL;
+    }
 
     let isLoading = false;
     let activeController = null;
@@ -16224,6 +16391,7 @@
       };
       if (pickSiteBookBtn) pickSiteBookBtn.classList.add('is-active');
       renderActiveFileBar();
+      syncGroqAttachNoticeForCurrentState();
       closeAiSiteBookModal();
       setTimeout(() => { try { input.focus(); } catch (_) {} }, 40);
     }
@@ -16512,6 +16680,9 @@
       sendBtn.disabled = true;
       renderPreparingFilePreview(preparingFileLabel);
       renderActiveFileBar();
+      if (isGroqModel(getSelectedModel())) {
+        showGroqAttachNotice('إرفاق الصور والملفات يعمل مع Gemini فقط — اضغط «التحويل إلى Gemini» لإرسال المرفق.');
+      }
 
       const task = (async () => {
         try {
@@ -16842,8 +17013,29 @@
           row.appendChild(bubble);
 
           const actions = document.createElement('div');
-          actions.className = 'ai-msg-actions';
+          actions.className = 'ai-msg-actions flex-wrap';
           actions.appendChild(createAiRetryIconButton(msg.id, true));
+          if (msg.rateLimit) {
+            const failedM = msg.failedModel || (msg.retryMeta && msg.retryMeta.model) || getSelectedModel();
+            const alts = getFallbackModelsFor(failedM);
+            alts.slice(0, 3).forEach(alt => {
+              const swBtn = document.createElement('button');
+              swBtn.type = 'button';
+              swBtn.className = 'ai-action-btn ai-rate-switch-btn';
+              swBtn.textContent = `التبديل إلى ${alt.label}`;
+              swBtn.disabled = Boolean(isLoading);
+              swBtn.addEventListener('click', () => retryFailedMessage(msg.id, alt.id));
+              actions.appendChild(swBtn);
+            });
+          } else if (msg.needsGeminiAttach) {
+            const swGemBtn = document.createElement('button');
+            swGemBtn.type = 'button';
+            swGemBtn.className = 'ai-action-btn ai-rate-switch-btn';
+            swGemBtn.textContent = 'التحويل إلى Gemini وإعادة الإرسال';
+            swGemBtn.disabled = Boolean(isLoading);
+            swGemBtn.addEventListener('click', () => retryFailedMessage(msg.id, DEFAULT_MODEL));
+            actions.appendChild(swGemBtn);
+          }
           row.appendChild(actions);
         } else if (msg.kind === 'generated-image') {
           const liveImgSrc = sessionGeneratedImages.get(msg.id) || '';
@@ -16918,6 +17110,14 @@
 
           actions.appendChild(copyBtn);
           actions.appendChild(createAiRetryIconButton(msg.id, false));
+          const usedModelId = msg.model || (msg.retryMeta && msg.retryMeta.model) || '';
+          if (usedModelId) {
+            const modelBadge = document.createElement('span');
+            modelBadge.className = 'ai-model-badge' + (isGroqModel(usedModelId) ? ' is-groq' : '');
+            modelBadge.textContent = getModelBadgeLabel(usedModelId);
+            modelBadge.setAttribute('title', `أجاب بواسطة ${getModelBadgeLabel(usedModelId)}`);
+            actions.appendChild(modelBadge);
+          }
           row.appendChild(actions);
         }
 
@@ -17011,6 +17211,13 @@
       if (!payload) return '';
       if (typeof payload === 'string') return payload.trim();
       if (typeof payload === 'object') {
+        if (Array.isArray(payload.choices) && payload.choices[0]) {
+          const ch = payload.choices[0];
+          const content = (ch.message && typeof ch.message.content === 'string')
+            ? ch.message.content
+            : (typeof ch.text === 'string' ? ch.text : '');
+          if (content && content.trim()) return content.trim();
+        }
         const candidate = payload.answer ?? payload.reply ?? payload.response ?? payload.text ?? payload.message ?? payload.result;
         if (typeof candidate === 'string') return candidate.trim();
       }
@@ -17720,13 +17927,20 @@
     function pushAssistantReply(chatId, text, model, retrySpec, replaceMsgId) {
       const botId = makeId('bot');
       const spec = retrySpec || null;
-      const msgObj = { id: botId, role: 'assistant', text: String(text || '') };
+      const msgObj = {
+        id: botId,
+        role: 'assistant',
+        text: String(text || ''),
+        model: String(model || (spec && spec.model) || DEFAULT_MODEL)
+      };
       const meta = buildRetryMetaFromSpec(spec);
       if (meta) msgObj.retryMeta = meta;
       insertOrReplaceChatMessage(chatId, msgObj, spec, replaceMsgId);
     }
 
     async function callAiBackend({ question, model, fileObj, siteBookObj, history, chatId, replaceMsgId }) {
+      const activeModel = String(model || getSelectedModel() || DEFAULT_MODEL);
+      const usingGroq = isGroqModel(activeModel);
       // قفل الخصوصية: لا تُرسل أي بيانات خاصة بالمالك أو الرمز السري أو الإحصائيات أو البلاغات أو محادثات الطلاب الآخرين
       const liveSiteContext = buildLiveSiteContext();
       const hiddenContextBlock = liveSiteContext ? `${LIVE_SITE_CTX_PREFIX}\n${liveSiteContext}` : '';
@@ -17749,9 +17963,39 @@
           }
         }
       }
+
+      const chatRetrySpec = {
+        kind: 'chat',
+        question,
+        model: activeModel,
+        fileObj: fileObj ? {
+          name: fileObj.name,
+          mimeType: fileObj.mimeType,
+          data: fileObj.data,
+          size: fileObj.size,
+          isImage: fileObj.isImage
+        } : null,
+        siteBookObj: siteBookObj ? { ...siteBookObj } : null,
+        history: Array.isArray(history) ? history.slice() : [],
+        chatId
+      };
+
+      // إرفاق الصور/الملفات والكتب يعمل مع Gemini فقط
+      if (usingGroq && (fileObj || (siteBookObj && siteBookObj.url))) {
+        showGroqAttachNotice('إرفاق الصور والملفات يعمل مع Gemini فقط — اضغط «التحويل إلى Gemini» للمتابعة.');
+        pushRetryableError(
+          chatId,
+          'إرفاق الصور والملفات يعمل حالياً مع نماذج Gemini فقط. يمكنك التحويل بنقرة واحدة إلى Gemini لإرسال سؤالك مع المرفق.',
+          chatRetrySpec,
+          replaceMsgId,
+          { needsGeminiAttach: true, failedModel: activeModel }
+        );
+        return;
+      }
+
       const bodyPayload = {
         question: outgoingQuestion,
-        model,
+        model: activeModel,
         history: outgoingHistory,
         siteContext: liveSiteContext
       };
@@ -17775,22 +18019,6 @@
         }
       }
 
-      const chatRetrySpec = {
-        kind: 'chat',
-        question,
-        model,
-        fileObj: fileObj ? {
-          name: fileObj.name,
-          mimeType: fileObj.mimeType,
-          data: fileObj.data,
-          size: fileObj.size,
-          isImage: fileObj.isImage
-        } : null,
-        siteBookObj: siteBookObj ? { ...siteBookObj } : null,
-        history: Array.isArray(history) ? history.slice() : [],
-        chatId
-      };
-
       const isSiteQ = isSiteRelatedQuestion(question);
       const isStudyQ = !isSiteQ && isStudyExamQuestion(question);
 
@@ -17806,22 +18034,56 @@
         if (isStudyQ && !fileObj && !siteBookObj && !bookContext) {
           activeController = null;
           setLoadingState(false);
-          pushAssistantReply(chatId, STUDY_UPLOAD_PROMPT_TEXT, model, chatRetrySpec, replaceMsgId);
+          pushAssistantReply(chatId, STUDY_UPLOAD_PROMPT_TEXT, activeModel, chatRetrySpec, replaceMsgId);
           return;
         }
 
-        if (bookContext) {
-          bodyPayload.bookContext = bookContext;
+        let res;
+        if (usingGroq) {
+          const groqMessages = [];
+          if (memoryEnabled && memories.length > 0) {
+            groqMessages.push({
+              role: 'system',
+              content: `معلومات وتفضيلات الطالب المحفوظة (للمساعدة في دقة الإجابة فقط): ${memories.map(m => m.text).join(' | ')}`
+            });
+          }
+          outgoingHistory.forEach(h => {
+            groqMessages.push({
+              role: h.role === 'assistant' ? 'assistant' : 'user',
+              content: String(h.text || '')
+            });
+          });
+          const finalUserContent = bookContext
+            ? `${outgoingQuestion}\n\n[مقتطفات ذات صلة من الكتاب/المنهج]:\n${bookContext}`
+            : outgoingQuestion;
+          groqMessages.push({ role: 'user', content: finalUserContent });
+
+          res = await fetch(GROQ_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': SUPABASE_KEY
+            },
+            body: JSON.stringify({
+              model: activeModel,
+              messages: groqMessages
+            }),
+            signal: controller ? controller.signal : undefined
+          });
+        } else {
+          if (bookContext) {
+            bodyPayload.bookContext = bookContext;
+          }
+          res = await fetch(AI_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': SUPABASE_KEY
+            },
+            body: JSON.stringify(bodyPayload),
+            signal: controller ? controller.signal : undefined
+          });
         }
-        const res = await fetch(AI_ENDPOINT, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': SUPABASE_KEY
-          },
-          body: JSON.stringify(bodyPayload),
-          signal: controller ? controller.signal : undefined
-        });
 
         const contentType = res.headers.get('content-type') || '';
         let data = null;
@@ -17838,19 +18100,26 @@
 
         const rawAnswer = extractAnswerText(data);
         // معالجة blocked-no-source: للسؤال غير الدراسي رد لطيف وطبيعي بدلاً من تنبيه منع الإجابة
-        if (isBlockedNoSourcePayload(data, rawAnswer)) {
+        if (!usingGroq && isBlockedNoSourcePayload(data, rawAnswer)) {
           if (isStudyQ) {
-            pushAssistantReply(chatId, STUDY_UPLOAD_PROMPT_TEXT, model, chatRetrySpec, replaceMsgId);
+            pushAssistantReply(chatId, STUDY_UPLOAD_PROMPT_TEXT, activeModel, chatRetrySpec, replaceMsgId);
           } else if (isSiteQ) {
-            pushAssistantReply(chatId, NON_STUDY_BLOCKED_SITE_REPLY, model, chatRetrySpec, replaceMsgId);
+            pushAssistantReply(chatId, NON_STUDY_BLOCKED_SITE_REPLY, activeModel, chatRetrySpec, replaceMsgId);
           } else {
-            pushAssistantReply(chatId, NON_STUDY_BLOCKED_CHAT_REPLY, model, chatRetrySpec, replaceMsgId);
+            pushAssistantReply(chatId, NON_STUDY_BLOCKED_CHAT_REPLY, activeModel, chatRetrySpec, replaceMsgId);
           }
           return;
         }
 
         if (!res.ok) {
-          const serverErr = data && typeof data === 'object' ? (data.error || data.message || '') : '';
+          const serverErr = data && typeof data === 'object'
+            ? (typeof data.error === 'string' ? data.error : ((data.error && data.error.message) || data.message || ''))
+            : '';
+          if (isRateLimitPayload(res.status, data, serverErr)) {
+            const rlMsg = `وصل نموذج «${getModelBadgeLabel(activeModel)}» إلى الحد اليومي حالياً. يمكنك التبديل بنقرة واحدة إلى نموذج آخر والمتابعة فوراً أو إعادة المحاولة.`;
+            pushRetryableError(chatId, rlMsg, chatRetrySpec, replaceMsgId, { rateLimit: true, failedModel: activeModel });
+            return;
+          }
           const errMsg = res.status === 413
             ? 'حجم الملف المرفق كبير جداً على الخادم. جرّب ضغط ملف الـ PDF أو إرسال صور الصفحات بدلاً منه.'
             : (serverErr ? `حدث خطأ: ${String(serverErr)}` : 'تعذر الحصول على إجابة حالياً. يرجى المحاولة مرة أخرى بعد قليل.');
@@ -17860,9 +18129,15 @@
 
         const answer = rawAnswer;
         if (answer) {
-          pushAssistantReply(chatId, answer, model, chatRetrySpec, replaceMsgId);
+          pushAssistantReply(chatId, answer, activeModel, chatRetrySpec, replaceMsgId);
         } else if (data && typeof data === 'object' && data.error) {
-          pushRetryableError(chatId, `حدث خطأ: ${String(data.error)}`, chatRetrySpec, replaceMsgId);
+          const errTxt = typeof data.error === 'string' ? data.error : (data.error.message || JSON.stringify(data.error));
+          if (isRateLimitPayload(0, data, errTxt)) {
+            const rlMsg = `وصل نموذج «${getModelBadgeLabel(activeModel)}» إلى الحد اليومي حالياً. يمكنك التبديل بنقرة واحدة إلى نموذج آخر والمتابعة فوراً.`;
+            pushRetryableError(chatId, rlMsg, chatRetrySpec, replaceMsgId, { rateLimit: true, failedModel: activeModel });
+          } else {
+            pushRetryableError(chatId, `حدث خطأ: ${String(errTxt)}`, chatRetrySpec, replaceMsgId);
+          }
         } else {
           pushRetryableError(chatId, 'لم تصل إجابة من الذكاء الاصطناعي. يرجى المحاولة مرة أخرى.', chatRetrySpec, replaceMsgId);
         }
@@ -17876,18 +18151,27 @@
       }
     }
 
-    function pushRetryableError(chatId, message, retrySpec, replaceMsgId) {
+    function pushRetryableError(chatId, message, retrySpec, replaceMsgId, extraMeta) {
       const errId = makeId('err');
       const msgObj = { id: errId, role: 'error', text: String(message || '') };
+      if (extraMeta && typeof extraMeta === 'object') {
+        if (extraMeta.rateLimit) msgObj.rateLimit = true;
+        if (extraMeta.needsGeminiAttach) msgObj.needsGeminiAttach = true;
+        if (extraMeta.failedModel) msgObj.failedModel = String(extraMeta.failedModel);
+      }
       const meta = buildRetryMetaFromSpec(retrySpec);
       if (meta) msgObj.retryMeta = meta;
       insertOrReplaceChatMessage(chatId, msgObj, retrySpec, replaceMsgId);
     }
 
-    async function retryFailedMessage(msgId) {
+    async function retryFailedMessage(msgId, overrideModel) {
       if (isLoading) return;
       const spec = resolveRetrySpecForMessage(msgId);
       if (!spec) return;
+      const targetModel = overrideModel ? String(overrideModel) : spec.model;
+      if (overrideModel) {
+        applySelectedModel(targetModel, true);
+      }
       retryingMsgId = msgId;
       renderActiveChat();
       try {
@@ -17901,7 +18185,7 @@
         } else {
           await callAiBackend({
             question: spec.question,
-            model: spec.model,
+            model: targetModel,
             fileObj: spec.fileObj,
             siteBookObj: spec.siteBookObj,
             history: spec.history,
@@ -18260,9 +18544,34 @@
       });
     }
 
+    if (modelSelect) {
+      modelSelect.addEventListener('change', () => {
+        saveSelectedModel(modelSelect.value);
+        const chat = getActiveChat();
+        if (chat) {
+          chat.model = modelSelect.value;
+          saveChats();
+        }
+        syncGroqAttachNoticeForCurrentState();
+      });
+    }
+    if (switchToGeminiBtn) {
+      switchToGeminiBtn.addEventListener('click', () => {
+        applySelectedModel(DEFAULT_MODEL, true);
+        hideGroqAttachNotice();
+      });
+    }
+    if (dismissGroqNoticeBtn) {
+      dismissGroqNoticeBtn.addEventListener('click', hideGroqAttachNotice);
+    }
+
     if (attachBtn && fileInput) {
       attachBtn.addEventListener('click', () => {
-        if (!isLoading) fileInput.click();
+        if (isLoading) return;
+        if (isGroqModel(getSelectedModel())) {
+          showGroqAttachNotice('إرفاق الصور والملفات يعمل مع Gemini فقط — اضغط «التحويل إلى Gemini» للمتابعة.');
+        }
+        fileInput.click();
       });
       fileInput.addEventListener('change', () => {
         const file = fileInput.files && fileInput.files[0];
