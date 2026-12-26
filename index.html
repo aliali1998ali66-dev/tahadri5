@@ -16790,46 +16790,128 @@
       return Math.round((t - n) / 86400000);
     }
 
-    function buildSiteContext() {
-      // قفل الخصوصية: يقتصر فقط على البيانات العامة المعروضة للطلاب، ولا يُرسل أي رمز سري أو بيانات مالك أو إحصائيات أو بلاغات أو سجلات أو درجات طالب
+    const LIVE_SITE_CTX_PREFIX = '[معلومات الموقع الحالية للعلم فقط — لا تعِد كتابتها للمستخدم إلا إذا سأل عنها]:';
+    const LIVE_SITE_CTX_MAX_CHARS = 5200;
+
+    function sanitizePublicCtxText(value, maxLen) {
+      let s = String(value || '')
+        .replace(/[\r\t]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!s) return '';
+      // حماية إضافية تمنع تسرب أي مفاتيح API أو رموز JWT أو Bearer عرضياً
+      s = s
+        .replace(/\bBearer\s+[A-Za-z0-9\-._~+/]+=*/gi, '[تم الإخفاء]')
+        .replace(/\b(?:AIza[0-9A-Za-z\-_]{20,}|sk-[0-9A-Za-z\-_]{16,}|sb_[A-Za-z0-9\-_]{16,})\b/g, '[تم الإخفاء]')
+        .replace(/\beyJ[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+\b/g, '[تم الإخفاء]');
+      if (maxLen && s.length > maxLen) {
+        s = s.slice(0, maxLen).trim() + '…';
+      }
+      return s;
+    }
+
+    function buildLiveSiteContext() {
+      // قفل الخصوصية الكامل: يقرأ فقط المحتوى العام الظاهر للطلاب — ممنوع منعاً باتاً تضمين PIN المالك أو مفاتيح API أو رسائل الدردشة الخاصة أو درجات الطالب
       const safeData = (typeof siteData === 'object' && siteData) ? siteData : {};
       const parts = [];
       const iraq = getIraqDateInfo();
 
-      parts.push(`التاريخ والوقت الحالي بتوقيت العراق (Asia/Baghdad): ${iraq.display} (${iraq.iso})`);
+      parts.push(`التاريخ والوقت (العراق): ${iraq.display} (${iraq.iso})`);
 
-      // تحاضير الأسبوع
+      // 1) جميع بطاقات وأقسام وميزات الموقع الحالية تلقائياً (بما فيها أي بطاقة تُضاف مستقبلاً)
+      const featureLines = [];
+      const seenCardTitles = new Set();
+      document.querySelectorAll('.tc-portal-grid .tc-portal-card, .tc-portal-card').forEach(card => {
+        if (!card || card.classList.contains('hidden')) return;
+        const titleEl = card.querySelector('.tc-portal-title');
+        const descEl = card.querySelector('.tc-portal-desc');
+        const title = sanitizePublicCtxText(titleEl ? titleEl.textContent : '', 80);
+        if (!title || seenCardTitles.has(title)) return;
+        seenCardTitles.add(title);
+        const desc = sanitizePublicCtxText(descEl ? descEl.textContent : '', 140);
+        let extra = '';
+        if (card.id === 'portalStudioCard' || title.includes('استوديو التحويل')) {
+          const tabNames = [];
+          document.querySelectorAll('#converterStudioModal [data-studio-tab]').forEach(btn => {
+            const t = sanitizePublicCtxText(btn.textContent, 50);
+            if (t && !tabNames.includes(t)) tabNames.push(t);
+          });
+          if (tabNames.length > 0) extra = ` | التبويبات (${tabNames.length}): ${tabNames.join('، ')}`;
+        }
+        const href = card.tagName === 'A' ? String(card.getAttribute('href') || '').trim() : '';
+        const linkNote = /^https?:\/\//i.test(href) ? ` (${href})` : '';
+        featureLines.push(`- ${title}${desc ? `: ${desc}` : ''}${linkNote}${extra}`);
+      });
+
+      // ميزة «اسمع التحاضير» وأي أقسام رئيسية أخرى غير موجودة ضمن البطاقات
+      const listenBtn = document.getElementById('listenPrepBtn');
+      if (listenBtn && !listenBtn.classList.contains('hidden')) {
+        const lTitle = sanitizePublicCtxText(listenBtn.textContent, 50) || 'اسمع التحاضير';
+        if (!seenCardTitles.has(lTitle)) {
+          featureLines.push(`- ${lTitle}: قراءة صوتية عربية مباشرة لتحاضير اليوم والملاحظات`);
+          seenCardTitles.add(lTitle);
+        }
+      }
+      document.querySelectorAll('section[id]').forEach(sec => {
+        if (!sec || sec.classList.contains('hidden')) return;
+        const h2 = sec.querySelector('h2');
+        const secTitle = sanitizePublicCtxText(h2 ? h2.textContent : '', 80);
+        if (secTitle && !seenCardTitles.has(secTitle) && secTitle.length >= 2) {
+          seenCardTitles.add(secTitle);
+          featureLines.push(`- قسم ${secTitle}`);
+        }
+      });
+      if (featureLines.length > 0) {
+        parts.push(`بطاقات وأقسام الموقع الحالية:\n${featureLines.join('\n')}`);
+      }
+
+      // 2) تحاضير اليوم والأسبوع
       const days = Array.isArray(safeData.days) ? safeData.days : [];
       if (days.length > 0) {
-        const dayLines = days.map(d => {
+        const currentActiveId = (typeof activeDayId === 'string' && activeDayId) ? activeDayId : '';
+        const weekdayNorm = normalizeIntentText(String(iraq.display || '').split('،')[0] || '');
+        const todayDay = days.find(d => d && currentActiveId && String(d.id) === currentActiveId)
+          || days.find(d => d && d.name && weekdayNorm && weekdayNorm.includes(normalizeIntentText(d.name)))
+          || days[0];
+
+        const formatDayBrief = (d) => {
           if (!d || typeof d !== 'object') return '';
-          const dayLabel = `${String(d.name || '').trim()}${d.date ? ` (${String(d.date).trim()})` : ''}`;
+          const dayLabel = sanitizePublicCtxText(`${d.name || ''}${d.date ? ` (${d.date})` : ''}`, 60);
           if (d.holiday) return `- ${dayLabel}: عطلة`;
           const lessons = Array.isArray(d.lessons) ? d.lessons : [];
           if (!lessons.length) return `- ${dayLabel}: لا توجد تحاضير مسجلة`;
           const lessonText = lessons.map(l => {
             if (!l || typeof l !== 'object') return '';
-            const subj = String(l.subject || '').trim();
-            const txt = String(l.text || '').trim();
-            const ex = String(l.examTopics || '').trim();
-            const status = l.done ? ' [منجز]' : '';
+            const subj = sanitizePublicCtxText(l.subject, 40);
+            const txt = sanitizePublicCtxText(l.text, 160);
+            const ex = sanitizePublicCtxText(l.examTopics, 120);
             const core = [subj, txt].filter(Boolean).join(': ');
-            return `${core}${ex ? ` | مواضيع الامتحان: ${ex}` : ''}${status}`;
+            return `${core}${ex ? ` | امتحان: ${ex}` : ''}`;
           }).filter(Boolean).join('؛ ');
           return `- ${dayLabel}: ${lessonText || 'لا توجد تحاضير مسجلة'}`;
-        }).filter(Boolean);
+        };
+
+        if (todayDay) {
+          const todayLine = formatDayBrief(todayDay);
+          if (todayLine) parts.push(`تحاضير اليوم المعروضة حالياً:\n${todayLine}`);
+        }
+        const dayLines = days.map(formatDayBrief).filter(Boolean);
         if (dayLines.length > 0) {
           parts.push(`تحاضير الأسبوع:\n${dayLines.join('\n')}`);
         }
       }
 
-      // مواعيد الامتحانات القادمة
+      // 3) الملاحظات الهامة
+      const notice = sanitizePublicCtxText(safeData.notice, 450);
+      parts.push(`ملاحظات هامة: ${notice || 'لا توجد ملاحظات هامة حالياً.'}`);
+
+      // 4) مواعيد الامتحانات القادمة
       const exams = Array.isArray(safeData.upcomingExams)
         ? safeData.upcomingExams.filter(x => x && x.subject && x.date).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)))
         : [];
       if (exams.length > 0) {
         const examLines = exams.map(ex => {
-          const examType = String(ex.type || '').trim() || 'امتحان';
+          const examType = sanitizePublicCtxText(ex.type, 40) || 'امتحان';
           const diff = getDaysDiffFromIso(ex.date, iraq.iso);
           let status = '';
           if (diff === 0) status = 'اليوم';
@@ -16838,69 +16920,84 @@
           else if (diff !== null && diff >= 3 && diff <= 10) status = `متبقي ${diff} أيام`;
           else if (diff !== null && diff > 10) status = `متبقي ${diff} يوماً`;
           else if (diff !== null && diff < 0) status = 'منقضٍ';
-          return `- ${String(ex.subject).trim()} (${examType}): ${String(ex.date).trim()}${status ? ` — ${status}` : ''}`;
+          return `- ${sanitizePublicCtxText(ex.subject, 50)} (${examType}): ${sanitizePublicCtxText(ex.date, 25)}${status ? ` — ${status}` : ''}`;
         });
-        parts.push(`مواعيد الامتحانات:\n${examLines.join('\n')}`);
+        parts.push(`مواعيد الامتحانات القادمة:\n${examLines.join('\n')}`);
       } else {
-        parts.push('مواعيد الامتحانات: لا توجد مواعيد امتحانات قادمة مسجلة حالياً.');
+        parts.push('مواعيد الامتحانات القادمة: لا توجد مواعيد امتحانات مسجلة حالياً.');
       }
 
-      // جدول الحصص
-      const schedule = Array.isArray(safeData.schedule) ? safeData.schedule : [];
-      if (schedule.length > 0) {
-        const schedLines = schedule.map(row => {
-          if (!row || typeof row !== 'object') return '';
-          const items = Array.isArray(row.items) ? row.items.map(s => String(s || '').trim()).filter(Boolean) : [];
-          return `- ${String(row.day || '').trim()}: ${items.join('، ')}`;
-        }).filter(Boolean);
-        if (schedLines.length > 0) {
-          parts.push(`جدول الحصص الأسبوعي:\n${schedLines.join('\n')}`);
-        }
-      }
-
-      // ملاحظات هامة
-      const notice = String(safeData.notice || '').trim();
-      parts.push(`ملاحظات هامة: ${notice || 'لا توجد ملاحظات هامة حالياً.'}`);
-
-      // أخبار وملاحظات (من الشريط الحي أو البيانات العامة للموقع)
+      // 5) أحدث الأخبار في «أخبار وملاحظات»
       const newsItems = [];
       const newsListEl = document.getElementById('dashNewsList');
       if (newsListEl) {
         newsListEl.querySelectorAll('li').forEach(li => {
-          const t = String(li.textContent || '').replace(/^[•\-\s]+/, '').trim();
-          if (t && !t.includes('جارٍ تحميل')) newsItems.push(t);
+          const t = sanitizePublicCtxText(String(li.textContent || '').replace(/^[•\-\s]+/, ''), 180);
+          if (t && !t.includes('جارٍ تحميل') && !newsItems.includes(t)) newsItems.push(t);
         });
       }
       if (newsItems.length === 0) {
         if (notice) newsItems.push(notice);
-        const luFallback = String(safeData.lastUpdated || '').trim();
+        const luFallback = sanitizePublicCtxText(safeData.lastUpdated, 80);
         if (luFallback) newsItems.push(luFallback);
       }
       if (newsItems.length > 0) {
-        parts.push(`أخبار وملاحظات:\n${newsItems.map(n => `- ${n}`).join('\n')}`);
+        parts.push(`أخبار وملاحظات:\n${newsItems.slice(0, 6).map(n => `- ${n}`).join('\n')}`);
       }
 
-      const lastUpdated = String(safeData.lastUpdated || '').trim();
-      if (lastUpdated) {
-        parts.push(`آخر تحديث للموقع: ${lastUpdated}`);
+      // 6) عناوين الكتب والملازم المتوفرة حالياً (عناوين فقط دون أي بيانات خاصة)
+      const bookTitles = [];
+      const rawBooks = Array.isArray(safeData.books) ? safeData.books : [];
+      rawBooks.forEach(b => {
+        const title = sanitizePublicCtxText(b && b.title, 100);
+        if (title && !bookTitles.includes(title)) bookTitles.push(title);
+      });
+      if (bookTitles.length === 0) {
+        document.querySelectorAll('#booksGrid [data-toggle-title]').forEach(el => {
+          const title = sanitizePublicCtxText(el.textContent, 100);
+          if (title && !bookTitles.includes(title)) bookTitles.push(title);
+        });
+      }
+      if (bookTitles.length > 0) {
+        parts.push(`الكتب والملازم المتوفرة حالياً (${bookTitles.length}):\n${bookTitles.slice(0, 30).map(t => `- ${t}`).join('\n')}`);
       }
 
-      // قواعد حاسبة الإعفاء (بدون أي درجات شخصية للطالب)
+      // 7) جدول الحصص الأسبوعي المختصر
+      const schedule = Array.isArray(safeData.schedule) ? safeData.schedule : [];
+      if (schedule.length > 0) {
+        const schedLines = schedule.map(row => {
+          if (!row || typeof row !== 'object') return '';
+          const items = Array.isArray(row.items) ? row.items.map(s => sanitizePublicCtxText(s, 30)).filter(Boolean) : [];
+          return `- ${sanitizePublicCtxText(row.day, 25)}: ${items.join('، ')}`;
+        }).filter(Boolean);
+        if (schedLines.length > 0) {
+          parts.push(`جدول الحصص:\n${schedLines.join('\n')}`);
+        }
+      }
+
+      const lastUpdated = sanitizePublicCtxText(safeData.lastUpdated, 80);
+      if (lastUpdated) parts.push(`آخر تحديث: ${lastUpdated}`);
+
+      // 8) قواعد حاسبة الإعفاء (بدون أي درجات شخصية للطالب)
       const calcSubjects = Array.isArray(safeData.calcSubjects)
-        ? safeData.calcSubjects.map(s => (typeof s === 'string' ? s : (s && s.name ? s.name : ''))).map(s => String(s || '').trim()).filter(Boolean)
+        ? safeData.calcSubjects.map(s => (typeof s === 'string' ? s : (s && s.name ? s.name : ''))).map(s => sanitizePublicCtxText(s, 30)).filter(Boolean)
         : [];
-      const subjectsSummary = calcSubjects.length > 0 ? `عدد المواد في الحاسبة: ${calcSubjects.length} (${calcSubjects.join('، ')}).` : '';
       parts.push(
-        'قواعد حاسبة الإعفاء — الخامس الأدبي:\n' +
-        '- المعادلة: (النصف الأول + نصف السنة + النصف الثاني) ÷ 3 لكل مادة.\n' +
-        '- الإعفاء الفردي: 90% فأكثر في المادة المكتملة.\n' +
-        '- الإعفاء العام: معدل عام 85% فأكثر بشرط ألا تقل أي مادة عن 75%.\n' +
-        '- ملاحظة: الحاسبة تقديرية وقد تختلف التعليمات وتعديل الكسور من سنة لأخرى، يُنصح بالتأكد من إدارة المدرسة.' +
-        (subjectsSummary ? `\n- ${subjectsSummary}` : '')
+        'حاسبة الإعفاء (الخامس الأدبي): (النصف الأول + نصف السنة + النصف الثاني) ÷ 3 | الفردي ≥90% | العام ≥85% بشرط ألا تقل الفنية عن 85 وبقية المواد عن 75.' +
+        (calcSubjects.length > 0 ? ` المواد (${calcSubjects.length}): ${calcSubjects.join('، ')}.` : '')
       );
 
-      return parts.join('\n\n');
+      let result = parts.join('\n\n');
+      if (result.length > LIVE_SITE_CTX_MAX_CHARS) {
+        result = result.slice(0, LIVE_SITE_CTX_MAX_CHARS).trim() + '\n…';
+      }
+      return result;
     }
+
+    function buildSiteContext() {
+      return buildLiveSiteContext();
+    }
+    window.buildLiveSiteContext = buildLiveSiteContext;
 
     // ===== تصنيف الأسئلة (تحيات فورية + أسئلة الموقع + أسئلة دراسية تحتاج مصدراً) =====
     const STUDY_UPLOAD_PROMPT_TEXT =
@@ -16967,7 +17064,10 @@
         'ملاحظه', 'ملاحظات', 'خبر', 'اخبار', 'اعفاء', 'حاسبه', 'معدل', 'درجه', 'درجات',
         'الموقع', 'تحضيري', 'عطله', 'اخر تحديث', 'نصف السنه',
         'الاحد', 'الاثنين', 'الثلاثاء', 'الاربعاء', 'الخميس', 'الجمعه', 'السبت',
-        'شنو الكتب', 'الكتب الموجوده', 'الملازم الموجوده', 'عدد المواد', 'كم ماده'
+        'شنو الكتب', 'الكتب الموجوده', 'الملازم الموجوده', 'عدد المواد', 'كم ماده',
+        'قارئ', 'استوديو', 'تحويل', 'دردشه', 'اسمع', 'صوت', 'بطاقه', 'بطاقات',
+        'قسم', 'اقسام', 'تبويب', 'تبويبات', 'pdf', 'صور', 'ملفات', 'office', 'word',
+        'ملازم', 'كتب', 'اداه', 'ادوات', 'خدمات', 'ميزات', 'مميزات'
       ];
       return sitePatterns.some(pat => norm.includes(normalizeIntentText(pat)));
     }
@@ -17139,12 +17239,32 @@
 
     async function callAiBackend({ question, model, fileObj, siteBookObj, history, chatId, replaceMsgId }) {
       // قفل الخصوصية: لا تُرسل أي بيانات خاصة بالمالك أو الرمز السري أو الإحصائيات أو البلاغات أو محادثات الطلاب الآخرين
-      const siteContext = buildSiteContext();
+      const liveSiteContext = buildLiveSiteContext();
+      const hiddenContextBlock = liveSiteContext ? `${LIVE_SITE_CTX_PREFIX}\n${liveSiteContext}` : '';
+      const rawHistory = Array.isArray(history) ? history.map(h => ({ role: h.role, text: String(h.text || '') })) : [];
+      const isFirstTurn = rawHistory.length === 0;
+      let outgoingQuestion = question;
+      let outgoingHistory = rawHistory;
+      if (hiddenContextBlock) {
+        if (isFirstTurn) {
+          outgoingQuestion = `${hiddenContextBlock}\n\n${question}`;
+        } else {
+          const firstUserIdx = outgoingHistory.findIndex(h => h.role === 'user');
+          if (firstUserIdx >= 0 && !outgoingHistory[firstUserIdx].text.includes(LIVE_SITE_CTX_PREFIX)) {
+            outgoingHistory[firstUserIdx] = {
+              role: 'user',
+              text: `${hiddenContextBlock}\n\n${outgoingHistory[firstUserIdx].text}`
+            };
+          } else if (firstUserIdx === -1) {
+            outgoingQuestion = `${hiddenContextBlock}\n\n${question}`;
+          }
+        }
+      }
       const bodyPayload = {
-        question,
+        question: outgoingQuestion,
         model,
-        history,
-        siteContext
+        history: outgoingHistory,
+        siteContext: liveSiteContext
       };
       if (memoryEnabled && memories.length > 0) {
         bodyPayload.memory = memories.map(m => m.text);
