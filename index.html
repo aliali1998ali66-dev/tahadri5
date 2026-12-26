@@ -1140,6 +1140,464 @@
       border-color: rgba(148, 163, 184, 0.32) !important;
       background: #0f172a !important;
     }
+    /* ===== Converter Studio Text-Color-Only Contrast Fix (Light + Dark, OS-safe) ===== */
+    /* Tabs: light bg -> deep dark indigo/slate bold text; dark bg -> crisp pure white bold text */
+    #converterStudioModal .studio-tab-btn {
+      font-weight: 700;
+    }
+    html:not(.dark) #converterStudioModal .studio-tab-btn:not(.is-active),
+    html:not(.dark) #converterStudioModal .studio-tab-btn:not(.is-active):hover {
+      color: #1e293b !important;
+      font-weight: 700;
+    }
+    html:not(.dark) #converterStudioModal .studio-tab-btn.is-active {
+      color: #ffffff !important;
+      font-weight: 800;
+    }
+    /* On light mode hover/sticky tablet tap, hover:bg-slate-100 makes active tab bg light — keep text deep indigo */
+    html:not(.dark) #converterStudioModal .studio-tab-btn.is-active:hover {
+      color: #312e81 !important;
+      font-weight: 800;
+    }
+    html.dark #converterStudioModal .studio-tab-btn:not(.is-active),
+    html.dark #converterStudioModal .studio-tab-btn:not(.is-active):hover {
+      color: #f1f5f9 !important;
+      font-weight: 700;
+    }
+    html.dark #converterStudioModal .studio-tab-btn.is-active,
+    html.dark #converterStudioModal .studio-tab-btn.is-active:hover {
+      color: #ffffff !important;
+      font-weight: 800;
+    }
+
+    /* Base readable text inside light mode studio surfaces */
+    html:not(.dark) #converterStudioModal .studio-shell,
+    html:not(.dark) #converterStudioModal .studio-panel,
+    html:not(.dark) #converterStudioModal .studio-item,
+    html:not(.dark) #converterStudioModal .studio-file-chip,
+    html:not(.dark) #converterStudioModal .studio-submodal-card,
+    html:not(.dark) #converterStudioModal .studio-extras-menu,
+    html:not(.dark) #converterStudioModal .studio-extras-item,
+    html:not(.dark) #converterStudioModal .studio-book-row,
+    html:not(.dark) #converterStudioModal .studio-pdf-card,
+    html:not(.dark) #converterStudioModal .studio-swap-card,
+    html:not(.dark) #converterStudioModal .studio-dl-bar,
+    html:not(.dark) #converterStudioModal .studio-sticky-bar,
+    html:not(.dark) #converterStudioModal .studio-heading,
+    html:not(.dark) #converterStudioModal .studio-chip-btn,
+    html:not(.dark) #converterStudioModal .studio-chip-btn:hover,
+    html:not(.dark) #converterStudioModal .studio-cloud-history-item {
+      color: #1e293b !important;
+    }
+    html:not(.dark) #converterStudioModal .studio-muted,
+    html:not(.dark) #converterStudioModal .studio-footer {
+      color: #475569 !important;
+    }
+    html:not(.dark) #converterStudioModal input[type="text"],
+    html:not(.dark) #converterStudioModal input[type="number"],
+    html:not(.dark) #converterStudioModal select,
+    html:not(.dark) #converterStudioModal textarea,
+    html:not(.dark) #converterStudioModal select option,
+    html:not(.dark) #converterStudioModal select optgroup {
+      color: #0f172a !important;
+      font-weight: 700;
+    }
+    html:not(.dark) #converterStudioModal input::placeholder,
+    html:not(.dark) #converterStudioModal textarea::placeholder {
+      color: #475569 !important;
+    }
+
+    /* Matching dark text on light tinted surfaces (Site Light mode) */
+    html:not(.dark) #converterStudioModal .bg-indigo-50:not([class*="dark:bg-"]),
+    html:not(.dark) #converterStudioModal .bg-indigo-100:not([class*="dark:bg-"]),
+    html:not(.dark) #converterStudioModal .studio-dropzone .text-indigo-900,
+    html:not(.dark) #converterStudioModal .text-indigo-600,
+    html:not(.dark) #converterStudioModal .text-indigo-700,
+    html:not(.dark) #converterStudioModal .text-indigo-800,
+    html:not(.dark) #converterStudioModal .text-indigo-900 {
+      color: #312e81 !important;
+      font-weight: 700;
+    }
+    html:not(.dark) #converterStudioModal .bg-sky-50:not([class*="dark:bg-"]),
+    html:not(.dark) #converterStudioModal .bg-sky-100:not([class*="dark:bg-"]),
+    html:not(.dark) #converterStudioModal .studio-dropzone .text-sky-900,
+    html:not(.dark) #converterStudioModal .text-sky-600,
+    html:not(.dark) #converterStudioModal .text-sky-700,
+    html:not(.dark) #converterStudioModal .text-sky-800,
+    html:not(.dark) #converterStudioModal .text-sky-900 {
+      color: #0c4a6e !important;
+      font-weight: 700;
+    }
+    html:not(.dark) #converterStudioModal .bg-violet-50:not([class*="dark:bg-"]),
+    html:not(.dark) #converterStudioModal .bg-violet-100:not([class*="dark:bg-"]),
+    html:not(.dark) #converterStudioModal .studio-dropzone .text-violet-900,
+    html:not(.dark) #converterStudioModal .text-violet-700,
+    html:not(.dark) #converterStudioModal .text-violet-800,
+    html:not(.dark) #converterStudioModal .text-violet-900 {
+      color: #4c1d95 !important;
+      font-weight: 700;
+    }
+    html:not(.dark) #converterStudioModal .bg-emerald-50:not([class*="dark:bg-"]),
+    html:not(.dark) #converterStudioModal .bg-emerald-100:not([class*="dark:bg-"]),
+    html:not(.dark) #converterStudioModal .text-emerald-600,
+    html:not(.dark) #converterStudioModal .text-emerald-700,
+    html:not(.dark) #converterStudioModal .text-emerald-800,
+    html:not(.dark) #converterStudioModal .text-emerald-900,
+    html:not(.dark) #converterStudioModal .text-emerald-950 {
+      color: #064e3b !important;
+      font-weight: 700;
+    }
+    html:not(.dark) #converterStudioModal .bg-rose-50:not([class*="dark:bg-"]),
+    html:not(.dark) #converterStudioModal .bg-rose-100:not([class*="dark:bg-"]),
+    html:not(.dark) #converterStudioModal .bg-red-50:not([class*="dark:bg-"]),
+    html:not(.dark) #converterStudioModal .text-rose-600,
+    html:not(.dark) #converterStudioModal .text-rose-700,
+    html:not(.dark) #converterStudioModal .text-rose-800,
+    html:not(.dark) #converterStudioModal .text-rose-900,
+    html:not(.dark) #converterStudioModal .text-red-700,
+    html:not(.dark) #converterStudioModal .text-red-800 {
+      color: #881337 !important;
+      font-weight: 700;
+    }
+    html:not(.dark) #converterStudioModal .bg-amber-50:not([class*="dark:bg-"]),
+    html:not(.dark) #converterStudioModal .bg-amber-100:not([class*="dark:bg-"]),
+    html:not(.dark) #converterStudioModal .text-amber-800,
+    html:not(.dark) #converterStudioModal .text-amber-900,
+    html:not(.dark) #converterStudioModal .text-amber-950 {
+      color: #78350f !important;
+      font-weight: 700;
+    }
+    html:not(.dark) #converterStudioModal .bg-blue-100:not([class*="dark:bg-"]) {
+      color: #1e3a8a !important;
+      font-weight: 700;
+    }
+    html:not(.dark) #converterStudioModal .bg-orange-100:not([class*="dark:bg-"]) {
+      color: #7c2d12 !important;
+      font-weight: 700;
+    }
+    html:not(.dark) #converterStudioModal .bg-slate-100:not([class*="dark:bg-"]):not(.studio-tab-btn),
+    html:not(.dark) #converterStudioModal .bg-slate-200:not([class*="dark:bg-"]),
+    html:not(.dark) #converterStudioModal .bg-white:not([class*="dark:bg-"]):not(.studio-tab-btn),
+    html:not(.dark) #converterStudioModal .bg-white\/80:not([class*="dark:bg-"]) {
+      color: #1e293b !important;
+    }
+    html:not(.dark) #converterStudioModal .studio-cloud-badge:not(.is-empty) {
+      color: #312e81 !important;
+      font-weight: 700;
+    }
+    html:not(.dark) #converterStudioModal .studio-cloud-badge.is-empty {
+      color: #881337 !important;
+      font-weight: 700;
+    }
+
+    /* Elements that carry Tailwind dark:bg-* respond to OS prefers-color-scheme when site is light */
+    @media (prefers-color-scheme: light) {
+      html:not(.dark) #converterStudioModal .bg-indigo-50\/60,
+      html:not(.dark) #converterStudioModal .bg-indigo-50\/60 .studio-heading,
+      html:not(.dark) #converterStudioModal .bg-indigo-50[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal .bg-indigo-100[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal #studioBookPickerLoading,
+      html:not(.dark) #converterStudioModal #studioBookPickerLoadingText {
+        color: #312e81 !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-violet-50\/60,
+      html:not(.dark) #converterStudioModal .bg-violet-50\/60 .studio-heading,
+      html:not(.dark) #converterStudioModal .bg-violet-100[class*="dark:bg-"] {
+        color: #4c1d95 !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-sky-50[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal .bg-sky-100[class*="dark:bg-"] {
+        color: #0c4a6e !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-rose-50[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal .bg-rose-100[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal #studioBookPickerError,
+      html:not(.dark) #converterStudioModal #studioBookPickerErrorText {
+        color: #881337 !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-emerald-100[class*="dark:bg-"] {
+        color: #064e3b !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-amber-100[class*="dark:bg-"] {
+        color: #78350f !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-blue-100[class*="dark:bg-"] {
+        color: #1e3a8a !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-orange-100[class*="dark:bg-"] {
+        color: #7c2d12 !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-white[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal .bg-white\/80[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal .bg-slate-200[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal #studioPreviewControls,
+      html:not(.dark) #converterStudioModal #studioPreviewControls span,
+      html:not(.dark) #converterStudioModal #studioPreviewControls button:not(.bg-indigo-600),
+      html:not(.dark) #converterStudioModal #studioPreviewStage pre {
+        color: #0f172a !important;
+      }
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not(.dark) #converterStudioModal .bg-indigo-50\/60,
+      html:not(.dark) #converterStudioModal .bg-indigo-50\/60 .studio-heading,
+      html:not(.dark) #converterStudioModal .bg-indigo-50[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal .bg-indigo-100[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal #studioBookPickerLoading,
+      html:not(.dark) #converterStudioModal #studioBookPickerLoadingText {
+        color: #e0e7ff !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-violet-50\/60,
+      html:not(.dark) #converterStudioModal .bg-violet-50\/60 .studio-heading,
+      html:not(.dark) #converterStudioModal .bg-violet-100[class*="dark:bg-"] {
+        color: #ede9fe !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-sky-50[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal .bg-sky-100[class*="dark:bg-"] {
+        color: #e0f2fe !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-rose-50[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal .bg-rose-100[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal #studioBookPickerError,
+      html:not(.dark) #converterStudioModal #studioBookPickerErrorText {
+        color: #ffe4e6 !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-emerald-100[class*="dark:bg-"] {
+        color: #d1fae5 !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-amber-100[class*="dark:bg-"] {
+        color: #fef3c7 !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-blue-100[class*="dark:bg-"] {
+        color: #dbeafe !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-orange-100[class*="dark:bg-"] {
+        color: #ffedd5 !important;
+        font-weight: 700;
+      }
+      html:not(.dark) #converterStudioModal .bg-white[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal .bg-white\/80[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal .bg-slate-200[class*="dark:bg-"],
+      html:not(.dark) #converterStudioModal #studioPreviewControls,
+      html:not(.dark) #converterStudioModal #studioPreviewControls span,
+      html:not(.dark) #converterStudioModal #studioPreviewControls button:not(.bg-indigo-600),
+      html:not(.dark) #converterStudioModal #studioPreviewStage pre,
+      html:not(.dark) #converterStudioModal #studioPreviewStage .studio-heading,
+      html:not(.dark) #converterStudioModal .bg-indigo-50\/60 .studio-muted,
+      html:not(.dark) #converterStudioModal .bg-violet-50\/60 .studio-muted {
+        color: #f8fafc !important;
+      }
+      html:not(.dark) #converterStudioModal #studioPreviewStage .studio-muted {
+        color: #cbd5e1 !important;
+      }
+      html:not(.dark) #converterStudioModal .studio-tabs-bar {
+        color: #f1f5f9 !important;
+      }
+    }
+
+    /* Dark Mode (html.dark) full text clarity — keeping light-bg elements dark-texted & dark-bg elements white/light-texted */
+    html.dark #converterStudioModal .studio-shell,
+    html.dark #converterStudioModal .studio-panel,
+    html.dark #converterStudioModal .studio-item,
+    html.dark #converterStudioModal .studio-file-chip,
+    html.dark #converterStudioModal .studio-submodal-card,
+    html.dark #converterStudioModal .studio-extras-menu,
+    html.dark #converterStudioModal .studio-extras-item,
+    html.dark #converterStudioModal .studio-book-row,
+    html.dark #converterStudioModal .studio-pdf-card,
+    html.dark #converterStudioModal .studio-swap-card,
+    html.dark #converterStudioModal .studio-dl-bar,
+    html.dark #converterStudioModal .studio-sticky-bar,
+    html.dark #converterStudioModal .studio-heading,
+    html.dark #converterStudioModal .studio-chip-btn,
+    html.dark #converterStudioModal .studio-chip-btn:hover,
+    html.dark #converterStudioModal .studio-cloud-history-item {
+      color: #f8fafc !important;
+    }
+    html.dark #converterStudioModal .studio-muted,
+    html.dark #converterStudioModal .studio-footer {
+      color: #cbd5e1 !important;
+    }
+    html.dark #converterStudioModal input[type="text"],
+    html.dark #converterStudioModal input[type="number"],
+    html.dark #converterStudioModal select,
+    html.dark #converterStudioModal textarea,
+    html.dark #converterStudioModal select option,
+    html.dark #converterStudioModal select optgroup {
+      color: #f8fafc !important;
+      font-weight: 700;
+    }
+    html.dark #converterStudioModal input::placeholder,
+    html.dark #converterStudioModal textarea::placeholder {
+      color: #94a3b8 !important;
+    }
+    html.dark #converterStudioModal #sCloudResultName,
+    html.dark #converterStudioModal #studioCompressResult,
+    html.dark #converterStudioModal #studioCompressSizes,
+    html.dark #converterStudioModal .studio-cloud-result .text-emerald-700,
+    html.dark #converterStudioModal .studio-cloud-result .text-emerald-800\/80 {
+      color: #d1fae5 !important;
+    }
+    html.dark #converterStudioModal #studioBookPickerLoading,
+    html.dark #converterStudioModal #studioBookPickerLoadingText,
+    html.dark #converterStudioModal #studioCompressStatus,
+    html.dark #converterStudioModal .studio-cloud-loading,
+    html.dark #converterStudioModal .studio-cloud-badge:not(.is-empty) {
+      color: #e0e7ff !important;
+    }
+    html.dark #converterStudioModal #studioBookPickerError,
+    html.dark #converterStudioModal #studioBookPickerErrorText,
+    html.dark #converterStudioModal .studio-cloud-error,
+    html.dark #converterStudioModal .studio-cloud-badge.is-empty {
+      color: #fecaca !important;
+    }
+    html.dark #converterStudioModal #studioPreviewStage pre {
+      color: #f1f5f9 !important;
+    }
+    html.dark #converterStudioModal #studioPreviewPageInfo,
+    html.dark #converterStudioModal #studioPreviewZoomOutBtn,
+    html.dark #converterStudioModal #studioPreviewZoomInBtn,
+    html.dark #converterStudioModal #studioPreviewZoomResetBtn,
+    html.dark #converterStudioModal #studioPreviewZoomVal {
+      color: #f8fafc !important;
+    }
+    html.dark #converterStudioModal .studio-dropzone .studio-heading {
+      color: #f8fafc !important;
+    }
+    html.dark #converterStudioModal .studio-dropzone .studio-muted {
+      color: #cbd5e1 !important;
+    }
+    html.dark #converterStudioModal #sPdf2ImgQualityVal {
+      color: #7dd3fc !important;
+    }
+
+    /* Elements in html.dark whose background stays LIGHT when OS prefers light */
+    @media (prefers-color-scheme: light) {
+      html.dark #converterStudioModal .bg-sky-50,
+      html.dark #converterStudioModal .bg-sky-100 {
+        color: #0c4a6e !important;
+        font-weight: 700;
+      }
+      html.dark #converterStudioModal .bg-violet-50\/60,
+      html.dark #converterStudioModal .bg-violet-50\/60 .studio-heading,
+      html.dark #converterStudioModal .bg-violet-100 {
+        color: #4c1d95 !important;
+        font-weight: 700;
+      }
+      html.dark #converterStudioModal .bg-indigo-50\/60,
+      html.dark #converterStudioModal .bg-indigo-50\/60 .studio-heading {
+        color: #312e81 !important;
+        font-weight: 700;
+      }
+      html.dark #converterStudioModal .bg-indigo-50\/60 .studio-muted,
+      html.dark #converterStudioModal .bg-violet-50\/60 .studio-muted {
+        color: #334155 !important;
+      }
+      html.dark #converterStudioModal .bg-blue-100 {
+        color: #1e3a8a !important;
+        font-weight: 700;
+      }
+      html.dark #converterStudioModal .bg-orange-100 {
+        color: #7c2d12 !important;
+        font-weight: 700;
+      }
+      html.dark #converterStudioModal .bg-white\/80,
+      html.dark #converterStudioModal #studioPreviewControls,
+      html.dark #converterStudioModal #studioPreviewControls #studioPreviewZoomVal {
+        color: #0f172a !important;
+      }
+      html.dark #converterStudioModal #sPdfEditSmartMsg.text-rose-700 {
+        color: #9f1239 !important;
+      }
+      html.dark #converterStudioModal #sPdfEditSmartMsg.text-emerald-700 {
+        color: #065f46 !important;
+      }
+    }
+    @media (prefers-color-scheme: dark) {
+      html.dark #converterStudioModal .bg-sky-50,
+      html.dark #converterStudioModal .bg-sky-100 {
+        color: #e0f2fe !important;
+        font-weight: 700;
+      }
+      html.dark #converterStudioModal .bg-violet-50\/60,
+      html.dark #converterStudioModal .bg-violet-50\/60 .studio-heading,
+      html.dark #converterStudioModal .bg-violet-100 {
+        color: #ede9fe !important;
+        font-weight: 700;
+      }
+      html.dark #converterStudioModal .bg-indigo-50\/60,
+      html.dark #converterStudioModal .bg-indigo-50\/60 .studio-heading {
+        color: #e0e7ff !important;
+        font-weight: 700;
+      }
+      html.dark #converterStudioModal .bg-indigo-50\/60 .studio-muted,
+      html.dark #converterStudioModal .bg-violet-50\/60 .studio-muted {
+        color: #cbd5e1 !important;
+      }
+      html.dark #converterStudioModal .bg-blue-100 {
+        color: #dbeafe !important;
+        font-weight: 700;
+      }
+      html.dark #converterStudioModal .bg-orange-100 {
+        color: #ffedd5 !important;
+        font-weight: 700;
+      }
+      html.dark #converterStudioModal .bg-white\/80,
+      html.dark #converterStudioModal #studioPreviewControls,
+      html.dark #converterStudioModal #studioPreviewControls #studioPreviewZoomVal {
+        color: #f8fafc !important;
+      }
+      html.dark #converterStudioModal #sPdfEditSmartMsg.text-rose-700 {
+        color: #fecdd3 !important;
+      }
+      html.dark #converterStudioModal #sPdfEditSmartMsg.text-emerald-700 {
+        color: #a7f3d0 !important;
+      }
+    }
+    /* Mini buttons without dark: class keep light pastel bg even in html.dark */
+    html.dark #converterStudioModal .studio-pdf-card button.bg-sky-100,
+    html.dark #converterStudioModal .studio-pdf-card button.bg-violet-100 {
+      color: #1e293b !important;
+      font-weight: 700;
+    }
+
+    /* Pure white text on ALL dark / saturated buttons, headers, and badges (highest priority) */
+    #converterStudioModal .studio-header,
+    #converterStudioModal .studio-header h3,
+    #converterStudioModal .studio-header #studioHeaderBadge,
+    #converterStudioModal .studio-header #closeStudioModalBtn,
+    #converterStudioModal .studio-rm-badge,
+    #converterStudioModal #studioOverlayResizeHandle,
+    #converterStudioModal #sPdfEditExtrasBtn,
+    #converterStudioModal .bg-indigo-600:not(.studio-tab-btn),
+    #converterStudioModal .bg-sky-600,
+    #converterStudioModal .bg-violet-600,
+    #converterStudioModal .bg-emerald-600,
+    #converterStudioModal .bg-rose-600,
+    #converterStudioModal .bg-amber-500,
+    #converterStudioModal .bg-slate-900\/75,
+    #converterStudioModal button.bg-gradient-to-l,
+    #converterStudioModal a.bg-gradient-to-l {
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+    #converterStudioModal .studio-header #studioHeaderSubtitle {
+      color: #eef2ff !important;
+    }
     html.dark #prepAudioBar {
       background: rgba(30, 27, 75, 0.85) !important;
       border-color: rgba(129, 140, 248, 0.40) !important;
