@@ -4513,6 +4513,11 @@
       color: #b45309;
       border-color: #fcd34d;
     }
+    .ai-model-badge.is-kilo {
+      background-color: #f5f3ff;
+      color: #6d28d9;
+      border-color: #c4b5fd;
+    }
     html.dark .ai-model-badge {
       background-color: rgba(99, 102, 241, 0.2) !important;
       color: #c7d2fe !important;
@@ -4532,6 +4537,11 @@
       background-color: rgba(245, 158, 11, 0.2) !important;
       color: #fcd34d !important;
       border-color: rgba(251, 191, 36, 0.45) !important;
+    }
+    html.dark .ai-model-badge.is-kilo {
+      background-color: rgba(139, 92, 246, 0.22) !important;
+      color: #ddd6fe !important;
+      border-color: rgba(167, 139, 250, 0.45) !important;
     }
     .ai-rate-switch-btn {
       background-color: #eef2ff;
@@ -4604,6 +4614,11 @@
       color: #ffffff;
       box-shadow: 0 1px 3px rgba(217, 119, 6, 0.35);
     }
+    .ai-provider-tab.is-active.is-kilo {
+      background-color: #7c3aed;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(124, 58, 237, 0.35);
+    }
     .ai-provider-tab:disabled {
       opacity: 0.6;
       cursor: not-allowed;
@@ -4633,6 +4648,10 @@
     }
     html.dark .ai-provider-tab.is-active.is-cloudflare {
       background-color: #d97706 !important;
+      color: #ffffff !important;
+    }
+    html.dark .ai-provider-tab.is-active.is-kilo {
+      background-color: #7c3aed !important;
       color: #ffffff !important;
     }
     #aiSiteBookSearchInput {
@@ -6359,7 +6378,7 @@
         </div>
       </div>
 
-      <!-- شريط اختيار المزوّد والنموذج (4 مزوّدين مجانيين منفصلين ومعزولين تماماً) -->
+      <!-- شريط اختيار المزوّد والنموذج (5 مزوّدين مجانيين منفصلين ومعزولين تماماً) -->
       <div class="ai-model-bar px-3 sm:px-4 py-2 flex flex-wrap lg:flex-nowrap items-center gap-2 shrink-0">
         <span class="ai-model-label text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0">النموذج:</span>
         <div class="ai-provider-tabs inline-flex items-center gap-1 p-0.5 rounded-xl min-w-0 max-w-full" role="tablist" aria-label="اختيار مزوّد الذكاء الاصطناعي">
@@ -6367,6 +6386,7 @@
           <button id="aiProviderGroqBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-groq px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Groq</button>
           <button id="aiProviderOpenRouterBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-openrouter px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">OpenRouter</button>
           <button id="aiProviderCloudflareBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-cloudflare px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Cloudflare</button>
+          <button id="aiProviderKiloBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-kilo px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Kilo</button>
         </div>
         <select id="aiModelSelect" aria-label="اختر النموذج" dir="rtl" class="flex-1 min-w-[165px] max-w-md px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold cursor-pointer">
           <option value="gemini-3.5-flash-lite" selected>Gemini 3.5 Flash-Lite — أكبر رصيد يومي</option>
@@ -15755,11 +15775,13 @@
     const providerGroqBtn = document.getElementById('aiProviderGroqBtn');
     const providerOpenRouterBtn = document.getElementById('aiProviderOpenRouterBtn');
     const providerCloudflareBtn = document.getElementById('aiProviderCloudflareBtn');
+    const providerKiloBtn = document.getElementById('aiProviderKiloBtn');
     const providerTabButtons = {
       gemini: providerGeminiBtn,
       groq: providerGroqBtn,
       openrouter: providerOpenRouterBtn,
-      cloudflare: providerCloudflareBtn
+      cloudflare: providerCloudflareBtn,
+      kilo: providerKiloBtn
     };
     const groqAttachNotice = document.getElementById('aiGroqAttachNotice');
     const groqAttachNoticeText = document.getElementById('aiGroqAttachNoticeText');
@@ -15799,6 +15821,7 @@
     const GROQ_MODEL_STORAGE_KEY = 'tahadri_ai_groq_model_v1';
     const OPENROUTER_MODEL_STORAGE_KEY = 'tahadri_ai_openrouter_model_v1';
     const CLOUDFLARE_MODEL_STORAGE_KEY = 'tahadri_ai_cloudflare_model_v1';
+    const KILO_MODEL_STORAGE_KEY = 'tahadri_ai_kilo_model_v1';
     const GEMINI_MODELS = [
       { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite — أكبر رصيد يومي' },
       { id: 'gemini-3.1-flash-lite', label: 'Gemini 3.1 Flash-Lite — خفيف وسريع' },
@@ -15814,9 +15837,16 @@
       { id: 'openrouter/free', label: 'openrouter/free — تلقائي مجاني (25+ نموذج)' }
     ];
     const CLOUDFLARE_MODELS = [
-      { id: '@cf/openai/gpt-oss-120b', label: '@cf/openai/gpt-oss-120b — ذكي ومجاني' }
+      { id: '@cf/openai/gpt-oss-120b', label: 'GPT-OSS 120B — ذكي ومتوازن' },
+      { id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', label: 'Llama 3.3 70B — قوي بالعربي' },
+      { id: '@cf/google/gemma-4-26b-a4b-it', label: 'Gemma 4 — خفيف وسريع' },
+      { id: '@cf/meta/llama-4-scout-17b-16e-instruct', label: 'Llama 4 Scout — حديث وسريع' },
+      { id: '@cf/zai-org/glm-4.7-flash', label: 'GLM 4.7 Flash — سريع جداً' }
     ];
-    const PROVIDER_ORDER = ['gemini', 'groq', 'openrouter', 'cloudflare'];
+    const KILO_MODELS = [
+      { id: 'kilo-auto/free', label: 'kilo-auto/free — تلقائي مجاني (بدون مفتاح)' }
+    ];
+    const PROVIDER_ORDER = ['gemini', 'groq', 'openrouter', 'cloudflare', 'kilo'];
     const PROVIDER_CONFIG = {
       gemini: {
         name: 'Gemini',
@@ -15849,6 +15879,14 @@
         models: CLOUDFLARE_MODELS,
         modelIds: new Set(CLOUDFLARE_MODELS.map(m => m.id)),
         badgeClass: 'is-cloudflare'
+      },
+      kilo: {
+        name: 'Kilo',
+        storageKey: KILO_MODEL_STORAGE_KEY,
+        defaultModel: 'kilo-auto/free',
+        models: KILO_MODELS,
+        modelIds: new Set(KILO_MODELS.map(m => m.id)),
+        badgeClass: 'is-kilo'
       }
     };
     const MAX_FILE_BYTES = 50 * 1024 * 1024;
@@ -15944,7 +15982,12 @@
       if (m === 'qwen/qwen3.8-27b') return 'Groq Qwen 27B';
       if (m === 'openai/gpt-oss-20b') return 'Groq 20B';
       if (m === 'openrouter/free') return 'OpenRouter';
-      if (m === '@cf/openai/gpt-oss-120b') return 'Cloudflare';
+      if (m === '@cf/openai/gpt-oss-120b') return 'Cloudflare 120B';
+      if (m === '@cf/meta/llama-3.3-70b-instruct-fp8-fast') return 'Cloudflare Llama 3.3';
+      if (m === '@cf/google/gemma-4-26b-a4b-it') return 'Cloudflare Gemma 4';
+      if (m === '@cf/meta/llama-4-scout-17b-16e-instruct') return 'Cloudflare Llama 4';
+      if (m === '@cf/zai-org/glm-4.7-flash') return 'Cloudflare GLM 4.7';
+      if (m === 'kilo-auto/free') return 'Kilo';
       if (m === 'gemini-3.1-flash-lite') return 'Gemini 3.1';
       if (m === 'gemini-3.8-flash') return 'Gemini 3.8';
       if (m === 'gemini-helium') return 'Gemini Helium';
@@ -18199,7 +18242,7 @@
       const activeModel = String(model || getSelectedModel() || DEFAULT_MODEL);
       const activeProvider = getProviderForModel(activeModel);
       const usingGroq = activeProvider === 'groq';
-      const usingAiProviders = activeProvider === 'openrouter' || activeProvider === 'cloudflare';
+      const usingAiProviders = activeProvider === 'openrouter' || activeProvider === 'cloudflare' || activeProvider === 'kilo';
       const usingNonGemini = activeProvider !== 'gemini';
       // قفل الخصوصية: لا تُرسل أي بيانات خاصة بالمالك أو الرمز السري أو الإحصائيات أو البلاغات أو محادثات الطلاب الآخرين
       const liveSiteContext = buildLiveSiteContext();
