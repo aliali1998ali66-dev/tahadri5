@@ -4503,6 +4503,21 @@
       color: #047857;
       border-color: #a7f3d0;
     }
+    .ai-model-badge.is-openrouter {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+    .ai-model-badge.is-mistral {
+      background-color: #fff7ed;
+      color: #c2410c;
+      border-color: #fdba74;
+    }
+    .ai-model-badge.is-cloudflare {
+      background-color: #fffbeb;
+      color: #b45309;
+      border-color: #fcd34d;
+    }
     html.dark .ai-model-badge {
       background-color: rgba(99, 102, 241, 0.2) !important;
       color: #c7d2fe !important;
@@ -4512,6 +4527,21 @@
       background-color: rgba(16, 185, 129, 0.18) !important;
       color: #6ee7b7 !important;
       border-color: rgba(52, 211, 153, 0.42) !important;
+    }
+    html.dark .ai-model-badge.is-openrouter {
+      background-color: rgba(14, 165, 233, 0.2) !important;
+      color: #7dd3fc !important;
+      border-color: rgba(56, 189, 248, 0.45) !important;
+    }
+    html.dark .ai-model-badge.is-mistral {
+      background-color: rgba(249, 115, 22, 0.2) !important;
+      color: #fdba74 !important;
+      border-color: rgba(251, 146, 60, 0.45) !important;
+    }
+    html.dark .ai-model-badge.is-cloudflare {
+      background-color: rgba(245, 158, 11, 0.2) !important;
+      color: #fcd34d !important;
+      border-color: rgba(251, 191, 36, 0.45) !important;
     }
     .ai-rate-switch-btn {
       background-color: #eef2ff;
@@ -4545,10 +4575,19 @@
     .ai-provider-tabs {
       background-color: #e2e8f0;
       border: 1px solid #cbd5e1;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .ai-provider-tabs::-webkit-scrollbar {
+      display: none;
     }
     .ai-provider-tab {
       color: #334155;
       background-color: transparent;
+      flex-shrink: 0;
       transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
     .ai-provider-tab:hover:not(:disabled):not(.is-active) {
@@ -4564,6 +4603,21 @@
       background-color: #059669;
       color: #ffffff;
       box-shadow: 0 1px 3px rgba(5, 150, 105, 0.35);
+    }
+    .ai-provider-tab.is-active.is-openrouter {
+      background-color: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(2, 132, 199, 0.35);
+    }
+    .ai-provider-tab.is-active.is-mistral {
+      background-color: #ea580c;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(234, 88, 12, 0.35);
+    }
+    .ai-provider-tab.is-active.is-cloudflare {
+      background-color: #d97706;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(217, 119, 6, 0.35);
     }
     .ai-provider-tab:disabled {
       opacity: 0.6;
@@ -4586,6 +4640,18 @@
     }
     html.dark .ai-provider-tab.is-active.is-groq {
       background-color: #059669 !important;
+      color: #ffffff !important;
+    }
+    html.dark .ai-provider-tab.is-active.is-openrouter {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+    }
+    html.dark .ai-provider-tab.is-active.is-mistral {
+      background-color: #ea580c !important;
+      color: #ffffff !important;
+    }
+    html.dark .ai-provider-tab.is-active.is-cloudflare {
+      background-color: #d97706 !important;
       color: #ffffff !important;
     }
     #aiSiteBookSearchInput {
@@ -6312,12 +6378,15 @@
         </div>
       </div>
 
-      <!-- شريط اختيار المزوّد والنموذج (مفصولان تماماً: Gemini / Groq) -->
-      <div class="ai-model-bar px-3 sm:px-4 py-2 flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+      <!-- شريط اختيار المزوّد والنموذج (5 مزوّدين منفصلين ومعزولين تماماً) -->
+      <div class="ai-model-bar px-3 sm:px-4 py-2 flex flex-wrap lg:flex-nowrap items-center gap-2 shrink-0">
         <span class="ai-model-label text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0">النموذج:</span>
-        <div class="ai-provider-tabs inline-flex items-center gap-1 p-0.5 rounded-xl shrink-0" role="tablist" aria-label="اختيار مزوّد الذكاء الاصطناعي">
+        <div class="ai-provider-tabs inline-flex items-center gap-1 p-0.5 rounded-xl min-w-0 max-w-full" role="tablist" aria-label="اختيار مزوّد الذكاء الاصطناعي">
           <button id="aiProviderGeminiBtn" type="button" role="tab" aria-selected="true" class="ai-provider-tab is-active is-gemini px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Gemini</button>
           <button id="aiProviderGroqBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-groq px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Groq</button>
+          <button id="aiProviderOpenRouterBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-openrouter px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">OpenRouter</button>
+          <button id="aiProviderMistralBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-mistral px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Mistral</button>
+          <button id="aiProviderCloudflareBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-cloudflare px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Cloudflare</button>
         </div>
         <select id="aiModelSelect" aria-label="اختر النموذج" dir="rtl" class="flex-1 min-w-[165px] max-w-md px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold cursor-pointer">
           <option value="gemini-3.5-flash-lite" selected>Gemini 3.5 Flash-Lite — أكبر رصيد يومي</option>
@@ -15704,6 +15773,16 @@
     const modelSelect = document.getElementById('aiModelSelect');
     const providerGeminiBtn = document.getElementById('aiProviderGeminiBtn');
     const providerGroqBtn = document.getElementById('aiProviderGroqBtn');
+    const providerOpenRouterBtn = document.getElementById('aiProviderOpenRouterBtn');
+    const providerMistralBtn = document.getElementById('aiProviderMistralBtn');
+    const providerCloudflareBtn = document.getElementById('aiProviderCloudflareBtn');
+    const providerTabButtons = {
+      gemini: providerGeminiBtn,
+      groq: providerGroqBtn,
+      openrouter: providerOpenRouterBtn,
+      mistral: providerMistralBtn,
+      cloudflare: providerCloudflareBtn
+    };
     const groqAttachNotice = document.getElementById('aiGroqAttachNotice');
     const groqAttachNoticeText = document.getElementById('aiGroqAttachNoticeText');
     const switchToGeminiBtn = document.getElementById('aiSwitchToGeminiBtn');
@@ -15732,6 +15811,7 @@
 
     const AI_ENDPOINT = `${SUPABASE_URL}/functions/v1/ai-assistant`;
     const GROQ_ENDPOINT = `${SUPABASE_URL}/functions/v1/groq-assistant`;
+    const AI_PROVIDERS_ENDPOINT = `${SUPABASE_URL}/functions/v1/ai-providers`;
     const IMAGE_GEN_ENDPOINT = `${SUPABASE_URL}/functions/v1/generate-image`;
     const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
     const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
@@ -15739,6 +15819,9 @@
     const PROVIDER_STORAGE_KEY = 'tahadri_ai_selected_provider_v1';
     const GEMINI_MODEL_STORAGE_KEY = 'tahadri_ai_gemini_model_v1';
     const GROQ_MODEL_STORAGE_KEY = 'tahadri_ai_groq_model_v1';
+    const OPENROUTER_MODEL_STORAGE_KEY = 'tahadri_ai_openrouter_model_v1';
+    const MISTRAL_MODEL_STORAGE_KEY = 'tahadri_ai_mistral_model_v1';
+    const CLOUDFLARE_MODEL_STORAGE_KEY = 'tahadri_ai_cloudflare_model_v1';
     const GEMINI_MODELS = [
       { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite — أكبر رصيد يومي' },
       { id: 'gemini-3.1-flash-lite', label: 'Gemini 3.1 Flash-Lite — خفيف وسريع' },
@@ -15750,8 +15833,59 @@
       { id: 'qwen/qwen3.8-27b', label: 'Qwen 3.8 27B — سريع جداً' },
       { id: 'openai/gpt-oss-20b', label: 'GPT-OSS 20B — خفيف وسريع' }
     ];
-    const GEMINI_MODEL_IDS = new Set(GEMINI_MODELS.map(m => m.id));
-    const GROQ_MODEL_IDS = new Set(GROQ_MODELS.map(m => m.id));
+    const OPENROUTER_MODELS = [
+      { id: 'openrouter/free', label: 'openrouter/free — تلقائي مجاني (25+ نموذج)' }
+    ];
+    const MISTRAL_MODELS = [
+      { id: 'mistral-small-latest', label: 'mistral-small-latest — سريع وذكي' },
+      { id: 'codestral-latest', label: 'codestral-latest — برمجة ومنطق' }
+    ];
+    const CLOUDFLARE_MODELS = [
+      { id: '@cf/openai/gpt-oss-120b', label: '@cf/openai/gpt-oss-120b — ذكي ومجاني' }
+    ];
+    const PROVIDER_ORDER = ['gemini', 'groq', 'openrouter', 'mistral', 'cloudflare'];
+    const PROVIDER_CONFIG = {
+      gemini: {
+        name: 'Gemini',
+        storageKey: GEMINI_MODEL_STORAGE_KEY,
+        defaultModel: DEFAULT_MODEL,
+        models: GEMINI_MODELS,
+        modelIds: new Set(GEMINI_MODELS.map(m => m.id)),
+        badgeClass: 'is-gemini'
+      },
+      groq: {
+        name: 'Groq',
+        storageKey: GROQ_MODEL_STORAGE_KEY,
+        defaultModel: DEFAULT_GROQ_MODEL,
+        models: GROQ_MODELS,
+        modelIds: new Set(GROQ_MODELS.map(m => m.id)),
+        badgeClass: 'is-groq'
+      },
+      openrouter: {
+        name: 'OpenRouter',
+        storageKey: OPENROUTER_MODEL_STORAGE_KEY,
+        defaultModel: 'openrouter/free',
+        models: OPENROUTER_MODELS,
+        modelIds: new Set(OPENROUTER_MODELS.map(m => m.id)),
+        badgeClass: 'is-openrouter'
+      },
+      mistral: {
+        name: 'Mistral',
+        storageKey: MISTRAL_MODEL_STORAGE_KEY,
+        defaultModel: 'mistral-small-latest',
+        models: MISTRAL_MODELS,
+        modelIds: new Set(MISTRAL_MODELS.map(m => m.id)),
+        badgeClass: 'is-mistral'
+      },
+      cloudflare: {
+        name: 'Cloudflare',
+        storageKey: CLOUDFLARE_MODEL_STORAGE_KEY,
+        defaultModel: '@cf/openai/gpt-oss-120b',
+        models: CLOUDFLARE_MODELS,
+        modelIds: new Set(CLOUDFLARE_MODELS.map(m => m.id)),
+        badgeClass: 'is-cloudflare'
+      }
+    };
     const MAX_FILE_BYTES = 50 * 1024 * 1024;
     const CHATS_STORAGE_KEY = 'tahadri_ai_chats_v1';
     const ACTIVE_CHAT_KEY = 'tahadri_ai_active_chat_v1';
@@ -15763,57 +15897,73 @@
 
     let currentProvider = 'gemini';
 
-    function isGroqModel(modelId) {
-      return GROQ_MODEL_IDS.has(String(modelId || ''));
+    function normalizeProvider(provider) {
+      const p = String(provider || '').toLowerCase();
+      return Object.prototype.hasOwnProperty.call(PROVIDER_CONFIG, p) ? p : 'gemini';
+    }
+    function isKnownModel(modelId) {
+      const m = String(modelId || '');
+      return PROVIDER_ORDER.some(p => PROVIDER_CONFIG[p].modelIds.has(m));
     }
     function getProviderForModel(modelId) {
-      return isGroqModel(modelId) ? 'groq' : 'gemini';
+      const m = String(modelId || '');
+      for (let i = 0; i < PROVIDER_ORDER.length; i++) {
+        const p = PROVIDER_ORDER[i];
+        if (PROVIDER_CONFIG[p].modelIds.has(m)) return p;
+      }
+      return 'gemini';
+    }
+    function isNonGeminiModel(modelId) {
+      return getProviderForModel(modelId) !== 'gemini';
+    }
+    function isGroqModel(modelId) {
+      return getProviderForModel(modelId) === 'groq';
     }
     function getModelsForProvider(provider) {
-      return provider === 'groq' ? GROQ_MODELS : GEMINI_MODELS;
+      return PROVIDER_CONFIG[normalizeProvider(provider)].models;
     }
     function getDefaultModelForProvider(provider) {
-      return provider === 'groq' ? DEFAULT_GROQ_MODEL : DEFAULT_MODEL;
+      return PROVIDER_CONFIG[normalizeProvider(provider)].defaultModel;
     }
     function getSavedModelForProvider(provider) {
-      const key = provider === 'groq' ? GROQ_MODEL_STORAGE_KEY : GEMINI_MODEL_STORAGE_KEY;
-      const validIds = provider === 'groq' ? GROQ_MODEL_IDS : GEMINI_MODEL_IDS;
-      const raw = loadStringStorage(key, '');
-      if (raw && validIds.has(raw)) return raw;
-      return getDefaultModelForProvider(provider);
+      const cfg = PROVIDER_CONFIG[normalizeProvider(provider)];
+      const raw = loadStringStorage(cfg.storageKey, '');
+      if (raw && cfg.modelIds.has(raw)) return raw;
+      return cfg.defaultModel;
     }
     function saveProviderAndModel(provider, modelId) {
-      const cleanProv = provider === 'groq' ? 'groq' : 'gemini';
-      const validIds = cleanProv === 'groq' ? GROQ_MODEL_IDS : GEMINI_MODEL_IDS;
-      const cleanModel = validIds.has(String(modelId || '')) ? String(modelId) : getDefaultModelForProvider(cleanProv);
+      const cleanProv = normalizeProvider(provider);
+      const cfg = PROVIDER_CONFIG[cleanProv];
+      const cleanModel = cfg.modelIds.has(String(modelId || '')) ? String(modelId) : cfg.defaultModel;
       try {
         localStorage.setItem(PROVIDER_STORAGE_KEY, cleanProv);
-        localStorage.setItem(cleanProv === 'groq' ? GROQ_MODEL_STORAGE_KEY : GEMINI_MODEL_STORAGE_KEY, cleanModel);
+        localStorage.setItem(cfg.storageKey, cleanModel);
         localStorage.setItem(MODEL_STORAGE_KEY, cleanModel);
       } catch (_) {}
     }
     function syncProviderTabButtons(provider) {
-      const isGroq = provider === 'groq';
-      if (providerGeminiBtn) {
-        providerGeminiBtn.classList.toggle('is-active', !isGroq);
-        providerGeminiBtn.setAttribute('aria-selected', !isGroq ? 'true' : 'false');
-      }
-      if (providerGroqBtn) {
-        providerGroqBtn.classList.toggle('is-active', isGroq);
-        providerGroqBtn.setAttribute('aria-selected', isGroq ? 'true' : 'false');
-      }
+      const cleanProv = normalizeProvider(provider);
+      PROVIDER_ORDER.forEach(p => {
+        const btn = providerTabButtons[p];
+        if (!btn) return;
+        const active = p === cleanProv;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (active && typeof btn.scrollIntoView === 'function') {
+          try { btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' }); } catch (_) {}
+        }
+      });
     }
     function populateModelSelectForProvider(provider, desiredModel) {
-      if (!modelSelect) return getDefaultModelForProvider(provider);
-      const cleanProv = provider === 'groq' ? 'groq' : 'gemini';
-      const models = getModelsForProvider(cleanProv);
-      const validIds = cleanProv === 'groq' ? GROQ_MODEL_IDS : GEMINI_MODEL_IDS;
-      const targetModel = validIds.has(String(desiredModel || ''))
+      const cleanProv = normalizeProvider(provider);
+      const cfg = PROVIDER_CONFIG[cleanProv];
+      if (!modelSelect) return cfg.defaultModel;
+      const targetModel = cfg.modelIds.has(String(desiredModel || ''))
         ? String(desiredModel)
         : getSavedModelForProvider(cleanProv);
 
       modelSelect.innerHTML = '';
-      models.forEach(item => {
+      cfg.models.forEach(item => {
         const opt = document.createElement('option');
         opt.value = item.id;
         opt.textContent = item.label;
@@ -15828,20 +15978,29 @@
       if (m === 'openai/gpt-oss-120b') return 'Groq 120B';
       if (m === 'qwen/qwen3.8-27b') return 'Groq Qwen 27B';
       if (m === 'openai/gpt-oss-20b') return 'Groq 20B';
+      if (m === 'openrouter/free') return 'OpenRouter';
+      if (m === 'mistral-small-latest') return 'Mistral';
+      if (m === 'codestral-latest') return 'Mistral Codestral';
+      if (m === '@cf/openai/gpt-oss-120b') return 'Cloudflare';
       if (m === 'gemini-3.1-flash-lite') return 'Gemini 3.1';
       if (m === 'gemini-3.8-flash') return 'Gemini 3.8';
       if (m === 'gemini-helium') return 'Gemini Helium';
-      return 'Gemini';
+      const prov = getProviderForModel(m);
+      return PROVIDER_CONFIG[prov].name;
+    }
+    function getModelBadgeClass(modelId) {
+      const prov = getProviderForModel(modelId);
+      return PROVIDER_CONFIG[prov].badgeClass || 'is-gemini';
     }
     function getFallbackModelsFor(modelId) {
-      const m = String(modelId || DEFAULT_MODEL);
-      const list = [
-        { id: 'gemini-3.5-flash-lite', label: 'Gemini' },
-        { id: 'openai/gpt-oss-120b', label: 'Groq 120B' },
-        { id: 'qwen/qwen3.8-27b', label: 'Groq Qwen 27B' },
-        { id: 'openai/gpt-oss-20b', label: 'Groq 20B' }
+      const failedProv = getProviderForModel(modelId);
+      const priority = [
+        { provider: 'gemini', id: DEFAULT_MODEL, label: 'Gemini' },
+        { provider: 'groq', id: DEFAULT_GROQ_MODEL, label: 'Groq' },
+        { provider: 'openrouter', id: 'openrouter/free', label: 'OpenRouter' },
+        { provider: 'mistral', id: 'mistral-small-latest', label: 'Mistral' }
       ];
-      return list.filter(item => item.id !== m);
+      return priority.filter(item => item.provider !== failedProv).slice(0, 2);
     }
     function getSelectedModel() {
       if (modelSelect && modelSelect.value) return modelSelect.value;
@@ -15852,7 +16011,7 @@
       saveProviderAndModel(prov, modelId);
     }
     function applyProvider(provider, desiredModel, syncActiveChat, persist = true) {
-      const cleanProv = provider === 'groq' ? 'groq' : 'gemini';
+      const cleanProv = normalizeProvider(provider);
       currentProvider = cleanProv;
       syncProviderTabButtons(cleanProv);
       const finalModel = populateModelSelectForProvider(cleanProv, desiredModel);
@@ -15869,8 +16028,8 @@
     function applySelectedModel(modelId, syncActiveChat, persist = true) {
       const raw = String(modelId || DEFAULT_MODEL);
       const prov = getProviderForModel(raw);
-      const validIds = prov === 'groq' ? GROQ_MODEL_IDS : GEMINI_MODEL_IDS;
-      const target = validIds.has(raw) ? raw : getDefaultModelForProvider(prov);
+      const cfg = PROVIDER_CONFIG[prov];
+      const target = cfg.modelIds.has(raw) ? raw : cfg.defaultModel;
       applyProvider(prov, target, syncActiveChat, persist);
     }
     function showGroqAttachNotice(customText) {
@@ -15885,8 +16044,7 @@
       groqAttachNotice.classList.add('hidden');
     }
     function syncGroqAttachNoticeForCurrentState() {
-      const usingGroq = isGroqModel(getSelectedModel());
-      if (!usingGroq) {
+      if (!isNonGeminiModel(getSelectedModel())) {
         hideGroqAttachNotice();
         return;
       }
@@ -15911,22 +16069,6 @@
     let memoryEnabled = loadStringStorage(MEMORY_ENABLED_KEY, 'true') !== 'false';
     let activeChatId = loadStringStorage(ACTIVE_CHAT_KEY, '');
 
-    (function initSavedProviderAndModel() {
-      const savedProvRaw = loadStringStorage(PROVIDER_STORAGE_KEY, '');
-      const legacyModel = loadStringStorage(MODEL_STORAGE_KEY, '');
-      const initialProv = savedProvRaw === 'groq'
-        ? 'groq'
-        : (savedProvRaw === 'gemini'
-          ? 'gemini'
-          : (isGroqModel(legacyModel) ? 'groq' : 'gemini'));
-      const initialModel = savedProvRaw
-        ? getSavedModelForProvider(initialProv)
-        : (legacyModel && (GEMINI_MODEL_IDS.has(legacyModel) || GROQ_MODEL_IDS.has(legacyModel))
-          ? legacyModel
-          : getSavedModelForProvider(initialProv));
-      applyProvider(initialProv, initialModel, false, false);
-    })();
-
     let isLoading = false;
     let activeController = null;
     let thinkingEl = null;
@@ -15945,6 +16087,21 @@
     let retryingMsgId = null;
     let confirmDeleteChatId = null;
     let confirmClearAllMemory = false;
+
+    (function initSavedProviderAndModel() {
+      const savedProvRaw = loadStringStorage(PROVIDER_STORAGE_KEY, '');
+      const legacyModel = loadStringStorage(MODEL_STORAGE_KEY, '');
+      const hasSavedProv = savedProvRaw && Object.prototype.hasOwnProperty.call(PROVIDER_CONFIG, savedProvRaw);
+      const initialProv = hasSavedProv
+        ? savedProvRaw
+        : (legacyModel && isKnownModel(legacyModel) ? getProviderForModel(legacyModel) : 'gemini');
+      const initialModel = hasSavedProv
+        ? getSavedModelForProvider(initialProv)
+        : (legacyModel && isKnownModel(legacyModel)
+          ? legacyModel
+          : getSavedModelForProvider(initialProv));
+      applyProvider(initialProv, initialModel, false, false);
+    })();
 
     function loadJsonStorage(key, fallback) {
       try {
@@ -16298,7 +16455,7 @@
           editingMsgId = null;
           activeChatId = chat.id;
           saveActiveChatId();
-          if (chat.model && (GEMINI_MODEL_IDS.has(chat.model) || GROQ_MODEL_IDS.has(chat.model))) {
+          if (chat.model && isKnownModel(chat.model)) {
             applySelectedModel(chat.model, false, false);
           }
           togglePanel(null);
@@ -16813,7 +16970,7 @@
       sendBtn.disabled = true;
       renderPreparingFilePreview(preparingFileLabel);
       renderActiveFileBar();
-      if (isGroqModel(getSelectedModel())) {
+      if (isNonGeminiModel(getSelectedModel())) {
         showGroqAttachNotice('إرفاق الصور والملفات يعمل مع Gemini فقط — اضغط «التحويل إلى Gemini» لإرسال المرفق.');
       }
 
@@ -17246,7 +17403,7 @@
           const usedModelId = msg.model || (msg.retryMeta && msg.retryMeta.model) || '';
           if (usedModelId) {
             const modelBadge = document.createElement('span');
-            modelBadge.className = 'ai-model-badge' + (isGroqModel(usedModelId) ? ' is-groq' : '');
+            modelBadge.className = 'ai-model-badge ' + getModelBadgeClass(usedModelId);
             modelBadge.textContent = getModelBadgeLabel(usedModelId);
             modelBadge.setAttribute('title', `أجاب بواسطة ${getModelBadgeLabel(usedModelId)}`);
             actions.appendChild(modelBadge);
@@ -17274,8 +17431,10 @@
       if (imageModeCancelBtn) imageModeCancelBtn.disabled = loading;
       if (imageModelSelect) imageModelSelect.disabled = loading;
       if (modelSelect) modelSelect.disabled = loading;
-      if (providerGeminiBtn) providerGeminiBtn.disabled = loading;
-      if (providerGroqBtn) providerGroqBtn.disabled = loading;
+      PROVIDER_ORDER.forEach(p => {
+        const btn = providerTabButtons[p];
+        if (btn) btn.disabled = loading;
+      });
       quickButtons.forEach(btn => { btn.disabled = loading; });
 
       if (loading) {
@@ -18075,7 +18234,10 @@
 
     async function callAiBackend({ question, model, fileObj, siteBookObj, history, chatId, replaceMsgId }) {
       const activeModel = String(model || getSelectedModel() || DEFAULT_MODEL);
-      const usingGroq = isGroqModel(activeModel);
+      const activeProvider = getProviderForModel(activeModel);
+      const usingGroq = activeProvider === 'groq';
+      const usingAiProviders = activeProvider === 'openrouter' || activeProvider === 'mistral' || activeProvider === 'cloudflare';
+      const usingNonGemini = activeProvider !== 'gemini';
       // قفل الخصوصية: لا تُرسل أي بيانات خاصة بالمالك أو الرمز السري أو الإحصائيات أو البلاغات أو محادثات الطلاب الآخرين
       const liveSiteContext = buildLiveSiteContext();
       const hiddenContextBlock = liveSiteContext ? `${LIVE_SITE_CTX_PREFIX}\n${liveSiteContext}` : '';
@@ -18116,7 +18278,7 @@
       };
 
       // إرفاق الصور/الملفات والكتب يعمل مع Gemini فقط
-      if (usingGroq && (fileObj || (siteBookObj && siteBookObj.url))) {
+      if (usingNonGemini && (fileObj || (siteBookObj && siteBookObj.url))) {
         showGroqAttachNotice('إرفاق الصور والملفات يعمل مع Gemini فقط — اضغط «التحويل إلى Gemini» للمتابعة.');
         pushRetryableError(
           chatId,
@@ -18173,17 +18335,16 @@
           return;
         }
 
-        let res;
-        if (usingGroq) {
-          const groqMessages = [];
+        const buildProviderMessages = () => {
+          const list = [];
           if (memoryEnabled && memories.length > 0) {
-            groqMessages.push({
+            list.push({
               role: 'system',
               content: `معلومات وتفضيلات الطالب المحفوظة (للمساعدة في دقة الإجابة فقط): ${memories.map(m => m.text).join(' | ')}`
             });
           }
           outgoingHistory.forEach(h => {
-            groqMessages.push({
+            list.push({
               role: h.role === 'assistant' ? 'assistant' : 'user',
               content: String(h.text || '')
             });
@@ -18191,8 +18352,12 @@
           const finalUserContent = bookContext
             ? `${outgoingQuestion}\n\n[مقتطفات ذات صلة من الكتاب/المنهج]:\n${bookContext}`
             : outgoingQuestion;
-          groqMessages.push({ role: 'user', content: finalUserContent });
+          list.push({ role: 'user', content: finalUserContent });
+          return list;
+        };
 
+        let res;
+        if (usingGroq) {
           res = await fetch(GROQ_ENDPOINT, {
             method: 'POST',
             headers: {
@@ -18201,7 +18366,21 @@
             },
             body: JSON.stringify({
               model: activeModel,
-              messages: groqMessages
+              messages: buildProviderMessages()
+            }),
+            signal: controller ? controller.signal : undefined
+          });
+        } else if (usingAiProviders) {
+          res = await fetch(AI_PROVIDERS_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': SUPABASE_KEY
+            },
+            body: JSON.stringify({
+              provider: activeProvider,
+              model: activeModel,
+              messages: buildProviderMessages()
             }),
             signal: controller ? controller.signal : undefined
           });
@@ -18235,7 +18414,7 @@
 
         const rawAnswer = extractAnswerText(data);
         // معالجة blocked-no-source: للسؤال غير الدراسي رد لطيف وطبيعي بدلاً من تنبيه منع الإجابة
-        if (!usingGroq && isBlockedNoSourcePayload(data, rawAnswer)) {
+        if (!usingNonGemini && isBlockedNoSourcePayload(data, rawAnswer)) {
           if (isStudyQ) {
             pushAssistantReply(chatId, STUDY_UPLOAD_PROMPT_TEXT, activeModel, chatRetrySpec, replaceMsgId);
           } else if (isSiteQ) {
@@ -18251,14 +18430,14 @@
             ? (typeof data.error === 'string' ? data.error : ((data.error && data.error.message) || data.message || ''))
             : '';
           if (isRateLimitPayload(res.status, data, serverErr)) {
-            const rlMsg = `وصل نموذج «${getModelBadgeLabel(activeModel)}» إلى الحد اليومي حالياً. يمكنك التبديل بنقرة واحدة إلى نموذج آخر والمتابعة فوراً أو إعادة المحاولة.`;
+            const rlMsg = `وصل نموذج «${getModelBadgeLabel(activeModel)}» إلى الحد اليومي (429) حالياً. يمكنك التبديل بنقرة واحدة إلى Gemini أو Groq والمتابعة فوراً أو إعادة المحاولة.`;
             pushRetryableError(chatId, rlMsg, chatRetrySpec, replaceMsgId, { rateLimit: true, failedModel: activeModel });
             return;
           }
           const errMsg = res.status === 413
             ? 'حجم الملف المرفق كبير جداً على الخادم. جرّب ضغط ملف الـ PDF أو إرسال صور الصفحات بدلاً منه.'
-            : (serverErr ? `حدث خطأ: ${String(serverErr)}` : 'تعذر الحصول على إجابة حالياً. يرجى المحاولة مرة أخرى بعد قليل.');
-          pushRetryableError(chatId, errMsg, chatRetrySpec, replaceMsgId);
+            : (serverErr ? `حدث خطأ من ${getModelBadgeLabel(activeModel)}: ${String(serverErr)}` : `تعذر الاتصال بـ ${getModelBadgeLabel(activeModel)} حالياً. يمكنك التبديل بسرعة إلى Gemini أو Groq.`);
+          pushRetryableError(chatId, errMsg, chatRetrySpec, replaceMsgId, { rateLimit: true, failedModel: activeModel });
           return;
         }
 
@@ -18268,21 +18447,21 @@
         } else if (data && typeof data === 'object' && data.error) {
           const errTxt = typeof data.error === 'string' ? data.error : (data.error.message || JSON.stringify(data.error));
           if (isRateLimitPayload(0, data, errTxt)) {
-            const rlMsg = `وصل نموذج «${getModelBadgeLabel(activeModel)}» إلى الحد اليومي حالياً. يمكنك التبديل بنقرة واحدة إلى نموذج آخر والمتابعة فوراً.`;
+            const rlMsg = `وصل نموذج «${getModelBadgeLabel(activeModel)}» إلى الحد اليومي حالياً. يمكنك التبديل بنقرة واحدة إلى Gemini أو Groq والمتابعة فوراً.`;
             pushRetryableError(chatId, rlMsg, chatRetrySpec, replaceMsgId, { rateLimit: true, failedModel: activeModel });
           } else {
-            pushRetryableError(chatId, `حدث خطأ: ${String(errTxt)}`, chatRetrySpec, replaceMsgId);
+            pushRetryableError(chatId, `حدث خطأ: ${String(errTxt)}`, chatRetrySpec, replaceMsgId, { rateLimit: true, failedModel: activeModel });
           }
         } else {
-          pushRetryableError(chatId, 'لم تصل إجابة من الذكاء الاصطناعي. يرجى المحاولة مرة أخرى.', chatRetrySpec, replaceMsgId);
+          pushRetryableError(chatId, `لم تصل إجابة من ${getModelBadgeLabel(activeModel)}. يمكنك التبديل إلى Gemini أو Groq أو إعادة المحاولة.`, chatRetrySpec, replaceMsgId, { rateLimit: true, failedModel: activeModel });
         }
       } catch (err) {
         if (err && err.name === 'AbortError') return;
         if (activeController !== controller) return;
         activeController = null;
         setLoadingState(false);
-        const errMsg = 'تعذر الاتصال بالذكاء الاصطناعي. تأكد من اتصال الإنترنت وحاول مرة أخرى.';
-        pushRetryableError(chatId, errMsg, chatRetrySpec, replaceMsgId);
+        const errMsg = `تعذر الاتصال بـ «${getModelBadgeLabel(activeModel)}». تأكد من اتصال الإنترنت أو بدّل بنقرة واحدة إلى Gemini أو Groq.`;
+        pushRetryableError(chatId, errMsg, chatRetrySpec, replaceMsgId, { rateLimit: true, failedModel: activeModel });
       }
     }
 
@@ -18679,18 +18858,14 @@
       });
     }
 
-    if (providerGeminiBtn) {
-      providerGeminiBtn.addEventListener('click', () => {
+    PROVIDER_ORDER.forEach(p => {
+      const btn = providerTabButtons[p];
+      if (!btn) return;
+      btn.addEventListener('click', () => {
         if (isLoading) return;
-        applyProvider('gemini', getSavedModelForProvider('gemini'), true, true);
+        applyProvider(p, getSavedModelForProvider(p), true, true);
       });
-    }
-    if (providerGroqBtn) {
-      providerGroqBtn.addEventListener('click', () => {
-        if (isLoading) return;
-        applyProvider('groq', getSavedModelForProvider('groq'), true, true);
-      });
-    }
+    });
     if (modelSelect) {
       modelSelect.addEventListener('change', () => {
         saveProviderAndModel(currentProvider, modelSelect.value);
@@ -18715,7 +18890,7 @@
     if (attachBtn && fileInput) {
       attachBtn.addEventListener('click', () => {
         if (isLoading) return;
-        if (isGroqModel(getSelectedModel())) {
+        if (isNonGeminiModel(getSelectedModel())) {
           showGroqAttachNotice('إرفاق الصور والملفات يعمل مع Gemini فقط — اضغط «التحويل إلى Gemini» للمتابعة.');
         }
         fileInput.click();
