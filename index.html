@@ -4508,11 +4508,6 @@
       color: #0369a1;
       border-color: #7dd3fc;
     }
-    .ai-model-badge.is-mistral {
-      background-color: #fff7ed;
-      color: #c2410c;
-      border-color: #fdba74;
-    }
     .ai-model-badge.is-cloudflare {
       background-color: #fffbeb;
       color: #b45309;
@@ -4532,11 +4527,6 @@
       background-color: rgba(14, 165, 233, 0.2) !important;
       color: #7dd3fc !important;
       border-color: rgba(56, 189, 248, 0.45) !important;
-    }
-    html.dark .ai-model-badge.is-mistral {
-      background-color: rgba(249, 115, 22, 0.2) !important;
-      color: #fdba74 !important;
-      border-color: rgba(251, 146, 60, 0.45) !important;
     }
     html.dark .ai-model-badge.is-cloudflare {
       background-color: rgba(245, 158, 11, 0.2) !important;
@@ -4609,11 +4599,6 @@
       color: #ffffff;
       box-shadow: 0 1px 3px rgba(2, 132, 199, 0.35);
     }
-    .ai-provider-tab.is-active.is-mistral {
-      background-color: #ea580c;
-      color: #ffffff;
-      box-shadow: 0 1px 3px rgba(234, 88, 12, 0.35);
-    }
     .ai-provider-tab.is-active.is-cloudflare {
       background-color: #d97706;
       color: #ffffff;
@@ -4644,10 +4629,6 @@
     }
     html.dark .ai-provider-tab.is-active.is-openrouter {
       background-color: #0284c7 !important;
-      color: #ffffff !important;
-    }
-    html.dark .ai-provider-tab.is-active.is-mistral {
-      background-color: #ea580c !important;
       color: #ffffff !important;
     }
     html.dark .ai-provider-tab.is-active.is-cloudflare {
@@ -6378,14 +6359,13 @@
         </div>
       </div>
 
-      <!-- شريط اختيار المزوّد والنموذج (5 مزوّدين منفصلين ومعزولين تماماً) -->
+      <!-- شريط اختيار المزوّد والنموذج (4 مزوّدين مجانيين منفصلين ومعزولين تماماً) -->
       <div class="ai-model-bar px-3 sm:px-4 py-2 flex flex-wrap lg:flex-nowrap items-center gap-2 shrink-0">
         <span class="ai-model-label text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0">النموذج:</span>
         <div class="ai-provider-tabs inline-flex items-center gap-1 p-0.5 rounded-xl min-w-0 max-w-full" role="tablist" aria-label="اختيار مزوّد الذكاء الاصطناعي">
           <button id="aiProviderGeminiBtn" type="button" role="tab" aria-selected="true" class="ai-provider-tab is-active is-gemini px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Gemini</button>
           <button id="aiProviderGroqBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-groq px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Groq</button>
           <button id="aiProviderOpenRouterBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-openrouter px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">OpenRouter</button>
-          <button id="aiProviderMistralBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-mistral px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Mistral</button>
           <button id="aiProviderCloudflareBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-cloudflare px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Cloudflare</button>
         </div>
         <select id="aiModelSelect" aria-label="اختر النموذج" dir="rtl" class="flex-1 min-w-[165px] max-w-md px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold cursor-pointer">
@@ -15774,13 +15754,11 @@
     const providerGeminiBtn = document.getElementById('aiProviderGeminiBtn');
     const providerGroqBtn = document.getElementById('aiProviderGroqBtn');
     const providerOpenRouterBtn = document.getElementById('aiProviderOpenRouterBtn');
-    const providerMistralBtn = document.getElementById('aiProviderMistralBtn');
     const providerCloudflareBtn = document.getElementById('aiProviderCloudflareBtn');
     const providerTabButtons = {
       gemini: providerGeminiBtn,
       groq: providerGroqBtn,
       openrouter: providerOpenRouterBtn,
-      mistral: providerMistralBtn,
       cloudflare: providerCloudflareBtn
     };
     const groqAttachNotice = document.getElementById('aiGroqAttachNotice');
@@ -15820,7 +15798,6 @@
     const GEMINI_MODEL_STORAGE_KEY = 'tahadri_ai_gemini_model_v1';
     const GROQ_MODEL_STORAGE_KEY = 'tahadri_ai_groq_model_v1';
     const OPENROUTER_MODEL_STORAGE_KEY = 'tahadri_ai_openrouter_model_v1';
-    const MISTRAL_MODEL_STORAGE_KEY = 'tahadri_ai_mistral_model_v1';
     const CLOUDFLARE_MODEL_STORAGE_KEY = 'tahadri_ai_cloudflare_model_v1';
     const GEMINI_MODELS = [
       { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite — أكبر رصيد يومي' },
@@ -15836,14 +15813,10 @@
     const OPENROUTER_MODELS = [
       { id: 'openrouter/free', label: 'openrouter/free — تلقائي مجاني (25+ نموذج)' }
     ];
-    const MISTRAL_MODELS = [
-      { id: 'mistral-small-latest', label: 'mistral-small-latest — سريع وذكي' },
-      { id: 'codestral-latest', label: 'codestral-latest — برمجة ومنطق' }
-    ];
     const CLOUDFLARE_MODELS = [
       { id: '@cf/openai/gpt-oss-120b', label: '@cf/openai/gpt-oss-120b — ذكي ومجاني' }
     ];
-    const PROVIDER_ORDER = ['gemini', 'groq', 'openrouter', 'mistral', 'cloudflare'];
+    const PROVIDER_ORDER = ['gemini', 'groq', 'openrouter', 'cloudflare'];
     const PROVIDER_CONFIG = {
       gemini: {
         name: 'Gemini',
@@ -15868,14 +15841,6 @@
         models: OPENROUTER_MODELS,
         modelIds: new Set(OPENROUTER_MODELS.map(m => m.id)),
         badgeClass: 'is-openrouter'
-      },
-      mistral: {
-        name: 'Mistral',
-        storageKey: MISTRAL_MODEL_STORAGE_KEY,
-        defaultModel: 'mistral-small-latest',
-        models: MISTRAL_MODELS,
-        modelIds: new Set(MISTRAL_MODELS.map(m => m.id)),
-        badgeClass: 'is-mistral'
       },
       cloudflare: {
         name: 'Cloudflare',
@@ -15979,8 +15944,6 @@
       if (m === 'qwen/qwen3.8-27b') return 'Groq Qwen 27B';
       if (m === 'openai/gpt-oss-20b') return 'Groq 20B';
       if (m === 'openrouter/free') return 'OpenRouter';
-      if (m === 'mistral-small-latest') return 'Mistral';
-      if (m === 'codestral-latest') return 'Mistral Codestral';
       if (m === '@cf/openai/gpt-oss-120b') return 'Cloudflare';
       if (m === 'gemini-3.1-flash-lite') return 'Gemini 3.1';
       if (m === 'gemini-3.8-flash') return 'Gemini 3.8';
@@ -15998,7 +15961,7 @@
         { provider: 'gemini', id: DEFAULT_MODEL, label: 'Gemini' },
         { provider: 'groq', id: DEFAULT_GROQ_MODEL, label: 'Groq' },
         { provider: 'openrouter', id: 'openrouter/free', label: 'OpenRouter' },
-        { provider: 'mistral', id: 'mistral-small-latest', label: 'Mistral' }
+        { provider: 'cloudflare', id: '@cf/openai/gpt-oss-120b', label: 'Cloudflare' }
       ];
       return priority.filter(item => item.provider !== failedProv).slice(0, 2);
     }
@@ -18236,7 +18199,7 @@
       const activeModel = String(model || getSelectedModel() || DEFAULT_MODEL);
       const activeProvider = getProviderForModel(activeModel);
       const usingGroq = activeProvider === 'groq';
-      const usingAiProviders = activeProvider === 'openrouter' || activeProvider === 'mistral' || activeProvider === 'cloudflare';
+      const usingAiProviders = activeProvider === 'openrouter' || activeProvider === 'cloudflare';
       const usingNonGemini = activeProvider !== 'gemini';
       // قفل الخصوصية: لا تُرسل أي بيانات خاصة بالمالك أو الرمز السري أو الإحصائيات أو البلاغات أو محادثات الطلاب الآخرين
       const liveSiteContext = buildLiveSiteContext();
