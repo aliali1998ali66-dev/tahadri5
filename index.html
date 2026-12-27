@@ -6382,10 +6382,10 @@
       <div class="ai-model-bar px-3 sm:px-4 py-2 flex flex-wrap lg:flex-nowrap items-center gap-2 shrink-0">
         <span class="ai-model-label text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0">النموذج:</span>
         <div class="ai-provider-tabs inline-flex items-center gap-1 p-0.5 rounded-xl min-w-0 max-w-full" role="tablist" aria-label="اختيار مزوّد الذكاء الاصطناعي">
-          <button id="aiProviderGeminiBtn" type="button" role="tab" aria-selected="true" class="ai-provider-tab is-active is-gemini px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Gemini</button>
           <button id="aiProviderGroqBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-groq px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Groq</button>
-          <button id="aiProviderOpenRouterBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-openrouter px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">OpenRouter</button>
           <button id="aiProviderCloudflareBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-cloudflare px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Cloudflare</button>
+          <button id="aiProviderGeminiBtn" type="button" role="tab" aria-selected="true" class="ai-provider-tab is-active is-gemini px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Gemini</button>
+          <button id="aiProviderOpenRouterBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-openrouter px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">OpenRouter</button>
           <button id="aiProviderKiloBtn" type="button" role="tab" aria-selected="false" class="ai-provider-tab is-kilo px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap cursor-pointer">Kilo</button>
         </div>
         <select id="aiModelSelect" aria-label="اختر النموذج" dir="rtl" class="flex-1 min-w-[165px] max-w-md px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold cursor-pointer">
@@ -6498,9 +6498,12 @@
             <button id="aiImageModeCancelBtn" type="button" aria-label="إلغاء وضع توليد صورة" title="إلغاء وضع توليد صورة والرجوع للدردشة العادية" class="hidden ai-img-cancel-btn h-9 sm:h-10 w-8 sm:w-9 rounded-2xl inline-flex items-center justify-center text-sm font-black cursor-pointer shrink-0">×</button>
           </div>
           <select id="aiImageModelSelect" aria-label="نموذج توليد الصور" class="hidden h-9 sm:h-10 px-2.5 rounded-2xl text-xs font-extrabold cursor-pointer shrink-0 max-w-full">
-            <option value="flux" selected>FLUX السريع ⚡</option>
-            <option value="flux2">FLUX 2 دقة عالية ✨</option>
-            <option value="dreamshaper">DreamShaper فني 🎨</option>
+            <option value="@cf/black-forest-labs/flux-2-dev" selected>🌌 FLUX.2 Dev — الأقوى جودة وواقعية</option>
+            <option value="@cf/leonardo/lucid-origin">🎨 Leonardo Lucid Origin — فني وسينمائي</option>
+            <option value="@cf/leonardo/phoenix-1.0">🔥 Leonardo Phoenix 1.0 — دقة وصف ونص</option>
+            <option value="@cf/black-forest-labs/flux-2-klein-9b">✨ FLUX.2 Klein 9B — دقة وسرعة</option>
+            <option value="@cf/black-forest-labs/flux-2-klein-4b">🚀 FLUX.2 Klein 4B — فائق السرعة</option>
+            <option value="@cf/black-forest-labs/flux-1-schnell">⚡ FLUX.1 Schnell — الأوفر للحصة اليومية</option>
           </select>
         </div>
         <div class="flex items-end gap-2 w-full min-w-0">
@@ -15822,6 +15825,16 @@
     const OPENROUTER_MODEL_STORAGE_KEY = 'tahadri_ai_openrouter_model_v1';
     const CLOUDFLARE_MODEL_STORAGE_KEY = 'tahadri_ai_cloudflare_model_v1';
     const KILO_MODEL_STORAGE_KEY = 'tahadri_ai_kilo_model_v1';
+    const IMAGE_MODEL_STORAGE_KEY = 'tahadri_ai_image_model_v1';
+    const DEFAULT_IMAGE_MODEL = '@cf/black-forest-labs/flux-2-dev';
+    const IMAGE_MODEL_IDS = new Set([
+      '@cf/black-forest-labs/flux-2-dev',
+      '@cf/leonardo/lucid-origin',
+      '@cf/leonardo/phoenix-1.0',
+      '@cf/black-forest-labs/flux-2-klein-9b',
+      '@cf/black-forest-labs/flux-2-klein-4b',
+      '@cf/black-forest-labs/flux-1-schnell'
+    ]);
     const GEMINI_MODELS = [
       { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite — أكبر رصيد يومي' },
       { id: 'gemini-3.1-flash-lite', label: 'Gemini 3.1 Flash-Lite — خفيف وسريع' },
@@ -15829,24 +15842,24 @@
       { id: 'gemini-helium', label: 'Gemini Helium — أقوى موديل' }
     ];
     const GROQ_MODELS = [
-      { id: 'openai/gpt-oss-120b', label: 'GPT-OSS 120B — ذكي وسريع' },
-      { id: 'qwen/qwen3.8-27b', label: 'Qwen 3.8 27B — سريع جداً' },
-      { id: 'openai/gpt-oss-20b', label: 'GPT-OSS 20B — خفيف وسريع' }
+      { id: 'openai/gpt-oss-120b', label: 'GPT-OSS 120B — الأقوى والأذكى' },
+      { id: 'qwen/qwen3.8-27b', label: 'Qwen 3.8 27B — ممتاز بالعربي والصور' },
+      { id: 'openai/gpt-oss-20b', label: 'GPT-OSS 20B — الأسرع والأخف' }
     ];
     const OPENROUTER_MODELS = [
       { id: 'openrouter/free', label: 'openrouter/free — تلقائي مجاني (25+ نموذج)' }
     ];
     const CLOUDFLARE_MODELS = [
-      { id: '@cf/openai/gpt-oss-120b', label: 'GPT-OSS 120B — ذكي ومتوازن' },
-      { id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', label: 'Llama 3.3 70B — قوي بالعربي' },
-      { id: '@cf/google/gemma-4-26b-a4b-it', label: 'Gemma 4 — خفيف وسريع' },
-      { id: '@cf/meta/llama-4-scout-17b-16e-instruct', label: 'Llama 4 Scout — حديث وسريع' },
-      { id: '@cf/zai-org/glm-4.7-flash', label: 'GLM 4.7 Flash — سريع جداً' }
+      { id: '@cf/openai/gpt-oss-120b', label: 'GPT-OSS 120B — الأقوى بالشرح' },
+      { id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', label: 'Llama 3.3 70B — قوي ومتوازن' },
+      { id: '@cf/zai-org/glm-4.7-flash', label: 'GLM 4.7 Flash — ممتاز بالحوار واللغات' },
+      { id: '@cf/google/gemma-4-26b-a4b-it', label: 'Gemma 4 26B — خفيف وذكي' },
+      { id: '@cf/meta/llama-4-scout-17b-16e-instruct', label: 'Llama 4 Scout 17B — سريع ويفهم الصور' }
     ];
     const KILO_MODELS = [
       { id: 'kilo-auto/free', label: 'kilo-auto/free — تلقائي مجاني (بدون مفتاح)' }
     ];
-    const PROVIDER_ORDER = ['gemini', 'groq', 'openrouter', 'cloudflare', 'kilo'];
+    const PROVIDER_ORDER = ['groq', 'cloudflare', 'gemini', 'openrouter', 'kilo'];
     const PROVIDER_CONFIG = {
       gemini: {
         name: 'Gemini',
@@ -18132,7 +18145,7 @@
         return {
           kind: 'image',
           prompt: String(spec.prompt || ''),
-          imageModel: String(spec.imageModel || 'flux')
+          imageModel: String(spec.imageModel || DEFAULT_IMAGE_MODEL)
         };
       }
       return {
@@ -18180,7 +18193,7 @@
           return {
             kind: 'image',
             prompt: msg.retryMeta.prompt,
-            imageModel: msg.retryMeta.imageModel || ((imageModelSelect && imageModelSelect.value) ? imageModelSelect.value : 'flux'),
+            imageModel: msg.retryMeta.imageModel || ((imageModelSelect && imageModelSelect.value) ? imageModelSelect.value : DEFAULT_IMAGE_MODEL),
             chatId: chat.id
           };
         }
@@ -18200,7 +18213,7 @@
         return {
           kind: 'image',
           prompt: String(msg.imagePrompt),
-          imageModel: (imageModelSelect && imageModelSelect.value) ? imageModelSelect.value : 'flux',
+          imageModel: (imageModelSelect && imageModelSelect.value) ? imageModelSelect.value : DEFAULT_IMAGE_MODEL,
           chatId: chat.id
         };
       }
@@ -18612,7 +18625,7 @@
       const replaceMsgId = (opts && opts.replaceMsgId) ? String(opts.replaceMsgId) : null;
       const selectedImageModel = (opts && opts.overrideModel)
         ? String(opts.overrideModel)
-        : ((imageModelSelect && imageModelSelect.value) ? imageModelSelect.value : 'flux');
+        : ((imageModelSelect && imageModelSelect.value) ? imageModelSelect.value : DEFAULT_IMAGE_MODEL);
 
       editingMsgId = null;
       togglePanel(null);
@@ -18919,6 +18932,18 @@
         if (isLoading) return;
         setImageGenMode(false);
         try { input.focus(); } catch (_) {}
+      });
+    }
+    if (imageModelSelect) {
+      try {
+        const savedImgModel = localStorage.getItem(IMAGE_MODEL_STORAGE_KEY) || '';
+        imageModelSelect.value = IMAGE_MODEL_IDS.has(savedImgModel) ? savedImgModel : DEFAULT_IMAGE_MODEL;
+      } catch (_) {
+        imageModelSelect.value = DEFAULT_IMAGE_MODEL;
+      }
+      imageModelSelect.addEventListener('change', () => {
+        const chosen = IMAGE_MODEL_IDS.has(imageModelSelect.value) ? imageModelSelect.value : DEFAULT_IMAGE_MODEL;
+        try { localStorage.setItem(IMAGE_MODEL_STORAGE_KEY, chosen); } catch (_) {}
       });
     }
 
