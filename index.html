@@ -7705,10 +7705,10 @@
           ? 'p-2.5 sm:p-3 rounded-2xl bg-gradient-to-l from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-600/20 text-right cursor-pointer transition-all'
           : 'p-2.5 sm:p-3 rounded-2xl bg-white hover:bg-indigo-50/70 text-slate-700 border border-slate-200 text-right cursor-pointer transition-all') + ' relative overflow-visible';
         btn.innerHTML = `
+          ${d.holiday ? `<span aria-hidden="true" class="absolute top-2 left-2 w-1.5 h-1.5 rounded-full pointer-events-none ${isActive ? 'bg-amber-300' : 'bg-amber-500'}"></span>` : ''}
           <div class="text-[11px] font-bold ${isActive ? 'text-indigo-100' : 'text-slate-400'}">${d.date}</div>
           <div class="text-xs sm:text-sm font-black mt-0.5 flex items-center justify-between gap-1.5">
             <span>${d.name}</span>
-            ${d.holiday ? `<span class="w-1.5 h-1.5 rounded-full ms-1.5 shrink-0 ${isActive ? 'bg-amber-300' : 'bg-amber-500'}"></span>` : ''}
           </div>
         `;
         if (hasUndone) {
