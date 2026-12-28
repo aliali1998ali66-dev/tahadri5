@@ -3629,6 +3629,46 @@
     html.dark #ownerStatsModal #statPushFailedCount {
       color: #fda4af !important;
     }
+    html.dark #ownerStatsModal .bg-sky-50 {
+      background-color: rgba(14, 165, 233, 0.14) !important;
+    }
+    html.dark #ownerStatsModal .border-sky-200 {
+      border-color: rgba(56, 189, 248, 0.35) !important;
+    }
+    html.dark #ownerStatsModal .text-sky-700 {
+      color: #7dd3fc !important;
+    }
+    html.dark #ownerStatsModal .text-sky-900 {
+      color: #e0f2fe !important;
+    }
+    html.dark #ownerStatsModal .bg-fuchsia-50 {
+      background-color: rgba(217, 70, 239, 0.14) !important;
+    }
+    html.dark #ownerStatsModal .border-fuchsia-200 {
+      border-color: rgba(232, 121, 249, 0.35) !important;
+    }
+    html.dark #ownerStatsModal .text-fuchsia-700 {
+      color: #f0abfc !important;
+    }
+    html.dark #ownerStatsModal .text-fuchsia-900 {
+      color: #fae8ff !important;
+    }
+    html.dark #refreshOwnerStatsHeaderBtn {
+      background-color: rgba(99, 102, 241, 0.2) !important;
+      border-color: rgba(129, 140, 248, 0.4) !important;
+      color: #c7d2fe !important;
+    }
+    html.dark #refreshOwnerStatsHeaderBtn:hover:not(:disabled) {
+      background-color: rgba(99, 102, 241, 0.34) !important;
+      color: #ffffff !important;
+    }
+    @keyframes tcStatsSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    #refreshOwnerStatsHeaderBtn.is-spinning {
+      animation: tcStatsSpin 0.8s linear infinite;
+    }
 
     #ownerExamDateInput {
       color-scheme: light;
@@ -5896,9 +5936,12 @@
 
     <div id="ownerStatsModal" class="hidden fixed inset-0 z-[96] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 w-full max-w-lg sm:max-w-2xl max-h-[92dvh] overflow-y-auto p-4 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-2">
         <h3 class="text-lg font-black text-slate-900">إحصائيات الموقع (للمالك فقط)</h3>
-        <button id="closeOwnerStatsModal" type="button" class="text-slate-400 hover:text-slate-700 font-black text-lg cursor-pointer">✕</button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="refreshOwnerStatsHeaderBtn" type="button" aria-label="تحديث الأرقام" title="تحديث الأرقام مباشرة من Supabase" class="w-8 h-8 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 inline-flex items-center justify-center text-base font-black leading-none cursor-pointer transition-colors disabled:opacity-60">↻</button>
+          <button id="closeOwnerStatsModal" type="button" aria-label="إغلاق" class="w-8 h-8 rounded-xl inline-flex items-center justify-center text-slate-400 hover:text-slate-700 font-black text-lg cursor-pointer">✕</button>
+        </div>
       </div>
 
       <div id="ownerStatsAuthWrap" class="space-y-3">
@@ -5911,17 +5954,25 @@
 
       <div id="ownerStatsContent" class="hidden space-y-3">
         <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 text-center">
-            <div class="text-xs font-extrabold text-indigo-700 mb-1">الأشخاص الذين دخلوا الموقع</div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-3.5 sm:p-4 text-center flex flex-col justify-center">
+            <div class="text-xs font-extrabold text-indigo-700 mb-1 leading-snug">زيارات الزوار (الأشخاص الذين دخلوا الموقع)</div>
             <div id="statVisitorsCount" class="text-2xl font-black text-indigo-900">—</div>
           </div>
-          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3.5 sm:p-4 text-center flex flex-col justify-center">
+            <div class="text-xs font-extrabold text-sky-700 mb-1 leading-snug">زياراتي للموقع (المالك)</div>
+            <div id="statOwnerVisitsCount" class="text-2xl font-black text-sky-900">—</div>
+          </div>
+          <div class="rounded-2xl bg-violet-50 border border-violet-200 p-3.5 sm:p-4 text-center flex flex-col justify-center">
+            <div class="text-xs font-extrabold text-violet-700 mb-1 leading-snug">الأشخاص الذين حفظوا التحاضير كصور</div>
+            <div id="statPrepSavesCount" class="text-2xl font-black text-violet-900">—</div>
+          </div>
+          <div class="rounded-2xl bg-fuchsia-50 border border-fuchsia-200 p-3.5 sm:p-4 text-center flex flex-col justify-center">
+            <div class="text-xs font-extrabold text-fuchsia-700 mb-1 leading-snug">الأشخاص الذين حفظوا النتيجة كصورة</div>
+            <div id="statExemptionSavesCount" class="text-2xl font-black text-fuchsia-900">—</div>
+          </div>
+          <div class="col-span-2 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-center">
             <div class="text-xs font-extrabold text-emerald-700 mb-1">مفعّلو الإشعارات</div>
             <div id="statPushCount" class="text-2xl font-black text-emerald-900">—</div>
-          </div>
-          <div class="col-span-2 rounded-2xl bg-violet-50 border border-violet-200 p-4 text-center">
-            <div class="text-xs font-extrabold text-violet-700 mb-1">الأشخاص الذين حفظوا التحاضير كصور</div>
-            <div id="statPrepSavesCount" class="text-2xl font-black text-violet-900">—</div>
           </div>
           <div class="rounded-2xl bg-teal-50 border border-teal-200 p-3 text-center">
             <div class="text-[11px] font-extrabold text-teal-700 mb-0.5">نجح اتصالهم</div>
@@ -6010,7 +6061,7 @@
           </div>
         </div>
 
-        <div id="ownerStatsNote" class="text-[11px] font-bold text-slate-500 text-center">يتم حساب كل متصفح/جهاز مرة واحدة فقط.</div>
+        <div id="ownerStatsNote" class="text-[11px] font-bold text-slate-500 text-center">تُحسب الزيارات لكل جلسة فتح جديدة (الزوار والمالك منفصلان)، وحفظ الصور لكل جهاز.</div>
         <div class="flex justify-end gap-2 pt-2">
           <button id="refreshOwnerStatsBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold cursor-pointer">تحديث الأرقام</button>
           <button id="doneOwnerStatsBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">إغلاق</button>
@@ -9241,6 +9292,9 @@
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            if (typeof trackUniqueExemptionImageSave === 'function') {
+              trackUniqueExemptionImageSave();
+            }
             showToast('تم حفظ نتيجتك كصورة ✓');
           }
         } catch (_) {
@@ -10112,8 +10166,11 @@
       } catch (e) {}
     })();
 
-    // تسجيل زيارة فريدة واحدة لكل جهاز/متصفح في Supabase
+    // تسجيل زيارة كل جلسة فتح جديدة (فصل كامل بين زيارات الزوار وزيارات المالك)
     const VISITOR_ID_KEY = 'tahadri_visitor_id_v1';
+    const VISITOR_SESSION_KEY = 'tahadri_visitor_session_id_v1';
+    const OWNER_SESSION_KEY = 'tahadri_owner_session_id_v1';
+
     function getOrCreateVisitorId() {
       try {
         let vid = localStorage.getItem(VISITOR_ID_KEY);
@@ -10123,48 +10180,109 @@
         }
         return vid;
       } catch (e) {
-        return 'v_' + Math.random().toString(36).slice(2, 10);
+        console.warn('[Tahadri Stats] localStorage unavailable for visitor ID:', e);
+        return 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+      }
+    }
+
+    const missingStatsTables = new Set();
+    function isMissingStatsTableError(err, status) {
+      if (Number(status) === 404) return true;
+      if (!err) return false;
+      const code = String(err.code || '').toUpperCase();
+      const msg = String(err.message || err || '');
+      return code === 'PGRST205' || code === '42P01' || /could not find the table|schema cache|does not exist/i.test(msg);
+    }
+
+    async function upsertStatsRow(tableName, payload, onConflictCol = 'visitor_id') {
+      if (missingStatsTables.has(tableName)) return false;
+      try {
+        if (sbClient) {
+          const { error, status } = await sbClient.from(tableName).upsert(payload, { onConflict: onConflictCol });
+          if (!error) return true;
+          if (isMissingStatsTableError(error, status)) {
+            if (!missingStatsTables.has(tableName)) {
+              missingStatsTables.add(tableName);
+              console.warn(`[Tahadri Stats] Table "public.${tableName}" is missing in Supabase. Run the SQL script to enable it.`);
+            }
+            return false;
+          }
+          console.error(`[Tahadri Stats] Supabase upsert failed on "${tableName}":`, error.message || error, error);
+        }
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${encodeURIComponent(tableName)}?on_conflict=${encodeURIComponent(onConflictCol)}`, {
+          method: 'POST',
+          cache: 'no-store',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const errTxt = await res.text().catch(() => '');
+          if (isMissingStatsTableError(errTxt, res.status)) {
+            if (!missingStatsTables.has(tableName)) {
+              missingStatsTables.add(tableName);
+              console.warn(`[Tahadri Stats] Table "public.${tableName}" is missing in Supabase (HTTP ${res.status}). Run the SQL script to enable it.`);
+            }
+            return false;
+          }
+          console.error(`[Tahadri Stats] REST upsert failed on "${tableName}" (HTTP ${res.status}):`, errTxt);
+          return false;
+        }
+        return true;
+      } catch (e) {
+        console.error(`[Tahadri Stats] Network/exception during upsert on "${tableName}":`, e);
+        return false;
       }
     }
 
     async function trackUniqueVisit() {
       try {
-        const vid = getOrCreateVisitorId();
-        const nowIso = new Date().toISOString();
-        if (sbClient) {
-          await sbClient.from('site_visits').upsert({ visitor_id: vid, last_visit: nowIso }, { onConflict: 'visitor_id' });
-        } else {
-          await fetch(`${SUPABASE_URL}/rest/v1/site_visits?on_conflict=visitor_id`, {
-            method: 'POST',
-            headers: {
-              'apikey': SUPABASE_KEY,
-              'Content-Type': 'application/json',
-              'Prefer': 'resolution=merge-duplicates,return=minimal'
-            },
-            body: JSON.stringify({ visitor_id: vid, last_visit: nowIso })
-          });
+        const ownerMode = isOwnerDevice();
+        const sessionKey = ownerMode ? OWNER_SESSION_KEY : VISITOR_SESSION_KEY;
+        const targetTable = ownerMode ? 'owner_visits' : 'site_visits';
+        const prefix = ownerMode ? 'o_' : 's_';
+
+        let alreadyCounted = false;
+        try {
+          alreadyCounted = Boolean(sessionStorage.getItem(sessionKey));
+        } catch (e) {
+          console.warn('[Tahadri Stats] sessionStorage unavailable:', e);
         }
-      } catch (e) {}
+        if (alreadyCounted) return;
+
+        const sid = prefix + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+        const nowIso = new Date().toISOString();
+        const ok = await upsertStatsRow(targetTable, { visitor_id: sid, last_visit: nowIso }, 'visitor_id');
+        if (ok) {
+          try { sessionStorage.setItem(sessionKey, sid); } catch (_) {}
+        }
+      } catch (e) {
+        console.error('[Tahadri Stats] trackUniqueVisit error:', e);
+      }
     }
 
     async function trackUniquePrepImageSave() {
       try {
         const vid = getOrCreateVisitorId();
         const nowIso = new Date().toISOString();
-        if (sbClient) {
-          await sbClient.from('prep_image_saves').upsert({ visitor_id: vid, last_saved: nowIso }, { onConflict: 'visitor_id' });
-        } else {
-          await fetch(`${SUPABASE_URL}/rest/v1/prep_image_saves?on_conflict=visitor_id`, {
-            method: 'POST',
-            headers: {
-              'apikey': SUPABASE_KEY,
-              'Content-Type': 'application/json',
-              'Prefer': 'resolution=merge-duplicates,return=minimal'
-            },
-            body: JSON.stringify({ visitor_id: vid, last_saved: nowIso })
-          });
-        }
-      } catch (e) {}
+        await upsertStatsRow('prep_image_saves', { visitor_id: vid, last_saved: nowIso }, 'visitor_id');
+      } catch (e) {
+        console.error('[Tahadri Stats] trackUniquePrepImageSave error:', e);
+      }
+    }
+
+    async function trackUniqueExemptionImageSave() {
+      try {
+        const vid = getOrCreateVisitorId();
+        const nowIso = new Date().toISOString();
+        await upsertStatsRow('exemption_image_saves', { visitor_id: vid, last_saved: nowIso }, 'visitor_id');
+      } catch (e) {
+        console.error('[Tahadri Stats] trackUniqueExemptionImageSave error:', e);
+      }
     }
 
     const OWNER_DEVICE_KEY = 'tahadri_owner_device_v1';
@@ -10364,14 +10482,75 @@
       }
     }
 
+    async function fetchStatsTableCount(tableName) {
+      try {
+        if (sbClient) {
+          const { count, error, status } = await sbClient
+            .from(tableName)
+            .select('*', { count: 'exact', head: true });
+          if (!error && typeof count === 'number') {
+            missingStatsTables.delete(tableName);
+            return { count, error: null };
+          }
+          if (error) {
+            if (isMissingStatsTableError(error, status)) {
+              if (!missingStatsTables.has(tableName)) {
+                missingStatsTables.add(tableName);
+                console.warn(`[Tahadri Stats] Table "public.${tableName}" is missing in Supabase. Run the SQL script to enable it.`);
+              }
+              return { count: null, error };
+            }
+            console.error(`[Tahadri Stats] Supabase count failed on "${tableName}":`, error.message || error, error);
+          }
+        }
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${encodeURIComponent(tableName)}?select=*`, {
+          method: 'HEAD',
+          cache: 'no-store',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Prefer': 'count=exact'
+          }
+        });
+        if (!res.ok) {
+          if (isMissingStatsTableError(null, res.status)) {
+            if (!missingStatsTables.has(tableName)) {
+              missingStatsTables.add(tableName);
+              console.warn(`[Tahadri Stats] Table "public.${tableName}" is missing in Supabase (HTTP ${res.status}). Run the SQL script to enable it.`);
+            }
+            return { count: null, error: new Error(`HTTP ${res.status}`) };
+          }
+          const errMsg = `HTTP ${res.status}`;
+          console.error(`[Tahadri Stats] REST HEAD count failed on "${tableName}":`, errMsg);
+          return { count: null, error: new Error(errMsg) };
+        }
+        const range = res.headers.get('content-range') || '';
+        const match = range.match(/\/(\d+)$/);
+        if (match) {
+          missingStatsTables.delete(tableName);
+          return { count: Number(match[1]), error: null };
+        }
+        console.error(`[Tahadri Stats] Missing content-range header for "${tableName}":`, range);
+        return { count: null, error: new Error('missing-content-range') };
+      } catch (e) {
+        console.error(`[Tahadri Stats] Exception counting "${tableName}":`, e);
+        return { count: null, error: e };
+      }
+    }
+
     async function loadOwnerStats() {
       const vEl = document.getElementById('statVisitorsCount');
+      const oEl = document.getElementById('statOwnerVisitsCount');
       const pEl = document.getElementById('statPushCount');
       const sEl = document.getElementById('statPrepSavesCount');
+      const exEl = document.getElementById('statExemptionSavesCount');
       const noteEl = document.getElementById('ownerStatsNote');
       const lpEl = document.getElementById('statLastPushText');
       const sentEl = document.getElementById('statPushSentCount');
       const failEl = document.getElementById('statPushFailedCount');
+      const refreshBtn = document.getElementById('refreshOwnerStatsBtn');
+      const refreshHeaderBtn = document.getElementById('refreshOwnerStatsHeaderBtn');
+
       if (lpEl) {
         try {
           const rawInfo = localStorage.getItem(LAST_PUSH_INFO_KEY) || 'لم يتم إرسال إشعار بعد من هذا الجهاز';
@@ -10388,30 +10567,62 @@
           }
         } catch (e) {}
       }
+
       if (vEl) vEl.textContent = '...';
+      if (oEl) oEl.textContent = '...';
       if (pEl) pEl.textContent = '...';
       if (sEl) sEl.textContent = '...';
+      if (exEl) exEl.textContent = '...';
+      if (refreshBtn) refreshBtn.disabled = true;
+      if (refreshHeaderBtn) {
+        refreshHeaderBtn.disabled = true;
+        refreshHeaderBtn.classList.add('is-spinning');
+      }
+
       loadOwnerExams();
       if (typeof refreshOwnerChatProfileUI === 'function') refreshOwnerChatProfileUI();
       loadOwnerReports();
+
       try {
-        if (sbClient) {
-          const [vRes, pRes, sRes] = await Promise.all([
-            sbClient.from('site_visits').select('*', { count: 'exact', head: true }),
-            sbClient.from('push_subscriptions').select('*', { count: 'exact', head: true }),
-            sbClient.from('prep_image_saves').select('*', { count: 'exact', head: true })
-          ]);
-          vEl.textContent = vRes.error ? '—' : String(vRes.count ?? 0);
-          pEl.textContent = pRes.error ? '—' : String(pRes.count ?? 0);
-          if (sEl) sEl.textContent = sRes.error ? '—' : String(sRes.count ?? 0);
-          if (vRes.error && noteEl) noteEl.textContent = 'تأكد من إنشاء جدول site_visits في Supabase لعرض عدد الزوار.';
-          else if (sRes.error && noteEl) noteEl.textContent = 'تأكد من إنشاء جدول prep_image_saves في Supabase لعرض عدد حافظي الصور.';
-          else if (noteEl) noteEl.textContent = 'يتم حساب كل متصفح/جهاز مرة واحدة فقط.';
+        const [vRes, oRes, pRes, sRes, exRes] = await Promise.all([
+          fetchStatsTableCount('site_visits'),
+          fetchStatsTableCount('owner_visits'),
+          fetchStatsTableCount('push_subscriptions'),
+          fetchStatsTableCount('prep_image_saves'),
+          fetchStatsTableCount('exemption_image_saves')
+        ]);
+
+        if (vEl) vEl.textContent = vRes.error ? '—' : String(vRes.count ?? 0);
+        if (oEl) oEl.textContent = oRes.error ? '—' : String(oRes.count ?? 0);
+        if (pEl) pEl.textContent = pRes.error ? '—' : String(pRes.count ?? 0);
+        if (sEl) sEl.textContent = sRes.error ? '—' : String(sRes.count ?? 0);
+        if (exEl) exEl.textContent = exRes.error ? '—' : String(exRes.count ?? 0);
+
+        const missingTables = [];
+        if (vRes.error) missingTables.push('site_visits');
+        if (oRes.error) missingTables.push('owner_visits');
+        if (pRes.error) missingTables.push('push_subscriptions');
+        if (sRes.error) missingTables.push('prep_image_saves');
+        if (exRes.error) missingTables.push('exemption_image_saves');
+
+        if (noteEl) {
+          noteEl.textContent = missingTables.length
+            ? `تعذر قراءة الجداول: ${missingTables.join('، ')} — تأكد من تشغيل كود SQL وصلاحيات RLS في Supabase.`
+            : 'تُحسب الزيارات لكل جلسة فتح جديدة (الزوار والمالك منفصلان)، وحفظ الصور لكل جهاز.';
         }
       } catch (e) {
+        console.error('[Tahadri Stats] loadOwnerStats exception:', e);
         if (vEl) vEl.textContent = '—';
+        if (oEl) oEl.textContent = '—';
         if (pEl) pEl.textContent = '—';
         if (sEl) sEl.textContent = '—';
+        if (exEl) exEl.textContent = '—';
+      } finally {
+        if (refreshBtn) refreshBtn.disabled = false;
+        if (refreshHeaderBtn) {
+          refreshHeaderBtn.disabled = false;
+          refreshHeaderBtn.classList.remove('is-spinning');
+        }
       }
     }
 
@@ -12143,6 +12354,8 @@
     document.getElementById('closeOwnerStatsModal').addEventListener('click', closeOwnerStatsModalFn);
     document.getElementById('doneOwnerStatsBtn').addEventListener('click', closeOwnerStatsModalFn);
     document.getElementById('refreshOwnerStatsBtn').addEventListener('click', loadOwnerStats);
+    const refreshOwnerStatsHeaderBtn = document.getElementById('refreshOwnerStatsHeaderBtn');
+    if (refreshOwnerStatsHeaderBtn) refreshOwnerStatsHeaderBtn.addEventListener('click', loadOwnerStats);
     document.getElementById('unlockOwnerStatsBtn').addEventListener('click', () => {
       const pin = document.getElementById('ownerStatsPinInput').value;
       if (!isValidPin(pin)) { showToast('رمز المالك غير صحيح'); return; }
@@ -15086,6 +15299,8 @@
           triggerBlobDownload(dl.href, currentFilename);
           if (currentAutodlMode === 'prep' && typeof trackUniquePrepImageSave === 'function') {
             trackUniquePrepImageSave();
+          } else if (currentAutodlMode === 'exemption' && typeof trackUniqueExemptionImageSave === 'function') {
+            trackUniqueExemptionImageSave();
           }
           if (typeof showToast === 'function') showToast(currentSuccessToast);
         }
@@ -15119,6 +15334,8 @@
             });
             if (currentAutodlMode === 'prep' && typeof trackUniquePrepImageSave === 'function') {
               trackUniquePrepImageSave();
+            } else if (currentAutodlMode === 'exemption' && typeof trackUniqueExemptionImageSave === 'function') {
+              trackUniqueExemptionImageSave();
             }
             return true;
           }
@@ -15212,6 +15429,8 @@
         }
         if (currentAutodlMode === 'prep' && typeof trackUniquePrepImageSave === 'function') {
           trackUniquePrepImageSave();
+        } else if (currentAutodlMode === 'exemption' && typeof trackUniqueExemptionImageSave === 'function') {
+          trackUniqueExemptionImageSave();
         }
       });
 
