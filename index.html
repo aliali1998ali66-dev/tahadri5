@@ -3669,6 +3669,24 @@
     #refreshOwnerStatsHeaderBtn.is-spinning {
       animation: tcStatsSpin 0.8s linear infinite;
     }
+    html.dark #copyNoticeBtn {
+      background-color: rgba(245, 158, 11, 0.22) !important;
+      border-color: rgba(251, 191, 36, 0.45) !important;
+      color: #fde68a !important;
+    }
+    html.dark #copyNoticeBtn:hover {
+      background-color: rgba(245, 158, 11, 0.34) !important;
+      color: #fef3c7 !important;
+    }
+    html.dark #startEditNoticeBtn {
+      background-color: rgba(99, 102, 241, 0.22) !important;
+      border-color: rgba(129, 140, 248, 0.45) !important;
+      color: #c7d2fe !important;
+    }
+    html.dark #startEditNoticeBtn:hover {
+      background-color: rgba(99, 102, 241, 0.36) !important;
+      color: #ffffff !important;
+    }
 
     #ownerExamDateInput {
       color-scheme: light;
@@ -5237,7 +5255,7 @@
         </button>
       </div>
 
-      <!-- صف العرض السفلي: إحصائيات حقيقية + بانر تحفيزي + أخبار وملاحظات حية -->
+      <!-- صف العرض السفلي: إحصائيات حقيقية + بانر تحفيزي + أخبار وتبليغات حية -->
       <div class="tc-bento-grid">
         <!-- إحصائيات حقيقية من بيانات الموقع -->
         <div class="tc-glass-panel">
@@ -5289,7 +5307,7 @@
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-base font-bold flex items-center gap-2">
               <svg class="w-5 h-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
-              <span>أخبار وملاحظات</span>
+              <span>أخبار وتبليغات</span>
             </h3>
             <button id="dashNewsViewAll" type="button" class="text-xs font-bold text-indigo-700 dark:text-indigo-200 hover:underline cursor-pointer whitespace-nowrap">عرض الكل ←</button>
           </div>
@@ -5366,18 +5384,26 @@
 
       <!-- صندوق الملاحظة الهامة (مع وضع التعديل المباشر للملاحظة كما في الصورة) -->
       <div id="noticeBox" class="mb-6 rounded-2xl bg-gradient-to-l from-amber-50 to-orange-50/70 border border-amber-200 p-4 sm:p-5 shadow-sm">
-        <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <div class="flex items-center gap-2 text-amber-900 font-black text-sm">
             <svg class="w-4 h-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
             </svg>
             <span>تبليغات مهمة</span>
           </div>
-          <div class="flex items-center gap-2.5">
-            <button id="copyNoticeBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-100/80 hover:bg-amber-200 text-amber-900 text-[11px] font-extrabold cursor-pointer transition-colors">
-              <span>نسخ الملاحظة</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="copyNoticeBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-extrabold shadow-sm cursor-pointer transition-colors whitespace-nowrap">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>نسخ التبليغات</span>
             </button>
-            <button id="startEditNoticeBtn" type="button" class="text-xs font-bold text-amber-800 hover:underline cursor-pointer">تعديل الملاحظة</button>
+            <button id="startEditNoticeBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold shadow-sm cursor-pointer transition-colors whitespace-nowrap">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+              <span>تعديل التبليغات</span>
+            </button>
           </div>
         </div>
 
@@ -5392,7 +5418,7 @@
           </div>
           <div class="flex items-start gap-2.5">
             <textarea id="noticeTextarea" rows="3" class="flex-1 p-3 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:border-indigo-600 focus:outline-none"></textarea>
-            <button id="clearNoticeBtn" type="button" title="مسح الملاحظة" class="p-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-500 border border-rose-200 cursor-pointer">
+            <button id="clearNoticeBtn" type="button" title="مسح التبليغات" class="p-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-500 border border-rose-200 cursor-pointer">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
               </svg>
@@ -5408,7 +5434,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button id="spellCheckNoticeBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer transition-colors">تصحيح إملائي</button>
-              <button id="saveNoticeBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">✓ حفظ الملاحظة</button>
+              <button id="saveNoticeBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm cursor-pointer transition-colors">✓ حفظ التبليغات</button>
               <button id="cancelNoticeBtn" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold cursor-pointer">إلغاء</button>
             </div>
           </div>
@@ -6978,7 +7004,7 @@
               let targetHref = '#prepSection';
               const prefs = (typeof getNotifyPrefs === 'function') ? getNotifyPrefs() : { prep: true, notice: true, schedule: true, books: true };
               if (prefs.prep !== false && newSig.prep !== prevSig.prep) changes.push('تحاضير الأسبوع');
-              if (prefs.notice !== false && newSig.notice !== prevSig.notice) changes.push('الملاحظة الهامة');
+              if (prefs.notice !== false && newSig.notice !== prevSig.notice) changes.push('التبليغات المهمة');
               if (prefs.books !== false && newSig.books !== prevSig.books) {
                 changes.push('الكتب والملازم');
                 if (changes.length === 1) targetHref = '#booksSection';
@@ -7022,7 +7048,7 @@
               let targetHref = '#prepSection';
               const prefs = (typeof getNotifyPrefs === 'function') ? getNotifyPrefs() : { prep: true, notice: true, schedule: true, books: true };
               if (prefs.prep !== false && newSig.prep !== prevSig.prep) changes.push('تحاضير الأسبوع');
-              if (prefs.notice !== false && newSig.notice !== prevSig.notice) changes.push('الملاحظة الهامة');
+              if (prefs.notice !== false && newSig.notice !== prevSig.notice) changes.push('التبليغات المهمة');
               if (prefs.books !== false && newSig.books !== prevSig.books) {
                 changes.push('الكتب والملازم');
                 if (changes.length === 1) targetHref = '#booksSection';
@@ -7568,7 +7594,7 @@
     document.getElementById('clearNoteDraftBtn').addEventListener('click', () => {
       clearNoteDraft();
       document.getElementById('noticeTextarea').value = siteData.notice || '';
-      showToast('تم مسح مسودة الملاحظة');
+      showToast('تم مسح مسودة التبليغات');
     });
 
     document.getElementById('spellCheckNoticeBtn').addEventListener('click', () => {
@@ -7601,7 +7627,7 @@
       saveSiteData(true).then(ok => {
         if (ok) {
           clearNoteDraft();
-          triggerPushNotification('تم تحديث الملاحظة الهامة', pin);
+          triggerPushNotification('تم تحديث التبليغات المهمة', pin);
         } else {
           showToast('حُفظ محلياً فقط — تعذر النشر لـ Supabase (المسودة محفوظة)');
         }
@@ -7609,7 +7635,7 @@
       renderNotice();
       document.getElementById('noticeEditorWrap').classList.add('hidden');
       document.getElementById('noticeText').classList.remove('hidden');
-      showToast('تم حفظ الملاحظة');
+      showToast('تم حفظ التبليغات');
     });
 
     // --- طيور صغيرة متحركة للتحاضير غير المكتملة (SVG + CSS فقط) ---
@@ -8272,7 +8298,7 @@
     }
 
     document.getElementById('shareSiteBtn').addEventListener('click', () => copyText(window.location.href, 'تم نسخ رابط الموقع'));
-    document.getElementById('copyNoticeBtn').addEventListener('click', () => copyText(siteData.notice || '', 'تم نسخ الملاحظة الهامة ✓'));
+    document.getElementById('copyNoticeBtn').addEventListener('click', () => copyText(siteData.notice || '', 'تم نسخ التبليغات المهمة ✓'));
     document.getElementById('sharePrepBtn').addEventListener('click', () => copyText(window.location.href, 'تم نسخ رابط التحاضير'));
 
     // --- حاسبة الإعفاء (قابلة للإضافة والتعديل والحذف برمز المالك) ---
@@ -14841,7 +14867,7 @@
           <input id="prefPrep" type="checkbox" class="w-4 h-4 rounded text-indigo-600" />
         </label>
         <label class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
-          <span class="text-sm font-bold text-slate-800">الملاحظة الهامة</span>
+          <span class="text-sm font-bold text-slate-800">التبليغات المهمة</span>
           <input id="prefNotice" type="checkbox" class="w-4 h-4 rounded text-indigo-600" />
         </label>
         <label class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
@@ -18155,7 +18181,7 @@
         parts.push('مواعيد الامتحانات القادمة: لا توجد مواعيد امتحانات مسجلة حالياً.');
       }
 
-      // 5) أحدث الأخبار في «أخبار وملاحظات»
+      // 5) أحدث الأخبار في «أخبار وتبليغات»
       const newsItems = [];
       const newsListEl = document.getElementById('dashNewsList');
       if (newsListEl) {
@@ -18170,7 +18196,7 @@
         if (luFallback) newsItems.push(luFallback);
       }
       if (newsItems.length > 0) {
-        parts.push(`أخبار وملاحظات:\n${newsItems.slice(0, 6).map(n => `- ${n}`).join('\n')}`);
+        parts.push(`أخبار وتبليغات:\n${newsItems.slice(0, 6).map(n => `- ${n}`).join('\n')}`);
       }
 
       // 6) عناوين الكتب والملازم المتوفرة حالياً (عناوين فقط دون أي بيانات خاصة)
