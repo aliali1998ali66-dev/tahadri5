@@ -19692,7 +19692,15 @@
             <div class="text-[11.5px] font-semibold studio-muted text-slate-500 mt-1">يمكنك إعادة ترتيب الصفحات باللمس (الأسهم) قبل تصدير ملف PDF واحد مرتّب</div>
           </label>
 
-          <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-50 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-50 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div class="sm:col-span-2 lg:col-span-2">
+              <label for="sImg2PdfFitMode" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">طريقة وضع الصورة</label>
+              <select id="sImg2PdfFitMode" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                <option value="cover" selected>ملء الصفحة بدون حواف (غلاف كامل)</option>
+                <option value="match_image">مقاس الصفحة على مقاس الصورة</option>
+                <option value="contain">احتواء كامل داخل الصفحة</option>
+              </select>
+            </div>
             <div>
               <label for="sImg2PdfPageSize" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1.5">حجم الصفحة</label>
               <select id="sImg2PdfPageSize" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
@@ -19968,11 +19976,12 @@
                 <label for="sPdfEditImgTargetPage" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1">رقم الصفحة</label>
                 <input id="sPdfEditImgTargetPage" type="text" inputmode="numeric" value="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-center text-slate-900" />
               </div>
-              <div id="sPdfEditImgFitWrap">
-                <label for="sPdfEditImgFit" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1">ضبط الأبعاد</label>
+              <div id="sPdfEditImgFitWrap" class="sm:col-span-2 lg:col-span-2">
+                <label for="sPdfEditImgFit" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1">طريقة وضع الصورة</label>
                 <select id="sPdfEditImgFit" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
-                  <option value="contain">احتواء مع الحفاظ على النسبة</option>
-                  <option value="cover">ملء الصفحة بالكامل</option>
+                  <option value="cover" selected>ملء الصفحة بدون حواف (غلاف كامل)</option>
+                  <option value="match_image">مقاس الصفحة على مقاس الصورة</option>
+                  <option value="contain">احتواء كامل داخل الصفحة</option>
                 </select>
               </div>
             </div>
@@ -20217,10 +20226,11 @@
         </div>
         <p class="text-xs font-semibold studio-muted text-slate-600">تُحفظ أبعاد الصفحة الأصلية تلقائياً عند الاستبدال بصورة أو بصفحة من ملف PDF آخر.</p>
         <div>
-          <label for="studioReplaceFitMode" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1">ضبط أبعاد الصورة (إن اخترت صورة)</label>
+          <label for="studioReplaceFitMode" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1">طريقة وضع الصورة (إن اخترت صورة)</label>
           <select id="studioReplaceFitMode" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
-            <option value="contain">احتواء مع الحفاظ على النسبة</option>
-            <option value="cover">ملء الصفحة بالكامل</option>
+            <option value="cover" selected>ملء الصفحة بدون حواف (غلاف كامل)</option>
+            <option value="match_image">مقاس الصفحة على مقاس الصورة</option>
+            <option value="contain">احتواء كامل داخل الصفحة</option>
           </select>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
@@ -21956,10 +21966,34 @@
       });
     }
 
-    // ---- TAB 2: Images -> PDF (A4 / original / match_first + cancelRef + touch arrows + unified clear/replace) ----
+    // ---- Shared Studio Image Placement Mode (persisted in localStorage) ----
+    const STUDIO_IMG_FIT_STORAGE_KEY = 'tahadri_studio_img_fit_mode_v1';
+    function normalizeStudioImgFitMode(val) {
+      return (val === 'cover' || val === 'match_image' || val === 'contain') ? val : 'cover';
+    }
+    function getSavedStudioImgFitMode() {
+      try {
+        return normalizeStudioImgFitMode(localStorage.getItem(STUDIO_IMG_FIT_STORAGE_KEY));
+      } catch (_) {
+        return 'cover';
+      }
+    }
+    function setSavedStudioImgFitMode(val) {
+      const mode = normalizeStudioImgFitMode(val);
+      try { localStorage.setItem(STUDIO_IMG_FIT_STORAGE_KEY, mode); } catch (_) {}
+      ['sImg2PdfFitMode', 'sPdfEditImgFit', 'studioReplaceFitMode'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.value !== mode) el.value = mode;
+      });
+      if (typeof syncI2PMarginUi === 'function') syncI2PMarginUi();
+      return mode;
+    }
+
+    // ---- TAB 2: Images -> PDF (A4 / original / match_first + cover/match_image/contain + cancelRef + touch arrows + unified clear/replace) ----
     const i2pInput = document.getElementById('sImg2PdfInput');
     const i2pReplaceInput = document.getElementById('sImg2PdfReplaceInput');
     const i2pReplaceBtn = document.getElementById('sImg2PdfReplaceBtn');
+    const i2pFitMode = document.getElementById('sImg2PdfFitMode');
     const i2pPageSize = document.getElementById('sImg2PdfPageSize');
     const i2pOrient = document.getElementById('sImg2PdfOrient');
     const i2pMargin = document.getElementById('sImg2PdfMargin');
@@ -21972,6 +22006,30 @@
     let i2pFiles = [];
     let i2pThumbUrls = [];
     const i2pCancelRef = { cancelled: false };
+
+    function syncI2PMarginUi() {
+      const fit = normalizeStudioImgFitMode(i2pFitMode ? i2pFitMode.value : getSavedStudioImgFitMode());
+      const usesMargin = fit === 'contain';
+      if (i2pMargin) {
+        i2pMargin.disabled = !usesMargin;
+        i2pMargin.classList.toggle('opacity-50', !usesMargin);
+      }
+      if (i2pPageSize) {
+        const isMatchImg = fit === 'match_image';
+        i2pPageSize.disabled = isMatchImg;
+        i2pPageSize.classList.toggle('opacity-50', isMatchImg);
+      }
+      if (i2pOrient) {
+        const isMatchImg = fit === 'match_image';
+        i2pOrient.disabled = isMatchImg;
+        i2pOrient.classList.toggle('opacity-50', isMatchImg);
+      }
+    }
+    if (i2pFitMode) {
+      i2pFitMode.value = getSavedStudioImgFitMode();
+      i2pFitMode.addEventListener('change', () => setSavedStudioImgFitMode(i2pFitMode.value));
+    }
+    syncI2PMarginUi();
 
     function renderI2PList() {
       revokeTrackedUrls(i2pThumbUrls);
@@ -22081,9 +22139,10 @@
           if (i2pStatus) i2pStatus.textContent = 'جارٍ تجهيز أداة PDF...';
           await ensureJsPdf();
           const { jsPDF } = window.jspdf;
+          const fitMode = normalizeStudioImgFitMode(i2pFitMode ? i2pFitMode.value : getSavedStudioImgFitMode());
           const sizeMode = (i2pPageSize && i2pPageSize.value) || 'a4';
           const orientMode = i2pOrient.value;
-          const margin = Number(i2pMargin.value) || 0;
+          const margin = (fitMode === 'contain') ? (Number(i2pMargin.value) || 0) : 0;
           const pxToMm = 25.4 / 96;
           let firstMm = null;
           let pdf = null;
@@ -22094,17 +22153,10 @@
             if (i2pCancelRef.cancelled) break;
             const iw = srcCanvas.width;
             const ih = srcCanvas.height;
-            const c = document.createElement('canvas');
-            c.width = iw; c.height = ih;
-            const ctx = c.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, iw, ih);
-            ctx.drawImage(srcCanvas, 0, 0);
-            const dataUrl = c.toDataURL('image/jpeg', 0.92);
 
             let fmt;
             let pageOrient;
-            if (sizeMode === 'original') {
+            if (fitMode === 'match_image' || sizeMode === 'original') {
               const mw = Math.max(20, iw * pxToMm + margin * 2);
               const mh = Math.max(20, ih * pxToMm + margin * 2);
               fmt = [mw, mh];
@@ -22126,14 +22178,58 @@
             if (!pdf) pdf = new jsPDF({ orientation: pageOrient, unit: 'mm', format: fmt });
             else pdf.addPage(fmt, pageOrient);
 
-            const pw = pdf.internal.pageSize.getWidth() - margin * 2;
-            const ph = pdf.internal.pageSize.getHeight() - margin * 2;
-            const ratio = Math.min(pw / iw, ph / ih);
-            const rw = iw * ratio;
-            const rh = ih * ratio;
-            const rx = margin + (pw - rw) / 2;
-            const ry = margin + (ph - rh) / 2;
-            pdf.addImage(dataUrl, 'JPEG', rx, ry, rw, rh);
+            const pageW = pdf.internal.pageSize.getWidth();
+            const pageH = pdf.internal.pageSize.getHeight();
+
+            if (fitMode === 'cover') {
+              // Edge-to-edge proportional cover with balanced center crop (zero margins / zero white edges)
+              const dstRatio = pageW / pageH;
+              const srcRatio = iw / ih;
+              let sx = 0, sy = 0, sw = iw, sh = ih;
+              if (srcRatio > dstRatio) {
+                sw = ih * dstRatio;
+                sx = (iw - sw) / 2;
+              } else if (srcRatio < dstRatio) {
+                sh = iw / dstRatio;
+                sy = (ih - sh) / 2;
+              }
+              const maxDim = 2400;
+              const cw = dstRatio >= 1 ? maxDim : Math.max(1, Math.round(maxDim * dstRatio));
+              const ch = dstRatio >= 1 ? Math.max(1, Math.round(maxDim / dstRatio)) : maxDim;
+              const c = document.createElement('canvas');
+              c.width = cw; c.height = ch;
+              const ctx = c.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, cw, ch);
+              ctx.drawImage(srcCanvas, sx, sy, sw, sh, 0, 0, cw, ch);
+              const dataUrl = c.toDataURL('image/jpeg', 0.92);
+              pdf.addImage(dataUrl, 'JPEG', 0, 0, pageW, pageH);
+            } else if (fitMode === 'match_image') {
+              const c = document.createElement('canvas');
+              c.width = iw; c.height = ih;
+              const ctx = c.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, iw, ih);
+              ctx.drawImage(srcCanvas, 0, 0);
+              const dataUrl = c.toDataURL('image/jpeg', 0.92);
+              pdf.addImage(dataUrl, 'JPEG', 0, 0, pageW, pageH);
+            } else {
+              const c = document.createElement('canvas');
+              c.width = iw; c.height = ih;
+              const ctx = c.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, iw, ih);
+              ctx.drawImage(srcCanvas, 0, 0);
+              const dataUrl = c.toDataURL('image/jpeg', 0.92);
+              const pw = pageW - margin * 2;
+              const ph = pageH - margin * 2;
+              const ratio = Math.min(pw / iw, ph / ih);
+              const rw = iw * ratio;
+              const rh = ih * ratio;
+              const rx = margin + (pw - rw) / 2;
+              const ry = margin + (ph - rh) / 2;
+              pdf.addImage(dataUrl, 'JPEG', rx, ry, rw, rh);
+            }
           }
           if (i2pCancelRef.cancelled || !pdf) {
             if (i2pStatus) i2pStatus.textContent = 'تم إيقاف إنشاء ملف PDF.';
@@ -22564,7 +22660,7 @@
         width: p.width,
         height: p.height,
         rotation: p.rotation,
-        fitMode: p.fitMode || 'contain',
+        fitMode: normalizeStudioImgFitMode(p.fitMode),
         overlays: Array.isArray(p.overlays) ? p.overlays.map(o => Object.assign({}, o)) : [],
         thumbUrl: p.thumbUrl,
         selected: Boolean(p.selected)
@@ -22986,12 +23082,21 @@
       return peSources[srcId];
     }
 
+    function getImageMatchPageSize(src, ref) {
+      const iw = Math.max(1, Number(src.origW) || 1);
+      const ih = Math.max(1, Number(src.origH) || 1);
+      const refLong = (ref && Math.max(ref.width, ref.height)) || 841.89;
+      const scale = refLong / Math.max(iw, ih);
+      return { width: iw * scale, height: ih * scale };
+    }
+
     function composeImageFittedDataUrl(src, targetW, targetH, fitMode) {
-      // Returns PNG/JPEG dataUrl sized cleanly for cover (center-crop) or contain
+      // Returns PNG/JPEG dataUrl sized cleanly for cover (exact center-crop), match_image (full edge-to-edge), or contain
+      const mode = normalizeStudioImgFitMode(fitMode);
       const c = document.createElement('canvas');
       const maxDim = 2200;
       const ratioPt = targetW / targetH;
-      if (fitMode === 'cover') {
+      if (mode === 'cover') {
         const outW = ratioPt >= 1 ? maxDim : Math.round(maxDim * ratioPt);
         const outH = ratioPt >= 1 ? Math.round(maxDim / ratioPt) : maxDim;
         c.width = Math.max(1, outW);
@@ -22999,27 +23104,51 @@
         const ctx = c.getContext('2d');
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, c.width, c.height);
-        const scale = Math.max(c.width / src.origW, c.height / src.origH);
-        const dw = src.origW * scale;
-        const dh = src.origH * scale;
-        ctx.drawImage(src.canvas, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+        const srcRatio = src.origW / src.origH;
+        const dstRatio = c.width / c.height;
+        let sx = 0, sy = 0, sw = src.origW, sh = src.origH;
+        if (srcRatio > dstRatio) {
+          sw = src.origH * dstRatio;
+          sx = (src.origW - sw) / 2;
+        } else if (srcRatio < dstRatio) {
+          sh = src.origW / dstRatio;
+          sy = (src.origH - sh) / 2;
+        }
+        ctx.drawImage(src.canvas, sx, sy, sw, sh, 0, 0, c.width, c.height);
         return { dataUrl: c.toDataURL('image/jpeg', 0.92), mime: 'image/jpeg' };
       }
       return { dataUrl: src.dataUrl, mime: src.mime };
     }
 
     function makeImagePageThumbUrl(src, pageW, pageH, fitMode) {
+      const mode = normalizeStudioImgFitMode(fitMode);
       const c = document.createElement('canvas');
       const tw = 240;
-      const th = Math.max(120, Math.round(tw * (pageH / pageW)));
+      const th = Math.max(100, Math.round(tw * (pageH / pageW)));
       c.width = tw; c.height = th;
       const ctx = c.getContext('2d');
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, tw, th);
-      const scale = fitMode === 'cover' ? Math.max(tw / src.origW, th / src.origH) : Math.min(tw / src.origW, th / src.origH);
-      const dw = src.origW * scale;
-      const dh = src.origH * scale;
-      ctx.drawImage(src.canvas, (tw - dw) / 2, (th - dh) / 2, dw, dh);
+      if (mode === 'cover') {
+        const srcRatio = src.origW / src.origH;
+        const dstRatio = tw / th;
+        let sx = 0, sy = 0, sw = src.origW, sh = src.origH;
+        if (srcRatio > dstRatio) {
+          sw = src.origH * dstRatio;
+          sx = (src.origW - sw) / 2;
+        } else if (srcRatio < dstRatio) {
+          sh = src.origW / dstRatio;
+          sy = (src.origH - sh) / 2;
+        }
+        ctx.drawImage(src.canvas, sx, sy, sw, sh, 0, 0, tw, th);
+      } else if (mode === 'match_image') {
+        ctx.drawImage(src.canvas, 0, 0, tw, th);
+      } else {
+        const scale = Math.min(tw / src.origW, th / src.origH);
+        const dw = src.origW * scale;
+        const dh = src.origH * scale;
+        ctx.drawImage(src.canvas, (tw - dw) / 2, (th - dh) / 2, dw, dh);
+      }
       return c.toDataURL('image/jpeg', 0.8);
     }
 
@@ -23141,15 +23270,18 @@
             outPage.setRotation(degrees((cur + p.rotation) % 360));
           }
         } else {
+          const pFitMode = normalizeStudioImgFitMode(p.fitMode);
           outPage = outDoc.addPage([p.width, p.height]);
-          const embedded = await embedImgForPage(src, p.width, p.height, p.fitMode || 'contain');
-          const dims = embedded.size();
-          const scale = (p.fitMode === 'cover')
-            ? Math.max(p.width / dims.width, p.height / dims.height)
-            : Math.min(p.width / dims.width, p.height / dims.height);
-          const dw = dims.width * scale;
-          const dh = dims.height * scale;
-          outPage.drawImage(embedded, { x: (p.width - dw) / 2, y: (p.height - dh) / 2, width: dw, height: dh });
+          const embedded = await embedImgForPage(src, p.width, p.height, pFitMode);
+          if (pFitMode === 'cover' || pFitMode === 'match_image') {
+            outPage.drawImage(embedded, { x: 0, y: 0, width: p.width, height: p.height });
+          } else {
+            const dims = embedded.size();
+            const scale = Math.min(p.width / dims.width, p.height / dims.height);
+            const dw = dims.width * scale;
+            const dh = dims.height * scale;
+            outPage.drawImage(embedded, { x: (p.width - dw) / 2, y: (p.height - dh) / 2, width: dw, height: dh });
+          }
           if (p.rotation) outPage.setRotation(degrees(p.rotation % 360));
         }
 
@@ -23373,6 +23505,14 @@
     }
     if (peImgPlace) peImgPlace.addEventListener('change', syncAddImgPanelUi);
     if (peImgPosition) peImgPosition.addEventListener('change', syncAddImgPanelUi);
+    if (peImgFit) {
+      peImgFit.value = getSavedStudioImgFitMode();
+      peImgFit.addEventListener('change', () => setSavedStudioImgFitMode(peImgFit.value));
+    }
+    if (repFitMode) {
+      repFitMode.value = getSavedStudioImgFitMode();
+      repFitMode.addEventListener('change', () => setSavedStudioImgFitMode(repFitMode.value));
+    }
     if (peChooseImgBtn) {
       peChooseImgBtn.addEventListener('click', () => {
         pePendingSmartImgAction = null;
@@ -23381,22 +23521,25 @@
     }
 
     function insertImageAsNewPage(src, insertIdx, fitMode) {
+      const mode = normalizeStudioImgFitMode(fitMode || getSavedStudioImgFitMode());
       const ref = getReferencePageSize();
+      const targetSz = (mode === 'match_image') ? getImageMatchPageSize(src, ref) : ref;
       const safeIdx = Math.max(0, Math.min(pePages.length, insertIdx));
       pushPeUndo();
       pePages.splice(safeIdx, 0, {
         uid: 'pg_' + (++pePageSeq),
         sourceId: src.id,
         sourcePageIndex: 0,
-        width: ref.width,
-        height: ref.height,
+        width: targetSz.width,
+        height: targetSz.height,
         rotation: 0,
-        fitMode: fitMode || 'contain',
+        fitMode: mode,
         overlays: [],
-        thumbUrl: makeImagePageThumbUrl(src, ref.width, ref.height, fitMode || 'contain'),
+        thumbUrl: makeImagePageThumbUrl(src, targetSz.width, targetSz.height, mode),
         selected: false
       });
-      if (peStatus) peStatus.textContent = `تم إدراج الصورة كصفحة جديدة رقم ${safeIdx + 1} بنفس أبعاد ملف PDF ✓`;
+      const sizeMsg = mode === 'match_image' ? 'بمقاس الصورة نفسها بدون قص أو حواف' : (mode === 'cover' ? 'كغلاف كامل بدون حواف' : 'باحتواء كامل داخل الصفحة');
+      if (peStatus) peStatus.textContent = `تم إدراج الصورة كصفحة جديدة رقم ${safeIdx + 1} (${sizeMsg}) ✓`;
       renderPeGrid();
     }
 
@@ -23410,20 +23553,22 @@
           const src = await registerImageSource(f);
           const pending = pePendingSmartImgAction;
           pePendingSmartImgAction = null;
+          const activeFitMode = normalizeStudioImgFitMode(peImgFit ? peImgFit.value : getSavedStudioImgFitMode());
 
           if (pending && pending.mode === 'replace' && typeof pending.pageIdx === 'number' && pePages[pending.pageIdx]) {
             const orig = pePages[pending.pageIdx];
+            const targetSz = (activeFitMode === 'match_image') ? getImageMatchPageSize(src, orig) : { width: orig.width, height: orig.height };
             pushPeUndo();
             pePages[pending.pageIdx] = {
               uid: 'pg_' + (++pePageSeq),
               sourceId: src.id,
               sourcePageIndex: 0,
-              width: orig.width,
-              height: orig.height,
+              width: targetSz.width,
+              height: targetSz.height,
               rotation: 0,
-              fitMode: 'contain',
+              fitMode: activeFitMode,
               overlays: [],
-              thumbUrl: makeImagePageThumbUrl(src, orig.width, orig.height, 'contain'),
+              thumbUrl: makeImagePageThumbUrl(src, targetSz.width, targetSz.height, activeFitMode),
               selected: orig.selected
             };
             if (peStatus) peStatus.textContent = `تم استبدال صفحة ${pending.pageIdx + 1} بالصورة ✓`;
@@ -23435,13 +23580,13 @@
             return;
           }
           if (pending && pending.mode === 'new_page') {
-            insertImageAsNewPage(src, typeof pending.insertIdx === 'number' ? pending.insertIdx : pePages.length, 'contain');
+            insertImageAsNewPage(src, typeof pending.insertIdx === 'number' ? pending.insertIdx : pePages.length, activeFitMode);
             if (peAddImgPanel) peAddImgPanel.classList.add('hidden');
             return;
           }
 
           const place = peImgPlace ? peImgPlace.value : 'new_page';
-          const fitMode = peImgFit ? peImgFit.value : 'contain';
+          const fitMode = activeFitMode;
 
           if (place === 'inside_page' && pePages.length > 0) {
             const pIdx = Math.max(0, Math.min(pePages.length - 1, parsePageNum(peImgTargetPage ? peImgTargetPage.value : '1', 1) - 1));
@@ -23471,21 +23616,22 @@
         try {
           const orig = pePages[targetIdx];
           const src = await registerImageSource(f);
-          const fitMode = (repFitMode && repFitMode.value) || 'contain';
+          const fitMode = normalizeStudioImgFitMode((repFitMode && repFitMode.value) || getSavedStudioImgFitMode());
+          const targetSz = (fitMode === 'match_image') ? getImageMatchPageSize(src, orig) : { width: orig.width, height: orig.height };
           pushPeUndo();
           pePages[targetIdx] = {
             uid: 'pg_' + (++pePageSeq),
             sourceId: src.id,
             sourcePageIndex: 0,
-            width: orig.width,   // preserve exact original dimensions
-            height: orig.height,
+            width: targetSz.width,
+            height: targetSz.height,
             rotation: 0,
             fitMode,
             overlays: [],
-            thumbUrl: makeImagePageThumbUrl(src, orig.width, orig.height, fitMode),
+            thumbUrl: makeImagePageThumbUrl(src, targetSz.width, targetSz.height, fitMode),
             selected: orig.selected
           };
-          if (peStatus) peStatus.textContent = `تم استبدال الصفحة ${targetIdx + 1} بالصورة مع الحفاظ على أبعادها ✓`;
+          if (peStatus) peStatus.textContent = `تم استبدال الصفحة ${targetIdx + 1} بالصورة ✓`;
           renderPeGrid();
         } catch (_) {
           notify('تعذر استبدال الصفحة بهذه الصورة');
