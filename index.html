@@ -1140,6 +1140,31 @@
       border-color: rgba(148, 163, 184, 0.32) !important;
       background: #0f172a !important;
     }
+    /* Touch-friendly canvas & crop handles for Scan/Crop/Draw tools */
+    #converterStudioModal .studio-touch-canvas {
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #converterStudioModal .studio-crop-handle {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #4f46e5;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.45);
+      touch-action: none;
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+    }
+    #converterStudioModal .studio-crop-box {
+      position: absolute;
+      border: 2px solid #4f46e5;
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.52);
+      touch-action: none;
+      pointer-events: auto;
+    }
     /* ===== Converter Studio Text-Color-Only Contrast Fix (Light + Dark, OS-safe) ===== */
     /* Tabs: light bg -> deep dark indigo/slate bold text; dark bg -> crisp pure white bold text */
     #converterStudioModal .studio-tab-btn {
@@ -19681,6 +19706,64 @@
           </div>
 
           <div id="sImg2ImgList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <!-- Collapsible OCR Tool (Arabic + English via lazy-loaded tesseract.js) -->
+          <div class="studio-panel rounded-2xl border border-indigo-200 bg-indigo-50/40 p-3.5 sm:p-4 space-y-3">
+            <button id="sOcrToggleBtn" type="button" class="w-full flex items-center justify-between gap-2 text-right cursor-pointer">
+              <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <span class="text-xs sm:text-sm font-black studio-heading text-indigo-900">📝 استخراج نص من صورة (OCR)</span>
+                <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200">عربي + إنكليزي · محلي</span>
+              </div>
+              <span id="sOcrToggleArrow" class="text-xs font-black text-indigo-700 dark:text-indigo-300 shrink-0">عرض ▾</span>
+            </button>
+            <div id="sOcrBody" class="hidden space-y-3 pt-2 border-t border-indigo-200/70 dark:border-indigo-500/25">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
+                <div>
+                  <label for="sOcrSourceSelect" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1">مصدر الصورة</label>
+                  <select id="sOcrSourceSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                    <option value="">اختر صورة من جهازك...</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="sOcrLangSelect" class="block text-xs font-extrabold studio-heading text-slate-700 mb-1">لغة النص</label>
+                  <select id="sOcrLangSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                    <option value="ara+eng" selected>العربية + الإنكليزية (ara+eng)</option>
+                    <option value="ara">العربية فقط (ara)</option>
+                    <option value="eng">الإنكليزية فقط (eng)</option>
+                  </select>
+                </div>
+                <label class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-indigo-300 dark:border-indigo-500/40 text-xs font-extrabold text-center text-indigo-800 dark:text-indigo-200 cursor-pointer block">
+                  <input id="sOcrFileInput" type="file" accept="image/*,.jpg,.jpeg,.jfif,.png,.webp,.bmp,.tif,.tiff,.heic,.heif" class="hidden" />
+                  <span id="sOcrFileLabel">رفع صورة للقراءة</span>
+                </label>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="sOcrRunBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs font-extrabold cursor-pointer disabled:opacity-50">استخراج النص الآن</button>
+                  <button id="sOcrCancelBtn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">إلغاء</button>
+                </div>
+                <span class="text-[11px] font-bold studio-muted text-slate-500">أفضل دقة للخط المطبوع</span>
+              </div>
+              <div id="sOcrProgWrap" class="hidden space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-[11px] font-bold studio-muted text-slate-600">
+                  <span id="sOcrStatusText">جارٍ التجهيز...</span>
+                  <span id="sOcrProgPct" class="tabular-nums font-black">0%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                  <div id="sOcrProgBar" class="h-full bg-gradient-to-l from-indigo-600 via-violet-500 to-sky-500 transition-all duration-150" style="width: 0%;"></div>
+                </div>
+              </div>
+              <div id="sOcrResultWrap" class="hidden space-y-2">
+                <label for="sOcrOutputText" class="block text-xs font-extrabold studio-heading text-slate-700">النص المستخرج (قابل للتعديل)</label>
+                <textarea id="sOcrOutputText" rows="6" dir="auto" class="w-full p-3 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold leading-relaxed text-slate-900 resize-y focus:border-indigo-600 focus:outline-none"></textarea>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="sOcrCopyBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">نسخ النص</button>
+                  <button id="sOcrSendToPdfBtn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">إرسال إلى نص ← PDF عربي</button>
+                  <button id="sOcrClearBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-200 border border-rose-200 dark:border-rose-500/30 text-xs font-extrabold cursor-pointer">مسح</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- TAB 2: صور ← PDF -->
@@ -19910,6 +19993,7 @@
 
             <div class="flex flex-wrap items-center gap-2">
               <button id="sPdfEditAddImgBtn" type="button" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold cursor-pointer">+ إضافة صورة</button>
+              <button id="sPdfEditDrawBtn" type="button" disabled class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold disabled:opacity-40 cursor-pointer">رسم / توقيع</button>
               <button id="sPdfEditSwapBtn" type="button" disabled class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold disabled:opacity-40 cursor-pointer">تبديل صفحة بصفحة ⇄</button>
               <button id="sPdfEditMergeBtn" type="button" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold cursor-pointer">دمج PDF آخر</button>
               <button id="sPdfEditSelectAllBtn" type="button" disabled class="studio-chip-btn px-3 py-2 rounded-xl text-xs font-extrabold disabled:opacity-40 cursor-pointer">تحديد الكل</button>
@@ -19923,6 +20007,15 @@
                   <span aria-hidden="true">▾</span>
                 </button>
                 <div id="sPdfEditExtrasMenu" class="studio-extras-menu hidden absolute left-0 sm:right-0 sm:left-auto top-full mt-2 w-60 rounded-2xl p-1.5 z-40 space-y-0.5">
+                  <button type="button" id="sPdfExtraSplitBtn" class="studio-extras-item w-full text-right px-3 py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-between gap-2 cursor-pointer transition-colors">
+                    <span>تقسيم PDF بالنطاق</span>
+                    <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-300">ZIP / منفرد</span>
+                  </button>
+                  <button type="button" id="sPdfExtraCropBtn" class="studio-extras-item w-full text-right px-3 py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-between gap-2 cursor-pointer transition-colors">
+                    <span>قص هوامش PDF</span>
+                    <span class="text-[10px] font-bold text-sky-600 dark:text-sky-300">بدون فقدان</span>
+                  </button>
+                  <div class="my-1 border-t border-slate-200 dark:border-slate-700/80"></div>
                   <button type="button" id="sPdfExtraPageNumsBtn" class="studio-extras-item w-full text-right px-3 py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-between gap-2 cursor-pointer transition-colors">
                     <span>ترقيم الصفحات تلقائياً</span>
                     <span id="sPdfExtraPageNumsState" class="text-[10px] font-bold studio-muted text-slate-400">إعداد</span>
@@ -20559,6 +20652,208 @@
         <div id="studioPreviewStage" class="studio-preview-stage flex-1 overflow-auto p-3 sm:p-5 flex items-center justify-center"></div>
       </div>
     </div>
+
+    <!-- Inline Sub-Modal: Image Scan & Enhance + Rotate + Touch Crop -->
+    <div id="studioImgScanOverlay" class="hidden fixed inset-0 z-[122] bg-slate-950/78 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+      <div class="studio-submodal-card rounded-3xl bg-white border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[93vh] flex flex-col overflow-hidden" dir="rtl">
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 shrink-0">
+          <div class="min-w-0">
+            <h4 id="studioImgScanTitle" class="text-sm sm:text-base font-black studio-heading text-slate-900 truncate">سكانر وتوضيح الورقة + قص وتدوير</h4>
+            <p class="text-[11px] font-bold studio-muted text-slate-500">اسحب زوايا الإطار للقص باللمس أو الماوس، واختر فلتر التوضيح</p>
+          </div>
+          <button id="studioImgScanCloseBtn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black cursor-pointer shrink-0">×</button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3">
+          <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-100/80 p-2 sm:p-3 flex items-center justify-center overflow-hidden min-h-[220px]">
+            <div id="studioImgScanStage" class="relative inline-block overflow-hidden rounded-xl bg-white shadow-sm select-none">
+              <canvas id="studioImgScanCanvas" class="block max-w-full max-h-[48vh]"></canvas>
+              <div id="studioImgCropBox" class="studio-crop-box">
+                <div data-crop-corner="tl" class="studio-crop-handle" style="top:0%;left:0%;cursor:nwse-resize;"></div>
+                <div data-crop-corner="tr" class="studio-crop-handle" style="top:0%;left:100%;cursor:nesw-resize;"></div>
+                <div data-crop-corner="bl" class="studio-crop-handle" style="top:100%;left:0%;cursor:nesw-resize;"></div>
+                <div data-crop-corner="br" class="studio-crop-handle" style="top:100%;left:100%;cursor:nwse-resize;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="studioImgRotLeftBtn" type="button" class="studio-chip-btn px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer">↺ تدوير يسار 90°</button>
+              <button id="studioImgRotRightBtn" type="button" class="studio-chip-btn px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer">↻ تدوير يمين 90°</button>
+              <button id="studioImgCropResetBtn" type="button" class="studio-chip-btn px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer">إعادة ضبط القص</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-xs font-extrabold studio-heading text-slate-700">فلتر توضيح الورقة</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button type="button" data-scan-filter="none" class="studio-scan-filter-btn px-3 py-2.5 rounded-xl border text-xs font-extrabold cursor-pointer transition-all">أصلي</button>
+              <button type="button" data-scan-filter="scan_bw" class="studio-scan-filter-btn px-3 py-2.5 rounded-xl border text-xs font-extrabold cursor-pointer transition-all">سكانر أبيض وأسود واضح</button>
+              <button type="button" data-scan-filter="enhance" class="studio-scan-filter-btn px-3 py-2.5 rounded-xl border text-xs font-extrabold cursor-pointer transition-all">تحسين الإضاءة واللون</button>
+            </div>
+          </div>
+        </div>
+        <div class="px-4 py-3 border-t border-slate-200 dark:border-slate-700 flex items-center justify-end gap-2 shrink-0">
+          <button id="studioImgScanCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">إلغاء</button>
+          <button id="studioImgScanApplyBtn" type="button" class="px-5 py-2 rounded-xl bg-gradient-to-l from-indigo-600 to-emerald-600 hover:from-indigo-700 hover:to-emerald-700 text-white text-xs font-extrabold cursor-pointer">حفظ التعديلات</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inline Sub-Modal: Split PDF by Ranges or Chunk Size -->
+    <div id="studioSplitOverlay" class="hidden fixed inset-0 z-[118] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3">
+      <div class="studio-submodal-card rounded-3xl bg-white border border-slate-200 shadow-2xl max-w-md w-full p-5 space-y-4" dir="rtl">
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-sm sm:text-base font-black studio-heading text-slate-900">تقسيم ملف PDF بالنطاق</h4>
+          <button id="studioSplitCloseBtn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black cursor-pointer">×</button>
+        </div>
+        <div id="studioSplitInfo" class="text-xs font-bold studio-muted text-slate-600"></div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="studioSplitModeRangeBtn" class="px-3 py-2.5 rounded-xl border text-xs font-extrabold cursor-pointer transition-all">تقسيم بالنطاق</button>
+          <button type="button" id="studioSplitModeEveryBtn" class="px-3 py-2.5 rounded-xl border text-xs font-extrabold cursor-pointer transition-all">كل N صفحات في ملف</button>
+        </div>
+        <div id="studioSplitRangeWrap" class="space-y-1.5">
+          <label for="studioSplitRangeInput" class="block text-xs font-extrabold studio-heading text-slate-700">أدخل النطاقات (مثال: 1-5, 10-25 أو 1-3، 4، 5-8)</label>
+          <input id="studioSplitRangeInput" type="text" placeholder="1-5, 6-10" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-center text-slate-900 focus:border-indigo-600 focus:outline-none" />
+          <p class="text-[10.5px] font-semibold studio-muted text-slate-500">يدعم الفواصل العربية والإنكليزية والأرقام (٠-٩ / 0-9).</p>
+        </div>
+        <div id="studioSplitEveryWrap" class="hidden space-y-1.5">
+          <label for="studioSplitEveryInput" class="block text-xs font-extrabold studio-heading text-slate-700">عدد الصفحات في كل ملف</label>
+          <input id="studioSplitEveryInput" type="text" inputmode="numeric" value="10" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-black text-center text-slate-900 focus:border-indigo-600 focus:outline-none" />
+        </div>
+        <div id="studioSplitPreview" class="text-xs font-extrabold rounded-xl px-3.5 py-2.5 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-500/30"></div>
+        <div id="studioSplitStatus" class="hidden text-xs font-bold studio-muted text-slate-600"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+          <button id="studioSplitZipBtn" type="button" class="py-2.5 px-4 rounded-xl bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-extrabold cursor-pointer disabled:opacity-50">تنزيل داخل ملف ZIP</button>
+          <button id="studioSplitIndivBtn" type="button" class="py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer disabled:opacity-50">تنزيل ملفات منفردة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inline Sub-Modal: Lossless Crop PDF Margins -->
+    <div id="studioCropPdfOverlay" class="hidden fixed inset-0 z-[119] bg-slate-950/78 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+      <div class="studio-submodal-card rounded-3xl bg-white border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[93vh] flex flex-col overflow-hidden" dir="rtl">
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 shrink-0">
+          <div class="min-w-0">
+            <h4 class="text-sm sm:text-base font-black studio-heading text-slate-900">قص هوامش PDF (بدون فقدان جودة النص)</h4>
+            <p class="text-[11px] font-bold studio-muted text-slate-500">يتم القص محلياً عبر CropBox / MediaBox داخل pdf-lib</p>
+          </div>
+          <button id="studioCropPdfCloseBtn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black cursor-pointer shrink-0">×</button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button id="studioCropPrevPageBtn" type="button" class="studio-chip-btn px-3 py-1.5 rounded-lg text-xs font-extrabold disabled:opacity-40 cursor-pointer">السابق</button>
+              <span id="studioCropPageLabel" class="text-xs font-black tabular-nums px-2">صفحة 1</span>
+              <button id="studioCropNextPageBtn" type="button" class="studio-chip-btn px-3 py-1.5 rounded-lg text-xs font-extrabold disabled:opacity-40 cursor-pointer">التالي</button>
+            </div>
+            <button id="studioCropResetBtn" type="button" class="studio-chip-btn px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer">إعادة الضبط (0%)</button>
+          </div>
+          <div class="studio-panel rounded-2xl border border-slate-200 bg-slate-100/80 p-3 flex items-center justify-center min-h-[210px]">
+            <div class="relative inline-block overflow-hidden rounded-lg bg-white shadow-sm">
+              <img id="studioCropPreviewImg" alt="معاينة قص الصفحة" class="block max-w-full max-h-[42vh] object-contain" />
+              <div id="studioCropShadeTop" class="absolute top-0 left-0 right-0 bg-rose-500/35 border-b-2 border-dashed border-rose-600 pointer-events-none"></div>
+              <div id="studioCropShadeBottom" class="absolute bottom-0 left-0 right-0 bg-rose-500/35 border-t-2 border-dashed border-rose-600 pointer-events-none"></div>
+              <div id="studioCropShadeLeft" class="absolute left-0 bg-rose-500/35 border-r-2 border-dashed border-rose-600 pointer-events-none"></div>
+              <div id="studioCropShadeRight" class="absolute right-0 bg-rose-500/35 border-l-2 border-dashed border-rose-600 pointer-events-none"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                <label for="studioCropTop">أعلى</label>
+                <span id="studioCropTopVal" class="tabular-nums text-indigo-600 dark:text-indigo-300">0%</span>
+              </div>
+              <input id="studioCropTop" type="range" min="0" max="42" step="1" value="0" class="w-full accent-indigo-600" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                <label for="studioCropBottom">أسفل</label>
+                <span id="studioCropBottomVal" class="tabular-nums text-indigo-600 dark:text-indigo-300">0%</span>
+              </div>
+              <input id="studioCropBottom" type="range" min="0" max="42" step="1" value="0" class="w-full accent-indigo-600" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                <label for="studioCropRight">يمين</label>
+                <span id="studioCropRightVal" class="tabular-nums text-indigo-600 dark:text-indigo-300">0%</span>
+              </div>
+              <input id="studioCropRight" type="range" min="0" max="42" step="1" value="0" class="w-full accent-indigo-600" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                <label for="studioCropLeft">يسار</label>
+                <span id="studioCropLeftVal" class="tabular-nums text-indigo-600 dark:text-indigo-300">0%</span>
+              </div>
+              <input id="studioCropLeft" type="range" min="0" max="42" step="1" value="0" class="w-full accent-indigo-600" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-extrabold">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="studioCropScope" value="current" checked class="w-4 h-4 accent-indigo-600" />
+              <span>الصفحة الحالية فقط</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="studioCropScope" value="all" class="w-4 h-4 accent-indigo-600" />
+              <span>جميع الصفحات</span>
+            </label>
+          </div>
+        </div>
+        <div class="px-4 py-3 border-t border-slate-200 dark:border-slate-700 flex items-center justify-end gap-2 shrink-0">
+          <button id="studioCropPdfCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">إلغاء</button>
+          <button id="studioCropPdfApplyBtn" type="button" class="px-5 py-2 rounded-xl bg-gradient-to-l from-indigo-600 to-sky-600 hover:from-indigo-700 hover:to-sky-700 text-white text-xs font-extrabold cursor-pointer">تطبيق القص</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inline Sub-Modal: Draw / Highlight / Sign over PDF Page -->
+    <div id="studioDrawOverlay" class="hidden fixed inset-0 z-[123] bg-slate-950/82 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+      <div class="studio-submodal-card rounded-3xl bg-white border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[94vh] flex flex-col overflow-hidden" dir="rtl">
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 shrink-0">
+          <div class="min-w-0">
+            <h4 id="studioDrawTitle" class="text-sm sm:text-base font-black studio-heading text-slate-900 truncate">رسم حر وتظليل وتوقيع فوق الصفحة</h4>
+            <p class="text-[11px] font-bold studio-muted text-slate-500">ارسم أو وقّع باللمس أو الماوس، ثم اضغط «تثبيت على الصفحة»</p>
+          </div>
+          <button id="studioDrawCloseBtn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black cursor-pointer shrink-0">×</button>
+        </div>
+        <div class="px-3 sm:px-4 py-2.5 border-b border-slate-200 dark:border-slate-700 studio-panel bg-slate-50 space-y-2 shrink-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="studioDrawPrevPageBtn" class="studio-chip-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold disabled:opacity-40 cursor-pointer">السابق</button>
+              <span id="studioDrawPageLabel" class="text-xs font-black tabular-nums px-1.5">صفحة 1</span>
+              <button type="button" id="studioDrawNextPageBtn" class="studio-chip-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold disabled:opacity-40 cursor-pointer">التالي</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="studioDrawUndoBtn" disabled class="studio-chip-btn px-3 py-1.5 rounded-lg text-xs font-extrabold disabled:opacity-40 cursor-pointer">↶ تراجع</button>
+              <button type="button" id="studioDrawClearBtn" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-200 border border-rose-200 dark:border-rose-500/30 text-xs font-extrabold cursor-pointer">مسح الكل</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-draw-tool="pen" class="studio-draw-tool-btn px-3 py-1.5 rounded-xl border text-xs font-extrabold cursor-pointer">قلم رسم حر</button>
+            <button type="button" data-draw-tool="hl" class="studio-draw-tool-btn px-3 py-1.5 rounded-xl border text-xs font-extrabold cursor-pointer">قلم تظليل شفاف</button>
+            <div id="studioDrawColorsWrap" class="flex items-center gap-1.5"></div>
+            <div class="flex items-center gap-2 mr-auto">
+              <label for="studioDrawSize" class="text-[11px] font-extrabold">حجم الخط</label>
+              <input id="studioDrawSize" type="range" min="2" max="28" step="1" value="4" class="w-20 sm:w-24 accent-indigo-600" />
+              <span id="studioDrawSizeVal" class="text-[11px] font-black tabular-nums w-6 text-center">4</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex-1 overflow-auto p-3 flex items-center justify-center studio-panel bg-slate-100/80">
+          <div id="studioDrawStage" class="relative inline-block bg-white shadow-md rounded-lg overflow-hidden select-none">
+            <canvas id="studioDrawBaseCanvas" class="block max-w-full max-h-[54vh]"></canvas>
+            <canvas id="studioDrawInkCanvas" class="studio-touch-canvas absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+          </div>
+        </div>
+        <div class="px-4 py-3 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 shrink-0">
+          <span id="studioDrawStatus" class="text-[11px] font-bold studio-muted text-slate-500"></span>
+          <div class="flex items-center gap-2">
+            <button id="studioDrawCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">إلغاء</button>
+            <button id="studioDrawApplyBtn" type="button" class="px-5 py-2 rounded-xl bg-gradient-to-l from-indigo-600 to-emerald-600 hover:from-indigo-700 hover:to-emerald-700 text-white text-xs font-extrabold cursor-pointer">تثبيت على الصفحة</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ===== محرك استوديو التحويل (100% داخل المتصفح) ===== -->
@@ -20602,6 +20897,7 @@
     const ensurePdfLib = () => loadScriptOnce('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js', () => Boolean(window.PDFLib && window.PDFLib.PDFDocument));
     const ensureHeic2Any = () => loadScriptOnce('https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js', () => typeof window.heic2any === 'function');
     const ensureUtif = () => loadScriptOnce('https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.min.js', () => Boolean(window.UTIF && window.UTIF.decode));
+    const ensureTesseract = () => loadScriptOnce('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js', () => Boolean(window.Tesseract && typeof window.Tesseract.createWorker === 'function'));
 
     function isInApp() {
       if (typeof tcIsInAppBrowser === 'function') return tcIsInAppBrowser();
@@ -21810,23 +22106,46 @@
         card.append(thumbWrap, info);
         const acts = document.createElement('div');
         acts.className = 'flex flex-col gap-1 shrink-0';
+        const quickRow = document.createElement('div');
+        quickRow.className = 'flex items-center gap-1';
+        const rotLBtn = document.createElement('button');
+        rotLBtn.type = 'button'; rotLBtn.title = 'تدوير يسار 90°'; rotLBtn.setAttribute('aria-label', 'تدوير يسار 90°');
+        rotLBtn.className = 'px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-black cursor-pointer';
+        rotLBtn.textContent = '↺';
+        rotLBtn.addEventListener('click', () => quickRotateListImage('i2i', idx, -90));
+        const rotRBtn = document.createElement('button');
+        rotRBtn.type = 'button'; rotRBtn.title = 'تدوير يمين 90°'; rotRBtn.setAttribute('aria-label', 'تدوير يمين 90°');
+        rotRBtn.className = 'px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-black cursor-pointer';
+        rotRBtn.textContent = '↻';
+        rotRBtn.addEventListener('click', () => quickRotateListImage('i2i', idx, 90));
+        const scanBtn = document.createElement('button');
+        scanBtn.type = 'button'; scanBtn.title = 'سكانر وتوضيح وقص';
+        scanBtn.className = 'px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-500/30 text-[10px] font-extrabold cursor-pointer whitespace-nowrap';
+        scanBtn.textContent = 'سكانر / قص';
+        scanBtn.addEventListener('click', () => openImgScanEditor('i2i', idx));
+        quickRow.append(rotLBtn, rotRBtn, scanBtn);
+        acts.appendChild(quickRow);
+        const btnRow2 = document.createElement('div');
+        btnRow2.className = 'flex items-center gap-1';
         const prvBtn = document.createElement('button');
         prvBtn.type = 'button';
-        prvBtn.className = 'px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-200 border border-sky-200 dark:border-sky-500/30 text-[10.5px] font-extrabold cursor-pointer whitespace-nowrap';
+        prvBtn.className = 'flex-1 px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-200 border border-sky-200 dark:border-sky-500/30 text-[10.5px] font-extrabold cursor-pointer whitespace-nowrap';
         prvBtn.textContent = 'معاينة كاملة';
         prvBtn.addEventListener('click', openThisPreview);
-        acts.appendChild(prvBtn);
+        btnRow2.appendChild(prvBtn);
         if (entry.blob) {
           const dlBtn = document.createElement('button');
           dlBtn.type = 'button';
           dlBtn.className = 'px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[10.5px] font-extrabold cursor-pointer whitespace-nowrap';
           dlBtn.textContent = 'تنزيل';
           dlBtn.addEventListener('click', () => downloadBlobSafe(entry.blob, entry.outName));
-          acts.appendChild(dlBtn);
+          btnRow2.appendChild(dlBtn);
         }
+        acts.appendChild(btnRow2);
         card.appendChild(acts);
         i2iList.appendChild(card);
       });
+      if (typeof syncOcrSourceOptions === 'function') syncOcrSourceOptions();
     }
 
     function handleI2IPicked(fileList, replaceMode) {
@@ -22076,7 +22395,22 @@
         metaEl.textContent = `صفحة ${idx + 1} · ${fmtBytes(file.size)}`;
         info.append(nameEl, metaEl);
         const actions = document.createElement('div');
-        actions.className = 'flex items-center gap-1 shrink-0';
+        actions.className = 'flex flex-wrap items-center justify-end gap-1 shrink-0';
+        const rotLBtn = document.createElement('button');
+        rotLBtn.type = 'button'; rotLBtn.title = 'تدوير يسار 90°'; rotLBtn.setAttribute('aria-label', 'تدوير يسار 90°');
+        rotLBtn.className = 'px-2 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black cursor-pointer';
+        rotLBtn.textContent = '↺';
+        rotLBtn.addEventListener('click', () => quickRotateListImage('i2p', idx, -90));
+        const rotRBtn = document.createElement('button');
+        rotRBtn.type = 'button'; rotRBtn.title = 'تدوير يمين 90°'; rotRBtn.setAttribute('aria-label', 'تدوير يمين 90°');
+        rotRBtn.className = 'px-2 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black cursor-pointer';
+        rotRBtn.textContent = '↻';
+        rotRBtn.addEventListener('click', () => quickRotateListImage('i2p', idx, 90));
+        const scanBtn = document.createElement('button');
+        scanBtn.type = 'button'; scanBtn.title = 'سكانر وتوضيح وقص';
+        scanBtn.className = 'px-2 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-500/30 text-[10.5px] font-extrabold cursor-pointer whitespace-nowrap';
+        scanBtn.textContent = 'سكانر / قص';
+        scanBtn.addEventListener('click', () => openImgScanEditor('i2p', idx));
         const prvBtn = document.createElement('button');
         prvBtn.type = 'button'; prvBtn.title = 'معاينة كاملة';
         prvBtn.className = 'px-2 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-200 border border-sky-200 dark:border-sky-500/30 text-[10.5px] font-extrabold cursor-pointer whitespace-nowrap';
@@ -22092,7 +22426,7 @@
         downBtn.className = 'px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black disabled:opacity-35 cursor-pointer';
         downBtn.textContent = '↓';
         downBtn.addEventListener('click', () => { const t = i2pFiles[idx + 1]; i2pFiles[idx + 1] = i2pFiles[idx]; i2pFiles[idx] = t; renderI2PList(); });
-        actions.append(prvBtn, upBtn, downBtn);
+        actions.append(rotLBtn, rotRBtn, scanBtn, prvBtn, upBtn, downBtn);
         row.append(badge, thumbWrap, info, actions);
         i2pList.appendChild(row);
       });
@@ -22556,6 +22890,7 @@
     const peUndoBtn = document.getElementById('sPdfEditUndoBtn');
     const peRedoBtn = document.getElementById('sPdfEditRedoBtn');
     const peAddImgBtn = document.getElementById('sPdfEditAddImgBtn');
+    const peDrawBtn = document.getElementById('sPdfEditDrawBtn');
     const peSwapBtn = document.getElementById('sPdfEditSwapBtn');
     const peMergeBtn = document.getElementById('sPdfEditMergeBtn');
     const peSelectAllBtn = document.getElementById('sPdfEditSelectAllBtn');
@@ -22661,6 +22996,7 @@
         height: p.height,
         rotation: p.rotation,
         fitMode: normalizeStudioImgFitMode(p.fitMode),
+        cropMargins: p.cropMargins ? Object.assign({}, p.cropMargins) : null,
         overlays: Array.isArray(p.overlays) ? p.overlays.map(o => Object.assign({}, o)) : [],
         thumbUrl: p.thumbUrl,
         selected: Boolean(p.selected)
@@ -22710,6 +23046,7 @@
       if (peUndoBtn) peUndoBtn.disabled = peUndoStack.length === 0;
       if (peRedoBtn) peRedoBtn.disabled = peRedoStack.length === 0;
       if (peSwapBtn) peSwapBtn.disabled = total < 2;
+      if (peDrawBtn) peDrawBtn.disabled = total === 0;
       if (peSelectAllBtn) {
         peSelectAllBtn.disabled = total === 0;
         peSelectAllBtn.textContent = (total > 0 && selCount === total) ? 'إلغاء التحديد' : 'تحديد الكل';
@@ -22778,7 +23115,11 @@
 
       const dimSpan = document.createElement('span');
       dimSpan.className = 'text-[9.5px] font-bold studio-muted text-slate-400';
-      dimSpan.textContent = p.overlays && p.overlays.length ? '+صورة' : (p.rotation ? `${p.rotation}°` : '');
+      const tags = [];
+      if (p.cropMargins) tags.push('مقصوص');
+      if (p.overlays && p.overlays.length) tags.push('+رسم/صورة');
+      else if (p.rotation) tags.push(`${p.rotation}°`);
+      dimSpan.textContent = tags.join(' · ');
       top.append(chkLbl, dimSpan);
 
       const thumbWrap = document.createElement('div');
@@ -22860,15 +23201,14 @@
         })
       );
 
-      const previewBtn = mkMiniBtn(
-        'معاينة',
-        'معاينة الصفحة كاملة مع التكبير والتنقل',
-        'w-full bg-sky-50 hover:bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-200 border border-sky-200 dark:border-sky-500/30',
-        false,
-        () => openPePageFullPreview(p, idx + 1)
+      const previewRow = document.createElement('div');
+      previewRow.className = 'grid grid-cols-2 gap-1';
+      previewRow.append(
+        mkMiniBtn('معاينة', 'معاينة الصفحة كاملة مع التكبير والتنقل', 'bg-sky-50 hover:bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-200 border border-sky-200 dark:border-sky-500/30', false, () => openPePageFullPreview(p, idx + 1)),
+        mkMiniBtn('رسم / توقيع', 'رسم حر أو تظليل أو توقيع فوق هذه الصفحة', 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-500/30', false, () => openDrawEditor(idx))
       );
 
-      card.append(top, thumbWrap, actRow1, actRow2, actRow3, previewBtn);
+      card.append(top, thumbWrap, actRow1, actRow2, actRow3, previewRow);
       return card;
     }
 
@@ -23285,7 +23625,27 @@
           if (p.rotation) outPage.setRotation(degrees(p.rotation % 360));
         }
 
-        const curSz = outPage.getSize();
+        // Apply lossless margin crop via setCropBox / setMediaBox when requested
+        let activeBox = null;
+        if (p.cropMargins && (p.cropMargins.top > 0 || p.cropMargins.bottom > 0 || p.cropMargins.left > 0 || p.cropMargins.right > 0)) {
+          const m = p.cropMargins;
+          const rotDeg = ((outPage.getRotation().angle || 0) % 360 + 360) % 360;
+          let rT = m.top || 0, rB = m.bottom || 0, rL = m.left || 0, rR = m.right || 0;
+          if (rotDeg === 90) { rT = m.left || 0; rB = m.right || 0; rL = m.bottom || 0; rR = m.top || 0; }
+          else if (rotDeg === 180) { rT = m.bottom || 0; rB = m.top || 0; rL = m.right || 0; rR = m.left || 0; }
+          else if (rotDeg === 270) { rT = m.right || 0; rB = m.left || 0; rL = m.top || 0; rR = m.bottom || 0; }
+          const rawBox = (typeof outPage.getCropBox === 'function' ? outPage.getCropBox() : null) || outPage.getMediaBox();
+          const cx = rawBox.x + rawBox.width * rL;
+          const cy = rawBox.y + rawBox.height * rB;
+          const cw = Math.max(24, rawBox.width * Math.max(0.15, 1 - rL - rR));
+          const ch = Math.max(24, rawBox.height * Math.max(0.15, 1 - rT - rB));
+          if (typeof outPage.setCropBox === 'function') outPage.setCropBox(cx, cy, cw, ch);
+          if (typeof outPage.setMediaBox === 'function') outPage.setMediaBox(cx, cy, cw, ch);
+          activeBox = { x: cx, y: cy, width: cw, height: ch };
+        }
+        const curSz = activeBox ? { width: activeBox.width, height: activeBox.height } : outPage.getSize();
+        const boxOffX = activeBox ? activeBox.x : 0;
+        const boxOffY = activeBox ? activeBox.y : 0;
 
         // Positioned & translucent image overlays (exact inverted Y-axis for pdf-lib!)
         if (Array.isArray(p.overlays) && p.overlays.length) {
@@ -23298,8 +23658,8 @@
               const embeddedOv = ovSrc.mime === 'image/png' ? await outDoc.embedPng(bytes) : await outDoc.embedJpg(bytes);
               const pdfW = Math.max(10, ov.normW * curSz.width);
               const pdfH = Math.max(10, ov.normH * curSz.height);
-              const pdfX = ov.normX * curSz.width;
-              const pdfY = curSz.height - (ov.normY + ov.normH) * curSz.height; // invert Y axis
+              const pdfX = boxOffX + ov.normX * curSz.width;
+              const pdfY = boxOffY + curSz.height - (ov.normY + ov.normH) * curSz.height; // invert Y axis
               outPage.drawImage(embeddedOv, { x: pdfX, y: pdfY, width: pdfW, height: pdfH, opacity: opVal });
             } else {
               const embeddedOv = await embedImgForPage(ovSrc, curSz.width, curSz.height, ov.fitMode || 'contain');
@@ -24530,6 +24890,1069 @@
       }
     });
 
+    // =========================================================================
+    // 5 NEW 100%-LOCAL BROWSER TOOLS:
+    //  1) Image Scan & Enhance + Rotate 90° + Touch Crop (Tab 1 & Tab 2)
+    //  2) Split PDF by Range / Chunk Size (Tab 4 Extras)
+    //  3) Lossless Crop PDF Margins via setCropBox / setMediaBox (Tab 4 Extras)
+    //  4) Local Arabic+English OCR via lazy-loaded tesseract.js (Tab 1)
+    //  5) Freehand Draw / Highlight / Sign over PDF Page (Tab 4)
+    // =========================================================================
+
+    // ---- TOOL 1: Scan & Enhance + Rotate + Touch Crop ----
+    const scanOverlay = document.getElementById('studioImgScanOverlay');
+    const scanTitle = document.getElementById('studioImgScanTitle');
+    const scanCloseBtn = document.getElementById('studioImgScanCloseBtn');
+    const scanCancelBtn = document.getElementById('studioImgScanCancelBtn');
+    const scanApplyBtn = document.getElementById('studioImgScanApplyBtn');
+    const scanStage = document.getElementById('studioImgScanStage');
+    const scanCanvas = document.getElementById('studioImgScanCanvas');
+    const scanCropBox = document.getElementById('studioImgCropBox');
+    const scanRotLeftBtn = document.getElementById('studioImgRotLeftBtn');
+    const scanRotRightBtn = document.getElementById('studioImgRotRightBtn');
+    const scanCropResetBtn = document.getElementById('studioImgCropResetBtn');
+    const scanFilterBtns = Array.from(document.querySelectorAll('.studio-scan-filter-btn'));
+    let scanState = null; // { targetList: 'i2i'|'i2p', idx, origFile, baseCanvas, rotation, filter, crop: {x,y,w,h} }
+
+    function canvasToFileSafe(canvas, origName, preferPng) {
+      return new Promise((resolve, reject) => {
+        const mime = preferPng ? 'image/png' : 'image/jpeg';
+        const ext = preferPng ? 'png' : 'jpg';
+        const cleanBase = String(origName || 'image').replace(/\.[^.]+$/, '');
+        canvas.toBlob((blob) => {
+          if (!blob) { reject(new Error('toBlob failed')); return; }
+          try {
+            resolve(new File([blob], `${cleanBase}.${ext}`, { type: mime, lastModified: Date.now() }));
+          } catch (_) {
+            blob.name = `${cleanBase}.${ext}`;
+            resolve(blob);
+          }
+        }, mime, preferPng ? undefined : 0.93);
+      });
+    }
+
+    function applyRotateToCanvas(srcCanvas, deg) {
+      const norm = ((deg % 360) + 360) % 360;
+      if (norm === 0) return srcCanvas;
+      const c = document.createElement('canvas');
+      if (norm === 90 || norm === 270) {
+        c.width = srcCanvas.height;
+        c.height = srcCanvas.width;
+      } else {
+        c.width = srcCanvas.width;
+        c.height = srcCanvas.height;
+      }
+      const ctx = c.getContext('2d');
+      ctx.save();
+      ctx.translate(c.width / 2, c.height / 2);
+      ctx.rotate((norm * Math.PI) / 180);
+      ctx.drawImage(srcCanvas, -srcCanvas.width / 2, -srcCanvas.height / 2);
+      ctx.restore();
+      return c;
+    }
+
+    function applyDocumentScanFilter(canvas, filterMode) {
+      if (!filterMode || filterMode === 'none') return;
+      const w = canvas.width;
+      const h = canvas.height;
+      if (!w || !h) return;
+      const ctx = canvas.getContext('2d');
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+      const total = w * h;
+
+      if (filterMode === 'scan_bw') {
+        // Fast integral-image adaptive threshold to eliminate shadows & sharpen printed/handwritten text
+        const gray = new Uint8Array(total);
+        for (let i = 0, p = 0; i < total; i++, p += 4) {
+          gray[i] = Math.round(d[p] * 0.299 + d[p + 1] * 0.587 + d[p + 2] * 0.114);
+        }
+        const intW = w + 1;
+        const integral = new Uint32Array(intW * (h + 1));
+        for (let y = 1; y <= h; y++) {
+          let rowSum = 0;
+          const rowOff = y * intW;
+          const prevOff = (y - 1) * intW;
+          const gOff = (y - 1) * w;
+          for (let x = 1; x <= w; x++) {
+            rowSum += gray[gOff + x - 1];
+            integral[rowOff + x] = integral[prevOff + x] + rowSum;
+          }
+        }
+        const radius = Math.max(10, Math.min(28, Math.round(Math.min(w, h) / 28)));
+        const bias = 13;
+        for (let y = 0; y < h; y++) {
+          const y0 = Math.max(0, y - radius);
+          const y1 = Math.min(h - 1, y + radius);
+          const r0 = y0 * intW;
+          const r1 = (y1 + 1) * intW;
+          for (let x = 0; x < w; x++) {
+            const x0 = Math.max(0, x - radius);
+            const x1 = Math.min(w - 1, x + radius);
+            const count = (x1 - x0 + 1) * (y1 - y0 + 1);
+            const sum = integral[r1 + x1 + 1] - integral[r0 + x1 + 1] - integral[r1 + x0] + integral[r0 + x0];
+            const mean = sum / count;
+            const gVal = gray[y * w + x];
+            // Soft crisp curve: pure white background, deep dark ink
+            let out;
+            const diff = gVal - (mean - bias);
+            if (diff < -18) out = 18;
+            else if (diff > 6) out = 255;
+            else out = Math.max(18, Math.min(255, Math.round(((diff + 18) / 24) * 237 + 18)));
+            const p = (y * w + x) * 4;
+            d[p] = out; d[p + 1] = out; d[p + 2] = out;
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      } else if (filterMode === 'enhance') {
+        // Adaptive brightness/contrast stretch using luminance histogram (2% - 98%) + gentle saturation lift
+        const hist = new Uint32Array(256);
+        for (let i = 0; i < d.length; i += 4) {
+          const lum = Math.min(255, Math.max(0, Math.round(d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114)));
+          hist[lum]++;
+        }
+        let low = 0, high = 255, acc = 0;
+        const lowCut = total * 0.02;
+        const highCut = total * 0.98;
+        for (let v = 0; v < 256; v++) {
+          acc += hist[v];
+          if (acc >= lowCut) { low = v; break; }
+        }
+        acc = 0;
+        for (let v = 0; v < 256; v++) {
+          acc += hist[v];
+          if (acc >= highCut) { high = v; break; }
+        }
+        const span = Math.max(30, high - low);
+        const factor = 255 / span;
+        for (let i = 0; i < d.length; i += 4) {
+          let r = (d[i] - low) * factor;
+          let g = (d[i + 1] - low) * factor;
+          let b = (d[i + 2] - low) * factor;
+          // Gentle brightness lift & saturation boost
+          const lum = r * 0.299 + g * 0.587 + b * 0.114;
+          r = (lum + (r - lum) * 1.12) * 1.04 + 6;
+          g = (lum + (g - lum) * 1.12) * 1.04 + 6;
+          b = (lum + (b - lum) * 1.12) * 1.04 + 6;
+          d[i] = Math.max(0, Math.min(255, Math.round(r)));
+          d[i + 1] = Math.max(0, Math.min(255, Math.round(g)));
+          d[i + 2] = Math.max(0, Math.min(255, Math.round(b)));
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+    }
+
+    async function quickRotateListImage(targetList, idx, deltaDeg) {
+      try {
+        const list = targetList === 'i2i' ? i2iFiles : i2pFiles;
+        const file = list[idx];
+        if (!file) return;
+        const c = await decodeFileToCanvas(file);
+        const rot = applyRotateToCanvas(c, deltaDeg);
+        const isPng = /png/i.test(file.type || file.name);
+        const newFile = await canvasToFileSafe(rot, file.name, isPng);
+        list[idx] = newFile;
+        if (targetList === 'i2i') {
+          i2iResults = [];
+          renderI2IList();
+          if (i2iStatus) i2iStatus.textContent = 'تم تدوير الصورة وحفظها ✓';
+        } else {
+          renderI2PList();
+          if (i2pStatus) i2pStatus.textContent = 'تم تدوير الصورة وحفظها ✓';
+        }
+      } catch (_) {
+        notify('تعذر تدوير هذه الصورة');
+      }
+    }
+
+    function syncScanCropUi() {
+      if (!scanState || !scanCropBox) return;
+      const c = scanState.crop;
+      scanCropBox.style.left = `${(c.x * 100).toFixed(2)}%`;
+      scanCropBox.style.top = `${(c.y * 100).toFixed(2)}%`;
+      scanCropBox.style.width = `${(c.w * 100).toFixed(2)}%`;
+      scanCropBox.style.height = `${(c.h * 100).toFixed(2)}%`;
+    }
+
+    function syncScanFilterBtns() {
+      const active = scanState ? scanState.filter : 'none';
+      scanFilterBtns.forEach(btn => {
+        const isOn = btn.dataset.scanFilter === active;
+        btn.classList.toggle('bg-indigo-600', isOn);
+        btn.classList.toggle('text-white', isOn);
+        btn.classList.toggle('border-indigo-600', isOn);
+        btn.classList.toggle('bg-white', !isOn);
+        btn.classList.toggle('dark:bg-slate-800', !isOn);
+        btn.classList.toggle('text-slate-800', !isOn);
+        btn.classList.toggle('dark:text-slate-100', !isOn);
+        btn.classList.toggle('border-slate-300', !isOn);
+        btn.classList.toggle('dark:border-slate-600', !isOn);
+      });
+    }
+
+    function renderScanPreviewCanvas() {
+      if (!scanState || !scanCanvas) return;
+      const rotated = applyRotateToCanvas(scanState.baseCanvas, scanState.rotation);
+      const maxPrev = 900;
+      const scale = Math.min(1, maxPrev / Math.max(rotated.width, rotated.height));
+      const pw = Math.max(1, Math.round(rotated.width * scale));
+      const ph = Math.max(1, Math.round(rotated.height * scale));
+      scanCanvas.width = pw;
+      scanCanvas.height = ph;
+      const ctx = scanCanvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, pw, ph);
+      ctx.drawImage(rotated, 0, 0, pw, ph);
+      applyDocumentScanFilter(scanCanvas, scanState.filter);
+      syncScanCropUi();
+      syncScanFilterBtns();
+    }
+
+    async function openImgScanEditor(targetList, idx) {
+      const list = targetList === 'i2i' ? i2iFiles : i2pFiles;
+      const file = list[idx];
+      if (!file || !scanOverlay) return;
+      try {
+        const baseCanvas = await decodeFileToCanvas(file);
+        scanState = {
+          targetList,
+          idx,
+          origFile: file,
+          baseCanvas,
+          rotation: 0,
+          filter: 'none',
+          crop: { x: 0, y: 0, w: 1, h: 1 }
+        };
+        if (scanTitle) scanTitle.textContent = `سكانر وقص: ${file.name}`;
+        scanOverlay.classList.remove('hidden');
+        renderScanPreviewCanvas();
+      } catch (_) {
+        notify('تعذر فتح الصورة في محرر السكانر');
+      }
+    }
+
+    function closeImgScanEditor() {
+      if (scanOverlay) scanOverlay.classList.add('hidden');
+      scanState = null;
+    }
+
+    if (scanCloseBtn) scanCloseBtn.addEventListener('click', closeImgScanEditor);
+    if (scanCancelBtn) scanCancelBtn.addEventListener('click', closeImgScanEditor);
+    if (scanRotLeftBtn) scanRotLeftBtn.addEventListener('click', () => {
+      if (!scanState) return;
+      scanState.rotation = (scanState.rotation - 90 + 360) % 360;
+      scanState.crop = { x: 0, y: 0, w: 1, h: 1 };
+      renderScanPreviewCanvas();
+    });
+    if (scanRotRightBtn) scanRotRightBtn.addEventListener('click', () => {
+      if (!scanState) return;
+      scanState.rotation = (scanState.rotation + 90) % 360;
+      scanState.crop = { x: 0, y: 0, w: 1, h: 1 };
+      renderScanPreviewCanvas();
+    });
+    if (scanCropResetBtn) scanCropResetBtn.addEventListener('click', () => {
+      if (!scanState) return;
+      scanState.crop = { x: 0, y: 0, w: 1, h: 1 };
+      syncScanCropUi();
+    });
+    scanFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!scanState) return;
+        scanState.filter = btn.dataset.scanFilter || 'none';
+        renderScanPreviewCanvas();
+      });
+    });
+
+    // Pointer-based touch crop drag (move + 4 corner handles)
+    let scanDrag = null;
+    if (scanCropBox) {
+      scanCropBox.addEventListener('pointerdown', (e) => {
+        if (!scanState || !scanStage) return;
+        const corner = e.target && e.target.dataset ? e.target.dataset.cropCorner : '';
+        e.preventDefault();
+        e.stopPropagation();
+        const rect = scanStage.getBoundingClientRect();
+        scanDrag = {
+          mode: corner || 'move',
+          startX: e.clientX,
+          startY: e.clientY,
+          rectW: rect.width || 1,
+          rectH: rect.height || 1,
+          orig: Object.assign({}, scanState.crop)
+        };
+        try { scanCropBox.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      scanCropBox.addEventListener('pointermove', (e) => {
+        if (!scanDrag || !scanState) return;
+        const dx = (e.clientX - scanDrag.startX) / scanDrag.rectW;
+        const dy = (e.clientY - scanDrag.startY) / scanDrag.rectH;
+        const o = scanDrag.orig;
+        const minSize = 0.08;
+        let { x, y, w, h } = o;
+        if (scanDrag.mode === 'move') {
+          x = Math.max(0, Math.min(1 - w, o.x + dx));
+          y = Math.max(0, Math.min(1 - h, o.y + dy));
+        } else {
+          let x1 = o.x, y1 = o.y, x2 = o.x + o.w, y2 = o.y + o.h;
+          if (scanDrag.mode.includes('l')) x1 = Math.max(0, Math.min(x2 - minSize, o.x + dx));
+          if (scanDrag.mode.includes('r')) x2 = Math.min(1, Math.max(x1 + minSize, o.x + o.w + dx));
+          if (scanDrag.mode.includes('t')) y1 = Math.max(0, Math.min(y2 - minSize, o.y + dy));
+          if (scanDrag.mode.includes('b')) y2 = Math.min(1, Math.max(y1 + minSize, o.y + o.h + dy));
+          x = x1; y = y1; w = x2 - x1; h = y2 - y1;
+        }
+        scanState.crop = { x, y, w, h };
+        syncScanCropUi();
+      });
+      scanCropBox.addEventListener('pointerup', () => { scanDrag = null; });
+      scanCropBox.addEventListener('pointercancel', () => { scanDrag = null; });
+    }
+
+    if (scanApplyBtn) {
+      scanApplyBtn.addEventListener('click', async () => {
+        if (!scanState) return;
+        scanApplyBtn.disabled = true;
+        try {
+          const rotated = applyRotateToCanvas(scanState.baseCanvas, scanState.rotation);
+          const { x, y, w, h } = scanState.crop;
+          const sx = Math.max(0, Math.round(x * rotated.width));
+          const sy = Math.max(0, Math.round(y * rotated.height));
+          const sw = Math.max(1, Math.min(rotated.width - sx, Math.round(w * rotated.width)));
+          const sh = Math.max(1, Math.min(rotated.height - sy, Math.round(h * rotated.height)));
+          const out = document.createElement('canvas');
+          out.width = sw;
+          out.height = sh;
+          const ctx = out.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, sw, sh);
+          ctx.drawImage(rotated, sx, sy, sw, sh, 0, 0, sw, sh);
+          applyDocumentScanFilter(out, scanState.filter);
+          const preferPng = scanState.filter === 'scan_bw' || /png/i.test(scanState.origFile.type || scanState.origFile.name);
+          const updatedFile = await canvasToFileSafe(out, scanState.origFile.name, preferPng);
+          if (scanState.targetList === 'i2i') {
+            i2iFiles[scanState.idx] = updatedFile;
+            i2iResults = [];
+            renderI2IList();
+            if (i2iStatus) i2iStatus.textContent = 'تم حفظ تعديلات السكانر والقص بنجاح ✓';
+          } else {
+            i2pFiles[scanState.idx] = updatedFile;
+            renderI2PList();
+            if (i2pStatus) i2pStatus.textContent = 'تم حفظ تعديلات السكانر والقص بنجاح ✓';
+          }
+          notify('تم حفظ النسخة المعدّلة مباشرة في القائمة ✓');
+          closeImgScanEditor();
+        } catch (_) {
+          notify('تعذر حفظ تعديلات الصورة');
+        } finally {
+          scanApplyBtn.disabled = false;
+        }
+      });
+    }
+
+    // ---- TOOL 2: Split PDF by Ranges or Every N Pages ----
+    const spOverlay = document.getElementById('studioSplitOverlay');
+    const spOpenBtn = document.getElementById('sPdfExtraSplitBtn');
+    const spCloseBtn = document.getElementById('studioSplitCloseBtn');
+    const spInfo = document.getElementById('studioSplitInfo');
+    const spModeRangeBtn = document.getElementById('studioSplitModeRangeBtn');
+    const spModeEveryBtn = document.getElementById('studioSplitModeEveryBtn');
+    const spRangeWrap = document.getElementById('studioSplitRangeWrap');
+    const spRangeInput = document.getElementById('studioSplitRangeInput');
+    const spEveryWrap = document.getElementById('studioSplitEveryWrap');
+    const spEveryInput = document.getElementById('studioSplitEveryInput');
+    const spPreview = document.getElementById('studioSplitPreview');
+    const spStatus = document.getElementById('studioSplitStatus');
+    const spZipBtn = document.getElementById('studioSplitZipBtn');
+    const spIndivBtn = document.getElementById('studioSplitIndivBtn');
+    let spMode = 'range';
+
+    function parseSplitGroups(total) {
+      if (!total) return [];
+      if (spMode === 'every') {
+        const n = Math.max(1, Math.min(total, parsePageNum(spEveryInput ? spEveryInput.value : '10', 10)));
+        const groups = [];
+        for (let i = 0; i < total; i += n) {
+          const idxs = [];
+          for (let j = i; j < Math.min(total, i + n); j++) idxs.push(j);
+          groups.push({ label: `${i + 1}-${Math.min(total, i + n)}`, idxs });
+        }
+        return groups;
+      }
+      const raw = normalizeArabicDigits(spRangeInput ? spRangeInput.value : '')
+        .replace(/[،;؛]+/g, ',')
+        .replace(/[–—−]/g, '-')
+        .trim();
+      if (!raw) return [];
+      const parts = raw.split(',').map(s => s.trim()).filter(Boolean);
+      const groups = [];
+      for (const part of parts) {
+        const m = part.match(/^(\d+)\s*-\s*(\d+)$/);
+        if (m) {
+          let a = Math.max(1, Math.min(total, parseInt(m[1], 10)));
+          let b = Math.max(1, Math.min(total, parseInt(m[2], 10)));
+          if (a > b) { const t = a; a = b; b = t; }
+          const idxs = [];
+          for (let k = a - 1; k < b; k++) idxs.push(k);
+          groups.push({ label: a === b ? `${a}` : `${a}-${b}`, idxs });
+        } else {
+          const n = parseInt(part.replace(/[^\d]/g, ''), 10);
+          if (Number.isFinite(n) && n >= 1 && n <= total) {
+            groups.push({ label: `${n}`, idxs: [n - 1] });
+          }
+        }
+      }
+      return groups;
+    }
+
+    function syncSplitUi() {
+      const total = pePages.length;
+      if (spInfo) spInfo.textContent = `الملف الحالي يحتوي على ${total} صفحة.`;
+      const isRange = spMode === 'range';
+      if (spRangeWrap) spRangeWrap.classList.toggle('hidden', !isRange);
+      if (spEveryWrap) spEveryWrap.classList.toggle('hidden', isRange);
+      [
+        [spModeRangeBtn, isRange],
+        [spModeEveryBtn, !isRange]
+      ].forEach(([btn, on]) => {
+        if (!btn) return;
+        btn.classList.toggle('bg-indigo-600', on);
+        btn.classList.toggle('text-white', on);
+        btn.classList.toggle('border-indigo-600', on);
+        btn.classList.toggle('bg-white', !on);
+        btn.classList.toggle('dark:bg-slate-800', !on);
+        btn.classList.toggle('text-slate-700', !on);
+        btn.classList.toggle('dark:text-slate-200', !on);
+        btn.classList.toggle('border-slate-300', !on);
+        btn.classList.toggle('dark:border-slate-600', !on);
+      });
+      const groups = parseSplitGroups(total);
+      if (spPreview) {
+        if (!groups.length) {
+          spPreview.textContent = isRange ? 'اكتب نطاقاً صحيحاً مثل: 1-5, 6-10' : 'أدخل عدد الصفحات لكل ملف.';
+        } else {
+          const sample = groups.slice(0, 4).map(g => g.label).join(' | ');
+          spPreview.textContent = `سيتم إنشاء ${groups.length} ملف PDF: ${sample}${groups.length > 4 ? ' ...' : ''}`;
+        }
+      }
+      if (spZipBtn) spZipBtn.disabled = groups.length === 0;
+      if (spIndivBtn) spIndivBtn.disabled = groups.length === 0;
+    }
+
+    if (spOpenBtn) spOpenBtn.addEventListener('click', () => {
+      closeExtrasMenu();
+      if (!pePages.length) { notify('افتح ملف PDF أولاً لتقسيمه'); return; }
+      const total = pePages.length;
+      if (spRangeInput && !spRangeInput.value.trim()) {
+        const half = Math.max(1, Math.floor(total / 2));
+        spRangeInput.value = total > 1 ? `1-${half}, ${half + 1}-${total}` : '1-1';
+      }
+      if (spStatus) spStatus.classList.add('hidden');
+      syncSplitUi();
+      if (spOverlay) spOverlay.classList.remove('hidden');
+    });
+    if (spCloseBtn) spCloseBtn.addEventListener('click', () => spOverlay && spOverlay.classList.add('hidden'));
+    if (spModeRangeBtn) spModeRangeBtn.addEventListener('click', () => { spMode = 'range'; syncSplitUi(); });
+    if (spModeEveryBtn) spModeEveryBtn.addEventListener('click', () => { spMode = 'every'; syncSplitUi(); });
+    if (spRangeInput) spRangeInput.addEventListener('input', syncSplitUi);
+    if (spEveryInput) spEveryInput.addEventListener('input', syncSplitUi);
+
+    async function runPdfSplit(asZip) {
+      const groups = parseSplitGroups(pePages.length);
+      if (!groups.length) return;
+      if (spZipBtn) spZipBtn.disabled = true;
+      if (spIndivBtn) spIndivBtn.disabled = true;
+      if (spStatus) { spStatus.classList.remove('hidden'); spStatus.textContent = 'جارٍ تجهيز الأجزاء...'; }
+      try {
+        const zip = asZip ? (await ensureJsZip(), new window.JSZip()) : null;
+        for (let i = 0; i < groups.length; i++) {
+          const g = groups[i];
+          if (spStatus) spStatus.textContent = `إنشاء ملف ${i + 1} من ${groups.length} (صفحات ${g.label})...`;
+          const subset = g.idxs.map(k => pePages[k]).filter(Boolean);
+          const blob = await buildEditedPdfBlob(subset);
+          const partName = `${peMainName}-جزء-${String(i + 1).padStart(2, '0')}-(${g.label}).pdf`;
+          if (asZip) {
+            zip.file(partName, blob);
+          } else {
+            await downloadBlobSafe(blob, partName);
+            if (i < groups.length - 1) await new Promise(r => setTimeout(r, 260));
+          }
+        }
+        if (asZip) {
+          if (spStatus) spStatus.textContent = 'جارٍ ضغط ملف ZIP...';
+          const zipBlob = await zip.generateAsync({ type: 'blob' });
+          await downloadBlobSafe(zipBlob, `${peMainName}-مقسم.zip`);
+        }
+        if (spStatus) spStatus.textContent = `تم تقسيم الملف إلى ${groups.length} ملف PDF بنجاح ✓`;
+        notify(`تم تقسيم PDF إلى ${groups.length} ملف بنجاح ✓`);
+      } catch (_) {
+        if (spStatus) spStatus.textContent = 'تعذر تقسيم ملف PDF حالياً.';
+        notify('تعذر تقسيم ملف PDF حالياً');
+      } finally {
+        syncSplitUi();
+      }
+    }
+    if (spZipBtn) spZipBtn.addEventListener('click', () => runPdfSplit(true));
+    if (spIndivBtn) spIndivBtn.addEventListener('click', () => runPdfSplit(false));
+
+    // ---- TOOL 3: Lossless Crop PDF Margins (CropBox / MediaBox) ----
+    const cpOverlay = document.getElementById('studioCropPdfOverlay');
+    const cpOpenBtn = document.getElementById('sPdfExtraCropBtn');
+    const cpCloseBtn = document.getElementById('studioCropPdfCloseBtn');
+    const cpCancelBtn = document.getElementById('studioCropPdfCancelBtn');
+    const cpApplyBtn = document.getElementById('studioCropPdfApplyBtn');
+    const cpResetBtn = document.getElementById('studioCropResetBtn');
+    const cpPrevBtn = document.getElementById('studioCropPrevPageBtn');
+    const cpNextBtn = document.getElementById('studioCropNextPageBtn');
+    const cpPageLabel = document.getElementById('studioCropPageLabel');
+    const cpPreviewImg = document.getElementById('studioCropPreviewImg');
+    const cpShadeTop = document.getElementById('studioCropShadeTop');
+    const cpShadeBottom = document.getElementById('studioCropShadeBottom');
+    const cpShadeLeft = document.getElementById('studioCropShadeLeft');
+    const cpShadeRight = document.getElementById('studioCropShadeRight');
+    const cpTop = document.getElementById('studioCropTop');
+    const cpBottom = document.getElementById('studioCropBottom');
+    const cpRight = document.getElementById('studioCropRight');
+    const cpLeft = document.getElementById('studioCropLeft');
+    const cpTopVal = document.getElementById('studioCropTopVal');
+    const cpBottomVal = document.getElementById('studioCropBottomVal');
+    const cpRightVal = document.getElementById('studioCropRightVal');
+    const cpLeftVal = document.getElementById('studioCropLeftVal');
+    let cpPageIdx = 0;
+
+    function getCropSliderValues() {
+      let top = Number(cpTop ? cpTop.value : 0) || 0;
+      let bottom = Number(cpBottom ? cpBottom.value : 0) || 0;
+      let right = Number(cpRight ? cpRight.value : 0) || 0;
+      let left = Number(cpLeft ? cpLeft.value : 0) || 0;
+      if (top + bottom > 82) bottom = Math.max(0, 82 - top);
+      if (left + right > 82) right = Math.max(0, 82 - left);
+      return { top, bottom, right, left };
+    }
+
+    function syncCropPdfUi() {
+      const p = pePages[cpPageIdx];
+      if (!p) return;
+      if (cpPageLabel) cpPageLabel.textContent = `صفحة ${cpPageIdx + 1} من ${pePages.length}`;
+      if (cpPrevBtn) cpPrevBtn.disabled = cpPageIdx <= 0;
+      if (cpNextBtn) cpNextBtn.disabled = cpPageIdx >= pePages.length - 1;
+      if (cpPreviewImg) cpPreviewImg.src = p.thumbUrl || '';
+      const { top, bottom, right, left } = getCropSliderValues();
+      if (cpTopVal) cpTopVal.textContent = `${top}%`;
+      if (cpBottomVal) cpBottomVal.textContent = `${bottom}%`;
+      if (cpRightVal) cpRightVal.textContent = `${right}%`;
+      if (cpLeftVal) cpLeftVal.textContent = `${left}%`;
+      if (cpShadeTop) cpShadeTop.style.height = `${top}%`;
+      if (cpShadeBottom) cpShadeBottom.style.height = `${bottom}%`;
+      if (cpShadeLeft) {
+        cpShadeLeft.style.top = `${top}%`;
+        cpShadeLeft.style.bottom = `${bottom}%`;
+        cpShadeLeft.style.width = `${left}%`;
+      }
+      if (cpShadeRight) {
+        cpShadeRight.style.top = `${top}%`;
+        cpShadeRight.style.bottom = `${bottom}%`;
+        cpShadeRight.style.width = `${right}%`;
+      }
+    }
+
+    function loadCropPageSliders(idx) {
+      cpPageIdx = Math.max(0, Math.min(pePages.length - 1, idx));
+      const p = pePages[cpPageIdx];
+      const cm = (p && p.cropMargins) || { top: 0, bottom: 0, right: 0, left: 0 };
+      if (cpTop) cpTop.value = String(Math.round((cm.top || 0) * 100));
+      if (cpBottom) cpBottom.value = String(Math.round((cm.bottom || 0) * 100));
+      if (cpRight) cpRight.value = String(Math.round((cm.right || 0) * 100));
+      if (cpLeft) cpLeft.value = String(Math.round((cm.left || 0) * 100));
+      syncCropPdfUi();
+    }
+
+    if (cpOpenBtn) cpOpenBtn.addEventListener('click', () => {
+      closeExtrasMenu();
+      if (!pePages.length) { notify('افتح ملف PDF أولاً لقص هوامشه'); return; }
+      const selIdx = pePages.findIndex(p => p.selected);
+      loadCropPageSliders(selIdx >= 0 ? selIdx : 0);
+      if (cpOverlay) cpOverlay.classList.remove('hidden');
+    });
+    if (cpCloseBtn) cpCloseBtn.addEventListener('click', () => cpOverlay && cpOverlay.classList.add('hidden'));
+    if (cpCancelBtn) cpCancelBtn.addEventListener('click', () => cpOverlay && cpOverlay.classList.add('hidden'));
+    if (cpPrevBtn) cpPrevBtn.addEventListener('click', () => loadCropPageSliders(cpPageIdx - 1));
+    if (cpNextBtn) cpNextBtn.addEventListener('click', () => loadCropPageSliders(cpPageIdx + 1));
+    if (cpResetBtn) cpResetBtn.addEventListener('click', () => {
+      [cpTop, cpBottom, cpRight, cpLeft].forEach(el => { if (el) el.value = '0'; });
+      syncCropPdfUi();
+    });
+    [cpTop, cpBottom, cpRight, cpLeft].forEach(el => {
+      if (el) el.addEventListener('input', syncCropPdfUi);
+    });
+    if (cpApplyBtn) cpApplyBtn.addEventListener('click', () => {
+      if (!pePages.length) return;
+      const scopeEl = document.querySelector('input[name="studioCropScope"]:checked');
+      const scope = scopeEl ? scopeEl.value : 'current';
+      const { top, bottom, right, left } = getCropSliderValues();
+      const margins = (top === 0 && bottom === 0 && right === 0 && left === 0)
+        ? null
+        : { top: top / 100, bottom: bottom / 100, right: right / 100, left: left / 100 };
+      pushPeUndo();
+      if (scope === 'all') {
+        pePages.forEach(p => { p.cropMargins = margins ? Object.assign({}, margins) : null; });
+        if (peStatus) peStatus.textContent = margins ? 'تم تطبيق قص الهوامش على جميع الصفحات (بدون فقدان جودة) ✓' : 'تمت إزالة القص عن جميع الصفحات ✓';
+      } else if (pePages[cpPageIdx]) {
+        pePages[cpPageIdx].cropMargins = margins ? Object.assign({}, margins) : null;
+        if (peStatus) peStatus.textContent = margins ? `تم تطبيق قص الهوامش على صفحة ${cpPageIdx + 1} (بدون فقدان جودة) ✓` : `تمت إزالة القص عن صفحة ${cpPageIdx + 1} ✓`;
+      }
+      if (cpOverlay) cpOverlay.classList.add('hidden');
+      notify(margins ? 'تم ضبط قص الهوامش بنجاح ✓' : 'تمت إعادة ضبط الهوامش ✓');
+      renderPeGrid();
+    });
+
+    // ---- TOOL 4: Local Arabic + English OCR (lazy-loaded tesseract.js) ----
+    const ocrToggleBtn = document.getElementById('sOcrToggleBtn');
+    const ocrToggleArrow = document.getElementById('sOcrToggleArrow');
+    const ocrBody = document.getElementById('sOcrBody');
+    const ocrSourceSelect = document.getElementById('sOcrSourceSelect');
+    const ocrLangSelect = document.getElementById('sOcrLangSelect');
+    const ocrFileInput = document.getElementById('sOcrFileInput');
+    const ocrFileLabel = document.getElementById('sOcrFileLabel');
+    const ocrRunBtn = document.getElementById('sOcrRunBtn');
+    const ocrCancelBtn = document.getElementById('sOcrCancelBtn');
+    const ocrProgWrap = document.getElementById('sOcrProgWrap');
+    const ocrStatusText = document.getElementById('sOcrStatusText');
+    const ocrProgPct = document.getElementById('sOcrProgPct');
+    const ocrProgBar = document.getElementById('sOcrProgBar');
+    const ocrResultWrap = document.getElementById('sOcrResultWrap');
+    const ocrOutputText = document.getElementById('sOcrOutputText');
+    const ocrCopyBtn = document.getElementById('sOcrCopyBtn');
+    const ocrSendToPdfBtn = document.getElementById('sOcrSendToPdfBtn');
+    const ocrClearBtn = document.getElementById('sOcrClearBtn');
+    let ocrPickedFile = null;
+    let ocrCancelFlag = false;
+    let ocrActiveWorker = null;
+
+    function syncOcrSourceOptions() {
+      if (!ocrSourceSelect) return;
+      const prev = ocrSourceSelect.value;
+      ocrSourceSelect.innerHTML = '';
+      const defOpt = document.createElement('option');
+      defOpt.value = ocrPickedFile ? 'picked' : '';
+      defOpt.textContent = ocrPickedFile ? `ملف مرفوع: ${ocrPickedFile.name}` : 'اختر صورة من القائمة أو ارفع صورة...';
+      ocrSourceSelect.appendChild(defOpt);
+      i2iFiles.forEach((f, idx) => {
+        const opt = document.createElement('option');
+        opt.value = `i2i:${idx}`;
+        opt.textContent = `${idx + 1}. ${f.name}`;
+        ocrSourceSelect.appendChild(opt);
+      });
+      if (prev && Array.from(ocrSourceSelect.options).some(o => o.value === prev)) {
+        ocrSourceSelect.value = prev;
+      } else if (ocrPickedFile) {
+        ocrSourceSelect.value = 'picked';
+      } else if (i2iFiles.length) {
+        ocrSourceSelect.value = 'i2i:0';
+      }
+    }
+    if (ocrToggleBtn && ocrBody) {
+      ocrToggleBtn.addEventListener('click', () => {
+        const willShow = ocrBody.classList.contains('hidden');
+        ocrBody.classList.toggle('hidden', !willShow);
+        if (ocrToggleArrow) ocrToggleArrow.textContent = willShow ? 'إخفاء ▴' : 'عرض ▾';
+        if (willShow) syncOcrSourceOptions();
+      });
+    }
+    if (ocrFileInput) {
+      ocrFileInput.addEventListener('change', () => {
+        const f = ocrFileInput.files && ocrFileInput.files[0];
+        if (!f) return;
+        ocrPickedFile = f;
+        if (ocrFileLabel) ocrFileLabel.textContent = f.name.length > 22 ? f.name.slice(0, 20) + '…' : f.name;
+        syncOcrSourceOptions();
+        if (ocrSourceSelect) ocrSourceSelect.value = 'picked';
+      });
+    }
+    if (ocrCancelBtn) {
+      ocrCancelBtn.addEventListener('click', async () => {
+        ocrCancelFlag = true;
+        ocrCancelBtn.disabled = true;
+        if (ocrStatusText) ocrStatusText.textContent = 'جارٍ إلغاء القراءة...';
+        try { if (ocrActiveWorker) await ocrActiveWorker.terminate(); } catch (_) {}
+        ocrActiveWorker = null;
+      });
+    }
+    if (ocrRunBtn) {
+      ocrRunBtn.addEventListener('click', async () => {
+        const val = ocrSourceSelect ? ocrSourceSelect.value : '';
+        let targetFile = null;
+        if (val === 'picked') targetFile = ocrPickedFile;
+        else if (val.startsWith('i2i:')) targetFile = i2iFiles[Number(val.split(':')[1])] || null;
+        else targetFile = ocrPickedFile || i2iFiles[0] || null;
+        if (!targetFile) { notify('اختر أو ارفع صورة أولاً لاستخراج النص'); return; }
+
+        ocrCancelFlag = false;
+        ocrRunBtn.disabled = true;
+        if (ocrCancelBtn) { ocrCancelBtn.classList.remove('hidden'); ocrCancelBtn.disabled = false; }
+        if (ocrProgWrap) ocrProgWrap.classList.remove('hidden');
+        if (ocrProgBar) ocrProgBar.style.width = '5%';
+        if (ocrProgPct) ocrProgPct.textContent = '5%';
+        if (ocrStatusText) ocrStatusText.textContent = 'جارٍ تحميل محرك القراءة (tesseract.js)...';
+
+        try {
+          const canvas = await decodeFileToCanvas(targetFile);
+          await ensureTesseract();
+          if (ocrCancelFlag) return;
+          const lang = (ocrLangSelect && ocrLangSelect.value) || 'ara+eng';
+          const worker = await window.Tesseract.createWorker(lang, 1, {
+            logger: (m) => {
+              if (ocrCancelFlag) return;
+              const pct = typeof m.progress === 'number' ? Math.max(5, Math.min(100, Math.round(m.progress * 100))) : 15;
+              if (ocrProgBar) ocrProgBar.style.width = `${pct}%`;
+              if (ocrProgPct) ocrProgPct.textContent = `${pct}%`;
+              if (ocrStatusText) {
+                const st = m.status || '';
+                if (/loading language/i.test(st)) ocrStatusText.textContent = 'جارٍ تنزيل حزمة اللغة (مرة واحدة فقط)...';
+                else if (/initializing/i.test(st)) ocrStatusText.textContent = 'جارٍ تهيئة المحرك...';
+                else if (/recognizing/i.test(st)) ocrStatusText.textContent = 'جارٍ قراءة النص من الصورة...';
+                else ocrStatusText.textContent = 'جارٍ المعالجة داخل متصفحك...';
+              }
+            }
+          });
+          ocrActiveWorker = worker;
+          if (ocrCancelFlag) { await worker.terminate(); ocrActiveWorker = null; return; }
+          const ret = await worker.recognize(canvas);
+          await worker.terminate();
+          ocrActiveWorker = null;
+          if (ocrCancelFlag) return;
+          const txt = String((ret && ret.data && ret.data.text) || '').trim();
+          if (ocrOutputText) ocrOutputText.value = txt;
+          if (ocrResultWrap) ocrResultWrap.classList.remove('hidden');
+          if (ocrProgBar) ocrProgBar.style.width = '100%';
+          if (ocrProgPct) ocrProgPct.textContent = '100%';
+          if (ocrStatusText) ocrStatusText.textContent = txt ? 'تم استخراج النص بنجاح ✓' : 'لم يُعثر على نص واضح — جرّب فلتر «سكانر أبيض وأسود واضح» أولاً.';
+        } catch (_) {
+          if (!ocrCancelFlag) {
+            if (ocrStatusText) ocrStatusText.textContent = 'تعذر استخراج النص — تأكد من الاتصال لتحميل محرك OCR أول مرة.';
+            notify('تعذر استخراج النص حالياً');
+          }
+        } finally {
+          ocrRunBtn.disabled = false;
+          if (ocrCancelBtn) ocrCancelBtn.classList.add('hidden');
+          if (ocrActiveWorker) { try { await ocrActiveWorker.terminate(); } catch (_) {} ocrActiveWorker = null; }
+        }
+      });
+    }
+    if (ocrCopyBtn) {
+      ocrCopyBtn.addEventListener('click', async () => {
+        const txt = String((ocrOutputText && ocrOutputText.value) || '').trim();
+        if (!txt) return;
+        try {
+          await navigator.clipboard.writeText(txt);
+          notify('تم نسخ النص ✓');
+        } catch (_) {
+          if (ocrOutputText) { ocrOutputText.select(); document.execCommand('copy'); }
+          notify('تم نسخ النص ✓');
+        }
+      });
+    }
+    if (ocrSendToPdfBtn) {
+      ocrSendToPdfBtn.addEventListener('click', () => {
+        const txt = String((ocrOutputText && ocrOutputText.value) || '').trim();
+        if (!txt) { notify('لا يوجد نص لإرساله'); return; }
+        const targetBody = document.getElementById('sTxt2PdfBody');
+        if (targetBody) {
+          targetBody.value = txt;
+          targetBody.dispatchEvent(new Event('input'));
+        }
+        activateStudioTab('txt2pdf');
+        notify('تم إرسال النص إلى تبويب «نص ← PDF عربي» ✓');
+      });
+    }
+    if (ocrClearBtn) {
+      ocrClearBtn.addEventListener('click', () => {
+        if (ocrOutputText) ocrOutputText.value = '';
+        if (ocrResultWrap) ocrResultWrap.classList.add('hidden');
+        if (ocrProgWrap) ocrProgWrap.classList.add('hidden');
+      });
+    }
+
+    // ---- TOOL 5: Freehand Draw / Highlight / Sign over PDF Page ----
+    const drOverlay = document.getElementById('studioDrawOverlay');
+    const drTitle = document.getElementById('studioDrawTitle');
+    const drCloseBtn = document.getElementById('studioDrawCloseBtn');
+    const drCancelBtn = document.getElementById('studioDrawCancelBtn');
+    const drApplyBtn = document.getElementById('studioDrawApplyBtn');
+    const drPrevBtn = document.getElementById('studioDrawPrevPageBtn');
+    const drNextBtn = document.getElementById('studioDrawNextPageBtn');
+    const drPageLabel = document.getElementById('studioDrawPageLabel');
+    const drUndoBtn = document.getElementById('studioDrawUndoBtn');
+    const drClearBtn = document.getElementById('studioDrawClearBtn');
+    const drToolBtns = Array.from(document.querySelectorAll('.studio-draw-tool-btn'));
+    const drColorsWrap = document.getElementById('studioDrawColorsWrap');
+    const drSizeInput = document.getElementById('studioDrawSize');
+    const drSizeVal = document.getElementById('studioDrawSizeVal');
+    const drBaseCanvas = document.getElementById('studioDrawBaseCanvas');
+    const drInkCanvas = document.getElementById('studioDrawInkCanvas');
+    const drStatus = document.getElementById('studioDrawStatus');
+
+    const DRAW_PALETTES = {
+      pen: [
+        { hex: '#0f172a', label: 'أسود' },
+        { hex: '#1d4ed8', label: 'أزرق' },
+        { hex: '#dc2626', label: 'أحمر' }
+      ],
+      hl: [
+        { hex: '#facc15', label: 'أصفر' },
+        { hex: '#4ade80', label: 'أخضر' }
+      ]
+    };
+    let drPageIdx = 0;
+    let drTool = 'pen';
+    let drColor = '#0f172a';
+    let drStrokes = []; // [{ tool, color, sizeNorm, alpha, pts: [{x,y}] }]
+    let drCurrentStroke = null;
+
+    function syncDrawColorsAndTools() {
+      drToolBtns.forEach(b => {
+        const on = b.dataset.drawTool === drTool;
+        b.classList.toggle('bg-indigo-600', on);
+        b.classList.toggle('text-white', on);
+        b.classList.toggle('border-indigo-600', on);
+        b.classList.toggle('bg-white', !on);
+        b.classList.toggle('dark:bg-slate-800', !on);
+        b.classList.toggle('text-slate-700', !on);
+        b.classList.toggle('dark:text-slate-200', !on);
+        b.classList.toggle('border-slate-300', !on);
+        b.classList.toggle('dark:border-slate-600', !on);
+      });
+      if (!drColorsWrap) return;
+      const palette = DRAW_PALETTES[drTool] || DRAW_PALETTES.pen;
+      if (!palette.some(c => c.hex === drColor)) drColor = palette[0].hex;
+      drColorsWrap.innerHTML = '';
+      palette.forEach(c => {
+        const sw = document.createElement('button');
+        sw.type = 'button';
+        sw.title = c.label;
+        sw.setAttribute('aria-label', c.label);
+        const active = drColor === c.hex;
+        sw.className = `w-7 h-7 rounded-full border-2 cursor-pointer transition-transform ${active ? 'scale-110 border-indigo-600 ring-2 ring-indigo-300' : 'border-white dark:border-slate-700 shadow-sm'}`;
+        sw.style.backgroundColor = c.hex;
+        sw.addEventListener('click', () => {
+          drColor = c.hex;
+          syncDrawColorsAndTools();
+        });
+        drColorsWrap.appendChild(sw);
+      });
+      if (drUndoBtn) drUndoBtn.disabled = drStrokes.length === 0;
+    }
+
+    function redrawInkCanvas() {
+      if (!drInkCanvas) return;
+      const ctx = drInkCanvas.getContext('2d');
+      const w = drInkCanvas.width;
+      const h = drInkCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const all = drCurrentStroke ? drStrokes.concat([drCurrentStroke]) : drStrokes;
+      for (const s of all) {
+        if (!s.pts || !s.pts.length) continue;
+        ctx.save();
+        ctx.globalAlpha = s.alpha;
+        ctx.strokeStyle = s.color;
+        ctx.fillStyle = s.color;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        const pxWidth = Math.max(1.5, s.sizeNorm * w);
+        ctx.lineWidth = pxWidth;
+        if (s.pts.length === 1) {
+          ctx.beginPath();
+          ctx.arc(s.pts[0].x * w, s.pts[0].y * h, pxWidth / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(s.pts[0].x * w, s.pts[0].y * h);
+          for (let i = 1; i < s.pts.length; i++) {
+            ctx.lineTo(s.pts[i].x * w, s.pts[i].y * h);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      if (drUndoBtn) drUndoBtn.disabled = drStrokes.length === 0;
+    }
+
+    async function renderDrawBaseForPage(idx) {
+      drPageIdx = Math.max(0, Math.min(pePages.length - 1, idx));
+      drStrokes = [];
+      drCurrentStroke = null;
+      const p = pePages[drPageIdx];
+      if (!p || !drBaseCanvas || !drInkCanvas) return;
+      if (drPageLabel) drPageLabel.textContent = `صفحة ${drPageIdx + 1} من ${pePages.length}`;
+      if (drTitle) drTitle.textContent = `رسم حر وتظليل وتوقيع — صفحة ${drPageIdx + 1}`;
+      if (drPrevBtn) drPrevBtn.disabled = drPageIdx <= 0;
+      if (drNextBtn) drNextBtn.disabled = drPageIdx >= pePages.length - 1;
+      if (drStatus) drStatus.textContent = 'جارٍ تجهيز معاينة الصفحة...';
+
+      const src = peSources[p.sourceId];
+      let cw = 900, ch = Math.max(400, Math.round(900 * (p.height / p.width)));
+      if (src && src.type === 'pdf' && src.bytes) {
+        try {
+          await ensurePdfJs();
+          const jsDoc = await window.pdfjsLib.getDocument({ data: src.bytes.slice(0) }).promise;
+          const pdfPage = await jsDoc.getPage(p.sourcePageIndex + 1);
+          const baseVp = pdfPage.getViewport({ scale: 1, rotation: (pdfPage.rotate + (p.rotation || 0)) % 360 });
+          const sc = Math.min(2.0, 1100 / Math.max(baseVp.width, 1));
+          const vp = pdfPage.getViewport({ scale: sc, rotation: (pdfPage.rotate + (p.rotation || 0)) % 360 });
+          cw = Math.max(1, Math.round(vp.width));
+          ch = Math.max(1, Math.round(vp.height));
+          drBaseCanvas.width = cw;
+          drBaseCanvas.height = ch;
+          const bCtx = drBaseCanvas.getContext('2d');
+          bCtx.fillStyle = '#ffffff';
+          bCtx.fillRect(0, 0, cw, ch);
+          await pdfPage.render({ canvasContext: bCtx, viewport: vp }).promise;
+        } catch (_) {
+          // Fallback to thumbnail
+          drBaseCanvas.width = cw; drBaseCanvas.height = ch;
+          const img = new Image();
+          img.onload = () => drBaseCanvas.getContext('2d').drawImage(img, 0, 0, cw, ch);
+          img.src = p.thumbUrl || '';
+        }
+      } else if (src && src.canvas) {
+        const sc = Math.min(1, 1100 / Math.max(p.width, src.canvas.width));
+        cw = Math.max(1, Math.round(src.canvas.width * sc));
+        ch = Math.max(1, Math.round(src.canvas.height * sc));
+        drBaseCanvas.width = cw;
+        drBaseCanvas.height = ch;
+        const bCtx = drBaseCanvas.getContext('2d');
+        bCtx.fillStyle = '#ffffff';
+        bCtx.fillRect(0, 0, cw, ch);
+        bCtx.drawImage(src.canvas, 0, 0, cw, ch);
+      }
+      if (p.cropMargins && (p.cropMargins.top > 0 || p.cropMargins.bottom > 0 || p.cropMargins.left > 0 || p.cropMargins.right > 0)) {
+        const cm = p.cropMargins;
+        const sx = Math.round(cw * (cm.left || 0));
+        const sy = Math.round(ch * (cm.top || 0));
+        const sw = Math.max(20, Math.round(cw * Math.max(0.15, 1 - (cm.left || 0) - (cm.right || 0))));
+        const sh = Math.max(20, Math.round(ch * Math.max(0.15, 1 - (cm.top || 0) - (cm.bottom || 0))));
+        const tmp = document.createElement('canvas');
+        tmp.width = sw; tmp.height = sh;
+        tmp.getContext('2d').drawImage(drBaseCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+        cw = sw; ch = sh;
+        drBaseCanvas.width = cw; drBaseCanvas.height = ch;
+        drBaseCanvas.getContext('2d').drawImage(tmp, 0, 0);
+      }
+      drInkCanvas.width = cw;
+      drInkCanvas.height = ch;
+      redrawInkCanvas();
+      syncDrawColorsAndTools();
+      if (drStatus) drStatus.textContent = 'جاهز للرسم والتوقيع';
+    }
+
+    function openDrawEditor(idx) {
+      if (!pePages.length || !drOverlay) return;
+      const targetIdx = (typeof idx === 'number' && idx >= 0) ? idx : Math.max(0, pePages.findIndex(p => p.selected));
+      drOverlay.classList.remove('hidden');
+      renderDrawBaseForPage(targetIdx);
+    }
+    function closeDrawEditor() {
+      if (drOverlay) drOverlay.classList.add('hidden');
+      drCurrentStroke = null;
+      drStrokes = [];
+    }
+
+    if (peDrawBtn) peDrawBtn.addEventListener('click', () => openDrawEditor(-1));
+    if (drCloseBtn) drCloseBtn.addEventListener('click', closeDrawEditor);
+    if (drCancelBtn) drCancelBtn.addEventListener('click', closeDrawEditor);
+    if (drPrevBtn) drPrevBtn.addEventListener('click', () => renderDrawBaseForPage(drPageIdx - 1));
+    if (drNextBtn) drNextBtn.addEventListener('click', () => renderDrawBaseForPage(drPageIdx + 1));
+    drToolBtns.forEach(b => {
+      b.addEventListener('click', () => {
+        drTool = b.dataset.drawTool === 'hl' ? 'hl' : 'pen';
+        if (drSizeInput) {
+          if (drTool === 'hl' && Number(drSizeInput.value) < 12) drSizeInput.value = '18';
+          if (drTool === 'pen' && Number(drSizeInput.value) > 10) drSizeInput.value = '4';
+          if (drSizeVal) drSizeVal.textContent = drSizeInput.value;
+        }
+        syncDrawColorsAndTools();
+      });
+    });
+    if (drSizeInput) drSizeInput.addEventListener('input', () => { if (drSizeVal) drSizeVal.textContent = drSizeInput.value; });
+    if (drUndoBtn) drUndoBtn.addEventListener('click', () => { drStrokes.pop(); redrawInkCanvas(); });
+    if (drClearBtn) drClearBtn.addEventListener('click', () => { drStrokes = []; drCurrentStroke = null; redrawInkCanvas(); });
+
+    if (drInkCanvas) {
+      const getNormPt = (e) => {
+        const r = drInkCanvas.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.min(1, (e.clientX - r.left) / (r.width || 1))),
+          y: Math.max(0, Math.min(1, (e.clientY - r.top) / (r.height || 1)))
+        };
+      };
+      drInkCanvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        try { drInkCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+        const szPx = Number(drSizeInput ? drSizeInput.value : 4) || 4;
+        const rectW = drInkCanvas.getBoundingClientRect().width || 600;
+        drCurrentStroke = {
+          tool: drTool,
+          color: drColor,
+          sizeNorm: szPx / rectW,
+          alpha: drTool === 'hl' ? 0.36 : 1,
+          pts: [getNormPt(e)]
+        };
+        redrawInkCanvas();
+      });
+      drInkCanvas.addEventListener('pointermove', (e) => {
+        if (!drCurrentStroke) return;
+        e.preventDefault();
+        drCurrentStroke.pts.push(getNormPt(e));
+        redrawInkCanvas();
+      });
+      const finishStroke = () => {
+        if (!drCurrentStroke) return;
+        drStrokes.push(drCurrentStroke);
+        drCurrentStroke = null;
+        redrawInkCanvas();
+      };
+      drInkCanvas.addEventListener('pointerup', finishStroke);
+      drInkCanvas.addEventListener('pointercancel', finishStroke);
+    }
+
+    if (drApplyBtn) {
+      drApplyBtn.addEventListener('click', async () => {
+        if (!drStrokes.length) { notify('ارسم أو وقّع على الصفحة أولاً'); return; }
+        const target = pePages[drPageIdx];
+        if (!target || !drInkCanvas) return;
+        drApplyBtn.disabled = true;
+        try {
+          const dataUrl = drInkCanvas.toDataURL('image/png');
+          const snapCanvas = document.createElement('canvas');
+          snapCanvas.width = drInkCanvas.width;
+          snapCanvas.height = drInkCanvas.height;
+          snapCanvas.getContext('2d').drawImage(drInkCanvas, 0, 0);
+          const srcId = 'ink_' + (++peSrcSeq);
+          peSources[srcId] = {
+            id: srcId,
+            type: 'image',
+            name: 'signature.png',
+            canvas: snapCanvas,
+            mime: 'image/png',
+            dataUrl,
+            origW: snapCanvas.width,
+            origH: snapCanvas.height
+          };
+          pushPeUndo();
+          const ovEntry = { sourceId: srcId, normX: 0, normY: 0, normW: 1, normH: 1, opacity: 1 };
+          target.overlays = (target.overlays || []).concat([ovEntry]);
+          target.thumbUrl = await renderPositionedOverlayThumb(target.thumbUrl, ovEntry);
+          if (peStatus) peStatus.textContent = `تم تثبيت الرسم/التوقيع على صفحة ${drPageIdx + 1} ✓`;
+          notify(`تم تثبيت التوقيع/الرسم على صفحة ${drPageIdx + 1} ✓`);
+          closeDrawEditor();
+          renderPeGrid();
+        } catch (_) {
+          notify('تعذر تثبيت الرسمة على الصفحة');
+        } finally {
+          drApplyBtn.disabled = false;
+        }
+      });
+    }
+
+    syncDrawColorsAndTools();
     renderPeGrid();
 
     // ---- TAB 5: Arabic Text -> RTL PDF (html2pdf.js + Cairo) ----
