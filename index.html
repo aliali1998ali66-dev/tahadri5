@@ -5349,9 +5349,440 @@
         display: none !important;
       }
     }
+
+    /* ===== شاشة التحميل الأولى (Splash Screen) ===== */
+    #tcSplashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 100010;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34, 197, 94, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.12), transparent 45%),
+        #f8fafc;
+      color: #0f172a;
+      font-family: 'Cairo', sans-serif;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.42s ease, visibility 0.42s ease;
+      overflow: hidden;
+    }
+    html.dark #tcSplashScreen {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34, 197, 94, 0.16), transparent 46%),
+        radial-gradient(circle at 80% 80%, rgba(79, 70, 229, 0.18), transparent 48%),
+        #0b1120;
+      color: #f8fafc;
+    }
+    #tcSplashScreen.is-fading {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .tc-splash-card {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+    .tc-splash-logo-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 24px;
+      padding: 4px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.7), rgba(74, 222, 128, 0.35), rgba(99, 102, 241, 0.35));
+      box-shadow: 0 0 26px rgba(34, 197, 94, 0.32), 0 12px 30px -12px rgba(15, 23, 42, 0.25);
+    }
+    html.dark .tc-splash-logo-wrap {
+      box-shadow: 0 0 32px rgba(34, 197, 94, 0.42), 0 14px 36px -12px rgba(0, 0, 0, 0.65);
+    }
+    .tc-splash-logo {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      object-fit: cover;
+      display: block;
+      background: #ffffff;
+    }
+    .tc-splash-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 0;
+      color: #0f172a;
+    }
+    html.dark .tc-splash-title {
+      color: #f8fafc;
+    }
+    .tc-splash-subtitle {
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin: -6px 0 2px;
+      color: #475569;
+    }
+    html.dark .tc-splash-subtitle {
+      color: #cbd5e1;
+    }
+    .tc-splash-bar-track {
+      width: 100%;
+      max-width: 260px;
+      height: 10px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.26);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      padding: 1.5px;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    html.dark .tc-splash-bar-track {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: rgba(74, 222, 128, 0.34);
+    }
+    .tc-splash-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #22c55e, #4ade80, #22c55e);
+      background-size: 200% 100%;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.78), 0 0 24px rgba(74, 222, 128, 0.48);
+      transition: width 0.22s ease-out;
+      animation: tcNeonShimmer 1.2s linear infinite;
+    }
+    @keyframes tcNeonShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* ===== شاشة تحديث / تصليح الموقع (مزامنة حية) ===== */
+    #tcSiteStatusOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99980;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(34, 197, 94, 0.16), transparent 44%),
+        radial-gradient(circle at 82% 82%, rgba(168, 85, 247, 0.14), transparent 46%),
+        rgba(248, 250, 252, 0.96);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      color: #0f172a;
+      font-family: 'Cairo', sans-serif;
+      overflow-y: auto;
+    }
+    #tcSiteStatusOverlay.hidden {
+      display: none !important;
+    }
+    html.dark #tcSiteStatusOverlay {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(34, 197, 94, 0.16), transparent 44%),
+        radial-gradient(circle at 82% 82%, rgba(168, 85, 247, 0.18), transparent 46%),
+        rgba(11, 17, 32, 0.96);
+      color: #f8fafc;
+    }
+    #tcSiteStatusOverlay[data-mode="repairing"] {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(245, 158, 11, 0.16), transparent 44%),
+        radial-gradient(circle at 82% 82%, rgba(34, 197, 94, 0.12), transparent 46%),
+        rgba(248, 250, 252, 0.96);
+    }
+    html.dark #tcSiteStatusOverlay[data-mode="repairing"] {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(245, 158, 11, 0.16), transparent 44%),
+        radial-gradient(circle at 82% 82%, rgba(34, 197, 94, 0.14), transparent 46%),
+        rgba(11, 17, 32, 0.96);
+    }
+    .tc-status-glass-card {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 28px;
+      padding: 32px 24px 26px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: 0 24px 60px -20px rgba(15, 23, 42, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    html.dark .tc-status-glass-card {
+      background: rgba(15, 23, 42, 0.88);
+      border-color: rgba(148, 163, 184, 0.22);
+      box-shadow: 0 26px 64px -20px rgba(0, 0, 0, 0.65);
+    }
+    .tc-status-icon-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      box-shadow: 0 0 28px rgba(168, 85, 247, 0.22), 0 0 18px rgba(34, 197, 94, 0.22);
+    }
+    #tcSiteStatusOverlay[data-mode="repairing"] .tc-status-icon-ring {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.36);
+      box-shadow: 0 0 26px rgba(245, 158, 11, 0.26), 0 0 18px rgba(34, 197, 94, 0.18);
+    }
+    @keyframes tcStatusSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes tcStatusWobble {
+      0%, 100% { transform: rotate(-10deg) scale(1); }
+      50% { transform: rotate(10deg) scale(1.06); }
+    }
+    @keyframes tcStatusSlide {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .tc-status-emoji-updating {
+      display: inline-block;
+      animation: tcStatusSpin 2.6s linear infinite;
+    }
+    .tc-status-emoji-repairing {
+      display: inline-block;
+      animation: tcStatusWobble 1.9s ease-in-out infinite;
+    }
+    .tc-status-bar-track {
+      width: 100%;
+      max-width: 280px;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+      position: relative;
+      margin-top: 4px;
+    }
+    html.dark .tc-status-bar-track {
+      background: rgba(30, 41, 59, 0.9);
+    }
+    .tc-status-bar-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 65%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #22c55e, #a855f7, #4ade80);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.55), 0 0 14px rgba(34, 197, 94, 0.55);
+      animation: tcStatusSlide 1.9s ease-in-out infinite;
+    }
+    #tcSiteStatusOverlay[data-mode="repairing"] .tc-status-bar-fill {
+      background: linear-gradient(90deg, #f59e0b, #22c55e, #fbbf24);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.55), 0 0 12px rgba(34, 197, 94, 0.4);
+    }
+    .tc-status-retry-btn {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(241, 245, 249, 0.9);
+      color: #1e293b;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .tc-status-retry-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .tc-status-retry-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    html.dark .tc-status-retry-btn {
+      background: rgba(30, 41, 59, 0.92);
+      border-color: rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+    }
+
+    /* شارة تذكير المالك العلوية (لا يُغلق الموقع أبداً على المالك) */
+    #tcOwnerStatusPill {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 99970;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 24px);
+      padding: 7px 12px 7px 8px;
+      border-radius: 9999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.94);
+      color: #fef3c7;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    #tcOwnerStatusPill.hidden {
+      display: none !important;
+    }
+    #tcOwnerStatusPill[data-mode="updating"] {
+      color: #d1fae5;
+      border-color: rgba(74, 222, 128, 0.5);
+    }
+    #tcOwnerStatusPillBtn {
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #tcOwnerStatusPillClose {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* بطاقة حالة الموقع داخل إعدادات المالك */
+    .tc-owner-mode-btn {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .tc-owner-mode-btn.is-selected[data-site-status-mode="normal"] {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.18);
+    }
+    .tc-owner-mode-btn.is-selected[data-site-status-mode="updating"] {
+      background: #f3e8ff;
+      border-color: #9333ea;
+      color: #581c87;
+      box-shadow: 0 0 0 2px rgba(147, 51, 234, 0.18);
+    }
+    .tc-owner-mode-btn.is-selected[data-site-status-mode="repairing"] {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #78350f;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.18);
+    }
+    html.dark #ownerSiteStatusSection {
+      background-color: #0f172a !important;
+      border-color: rgba(148, 163, 184, 0.25) !important;
+    }
+    html.dark #ownerSiteStatusSection h4 {
+      color: #f8fafc !important;
+    }
+    html.dark #ownerSiteStatusSection .tc-owner-mode-btn {
+      background-color: #1e293b;
+      border-color: rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+    }
+    html.dark #ownerSiteStatusSection .tc-owner-mode-btn.is-selected[data-site-status-mode="normal"] {
+      background: rgba(22, 163, 74, 0.24);
+      border-color: #4ade80;
+      color: #bbf7d0;
+    }
+    html.dark #ownerSiteStatusSection .tc-owner-mode-btn.is-selected[data-site-status-mode="updating"] {
+      background: rgba(147, 51, 234, 0.24);
+      border-color: #c084fc;
+      color: #f3e8ff;
+    }
+    html.dark #ownerSiteStatusSection .tc-owner-mode-btn.is-selected[data-site-status-mode="repairing"] {
+      background: rgba(217, 119, 6, 0.24);
+      border-color: #fbbf24;
+      color: #fef3c7;
+    }
+    html.dark #ownerSiteStatusMessageInput {
+      background-color: #1e293b !important;
+      border-color: rgba(148, 163, 184, 0.3) !important;
+      color: #f8fafc !important;
+    }
+    html.dark #ownerSiteStatusBadge {
+      background-color: rgba(30, 41, 59, 0.95);
+      border-color: rgba(148, 163, 184, 0.3);
+      color: #e2e8f0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tc-splash-bar-fill,
+      .tc-status-emoji-updating,
+      .tc-status-emoji-repairing,
+      .tc-status-bar-fill {
+        animation: none !important;
+      }
+      #tcSplashScreen {
+        transition: opacity 0.15s ease !important;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-indigo-600 selection:text-white">
+  <!-- شاشة التحميل الأولى (Splash Screen) -->
+  <div id="tcSplashScreen" role="status" aria-live="polite" aria-label="جاري تحميل تحضيري">
+    <div class="tc-splash-card">
+      <div class="tc-splash-logo-wrap">
+        <img src="/src/assets/images/tahadri_logo_crest_1797644506240.jpg" alt="شعار تحضيري" class="tc-splash-logo" onerror="this.onerror=null;this.src='/icon-192.png';" />
+      </div>
+      <h1 class="tc-splash-title">تحضيري — خامس أدبي</h1>
+      <p class="tc-splash-subtitle">جاري التحميل...</p>
+      <div class="tc-splash-bar-track" aria-hidden="true">
+        <div id="tcSplashBarFill" class="tc-splash-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- شاشة التحديث / التصليح المباشرة (تُعرض للزوار فقط عند تفعيلها من إعدادات المالك) -->
+  <div id="tcSiteStatusOverlay" class="hidden" data-mode="updating" role="alertdialog" aria-modal="true" aria-labelledby="tcSiteStatusHeading" aria-describedby="tcSiteStatusSubtitle">
+    <div class="tc-status-glass-card">
+      <div class="tc-status-icon-ring" aria-hidden="true">
+        <span id="tcSiteStatusEmoji" class="tc-status-emoji-updating">🔄</span>
+      </div>
+      <h2 id="tcSiteStatusHeading" class="text-xl sm:text-2xl font-black leading-snug">جاري تحديث الموقع...</h2>
+      <p id="tcSiteStatusSubtitle" class="text-sm font-bold leading-relaxed opacity-85 max-w-sm">نعمل حالياً على إضافة تحديثات وتحسينات جديدة، يرجى العودة بعد قليل.</p>
+      <div class="tc-status-bar-track" aria-hidden="true">
+        <div class="tc-status-bar-fill"></div>
+      </div>
+      <button id="tcSiteStatusRetryBtn" type="button" class="tc-status-retry-btn">
+        <span aria-hidden="true">↻</span>
+        <span>تحقق من عودة الموقع</span>
+      </button>
+      <p id="tcSiteStatusRetryHint" class="hidden text-xs font-bold opacity-75 m-0"></p>
+    </div>
+  </div>
+
+  <!-- شارة تذكير صغيرة للمالك فقط أثناء وضع التحديث أو التصليح -->
+  <div id="tcOwnerStatusPill" class="hidden" data-mode="updating" role="status" aria-live="polite">
+    <button id="tcOwnerStatusPillBtn" type="button">وضع التحديث مفعّل للطلاب 🔄 — العودة للإعدادات</button>
+    <button id="tcOwnerStatusPillClose" type="button" aria-label="إخفاء التنبيه">✕</button>
+  </div>
+
   <!-- خلفية متحركة ناعمة متغيرة تلقائياً بين الوضع الليلي والنهاري -->
   <div id="tcAmbientBg" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
     <canvas id="tcStarsCanvas"></canvas>
@@ -6583,6 +7014,26 @@
           <div id="statLastPushText" class="text-xs font-black text-amber-950">لم يتم إرسال إشعار بعد من هذا الجهاز</div>
         </div>
 
+        <!-- قسم حالة الموقع للطلاب (للمالك فقط — مزامنة فورية عبر Supabase) -->
+        <div id="ownerSiteStatusSection" class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 sm:p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-black text-slate-900">حالة الموقع للطلاب</h4>
+            <span id="ownerSiteStatusBadge" class="px-2.5 py-0.5 rounded-full bg-white text-slate-700 border border-slate-300 text-[11px] font-black">✅ طبيعي</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" data-site-status-mode="normal" class="tc-owner-mode-btn is-selected px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 text-[11px] sm:text-xs font-extrabold cursor-pointer leading-snug">✅ طبيعي (الموقع شغّال)</button>
+            <button type="button" data-site-status-mode="updating" class="tc-owner-mode-btn px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 text-[11px] sm:text-xs font-extrabold cursor-pointer leading-snug">🔄 جاري التحديث</button>
+            <button type="button" data-site-status-mode="repairing" class="tc-owner-mode-btn px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 text-[11px] sm:text-xs font-extrabold cursor-pointer leading-snug">🛠️ جاري التصليح</button>
+          </div>
+          <div>
+            <input id="ownerSiteStatusMessageInput" type="text" maxlength="220" placeholder="رسالة قصيرة اختيارية (مثل: نضيف ميزات جديدة أو نصلّح مشكلة بسيطة)" class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-emerald-600 focus:outline-none" />
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="ownerSiteStatusFeedback" class="text-[11px] font-extrabold text-slate-500 min-h-[1rem]"></span>
+            <button id="saveOwnerSiteStatusBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer shadow-sm disabled:opacity-60">حفظ الحالة</button>
+          </div>
+        </div>
+
         <!-- قسم إدارة مواعيد الامتحانات القادمة (للمالك فقط) -->
         <div id="ownerExamsSection" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
@@ -7281,6 +7732,9 @@
       } catch (e) {}
       if (typeof window.__tcSyncChatPresence === 'function') {
         try { window.__tcSyncChatPresence(); } catch (_) {}
+      }
+      if (typeof window.__tcRefreshSiteStatusUI === 'function') {
+        try { window.__tcRefreshSiteStatusUI(); } catch (_) {}
       }
     }
 
@@ -13173,6 +13627,9 @@
         contentWrap.classList.remove('hidden');
         loadOwnerStats();
         tgFetchOwnerProfile();
+        if (typeof window.__tcSyncOwnerSiteStatusForm === 'function') {
+          try { window.__tcSyncOwnerSiteStatusForm(); } catch (_) {}
+        }
       } else {
         pinInp.value = '';
         authWrap.classList.remove('hidden');
@@ -13204,6 +13661,12 @@
       tgFetchOwnerProfile();
       if (typeof window.__tcSyncChatPresence === 'function') {
         try { window.__tcSyncChatPresence(); } catch (_) {}
+      }
+      if (typeof window.__tcRefreshSiteStatusUI === 'function') {
+        try { window.__tcRefreshSiteStatusUI(); } catch (_) {}
+      }
+      if (typeof window.__tcSyncOwnerSiteStatusForm === 'function') {
+        try { window.__tcSyncOwnerSiteStatusForm(); } catch (_) {}
       }
     });
 
@@ -29190,6 +29653,391 @@
     if (dayTabs) dayTabs.addEventListener('click', () => { if (currentAudio || isLoading) stopSpeech(true); });
     window.addEventListener('pagehide', () => stopSpeech(true));
     window.addEventListener('beforeunload', () => stopSpeech(true));
+  })();
+  </script>
+
+  <!-- شاشة التحميل الأولى + حالة الموقع المباشرة (public.site_status id=1) -->
+  <script>
+  (function initSplashAndLiveSiteStatus() {
+    const splashEl = document.getElementById('tcSplashScreen');
+    const splashFill = document.getElementById('tcSplashBarFill');
+
+    const statusOverlay = document.getElementById('tcSiteStatusOverlay');
+    const statusEmoji = document.getElementById('tcSiteStatusEmoji');
+    const statusHeading = document.getElementById('tcSiteStatusHeading');
+    const statusSubtitle = document.getElementById('tcSiteStatusSubtitle');
+    const statusRetryBtn = document.getElementById('tcSiteStatusRetryBtn');
+    const statusRetryHint = document.getElementById('tcSiteStatusRetryHint');
+
+    const ownerPill = document.getElementById('tcOwnerStatusPill');
+    const ownerPillBtn = document.getElementById('tcOwnerStatusPillBtn');
+    const ownerPillClose = document.getElementById('tcOwnerStatusPillClose');
+
+    const ownerBadge = document.getElementById('ownerSiteStatusBadge');
+    const ownerModeBtns = Array.from(document.querySelectorAll('#ownerSiteStatusSection [data-site-status-mode]'));
+    const ownerMsgInput = document.getElementById('ownerSiteStatusMessageInput');
+    const ownerSaveBtn = document.getElementById('saveOwnerSiteStatusBtn');
+    const ownerFeedback = document.getElementById('ownerSiteStatusFeedback');
+
+    const DEFAULT_MESSAGES = {
+      updating: 'نعمل حالياً على إضافة تحديثات وتحسينات جديدة، يرجى العودة بعد قليل.',
+      repairing: 'نعمل حالياً على إصلاح مشكلة بسيطة، سنعود للعمل بأسرع وقت.'
+    };
+    const VALID_MODES = ['normal', 'updating', 'repairing'];
+
+    function normalizeMode(raw) {
+      const m = String(raw || '').trim().toLowerCase();
+      return VALID_MODES.includes(m) ? m : 'normal';
+    }
+
+    function isOwnerBypassActive() {
+      try {
+        if (window.__tahadriInitialUrlIntent && window.__tahadriInitialUrlIntent.owner === 'unlock') {
+          return true;
+        }
+        if (typeof isOwnerDevice === 'function') {
+          return Boolean(isOwnerDevice());
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    // ---- 1) Splash Screen Animation (0.85s–1.35s crisp fade-out) ----
+    const splashStart = Date.now();
+    const MIN_SPLASH_MS = 850;
+    const MAX_SPLASH_MS = 1350;
+    let splashProgress = 12;
+    let splashDone = false;
+    let dataReadyFlag = false;
+
+    function setSplashProgress(pct) {
+      splashProgress = Math.max(splashProgress, Math.min(100, pct));
+      if (splashFill) splashFill.style.width = splashProgress + '%';
+    }
+
+    setSplashProgress(18);
+    const splashTick = setInterval(() => {
+      if (splashDone) return;
+      const elapsed = Date.now() - splashStart;
+      if (elapsed < 450) setSplashProgress(splashProgress + 16);
+      else if (elapsed < 900) setSplashProgress(Math.min(88, splashProgress + 8));
+      else setSplashProgress(Math.min(96, splashProgress + 3));
+    }, 110);
+
+    function finishSplash() {
+      if (splashDone) return;
+      splashDone = true;
+      clearInterval(splashTick);
+      setSplashProgress(100);
+      setTimeout(() => {
+        if (!splashEl) return;
+        splashEl.classList.add('is-fading');
+        setTimeout(() => {
+          splashEl.style.display = 'none';
+        }, 460);
+      }, 140);
+    }
+
+    function maybeFinishSplash() {
+      if (splashDone) return;
+      const elapsed = Date.now() - splashStart;
+      if (elapsed >= MIN_SPLASH_MS) {
+        finishSplash();
+      } else {
+        setTimeout(finishSplash, MIN_SPLASH_MS - elapsed);
+      }
+    }
+
+    // Safety cap so the splash screen never stalls
+    setTimeout(finishSplash, MAX_SPLASH_MS);
+
+    // ---- 2) Live Site Status Sync (public.site_status id=1) ----
+    let liveStatus = { mode: 'normal', message: '' };
+    let draftMode = 'normal';
+    let dismissedPillForMode = '';
+
+    function getStatusHeaders(extra) {
+      const headers = {};
+      if (typeof SUPABASE_KEY === 'string' && SUPABASE_KEY) {
+        headers.apikey = SUPABASE_KEY;
+        headers.Authorization = 'Bearer ' + SUPABASE_KEY;
+      }
+      return Object.assign(headers, extra || {});
+    }
+
+    function setOwnerFeedback(text, isError) {
+      if (!ownerFeedback) return;
+      ownerFeedback.textContent = text || '';
+      ownerFeedback.className = 'text-[11px] font-extrabold min-h-[1rem] ' +
+        (isError ? 'text-rose-600 dark:text-rose-400' : (text ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500'));
+    }
+
+    function updateDraftButtonsUI(mode) {
+      draftMode = normalizeMode(mode);
+      ownerModeBtns.forEach(btn => {
+        const btnMode = btn.getAttribute('data-site-status-mode');
+        const active = btnMode === draftMode;
+        btn.classList.toggle('is-selected', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function updateOwnerSavedBadgeUI() {
+      if (!ownerBadge) return;
+      if (liveStatus.mode === 'updating') {
+        ownerBadge.textContent = '🔄 جاري التحديث';
+      } else if (liveStatus.mode === 'repairing') {
+        ownerBadge.textContent = '🛠️ جاري التصليح';
+      } else {
+        ownerBadge.textContent = '✅ طبيعي';
+      }
+    }
+
+    function syncOwnerFormFromLive() {
+      updateDraftButtonsUI(liveStatus.mode);
+      if (ownerMsgInput && document.activeElement !== ownerMsgInput) {
+        ownerMsgInput.value = liveStatus.message || '';
+      }
+      updateOwnerSavedBadgeUI();
+    }
+
+    function renderSiteStatusUI() {
+      const mode = normalizeMode(liveStatus.mode);
+      const customMsg = String(liveStatus.message || '').trim();
+      const isOwner = isOwnerBypassActive();
+      updateOwnerSavedBadgeUI();
+
+      if (mode === 'normal') {
+        dismissedPillForMode = '';
+        if (statusOverlay) statusOverlay.classList.add('hidden');
+        if (ownerPill) ownerPill.classList.add('hidden');
+        if (statusRetryHint) {
+          statusRetryHint.textContent = '';
+          statusRetryHint.classList.add('hidden');
+        }
+        return;
+      }
+
+      if (isOwner) {
+        // Owner bypass: never lock out the Owner; show dismissible reminder pill
+        if (statusOverlay) statusOverlay.classList.add('hidden');
+        if (ownerPill && ownerPillBtn) {
+          ownerPill.setAttribute('data-mode', mode);
+          ownerPillBtn.textContent = mode === 'updating'
+            ? 'وضع التحديث مفعّل للطلاب 🔄 — العودة للإعدادات'
+            : 'وضع التصليح مفعّل للطلاب 🛠️ — العودة للإعدادات';
+          ownerPill.classList.toggle('hidden', dismissedPillForMode === mode);
+        }
+        return;
+      }
+
+      // Regular visitor view
+      if (ownerPill) ownerPill.classList.add('hidden');
+      if (statusOverlay) {
+        statusOverlay.setAttribute('data-mode', mode);
+        if (statusEmoji) {
+          statusEmoji.textContent = mode === 'updating' ? '🔄' : '🛠️';
+          statusEmoji.className = mode === 'updating' ? 'tc-status-emoji-updating' : 'tc-status-emoji-repairing';
+        }
+        if (statusHeading) {
+          statusHeading.textContent = mode === 'updating' ? 'جاري تحديث الموقع...' : 'جاري تصليح الموقع...';
+        }
+        if (statusSubtitle) {
+          statusSubtitle.textContent = customMsg || DEFAULT_MESSAGES[mode];
+        }
+        statusOverlay.classList.remove('hidden');
+      }
+    }
+
+    function applySiteStatus(mode, message) {
+      const nextMode = normalizeMode(mode);
+      const nextMsg = String(message == null ? '' : message).trim();
+      if (liveStatus.mode !== nextMode) {
+        dismissedPillForMode = '';
+      }
+      liveStatus = { mode: nextMode, message: nextMsg };
+      renderSiteStatusUI();
+      syncOwnerFormFromLive();
+    }
+
+    async function fetchLiveSiteStatus() {
+      try {
+        if (typeof sbClient !== 'undefined' && sbClient && typeof sbClient.from === 'function') {
+          const { data, error } = await sbClient
+            .from('site_status')
+            .select('id, mode, message')
+            .eq('id', 1)
+            .maybeSingle();
+          if (!error && data) {
+            applySiteStatus(data.mode, data.message);
+            return data;
+          }
+        }
+        if (typeof SUPABASE_URL === 'string' && SUPABASE_URL) {
+          const res = await fetch(SUPABASE_URL + '/rest/v1/site_status?id=eq.1&select=id,mode,message&limit=1', {
+            headers: getStatusHeaders({ 'Cache-Control': 'no-cache' })
+          });
+          if (res.ok) {
+            const rows = await res.json();
+            if (Array.isArray(rows) && rows[0]) {
+              applySiteStatus(rows[0].mode, rows[0].message);
+              return rows[0];
+            }
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function saveLiveSiteStatus(mode, message) {
+      const cleanMode = normalizeMode(mode);
+      const cleanMsg = String(message || '').trim().slice(0, 220);
+      const payload = { id: 1, mode: cleanMode, message: cleanMsg || null };
+      if (typeof sbClient !== 'undefined' && sbClient && typeof sbClient.from === 'function') {
+        const { data, error } = await sbClient
+          .from('site_status')
+          .upsert(payload, { onConflict: 'id' })
+          .select('id, mode, message')
+          .maybeSingle();
+        if (!error) {
+          return data || payload;
+        }
+        throw error;
+      }
+      const res = await fetch(SUPABASE_URL + '/rest/v1/site_status?on_conflict=id', {
+        method: 'POST',
+        headers: getStatusHeaders({
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates,return=representation'
+        }),
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(errText || ('HTTP ' + res.status));
+      }
+      const rows = await res.json().catch(() => []);
+      return (Array.isArray(rows) && rows[0]) ? rows[0] : payload;
+    }
+
+    // Bind Owner mode selector buttons
+    ownerModeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        updateDraftButtonsUI(btn.getAttribute('data-site-status-mode'));
+        setOwnerFeedback('');
+      });
+    });
+
+    // Bind Owner save button
+    if (ownerSaveBtn) {
+      ownerSaveBtn.addEventListener('click', async () => {
+        if (!isOwnerBypassActive()) {
+          setOwnerFeedback('هذا الإجراء متاح للمالك فقط.', true);
+          return;
+        }
+        ownerSaveBtn.disabled = true;
+        ownerSaveBtn.textContent = 'جارٍ الحفظ...';
+        setOwnerFeedback('');
+        try {
+          const msgVal = ownerMsgInput ? ownerMsgInput.value.trim() : '';
+          const saved = await saveLiveSiteStatus(draftMode, msgVal);
+          applySiteStatus(saved.mode, saved.message);
+          setOwnerFeedback('تم حفظ الحالة وتحديثها مباشرة للطلاب ✓', false);
+          if (typeof showToast === 'function') {
+            showToast(saved.mode === 'normal' ? 'تم إعادة الموقع للوضع الطبيعي ✓' : 'تم تحديث حالة الموقع للطلاب ✓');
+          }
+        } catch (err) {
+          setOwnerFeedback('تعذر حفظ الحالة. تأكد من صلاحيات جدول site_status في Supabase.', true);
+        } finally {
+          ownerSaveBtn.disabled = false;
+          ownerSaveBtn.textContent = 'حفظ الحالة';
+        }
+      });
+    }
+
+    // Bind Owner reminder pill actions
+    if (ownerPillBtn) {
+      ownerPillBtn.addEventListener('click', () => {
+        if (typeof openOwnerStatsModal === 'function') {
+          openOwnerStatsModal();
+          setTimeout(() => {
+            const sec = document.getElementById('ownerSiteStatusSection');
+            if (sec && typeof sec.scrollIntoView === 'function') {
+              sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }, 120);
+        }
+      });
+    }
+    if (ownerPillClose) {
+      ownerPillClose.addEventListener('click', () => {
+        dismissedPillForMode = liveStatus.mode;
+        if (ownerPill) ownerPill.classList.add('hidden');
+      });
+    }
+
+    // Bind visitor retry button
+    if (statusRetryBtn) {
+      statusRetryBtn.addEventListener('click', async () => {
+        statusRetryBtn.disabled = true;
+        if (statusRetryHint) {
+          statusRetryHint.textContent = 'جارٍ التحقق...';
+          statusRetryHint.classList.remove('hidden');
+        }
+        await fetchLiveSiteStatus();
+        statusRetryBtn.disabled = false;
+        if (liveStatus.mode !== 'normal' && statusRetryHint) {
+          statusRetryHint.textContent = liveStatus.mode === 'updating'
+            ? 'لا يزال الموقع قيد التحديث حالياً، حاول بعد قليل.'
+            : 'لا يزال الموقع قيد التصليح حالياً، حاول بعد قليل.';
+          statusRetryHint.classList.remove('hidden');
+        }
+      });
+    }
+
+    // Expose hooks for Owner unlock/lock & modal open
+    window.__tcRefreshSiteStatusUI = renderSiteStatusUI;
+    window.__tcSyncOwnerSiteStatusForm = () => {
+      syncOwnerFormFromLive();
+      fetchLiveSiteStatus();
+    };
+
+    // Initial fetch + Realtime subscription
+    const initialLoad = fetchLiveSiteStatus().finally(() => {
+      dataReadyFlag = true;
+      setSplashProgress(92);
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        maybeFinishSplash();
+      }
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        if (dataReadyFlag) maybeFinishSplash();
+      }, { once: true });
+    } else {
+      initialLoad.then(() => maybeFinishSplash());
+    }
+
+    // Subscribe to Supabase Realtime UPDATE/INSERT on public.site_status
+    try {
+      if (typeof sbClient !== 'undefined' && sbClient && typeof sbClient.channel === 'function') {
+        const statusChannel = sbClient
+          .channel('tc_site_status_live')
+          .on('postgres_changes', {
+            event: '*',
+            schema: 'public',
+            table: 'site_status'
+          }, (ev) => {
+            const row = ev && ev.new ? ev.new : null;
+            if (!row) return;
+            if (row.id != null && Number(row.id) !== 1) return;
+            applySiteStatus(row.mode, row.message);
+          })
+          .subscribe();
+        window.__tcSiteStatusChannel = statusChannel;
+      }
+    } catch (_) {}
   })();
   </script>
 </body>
