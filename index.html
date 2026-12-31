@@ -3018,6 +3018,222 @@
         transform: translateX(-50%);
       }
     }
+    /* ===== ترقيات دردشة الصف الـ 11 ===== */
+    .tc-tg-presence-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      color: #ecfdf5;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tc-tg-presence-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #34d399;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.28);
+      flex-shrink: 0;
+    }
+    .tc-tg-presence-popover {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 6px);
+      min-width: 190px;
+      max-width: min(260px, calc(100vw - 24px));
+      max-height: 220px;
+      overflow-y: auto;
+      z-index: 45;
+      border-radius: 14px;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.98);
+      color: #0f172a;
+      border: 1px solid rgba(99, 102, 241, 0.24);
+      box-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.28);
+    }
+    html.dark .tc-tg-presence-popover {
+      background: rgba(15, 23, 42, 0.98);
+      color: #f8fafc;
+      border-color: rgba(129, 140, 248, 0.34);
+    }
+    #tgPinnedBar {
+      background: rgba(238, 242, 255, 0.96);
+      color: #1e293b;
+      border-bottom: 1px solid rgba(99, 102, 241, 0.26);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    html.dark #tgPinnedBar {
+      background: rgba(30, 41, 59, 0.96);
+      color: #f1f5f9;
+      border-bottom-color: rgba(129, 140, 248, 0.32);
+    }
+    #tgScrollBottomBtn {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 15;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      background: rgba(255, 255, 255, 0.96);
+      color: #4338ca;
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    #tgScrollBottomBtn:hover {
+      transform: translateY(-2px);
+    }
+    html.dark #tgScrollBottomBtn {
+      background: rgba(30, 41, 59, 0.96);
+      color: #c7d2fe;
+      border-color: rgba(129, 140, 248, 0.45);
+      box-shadow: 0 10px 24px -6px rgba(2, 6, 23, 0.72);
+    }
+    #tgScrollUnreadBadge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 9999px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 19px;
+      text-align: center;
+      box-shadow: 0 0 0 2px #ffffff;
+    }
+    html.dark #tgScrollUnreadBadge {
+      box-shadow: 0 0 0 2px #0f172a;
+    }
+    .tc-tg-mention {
+      display: inline-block;
+      padding: 0 6px;
+      margin: 0 1px;
+      border-radius: 9999px;
+      background: rgba(99, 102, 241, 0.14);
+      color: #4338ca;
+      font-weight: 800;
+      font-size: 0.92em;
+      unicode-bidi: isolate;
+      word-break: break-word;
+    }
+    html.dark .tc-tg-mention {
+      background: rgba(129, 140, 248, 0.24);
+      color: #c7d2fe;
+    }
+    .tc-tg-bubble-me .tc-tg-mention {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+    .tc-tg-edited-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      opacity: 0.85;
+    }
+    .tc-tg-poll-card {
+      border-radius: 14px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(99, 102, 241, 0.22);
+      min-width: min(240px, 68vw);
+      max-width: 100%;
+    }
+    .tc-tg-bubble-me .tc-tg-poll-card {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+    html.dark .tc-tg-bubble-other .tc-tg-poll-card {
+      background: rgba(15, 23, 42, 0.55);
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+    .tc-tg-poll-opt {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 10px;
+      padding: 7px 10px;
+      text-align: right;
+      border: 1px solid rgba(99, 102, 241, 0.22);
+      background: rgba(255, 255, 255, 0.72);
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .tc-tg-poll-opt:hover {
+      border-color: #6366f1;
+    }
+    .tc-tg-poll-opt.is-voted {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.35);
+    }
+    .tc-tg-bubble-me .tc-tg-poll-opt {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+    .tc-tg-bubble-me .tc-tg-poll-opt.is-voted {
+      border-color: #fde047;
+      box-shadow: 0 0 0 1px rgba(253, 224, 71, 0.4);
+    }
+    html.dark .tc-tg-bubble-other .tc-tg-poll-opt {
+      background: rgba(30, 41, 59, 0.85);
+      border-color: rgba(148, 163, 184, 0.28);
+      color: #f8fafc;
+    }
+    html.dark .tc-tg-bubble-other .tc-tg-poll-opt.is-voted {
+      border-color: #818cf8;
+    }
+    .tc-tg-poll-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      background: rgba(99, 102, 241, 0.2);
+      transition: width 0.28s ease;
+      pointer-events: none;
+    }
+    .tc-tg-bubble-me .tc-tg-poll-fill {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    html.dark .tc-tg-bubble-other .tc-tg-poll-fill {
+      background: rgba(129, 140, 248, 0.28);
+    }
+    #tgLoadOlderBtn {
+      background: rgba(255, 255, 255, 0.9);
+      color: #4338ca;
+      border: 1px solid rgba(99, 102, 241, 0.28);
+    }
+    html.dark #tgLoadOlderBtn {
+      background: rgba(30, 41, 59, 0.9);
+      color: #c7d2fe;
+      border-color: rgba(129, 140, 248, 0.35);
+    }
+    html.dark #studentReportModal #tgPollModalOverlay h4,
+    html.dark #studentReportModal #tgPollModalOverlay label,
+    html.dark #studentReportModal #tgDeleteConfirmOverlay h4,
+    html.dark #studentReportModal #tgDeleteConfirmOverlay p {
+      color: #f8fafc !important;
+    }
     #portalReportCard {
       position: relative;
     }
@@ -6411,6 +6627,16 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
+          <div class="relative">
+            <button id="tgOnlinePresenceBtn" type="button" class="tc-tg-presence-pill" aria-expanded="false" title="المتصلون الآن">
+              <span class="tc-tg-presence-dot" aria-hidden="true"></span>
+              <span id="tgOnlineCountLabel">متصل الآن: 1</span>
+            </button>
+            <div id="tgOnlinePresencePopover" class="hidden tc-tg-presence-popover">
+              <div class="text-[11px] font-black mb-1.5 opacity-85">المتواجدون حالياً في الدردشة</div>
+              <div id="tgOnlinePresenceList" class="space-y-1 text-xs font-bold"></div>
+            </div>
+          </div>
           <button id="tgHomeRefreshBtn" type="button" class="tc-tg-header-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer">تحديث</button>
           <button id="closeStudentReportModal" type="button" class="tc-tg-header-btn w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black cursor-pointer" aria-label="إغلاق">✕</button>
         </div>
@@ -6509,12 +6735,16 @@
               <div id="tgPeerNameLabel" class="text-xs sm:text-sm font-black text-white truncate leading-tight">—</div>
               <div id="tgPeerHandleLabel" class="text-[10px] font-bold text-white/85 truncate" dir="ltr">@—</div>
               <div id="tgPeerTypingIndicator" class="hidden text-[10px] font-extrabold text-emerald-200 flex items-center gap-0.5 leading-tight mt-0.5">
-                <span>جارٍ الكتابة</span>
+                <span id="tgPeerTypingText">جارٍ الكتابة</span>
                 <span class="tc-tg-typing-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
               </div>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <span id="tgRoomOnlineBadge" class="tc-tg-presence-pill cursor-default" title="عدد المتصلين الآن">
+              <span class="tc-tg-presence-dot" aria-hidden="true"></span>
+              <span id="tgRoomOnlineCount">1</span>
+            </span>
             <button id="tgDisappearToggleBtn" type="button" class="tc-tg-disappear-btn px-2.5 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-extrabold cursor-pointer whitespace-nowrap" aria-pressed="false">⏳ اختفاء بعد 24 ساعة</button>
             <button id="tgRoomSearchBtn" type="button" class="tc-tg-header-btn w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black cursor-pointer" title="بحث داخل المحادثة" aria-label="بحث داخل المحادثة" aria-expanded="false">🔍</button>
             <button id="tgRoomRefreshBtn" type="button" class="tc-tg-header-btn px-2 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer" title="تحديث الرسائل">تحديث</button>
@@ -6553,9 +6783,27 @@
           <button id="tgRoomSearchCloseBtn" type="button" class="w-7 h-7 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-sm font-black cursor-pointer shrink-0" title="إغلاق البحث" aria-label="إغلاق البحث">×</button>
         </div>
 
-        <!-- منطقة الرسائل -->
-        <div id="tgMessagesBox" class="tc-tg-messages-area flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 space-y-2.5">
-          <div class="tc-tg-muted text-xs font-bold text-slate-500 text-center py-8">ابدأ المحادثة بإرسال رسالة أو ملف...</div>
+        <!-- شريط الرسالة المثبتة (يظهر للجميع، التثبيت/الإلغاء للمالك فقط) -->
+        <div id="tgPinnedBar" class="hidden shrink-0 px-3 py-2 flex items-center gap-2 text-xs">
+          <button id="tgPinnedJumpBtn" type="button" class="min-w-0 flex-1 flex items-center gap-2 text-right cursor-pointer">
+            <span class="shrink-0 text-sm" aria-hidden="true">📌</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-[10px] font-black text-indigo-600 dark:text-indigo-300">رسالة مثبتة</span>
+              <span id="tgPinnedPreviewText" class="block text-[11px] font-bold truncate"></span>
+            </span>
+          </button>
+          <button id="tgUnpinBarBtn" type="button" class="hidden shrink-0 px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10.5px] font-black cursor-pointer">إلغاء التثبيت</button>
+        </div>
+
+        <!-- منطقة الرسائل + زر النزول للأسفل مع عدّاد الرسائل الجديدة -->
+        <div id="tgMessagesWrap" class="relative flex-1 min-h-0 flex flex-col overflow-hidden">
+          <div id="tgMessagesBox" class="tc-tg-messages-area flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-3 sm:p-4 space-y-2.5">
+            <div class="tc-tg-muted text-xs font-bold text-slate-500 text-center py-8">ابدأ المحادثة بإرسال رسالة أو ملف...</div>
+          </div>
+          <button id="tgScrollBottomBtn" type="button" class="hidden" aria-label="النزول لآخر الرسائل" title="النزول لآخر الرسائل">
+            <span aria-hidden="true">↓</span>
+            <span id="tgScrollUnreadBadge" class="hidden tabular-nums">0</span>
+          </button>
         </div>
 
         <!-- معاينة الملف المرفق -->
@@ -6587,6 +6835,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <input id="tgFileInput" type="file" class="hidden" accept="image/*,application/pdf,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip,.rar,*/*" />
             <button id="tgAttachBtn" type="button" class="tc-tg-soft-btn px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-[11px] font-extrabold cursor-pointer">📎 إرفاق صورة / ملف (حتى 50 MB)</button>
+            <button id="tgOpenPollModalBtn" type="button" class="tc-tg-soft-btn px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-[11px] font-extrabold cursor-pointer">📊 استطلاع رأي</button>
             <span id="tgDisappearActiveChip" class="hidden px-2 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black">⏳ الاختفاء خلال 24 ساعة مفعّل</span>
           </div>
           <div id="tgComposerError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-1.5 text-[11px] font-extrabold text-rose-700"></div>
@@ -6672,6 +6921,44 @@
               <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">بدء المحادثة</button>
             </div>
           </form>
+        </div>
+      </div>
+
+      <!-- نافذة إنشاء استطلاع رأي سريع -->
+      <div id="tgPollModalOverlay" class="hidden absolute inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <form id="tgPollCreateForm" class="tc-tg-add-modal-card bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 w-full sm:max-w-md p-4 space-y-3" novalidate style="padding-bottom: max(16px, env(safe-area-inset-bottom));">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-black text-slate-900">📊 إنشاء استطلاع رأي</h4>
+            <button id="tgClosePollModalBtn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center justify-center cursor-pointer tc-tg-soft-btn" aria-label="إغلاق">✕</button>
+          </div>
+          <div class="space-y-1">
+            <label for="tgPollQuestionInput" class="block text-[11px] font-extrabold text-slate-700">سؤال الاستطلاع</label>
+            <input id="tgPollQuestionInput" type="text" maxlength="160" placeholder="مثلاً: متى تفضلون موعد المراجعة؟" class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 focus:border-indigo-600 focus:outline-none" />
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-[11px] font-extrabold text-slate-700">الخيارات (2 إلى 5)</label>
+              <button id="tgPollAddOptBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-extrabold cursor-pointer">+ إضافة خيار</button>
+            </div>
+            <div id="tgPollOptionsInputs" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+          </div>
+          <div id="tgPollFormError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-1.5 text-[11px] font-extrabold text-rose-700"></div>
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button id="tgCancelPollBtn" type="button" class="tc-tg-soft-btn px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer">إلغاء</button>
+            <button id="tgSubmitPollBtn" type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer shadow-sm disabled:opacity-60">نشر الاستطلاع</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- نافذة تأكيد حذف الرسالة بلطف (بدلاً من window.confirm) -->
+      <div id="tgDeleteConfirmOverlay" class="hidden absolute inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="tc-tg-add-modal-card bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-xs p-4 space-y-3 text-center">
+          <h4 id="tgDeleteConfirmTitle" class="text-sm font-black text-slate-900">تأكيد حذف الرسالة</h4>
+          <p id="tgDeleteConfirmText" class="text-xs font-bold text-slate-600 leading-relaxed">هل أنت متأكد من حذف هذه الرسالة؟ لا يمكن التراجع بعد الحذف.</p>
+          <div class="flex items-center gap-2 pt-1">
+            <button id="tgDeleteConfirmCancelBtn" type="button" class="tc-tg-soft-btn flex-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer">إلغاء</button>
+            <button id="tgDeleteConfirmOkBtn" type="button" class="flex-1 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">تأكيد الحذف</button>
+          </div>
         </div>
       </div>
 
@@ -11048,10 +11335,12 @@
       'كرة': ['⚽','🏀','🏐','🎾'], 'أكل': ['food'], 'طعام': ['food'], 'قهوة': ['☕','🍵'], 'كيك': ['🎂','🍰','🧁'],
       'ورد': ['🌹','🌺','🌸','🌼','🌻','🌷','💐'], 'حيوان': ['nature'], 'أسد': ['🦁'], 'قط': ['🐱','🐈','😺','😻']
     };
-    const TG_MSG_COLS_EXT = 'id, room_key, sender_handle, receiver_handle, body, file_url, file_name, file_type, read_at, deleted_for, expires_at, created_at, edited_at, reactions, reply_to_id, reply_to_text, reply_to_sender';
+    const TG_MSG_COLS_EXT = 'id, room_key, sender_handle, receiver_handle, body, file_url, file_name, file_type, read_at, deleted_for, expires_at, created_at, edited_at, reactions, reply_to_id, reply_to_text, reply_to_sender, reply_to_preview, is_pinned, poll_data';
     const TG_MSG_COLS_BASE = 'id, room_key, sender_handle, receiver_handle, body, file_url, file_name, file_type, read_at, deleted_for, expires_at, created_at';
-    const TG_MSG_COLS_EXT_REST = 'id,room_key,sender_handle,receiver_handle,body,file_url,file_name,file_type,read_at,deleted_for,expires_at,created_at,edited_at,reactions,reply_to_id,reply_to_text,reply_to_sender';
+    const TG_MSG_COLS_EXT_REST = 'id,room_key,sender_handle,receiver_handle,body,file_url,file_name,file_type,read_at,deleted_for,expires_at,created_at,edited_at,reactions,reply_to_id,reply_to_text,reply_to_sender,reply_to_preview,is_pinned,poll_data';
     const TG_MSG_COLS_BASE_REST = 'id,room_key,sender_handle,receiver_handle,body,file_url,file_name,file_type,read_at,deleted_for,expires_at,created_at';
+    const TG_PAGE_SIZE = 40;
+    const TG_QUICK_REACTIONS = ['👍', '❤️', '🔥', '😂'];
     let tgRoomPollTimer = null;
     let tgBgUnreadTimer = null;
     let tgIsFetching = false;
@@ -11123,10 +11412,52 @@
       return out;
     }
 
+    function normalizeTgPollData(raw) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+      const question = String(raw.question || '').trim();
+      const optsRaw = Array.isArray(raw.options) ? raw.options : [];
+      if (!question || optsRaw.length < 2) return null;
+      const options = optsRaw.slice(0, 5).map((opt, idx) => {
+        if (!opt || typeof opt !== 'object') return null;
+        const text = String(opt.text || '').trim();
+        if (!text) return null;
+        const id = String(opt.id || ('opt_' + (idx + 1))).trim();
+        const votes = Array.isArray(opt.votes)
+          ? Array.from(new Set(opt.votes.map(normalizeTgHandle).filter(Boolean)))
+          : [];
+        return { id, text, votes };
+      }).filter(Boolean);
+      if (options.length < 2) return null;
+      return { question, options };
+    }
+
+    function escapeWithTgMentions(rawSegment) {
+      const s = String(rawSegment || '');
+      if (!s) return '';
+      // Preserve URLs and email addresses untouched while highlighting standalone @handle mentions
+      const tokenRe = /(https?:\/\/[^\s<>"']+|www\.[^\s<>"']+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})|(^|[\s(\[{.,،:!؟؛])(@[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,30}[a-zA-Z0-9_])/g;
+      let out = '';
+      let last = 0;
+      let m;
+      while ((m = tokenRe.exec(s)) !== null) {
+        if (m.index > last) out += escapeReportHtml(s.slice(last, m.index));
+        if (m[1]) {
+          out += escapeReportHtml(m[1]);
+        } else {
+          const prefix = m[2] || '';
+          const handleToken = m[3] || '';
+          out += escapeReportHtml(prefix) + '<span class="tc-tg-mention" dir="ltr">' + escapeReportHtml(handleToken) + '</span>';
+        }
+        last = tokenRe.lastIndex;
+      }
+      if (last < s.length) out += escapeReportHtml(s.slice(last));
+      return out;
+    }
+
     function escapeAndHighlightTgText(text, query) {
       const raw = String(text || '');
       const q = String(query || '').trim();
-      if (!q) return escapeReportHtml(raw);
+      if (!q) return escapeWithTgMentions(raw);
       const lowerRaw = raw.toLowerCase();
       const lowerQ = q.toLowerCase();
       let out = '';
@@ -11134,10 +11465,10 @@
       while (pos < raw.length) {
         const idx = lowerRaw.indexOf(lowerQ, pos);
         if (idx === -1) {
-          out += escapeReportHtml(raw.slice(pos));
+          out += escapeWithTgMentions(raw.slice(pos));
           break;
         }
-        out += escapeReportHtml(raw.slice(pos, idx));
+        out += escapeWithTgMentions(raw.slice(pos, idx));
         out += '<mark class="tc-tg-search-hit">' + escapeReportHtml(raw.slice(idx, idx + q.length)) + '</mark>';
         pos = idx + q.length;
       }
@@ -11146,6 +11477,8 @@
 
     function getTgReplySnippet(msg) {
       if (!msg) return '';
+      const poll = normalizeTgPollData(msg.poll_data);
+      if (poll) return '📊 ' + (poll.question.length > 80 ? poll.question.slice(0, 80) + '…' : poll.question);
       const body = String(msg.body || '').trim().replace(/\s+/g, ' ');
       if (body) return body.length > 90 ? body.slice(0, 90) + '…' : body;
       if (msg.file_url) {
@@ -12246,36 +12579,50 @@
       return active;
     }
 
-    async function tgFetchRoomMessages(roomKey, myHandle) {
+    async function tgFetchRoomMessages(roomKey, myHandle, opts) {
       const h = normalizeTgHandle(myHandle);
-      if (!roomKey) return [];
+      const withMeta = Boolean(opts && opts.withMeta);
+      if (!roomKey) return withMeta ? { msgs: [], hasMore: false } : [];
+      const limit = (opts && Number(opts.limit) > 0) ? Number(opts.limit) : 0;
+      const beforeIso = (opts && opts.beforeIso) ? String(opts.beforeIso) : '';
+      const fetchLimit = limit > 0 ? (limit + 1) : 0;
       let rows = [];
       if (sbClient) {
-        let res = await sbClient
-          .from('chat_messages')
-          .select(TG_MSG_COLS_EXT)
-          .eq('room_key', roomKey)
-          .order('created_at', { ascending: true });
-        if (res.error && /reactions|reply_to_|edited_at/i.test(res.error.message || '')) {
-          res = await sbClient
+        const runSb = (cols) => {
+          let q = sbClient
             .from('chat_messages')
-            .select(TG_MSG_COLS_BASE)
-            .eq('room_key', roomKey)
-            .order('created_at', { ascending: true });
+            .select(cols)
+            .eq('room_key', roomKey);
+          if (beforeIso) q = q.lt('created_at', beforeIso);
+          if (fetchLimit > 0) q = q.order('created_at', { ascending: false }).limit(fetchLimit);
+          else q = q.order('created_at', { ascending: true });
+          return q;
+        };
+        let res = await runSb(TG_MSG_COLS_EXT);
+        if (res.error && /reactions|reply_to_|edited_at|is_pinned|poll_data/i.test(res.error.message || '')) {
+          res = await runSb(TG_MSG_COLS_BASE);
         }
         if (res.error) throw res.error;
         rows = Array.isArray(res.data) ? res.data : [];
       } else {
-        const qs = new URLSearchParams();
-        qs.set('select', TG_MSG_COLS_EXT_REST);
-        qs.set('room_key', 'eq.' + roomKey);
-        qs.set('order', 'created_at.asc');
-        let res = await fetch(SUPABASE_URL + '/rest/v1/chat_messages?' + qs.toString(), {
+        const buildQs = (cols) => {
+          const qs = new URLSearchParams();
+          qs.set('select', cols);
+          qs.set('room_key', 'eq.' + roomKey);
+          if (beforeIso) qs.set('created_at', 'lt.' + beforeIso);
+          if (fetchLimit > 0) {
+            qs.set('order', 'created_at.desc');
+            qs.set('limit', String(fetchLimit));
+          } else {
+            qs.set('order', 'created_at.asc');
+          }
+          return qs.toString();
+        };
+        let res = await fetch(SUPABASE_URL + '/rest/v1/chat_messages?' + buildQs(TG_MSG_COLS_EXT_REST), {
           headers: getTgRestHeaders()
         });
         if (!res.ok && res.status === 400) {
-          qs.set('select', TG_MSG_COLS_BASE_REST);
-          res = await fetch(SUPABASE_URL + '/rest/v1/chat_messages?' + qs.toString(), {
+          res = await fetch(SUPABASE_URL + '/rest/v1/chat_messages?' + buildQs(TG_MSG_COLS_BASE_REST), {
             headers: getTgRestHeaders()
           });
         }
@@ -12283,6 +12630,16 @@
         rows = await res.json();
         if (!Array.isArray(rows)) rows = [];
       }
+
+      let hasMore = false;
+      if (fetchLimit > 0) {
+        if (rows.length > limit) {
+          hasMore = true;
+          rows = rows.slice(0, limit);
+        }
+        rows.reverse(); // oldest -> newest in view
+      }
+
       const expiredIds = [];
       const active = [];
       for (const m of rows) {
@@ -12294,7 +12651,7 @@
         active.push(m);
       }
       if (expiredIds.length) tgCleanupExpiredRows(expiredIds);
-      return active;
+      return withMeta ? { msgs: active, hasMore } : active;
     }
 
     async function tgMarkRoomAsRead(roomKey, myHandle, msgs) {
@@ -12363,20 +12720,26 @@
     }
 
     async function tgInsertMessage(payload) {
+      const stripOptional = (p) => {
+        const fb = { ...p };
+        delete fb.reactions;
+        delete fb.reply_to_id;
+        delete fb.reply_to_text;
+        delete fb.reply_to_sender;
+        delete fb.reply_to_preview;
+        delete fb.is_pinned;
+        delete fb.poll_data;
+        return fb;
+      };
       if (sbClient) {
         let res = await sbClient
           .from('chat_messages')
           .insert([payload])
           .select(TG_MSG_COLS_EXT);
-        if (res.error && /reactions|reply_to_|edited_at/i.test(res.error.message || '')) {
-          const fallbackPayload = { ...payload };
-          delete fallbackPayload.reactions;
-          delete fallbackPayload.reply_to_id;
-          delete fallbackPayload.reply_to_text;
-          delete fallbackPayload.reply_to_sender;
+        if (res.error && /reactions|reply_to_|edited_at|is_pinned|poll_data/i.test(res.error.message || '')) {
           res = await sbClient
             .from('chat_messages')
-            .insert([fallbackPayload])
+            .insert([stripOptional(payload)])
             .select(TG_MSG_COLS_BASE);
         }
         if (res.error) throw res.error;
@@ -12391,18 +12754,13 @@
         body: JSON.stringify(payload)
       });
       if (!res.ok && res.status === 400) {
-        const fallbackPayload = { ...payload };
-        delete fallbackPayload.reactions;
-        delete fallbackPayload.reply_to_id;
-        delete fallbackPayload.reply_to_text;
-        delete fallbackPayload.reply_to_sender;
         res = await fetch(SUPABASE_URL + '/rest/v1/chat_messages', {
           method: 'POST',
           headers: getTgRestHeaders({
             'Content-Type': 'application/json',
             'Prefer': 'return=representation'
           }),
-          body: JSON.stringify(fallbackPayload)
+          body: JSON.stringify(stripOptional(payload))
         });
       }
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -12437,6 +12795,61 @@
         if (res.status === 400) return false;
         throw new Error('HTTP ' + res.status);
       }
+      return true;
+    }
+
+    async function tgUpdateMessagePin(msgId, isPinned, roomKey) {
+      if (!msgId) return false;
+      const pinVal = Boolean(isPinned);
+      if (sbClient) {
+        if (pinVal && roomKey) {
+          await sbClient
+            .from('chat_messages')
+            .update({ is_pinned: false })
+            .eq('room_key', roomKey)
+            .eq('is_pinned', true);
+        }
+        const { error } = await sbClient
+          .from('chat_messages')
+          .update({ is_pinned: pinVal })
+          .eq('id', msgId);
+        if (error) throw error;
+        return true;
+      }
+      if (pinVal && roomKey) {
+        await fetch(SUPABASE_URL + '/rest/v1/chat_messages?room_key=eq.' + encodeURIComponent(roomKey) + '&is_pinned=eq.true', {
+          method: 'PATCH',
+          headers: getTgRestHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
+          body: JSON.stringify({ is_pinned: false })
+        }).catch(() => {});
+      }
+      const res = await fetch(SUPABASE_URL + '/rest/v1/chat_messages?id=eq.' + encodeURIComponent(msgId), {
+        method: 'PATCH',
+        headers: getTgRestHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
+        body: JSON.stringify({ is_pinned: pinVal })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return true;
+    }
+
+    async function tgUpdateMessagePoll(msgId, pollData) {
+      if (!msgId || !pollData) return false;
+      const cleanPoll = normalizeTgPollData(pollData);
+      if (!cleanPoll) return false;
+      if (sbClient) {
+        const { error } = await sbClient
+          .from('chat_messages')
+          .update({ poll_data: cleanPoll })
+          .eq('id', msgId);
+        if (error) throw error;
+        return true;
+      }
+      const res = await fetch(SUPABASE_URL + '/rest/v1/chat_messages?id=eq.' + encodeURIComponent(msgId), {
+        method: 'PATCH',
+        headers: getTgRestHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
+        body: JSON.stringify({ poll_data: cleanPoll })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       return true;
     }
 
@@ -12825,6 +13238,42 @@
       const msgInput = document.getElementById('tgMessageInput');
       const uploadStatus = document.getElementById('tgUploadStatus');
       const sendBtn = document.getElementById('tgSendBtn');
+      const onlinePresenceBtn = document.getElementById('tgOnlinePresenceBtn');
+      const onlineCountLabel = document.getElementById('tgOnlineCountLabel');
+      const onlinePresencePopover = document.getElementById('tgOnlinePresencePopover');
+      const onlinePresenceList = document.getElementById('tgOnlinePresenceList');
+      const roomOnlineCount = document.getElementById('tgRoomOnlineCount');
+      const peerTypingText = document.getElementById('tgPeerTypingText');
+      const pinnedBar = document.getElementById('tgPinnedBar');
+      const pinnedJumpBtn = document.getElementById('tgPinnedJumpBtn');
+      const pinnedPreviewText = document.getElementById('tgPinnedPreviewText');
+      const unpinBarBtn = document.getElementById('tgUnpinBarBtn');
+      const scrollBottomBtn = document.getElementById('tgScrollBottomBtn');
+      const scrollUnreadBadge = document.getElementById('tgScrollUnreadBadge');
+      const openPollModalBtn = document.getElementById('tgOpenPollModalBtn');
+      const pollModalOverlay = document.getElementById('tgPollModalOverlay');
+      const pollCreateForm = document.getElementById('tgPollCreateForm');
+      const closePollModalBtn = document.getElementById('tgClosePollModalBtn');
+      const cancelPollBtn = document.getElementById('tgCancelPollBtn');
+      const pollQuestionInput = document.getElementById('tgPollQuestionInput');
+      const pollOptionsInputs = document.getElementById('tgPollOptionsInputs');
+      const pollAddOptBtn = document.getElementById('tgPollAddOptBtn');
+      const pollFormError = document.getElementById('tgPollFormError');
+      const submitPollBtn = document.getElementById('tgSubmitPollBtn');
+      const delConfirmOverlay = document.getElementById('tgDeleteConfirmOverlay');
+      const delConfirmTitle = document.getElementById('tgDeleteConfirmTitle');
+      const delConfirmText = document.getElementById('tgDeleteConfirmText');
+      const delConfirmCancelBtn = document.getElementById('tgDeleteConfirmCancelBtn');
+      const delConfirmOkBtn = document.getElementById('tgDeleteConfirmOkBtn');
+
+      let tgRoomHasMore = false;
+      let tgLoadingOlder = false;
+      let tgScrollUnreadCount = 0;
+      let tgCooldownUntil = 0;
+      let tgCooldownTimer = null;
+      let tgPresenceChannel = null;
+      let tgOnlineUsers = [];
+      let tgPendingDeleteAction = null;
 
       if (!openBtn || !modal || !homeView || !chatView) return;
       tgFavEmojis = loadTgFavEmojis();
@@ -13776,8 +14225,11 @@
             expires_at: expiresAt,
             reactions: {},
             reply_to_id: item.reply_to_id || null,
-            reply_to_text: item.reply_to_text || null,
-            reply_to_sender: item.reply_to_sender || null
+            reply_to_text: item.reply_to_preview || item.reply_to_text || null,
+            reply_to_preview: item.reply_to_preview || item.reply_to_text || null,
+            reply_to_sender: item.reply_to_sender || null,
+            is_pinned: false,
+            poll_data: item.poll_data || null
           };
           const insertedRow = await tgInsertMessage(payload);
           if (insertedRow && insertedRow.id != null && typeof window.__tcMarkChatNotifSeen === 'function') {
@@ -13821,20 +14273,33 @@
         tgCurrentRoomMsgs = Array.isArray(msgs) ? msgs : [];
         if (!messagesBox || !tgActiveRoom) return;
         const myH = normalizeTgHandle(tgProfile.handle);
-        const wasNearBottom = (messagesBox.scrollHeight - messagesBox.scrollTop - messagesBox.clientHeight) < 90;
+        const ownerMode = (typeof isOwnerDevice === 'function') && isOwnerDevice();
+        const wasNearBottom = (messagesBox.scrollHeight - messagesBox.scrollTop - messagesBox.clientHeight) < 110;
         const q = tgSearchOpen ? String(tgSearchQuery || '').trim() : '';
         const roomLocalMsgs = tgFailedMessages.filter(x => x.room_key === tgActiveRoom.roomKey);
         const displayMsgs = tgCurrentRoomMsgs.concat(roomLocalMsgs);
 
+        renderPinnedBar();
+
         if (!displayMsgs.length) {
-          messagesBox.innerHTML = '<div class="tc-tg-muted text-xs font-bold text-slate-500 text-center py-10">لا توجد رسائل في هذه المحادثة بعد.<br/>أرسل رسالة أو صورة أو ملفاً للبدء!</div>';
+          messagesBox.innerHTML = '<div class="tc-tg-muted text-xs font-bold text-slate-500 text-center py-10">لا توجد رسائل في هذه المحادثة بعد.<br/>أرسل رسالة أو صورة أو ملفاً أو استطلاع رأي للبدء!</div>';
+          updateScrollBottomBtnUI();
           return;
         }
 
-        const favList = (tgFavEmojis && tgFavEmojis.length) ? tgFavEmojis : TG_DEFAULT_FAV_EMOJIS;
+        const baseFavList = (tgFavEmojis && tgFavEmojis.length) ? tgFavEmojis : TG_DEFAULT_FAV_EMOJIS;
+        const favList = Array.from(new Set(TG_QUICK_REACTIONS.concat(baseFavList)));
         const byId = new Map(tgCurrentRoomMsgs.map(m => [String(m.id), m]));
 
-        messagesBox.innerHTML = displayMsgs.map((m, msgIdx) => {
+        const loadOlderHtml = tgRoomHasMore
+          ? ('<div class="flex justify-center pb-1">' +
+              '<button id="tgLoadOlderBtn" type="button" class="px-3.5 py-1.5 rounded-full text-[11px] font-extrabold cursor-pointer shadow-xs transition disabled:opacity-60"' + (tgLoadingOlder ? ' disabled' : '') + '>' +
+                (tgLoadingOlder ? 'جارٍ تحميل الرسائل الأقدم...' : '↑ تحميل رسائل أقدم') +
+              '</button>' +
+            '</div>')
+          : '';
+
+        messagesBox.innerHTML = loadOlderHtml + displayMsgs.map((m, msgIdx) => {
           const isLocal = Boolean(m._isLocal);
           const isLocalFailed = isLocal && m.status === 'failed';
           const isLocalSending = isLocal && m.status === 'sending';
@@ -13846,10 +14311,11 @@
           const msgIdAttr = escapeReportHtml(m.id);
 
           let replyQuoteHtml = '';
-          if (m.reply_to_id || m.reply_to_text) {
+          const quotePreviewRaw = m.reply_to_preview || m.reply_to_text || '';
+          if (m.reply_to_id || quotePreviewRaw) {
             const origMsg = m.reply_to_id ? byId.get(String(m.reply_to_id)) : null;
             const rSender = escapeReportHtml(String(m.reply_to_sender || (origMsg ? (normalizeTgHandle(origMsg.sender_handle) === myH ? (tgProfile.display_name || 'أنا') : (tgActiveRoom.peerName || origMsg.sender_handle)) : 'رسالة')));
-            const rText = escapeReportHtml(String(m.reply_to_text || (origMsg ? getTgReplySnippet(origMsg) : 'رسالة')));
+            const rText = escapeReportHtml(String(quotePreviewRaw || (origMsg ? getTgReplySnippet(origMsg) : 'رسالة')));
             const rTargetAttr = (!isLocal && m.reply_to_id) ? escapeReportHtml(m.reply_to_id) : '';
             replyQuoteHtml = '<button type="button" ' + (rTargetAttr ? 'data-tg-jump-reply="' + rTargetAttr + '"' : 'disabled') + ' class="tc-tg-reply-quote w-full text-right rounded-lg px-2 py-1 mb-1.5 cursor-pointer block">' +
               '<div class="text-[10px] font-black opacity-95 truncate">' + rSender + '</div>' +
@@ -13899,6 +14365,29 @@
             }
           }
 
+          const pollObj = normalizeTgPollData(m.poll_data);
+          let pollHtml = '';
+          if (pollObj) {
+            const totalVotes = pollObj.options.reduce((sum, opt) => sum + opt.votes.length, 0);
+            pollHtml = '<div class="tc-tg-poll-card space-y-1.5 mb-1">' +
+              '<div class="text-xs sm:text-[13px] font-black leading-snug">📊 ' + escapeAndHighlightTgText(pollObj.question, isLocal ? '' : q) + '</div>' +
+              '<div class="space-y-1.5">' +
+                pollObj.options.map(opt => {
+                  const pct = totalVotes > 0 ? Math.round((opt.votes.length / totalVotes) * 100) : 0;
+                  const voted = opt.votes.includes(myH);
+                  return '<button type="button" data-tg-poll-msg="' + msgIdAttr + '" data-tg-poll-opt="' + escapeReportHtml(opt.id) + '" class="tc-tg-poll-opt ' + (voted ? 'is-voted' : '') + '"' + (isLocal ? ' disabled' : '') + '>' +
+                    '<span class="tc-tg-poll-fill" style="width:' + pct + '%;"></span>' +
+                    '<span class="relative z-10 flex items-center justify-between gap-2">' +
+                      '<span class="truncate">' + (voted ? '✓ ' : '') + escapeReportHtml(opt.text) + '</span>' +
+                      '<span class="text-[10.5px] font-black tabular-nums shrink-0 opacity-90">' + opt.votes.length + ' (' + pct + '%)</span>' +
+                    '</span>' +
+                  '</button>';
+                }).join('') +
+              '</div>' +
+              '<div class="text-[10px] font-bold opacity-80">إجمالي الأصوات: ' + totalVotes + '</div>' +
+            '</div>';
+          }
+
           const localSendingLabelHtml = isLocalSending
             ? ('<div class="tc-tg-sending-status mt-1 text-indigo-100">' +
                 '<span>' + ((m.file || m.file_name) ? (isAttImage ? 'جارٍ إرسال الصورة' : 'جارٍ إرسال الملف') : 'جارٍ الإرسال') + '</span>' +
@@ -13906,11 +14395,12 @@
               '</div>')
             : '';
 
-          const bodyHtml = m.body
-            ? '<div class="text-xs sm:text-sm font-semibold whitespace-pre-wrap leading-relaxed">' + escapeAndHighlightTgText(m.body, isLocal ? '' : q) + '</div>'
+          const bodyHtml = (!pollObj && m.body)
+            ? '<div class="text-xs sm:text-sm font-semibold whitespace-pre-wrap break-words leading-relaxed">' + escapeAndHighlightTgText(m.body, isLocal ? '' : q) + '</div>'
             : '';
 
           const timeStr = escapeReportHtml(formatTgBaghdadTime(m.created_at));
+          const pinBadge = (!isLocal && m.is_pinned) ? '<span title="رسالة مثبتة">📌</span>' : '';
           const expireBadge = (!isLocal && m.expires_at) ? '<span title="تختفي تلقائياً خلال 24 ساعة">⏳</span>' : '';
           const ticksHtml = (!isLocal && isMe)
             ? (m.read_at
@@ -13949,24 +14439,26 @@
                 favList.map(em =>
                   '<button type="button" data-tg-react-pick="' + escapeReportHtml(em) + '" data-tg-react-msg="' + msgIdAttr + '" class="w-8 h-8 rounded-full hover:bg-indigo-50 text-base flex items-center justify-center cursor-pointer transition-transform hover:scale-115">' + escapeReportHtml(em) + '</button>'
                 ).join('') +
-                '<button type="button" data-tg-react-custom="' + msgIdAttr + '" class="w-8 h-8 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-base font-black flex items-center justify-center cursor-pointer" title="إضافة أي إيموجي من الكيبورد">+</button>' +
-                '<button type="button" data-tg-fav-open="1" class="px-2 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-extrabold cursor-pointer whitespace-nowrap">تخصيص المفضلة</button>' +
+                '<button type="button" data-tg-react-custom="' + msgIdAttr + '" class="w-8 h-8 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-base font-black flex items-center justify-center cursor-pointer" title="إضافة أي إيموجي">+</button>' +
+                '<button type="button" data-tg-fav-open="1" class="px-2 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-extrabold cursor-pointer whitespace-nowrap">المفضلة</button>' +
               '</div>'
             : '';
 
-          const canEdit = !isLocal && isMe && Boolean(String(m.body || '').trim());
+          const canEdit = !isLocal && isMe && !pollObj && Boolean(String(m.body || '').trim());
+          const canDeleteAll = !isLocal && (isMe || ownerMode);
           const editedLabelHtml = (!isLocal && m.edited_at)
-            ? '<span class="tc-tg-edited-label" title="تم تعديل هذه الرسالة">معدّلة</span>'
+            ? '<span class="tc-tg-edited-label" title="تم تعديل هذه الرسالة">(معدّلة)</span>'
             : '';
 
           const menuOpen = !isLocal && String(tgActiveMsgMenuId) === String(m.id);
           const popoverHtml = menuOpen
             ? '<div class="tc-tg-msg-popover absolute top-full ' + (isMe ? 'right-0' : 'left-0') + ' mt-1 w-44 rounded-xl p-1 flex flex-col gap-0.5">' +
                 (canEdit ? '<button type="button" data-tg-edit-msg="' + msgIdAttr + '" class="w-full text-right px-2.5 py-1.5 rounded-lg hover:bg-amber-50 text-amber-700 text-[11px] font-extrabold cursor-pointer">✏️ تعديل</button>' : '') +
+                (ownerMode ? '<button type="button" data-tg-pin-msg="' + msgIdAttr + '" class="w-full text-right px-2.5 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-700 text-[11px] font-extrabold cursor-pointer">' + (m.is_pinned ? '📌 إلغاء التثبيت' : '📌 تثبيت الرسالة') + '</button>' : '') +
                 '<button type="button" data-tg-reply-msg="' + msgIdAttr + '" class="w-full text-right px-2.5 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-700 text-[11px] font-extrabold cursor-pointer">↩ رد على الرسالة</button>' +
                 '<button type="button" data-tg-open-react="' + msgIdAttr + '" class="w-full text-right px-2.5 py-1.5 rounded-lg hover:bg-amber-50 text-amber-700 text-[11px] font-extrabold cursor-pointer">😊 تفاعل بإيموجي</button>' +
                 '<button type="button" data-tg-del-me="' + msgIdAttr + '" class="w-full text-right px-2.5 py-1.5 rounded-lg hover:bg-slate-100 text-slate-800 text-[11px] font-extrabold cursor-pointer">حذف لدي فقط</button>' +
-                '<button type="button" data-tg-del-all="' + msgIdAttr + '" class="w-full text-right px-2.5 py-1.5 rounded-lg hover:bg-rose-50 text-rose-600 text-[11px] font-extrabold cursor-pointer">حذف لدى الجميع</button>' +
+                (canDeleteAll ? '<button type="button" data-tg-del-all="' + msgIdAttr + '" class="w-full text-right px-2.5 py-1.5 rounded-lg hover:bg-rose-50 text-rose-600 text-[11px] font-extrabold cursor-pointer">حذف لدى الجميع</button>' : '') +
               '</div>'
             : '';
 
@@ -13980,15 +14472,17 @@
               '</div>');
 
           return '<div class="flex ' + rowCls + ' ' + (isLocal ? 'items-center' : 'items-start') + ' gap-1.5" data-tg-msg-row="' + msgIdAttr + '">' +
-            '<div class="flex flex-col max-w-[82%] sm:max-w-[75%] ' + (isMe ? 'items-start' : 'items-end') + '">' +
+            '<div class="flex flex-col max-w-[84%] sm:max-w-[75%] min-w-0 ' + (isMe ? 'items-start' : 'items-end') + '">' +
               '<div class="' + bubbleCls + ' max-w-full" data-tg-msg-bubble="' + msgIdAttr + '">' +
                 reactBarHtml +
                 replyQuoteHtml +
                 attachmentHtml +
+                pollHtml +
                 bodyHtml +
                 localSendingLabelHtml +
                 '<div class="flex items-center justify-between gap-2 mt-1">' +
                   '<div class="flex items-center gap-1.5 text-[10.5px] font-bold leading-none ' + (isMe ? 'text-indigo-100/95' : 'text-slate-600') + '">' +
+                    pinBadge +
                     expireBadge +
                     editedLabelHtml +
                     '<span class="tc-tg-msg-time tabular-nums whitespace-nowrap" dir="rtl" title="توقيت العراق (بغداد)">' + timeStr + '</span>' +
@@ -14003,6 +14497,14 @@
             localControlsHtml +
           '</div>';
         }).join('');
+
+        const loadOlderBtnEl = document.getElementById('tgLoadOlderBtn');
+        if (loadOlderBtnEl) {
+          loadOlderBtnEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            loadOlderMessages();
+          });
+        }
 
         messagesBox.querySelectorAll('[data-tg-retry-msg]').forEach(btn => {
           btn.addEventListener('click', (e) => {
@@ -14036,6 +14538,15 @@
           });
         });
 
+        messagesBox.querySelectorAll('[data-tg-poll-msg]').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const mid = btn.getAttribute('data-tg-poll-msg');
+            const optId = btn.getAttribute('data-tg-poll-opt');
+            await voteOnPollMessage(mid, optId);
+          });
+        });
+
         messagesBox.querySelectorAll('[data-tg-edit-msg]').forEach(btn => {
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -14043,14 +14554,24 @@
             const m = byId.get(String(id));
             tgActiveMsgMenuId = null;
             tgActiveReactBarId = null;
-            if (m && normalizeTgHandle(m.sender_handle) === myH && String(m.body || '').trim()) {
+            if (m && normalizeTgHandle(m.sender_handle) === myH && !normalizeTgPollData(m.poll_data) && String(m.body || '').trim()) {
               setEditTarget(m);
               renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
             }
           });
         });
 
-        // ربط التفاعلات والرد والقفز للرسالة الأصلية والقائمة والضغط المطوّل
+        messagesBox.querySelectorAll('[data-tg-pin-msg]').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-tg-pin-msg');
+            const m = byId.get(String(id));
+            tgActiveMsgMenuId = null;
+            if (!m || !ownerMode) return;
+            await togglePinOnMessage(m);
+          });
+        });
+
         messagesBox.querySelectorAll('[data-tg-msg-menu]').forEach(btn => {
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -14110,7 +14631,7 @@
             e.stopPropagation();
             const targetId = btn.getAttribute('data-tg-jump-reply');
             if (!flashMessageById(targetId)) {
-              showToast('الرسالة الأصلية غير موجودة أو تم حذفها');
+              showToast('الرسالة الأصلية أقدم من المعروض أو تم حذفها');
             }
           });
         });
@@ -14146,41 +14667,55 @@
         });
 
         messagesBox.querySelectorAll('[data-tg-del-me]').forEach(btn => {
-          btn.addEventListener('click', async (e) => {
+          btn.addEventListener('click', (e) => {
             e.stopPropagation();
             const id = btn.getAttribute('data-tg-del-me');
             const m = byId.get(String(id));
             tgActiveMsgMenuId = null;
             if (!m) return;
-            try {
-              await tgDeleteForMe(m, tgProfile.handle);
-              showToast('تم حذف الرسالة لديك فقط');
-              await refreshActiveRoom({ silent: true, keepScroll: true });
-            } catch (_) {
-              showToast('تعذر حذف الرسالة');
-            }
+            askTgDeleteConfirm('حذف الرسالة لديك فقط؟', 'ستُخفى هذه الرسالة من جهازك فقط ولن تُحذف لدى الطرف الآخر.', async () => {
+              try {
+                await tgDeleteForMe(m, tgProfile.handle);
+                tgCurrentRoomMsgs = tgCurrentRoomMsgs.filter(x => String(x.id) !== String(m.id));
+                showToast('تم حذف الرسالة لديك فقط');
+                renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+              } catch (_) {
+                showToast('تعذر حذف الرسالة');
+              }
+            });
           });
         });
 
         messagesBox.querySelectorAll('[data-tg-del-all]').forEach(btn => {
-          btn.addEventListener('click', async (e) => {
+          btn.addEventListener('click', (e) => {
             e.stopPropagation();
             const id = btn.getAttribute('data-tg-del-all');
+            const m = byId.get(String(id));
             tgActiveMsgMenuId = null;
-            if (!id) return;
-            try {
-              await tgDeleteMessageRow(id);
-              showToast('تم حذف الرسالة لدى الجميع');
-              await refreshActiveRoom({ silent: true, keepScroll: true });
-            } catch (_) {
-              showToast('تعذر حذف الرسالة لدى الجميع');
+            if (!m) return;
+            if (!(normalizeTgHandle(m.sender_handle) === myH || ownerMode)) {
+              showToast('يمكنك حذف رسائلك فقط');
+              return;
             }
+            askTgDeleteConfirm('حذف الرسالة لدى الجميع؟', 'هل أنت متأكد من حذف هذه الرسالة نهائياً لدى الجميع؟', async () => {
+              try {
+                await tgDeleteMessageRow(id);
+                tgCurrentRoomMsgs = tgCurrentRoomMsgs.filter(x => String(x.id) !== String(id));
+                showToast('تم حذف الرسالة لدى الجميع');
+                renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+                refreshConversations({ silent: true });
+              } catch (_) {
+                showToast('تعذر حذف الرسالة لدى الجميع');
+              }
+            });
           });
         });
 
         if (!opts || (!opts.keepScroll && (opts.forceScroll || wasNearBottom))) {
           messagesBox.scrollTop = messagesBox.scrollHeight;
+          tgScrollUnreadCount = 0;
         }
+        updateScrollBottomBtnUI();
       }
 
       if (messagesBox) {
@@ -14191,23 +14726,461 @@
             renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
           }
         });
+        messagesBox.addEventListener('scroll', () => {
+          if ((messagesBox.scrollHeight - messagesBox.scrollTop - messagesBox.clientHeight) < 120) {
+            tgScrollUnreadCount = 0;
+          }
+          updateScrollBottomBtnUI();
+        }, { passive: true });
+      }
+
+      // --- أدوات الترقيات الـ 11: تأكيد الحذف، التثبيت، النزول للأسفل، التهدئة، الاستطلاعات، الصفحات، والمتصلون ---
+      function askTgDeleteConfirm(title, text, onConfirm) {
+        if (!delConfirmOverlay) {
+          if (typeof onConfirm === 'function') onConfirm();
+          return;
+        }
+        tgPendingDeleteAction = onConfirm;
+        if (delConfirmTitle) delConfirmTitle.textContent = title || 'تأكيد حذف الرسالة';
+        if (delConfirmText) delConfirmText.textContent = text || 'هل أنت متأكد من حذف هذه الرسالة؟';
+        delConfirmOverlay.classList.remove('hidden');
+      }
+      function closeTgDeleteConfirm() {
+        tgPendingDeleteAction = null;
+        if (delConfirmOverlay) delConfirmOverlay.classList.add('hidden');
+      }
+      if (delConfirmCancelBtn) delConfirmCancelBtn.addEventListener('click', closeTgDeleteConfirm);
+      if (delConfirmOverlay) {
+        delConfirmOverlay.addEventListener('click', (e) => {
+          if (e.target === delConfirmOverlay) closeTgDeleteConfirm();
+        });
+      }
+      if (delConfirmOkBtn) {
+        delConfirmOkBtn.addEventListener('click', async () => {
+          const fn = tgPendingDeleteAction;
+          closeTgDeleteConfirm();
+          if (typeof fn === 'function') await fn();
+        });
+      }
+
+      function updateScrollBottomBtnUI() {
+        if (!scrollBottomBtn || !messagesBox) return;
+        const distFromBottom = messagesBox.scrollHeight - messagesBox.scrollTop - messagesBox.clientHeight;
+        const isUp = distFromBottom > 140;
+        scrollBottomBtn.classList.toggle('hidden', !isUp);
+        if (scrollUnreadBadge) {
+          const showBadge = isUp && tgScrollUnreadCount > 0;
+          scrollUnreadBadge.classList.toggle('hidden', !showBadge);
+          if (showBadge) scrollUnreadBadge.textContent = tgScrollUnreadCount > 99 ? '99+' : String(tgScrollUnreadCount);
+        }
+      }
+      if (scrollBottomBtn && messagesBox) {
+        scrollBottomBtn.addEventListener('click', () => {
+          messagesBox.scrollTo({ top: messagesBox.scrollHeight, behavior: 'smooth' });
+          tgScrollUnreadCount = 0;
+          setTimeout(updateScrollBottomBtnUI, 220);
+        });
+      }
+      window.__tcOnRoomIncomingScrolledUp = function () {
+        tgScrollUnreadCount += 1;
+        updateScrollBottomBtnUI();
+      };
+
+      function renderPinnedBar() {
+        if (!pinnedBar || !pinnedPreviewText) return;
+        const pinnedMsg = tgCurrentRoomMsgs.find(m => m && m.is_pinned);
+        if (!pinnedMsg) {
+          pinnedBar.classList.add('hidden');
+          if (unpinBarBtn) unpinBarBtn.classList.add('hidden');
+          pinnedBar.removeAttribute('data-pinned-id');
+          return;
+        }
+        pinnedBar.setAttribute('data-pinned-id', String(pinnedMsg.id));
+        pinnedPreviewText.textContent = getTgReplySnippet(pinnedMsg) || 'رسالة مثبتة';
+        pinnedBar.classList.remove('hidden');
+        if (unpinBarBtn) {
+          const ownerMode = (typeof isOwnerDevice === 'function') && isOwnerDevice();
+          unpinBarBtn.classList.toggle('hidden', !ownerMode);
+        }
+      }
+      if (pinnedJumpBtn) {
+        pinnedJumpBtn.addEventListener('click', () => {
+          const pid = pinnedBar ? pinnedBar.getAttribute('data-pinned-id') : '';
+          if (pid && !flashMessageById(pid)) {
+            showToast('الرسالة المثبتة في صفحة أقدم — اضغط «تحميل رسائل أقدم»');
+          }
+        });
+      }
+      if (unpinBarBtn) {
+        unpinBarBtn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const pid = pinnedBar ? pinnedBar.getAttribute('data-pinned-id') : '';
+          const m = tgCurrentRoomMsgs.find(x => String(x.id) === String(pid));
+          if (m) await togglePinOnMessage(m);
+        });
+      }
+
+      async function togglePinOnMessage(msg) {
+        if (!msg || !tgActiveRoom || !isOwnerDevice()) return;
+        const nextPin = !Boolean(msg.is_pinned);
+        const prevStates = tgCurrentRoomMsgs.map(m => ({ id: m.id, pin: Boolean(m.is_pinned) }));
+        tgCurrentRoomMsgs.forEach(m => {
+          if (nextPin) m.is_pinned = (String(m.id) === String(msg.id));
+          else if (String(m.id) === String(msg.id)) m.is_pinned = false;
+        });
+        renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+        try {
+          await tgUpdateMessagePin(msg.id, nextPin, tgActiveRoom.roomKey);
+          showToast(nextPin ? 'تم تثبيت الرسالة 📌' : 'تم إلغاء تثبيت الرسالة');
+        } catch (_) {
+          tgCurrentRoomMsgs.forEach(m => {
+            const p = prevStates.find(s => String(s.id) === String(m.id));
+            if (p) m.is_pinned = p.pin;
+          });
+          renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+          showToast('تعذر تحديث التثبيت حالياً');
+        }
+      }
+
+      async function voteOnPollMessage(msgId, optId) {
+        if (!msgId || !optId || !tgProfile || !tgProfile.handle) return;
+        const myH = normalizeTgHandle(tgProfile.handle);
+        const msg = tgCurrentRoomMsgs.find(x => String(x.id) === String(msgId));
+        const poll = msg ? normalizeTgPollData(msg.poll_data) : null;
+        if (!msg || !poll) return;
+
+        const nextPoll = {
+          question: poll.question,
+          options: poll.options.map(o => ({
+            id: o.id,
+            text: o.text,
+            votes: o.votes.filter(v => v !== myH)
+          }))
+        };
+        const alreadyVotedThis = poll.options.some(o => o.id === optId && o.votes.includes(myH));
+        if (!alreadyVotedThis) {
+          const targetOpt = nextPoll.options.find(o => o.id === optId);
+          if (targetOpt) targetOpt.votes.push(myH);
+        }
+
+        const prevPoll = msg.poll_data;
+        msg.poll_data = nextPoll;
+        renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+        try {
+          await tgUpdateMessagePoll(msg.id, nextPoll);
+        } catch (_) {
+          msg.poll_data = prevPoll;
+          renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+          showToast('تعذر حفظ التصويت حالياً');
+        }
+      }
+
+      function startSendCooldown(ms) {
+        const dur = Number(ms) || 2000;
+        tgCooldownUntil = Date.now() + dur;
+        if (tgCooldownTimer) clearInterval(tgCooldownTimer);
+        const tick = () => {
+          if (!sendBtn) return;
+          if (tgPendingEdit) {
+            sendBtn.disabled = false;
+            sendBtn.textContent = 'حفظ';
+            return;
+          }
+          const rem = Math.ceil((tgCooldownUntil - Date.now()) / 1000);
+          if (rem <= 0) {
+            clearInterval(tgCooldownTimer);
+            tgCooldownTimer = null;
+            sendBtn.disabled = false;
+            sendBtn.textContent = 'إرسال';
+          } else {
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'إرسال (' + rem + ')';
+          }
+        };
+        tick();
+        tgCooldownTimer = setInterval(tick, 250);
+      }
+
+      // استطلاع رأي سريع (2 إلى 5 خيارات)
+      function renderPollOptionInputs(values) {
+        if (!pollOptionsInputs) return;
+        const list = (Array.isArray(values) && values.length >= 2) ? values.slice(0, 5) : ['', ''];
+        pollOptionsInputs.innerHTML = list.map((val, idx) =>
+          '<div class="flex items-center gap-1.5" data-poll-opt-row>' +
+            '<input type="text" maxlength="90" data-poll-opt-input value="' + escapeReportHtml(val) + '" placeholder="الخيار ' + (idx + 1) + '" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-indigo-600 focus:outline-none" />' +
+            (list.length > 2 ? '<button type="button" data-poll-remove-opt="' + idx + '" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-black cursor-pointer shrink-0">×</button>' : '') +
+          '</div>'
+        ).join('');
+        pollOptionsInputs.querySelectorAll('[data-poll-remove-opt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cur = Array.from(pollOptionsInputs.querySelectorAll('[data-poll-opt-input]')).map(i => i.value);
+            const rmIdx = Number(btn.getAttribute('data-poll-remove-opt'));
+            if (cur.length > 2) {
+              cur.splice(rmIdx, 1);
+              renderPollOptionInputs(cur);
+            }
+          });
+        });
+        if (pollAddOptBtn) pollAddOptBtn.classList.toggle('hidden', list.length >= 5);
+      }
+      function openPollModal() {
+        if (!pollModalOverlay) return;
+        if (pollFormError) { pollFormError.textContent = ''; pollFormError.classList.add('hidden'); }
+        if (pollQuestionInput) pollQuestionInput.value = '';
+        renderPollOptionInputs(['', '']);
+        pollModalOverlay.classList.remove('hidden');
+        setTimeout(() => { if (pollQuestionInput) pollQuestionInput.focus(); }, 40);
+      }
+      function closePollModal() {
+        if (pollModalOverlay) pollModalOverlay.classList.add('hidden');
+      }
+      if (openPollModalBtn) openPollModalBtn.addEventListener('click', openPollModal);
+      if (closePollModalBtn) closePollModalBtn.addEventListener('click', closePollModal);
+      if (cancelPollBtn) cancelPollBtn.addEventListener('click', closePollModal);
+      if (pollModalOverlay) {
+        pollModalOverlay.addEventListener('click', (e) => {
+          if (e.target === pollModalOverlay) closePollModal();
+        });
+      }
+      if (pollAddOptBtn && pollOptionsInputs) {
+        pollAddOptBtn.addEventListener('click', () => {
+          const cur = Array.from(pollOptionsInputs.querySelectorAll('[data-poll-opt-input]')).map(i => i.value);
+          if (cur.length < 5) {
+            cur.push('');
+            renderPollOptionInputs(cur);
+          }
+        });
+      }
+      if (pollCreateForm) {
+        pollCreateForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!tgActiveRoom || !tgProfile || !tgProfile.handle) return;
+          if (Date.now() < tgCooldownUntil) {
+            if (pollFormError) {
+              pollFormError.textContent = 'انتظر لحظة قبل إرسال استطلاع آخر.';
+              pollFormError.classList.remove('hidden');
+            }
+            return;
+          }
+          const question = String(pollQuestionInput ? pollQuestionInput.value : '').trim();
+          const rawOpts = pollOptionsInputs
+            ? Array.from(pollOptionsInputs.querySelectorAll('[data-poll-opt-input]')).map(i => i.value.trim()).filter(Boolean)
+            : [];
+          if (!question) {
+            if (pollFormError) {
+              pollFormError.textContent = 'اكتب سؤال الاستطلاع أولاً.';
+              pollFormError.classList.remove('hidden');
+            }
+            return;
+          }
+          if (rawOpts.length < 2) {
+            if (pollFormError) {
+              pollFormError.textContent = 'أدخل خيارين على الأقل.';
+              pollFormError.classList.remove('hidden');
+            }
+            return;
+          }
+          const pollData = {
+            question,
+            options: rawOpts.slice(0, 5).map((text, idx) => ({ id: 'opt_' + (idx + 1), text, votes: [] }))
+          };
+          if (submitPollBtn) { submitPollBtn.disabled = true; submitPollBtn.textContent = 'جارٍ النشر...'; }
+          try {
+            const myH = normalizeTgHandle(tgProfile.handle);
+            const peerH = normalizeTgHandle(tgActiveRoom.peerHandle);
+            const payload = {
+              room_key: tgActiveRoom.roomKey,
+              sender_handle: myH,
+              receiver_handle: peerH,
+              body: '📊 ' + question,
+              file_url: null,
+              file_name: null,
+              file_type: null,
+              read_at: null,
+              deleted_for: [],
+              expires_at: null,
+              reactions: {},
+              is_pinned: false,
+              poll_data: pollData
+            };
+            const inserted = await tgInsertMessage(payload);
+            if (inserted && inserted.id != null && typeof window.__tcMarkChatNotifSeen === 'function') {
+              window.__tcMarkChatNotifSeen(inserted.id);
+            }
+            try {
+              const myLabel = (tgProfile && tgProfile.display_name) ? String(tgProfile.display_name).trim() : ('@' + myH);
+              triggerSilentChatPush('استطلاع رأي من ' + myLabel, question.slice(0, 120), '/?open_chat=' + encodeURIComponent(myH), {
+                room_key: tgActiveRoom.roomKey,
+                sender_handle: myH,
+                receiver_handle: peerH,
+                message_id: inserted && inserted.id != null ? inserted.id : null
+              });
+            } catch (_) {}
+            closePollModal();
+            startSendCooldown(2000);
+            await refreshActiveRoom({ silent: true, forceScroll: true });
+            refreshConversations({ silent: true });
+          } catch (_) {
+            if (pollFormError) {
+              pollFormError.textContent = 'تعذر نشر الاستطلاع حالياً.';
+              pollFormError.classList.remove('hidden');
+            }
+          } finally {
+            if (submitPollBtn) { submitPollBtn.disabled = false; submitPollBtn.textContent = 'نشر الاستطلاع'; }
+          }
+        });
+      }
+
+      // الحضور المباشر (متصل الآن) عبر Supabase Realtime Presence
+      function renderOnlinePresenceUI() {
+        const count = Math.max(1, tgOnlineUsers.length || 0);
+        if (onlineCountLabel) onlineCountLabel.textContent = 'متصل الآن: ' + count;
+        if (roomOnlineCount) roomOnlineCount.textContent = String(count);
+        if (onlinePresenceList) {
+          if (!tgOnlineUsers.length) {
+            onlinePresenceList.innerHTML = '<div class="opacity-75 text-[11px]">أنت متصل حالياً</div>';
+          } else {
+            onlinePresenceList.innerHTML = tgOnlineUsers.map(u =>
+              '<div class="flex items-center gap-2 py-0.5">' +
+                '<span class="tc-tg-presence-dot"></span>' +
+                '<span class="truncate">' + escapeReportHtml(u.name || ('@' + u.handle)) + '</span>' +
+              '</div>'
+            ).join('');
+          }
+        }
+      }
+      if (onlinePresenceBtn && onlinePresencePopover) {
+        onlinePresenceBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = onlinePresencePopover.classList.contains('hidden');
+          onlinePresencePopover.classList.toggle('hidden', !willOpen);
+          onlinePresenceBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+        document.addEventListener('click', (e) => {
+          if (!onlinePresencePopover.classList.contains('hidden') && !onlinePresencePopover.contains(e.target) && e.target !== onlinePresenceBtn) {
+            onlinePresencePopover.classList.add('hidden');
+            onlinePresenceBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      function cleanupPresenceChannel() {
+        if (tgPresenceChannel) {
+          try {
+            if (sbClient && typeof sbClient.removeChannel === 'function') sbClient.removeChannel(tgPresenceChannel);
+            else if (typeof tgPresenceChannel.unsubscribe === 'function') tgPresenceChannel.unsubscribe();
+          } catch (_) {}
+          tgPresenceChannel = null;
+        }
+      }
+      function subscribePresenceChannel() {
+        if (tgPresenceChannel || !sbClient || typeof sbClient.channel !== 'function' || !tgProfile || !tgProfile.handle) return;
+        const myH = normalizeTgHandle(tgProfile.handle);
+        if (!myH) return;
+        const ch = sbClient.channel('tc_classroom_presence', {
+          config: { presence: { key: myH } }
+        });
+        const syncPresence = () => {
+          try {
+            const state = ch.presenceState() || {};
+            const users = [];
+            Object.keys(state).forEach(key => {
+              const arr = state[key];
+              const entry = (Array.isArray(arr) && arr[0]) ? arr[0] : {};
+              users.push({ handle: key, name: String(entry.name || ('@' + key)).trim() });
+            });
+            tgOnlineUsers = users;
+            renderOnlinePresenceUI();
+          } catch (_) {}
+        };
+        ch.on('presence', { event: 'sync' }, syncPresence);
+        ch.on('presence', { event: 'join' }, syncPresence);
+        ch.on('presence', { event: 'leave' }, syncPresence);
+        try {
+          ch.subscribe(async (status) => {
+            if (status === 'SUBSCRIBED') {
+              try {
+                await ch.track({
+                  handle: myH,
+                  name: String((tgProfile && tgProfile.display_name) || ('@' + myH)).trim(),
+                  ts: Date.now()
+                });
+              } catch (_) {}
+            }
+          });
+        } catch (_) {}
+        tgPresenceChannel = ch;
+      }
+
+      async function loadOlderMessages() {
+        if (!tgActiveRoom || !tgProfile || !tgProfile.handle || tgLoadingOlder || !tgRoomHasMore) return;
+        const oldest = tgCurrentRoomMsgs[0];
+        if (!oldest || !oldest.created_at) return;
+        tgLoadingOlder = true;
+        renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+        const prevScrollHeight = messagesBox ? messagesBox.scrollHeight : 0;
+        const prevScrollTop = messagesBox ? messagesBox.scrollTop : 0;
+        try {
+          const res = await tgFetchRoomMessages(tgActiveRoom.roomKey, tgProfile.handle, {
+            limit: TG_PAGE_SIZE,
+            beforeIso: oldest.created_at,
+            withMeta: true
+          });
+          const existingIds = new Set(tgCurrentRoomMsgs.map(m => String(m.id)));
+          const olderUnique = (res.msgs || []).filter(m => !existingIds.has(String(m.id)));
+          tgCurrentRoomMsgs = olderUnique.concat(tgCurrentRoomMsgs);
+          tgRoomHasMore = Boolean(res.hasMore);
+          tgLoadingOlder = false;
+          renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+          if (messagesBox) {
+            const newScrollHeight = messagesBox.scrollHeight;
+            messagesBox.scrollTop = prevScrollTop + (newScrollHeight - prevScrollHeight);
+          }
+        } catch (_) {
+          tgLoadingOlder = false;
+          renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+          showToast('تعذر تحميل رسائل أقدم حالياً');
+        }
       }
 
       async function refreshActiveRoom(opts) {
         if (!tgActiveRoom || !tgProfile || !tgProfile.handle || tgIsFetching) return;
         const silent = Boolean(opts && opts.silent);
+        const resetPagination = Boolean(opts && opts.resetPagination);
         tgIsFetching = true;
         try {
-          const msgs = await tgFetchRoomMessages(tgActiveRoom.roomKey, tgProfile.handle);
-          await tgMarkRoomAsRead(tgActiveRoom.roomKey, tgProfile.handle, msgs);
-          tgCurrentRoomMsgs = msgs;
+          const res = await tgFetchRoomMessages(tgActiveRoom.roomKey, tgProfile.handle, {
+            limit: TG_PAGE_SIZE,
+            withMeta: true
+          });
+          const latestMsgs = res.msgs || [];
+          await tgMarkRoomAsRead(tgActiveRoom.roomKey, tgProfile.handle, latestMsgs);
+
+          if (resetPagination || !tgCurrentRoomMsgs.length) {
+            tgCurrentRoomMsgs = latestMsgs;
+            tgRoomHasMore = Boolean(res.hasMore);
+          } else {
+            // Merge latest 40 with any already-loaded older messages so pagination stays steady
+            const latestById = new Map(latestMsgs.map(m => [String(m.id), m]));
+            const oldestLatestTs = latestMsgs.length && latestMsgs[0].created_at
+              ? new Date(latestMsgs[0].created_at).getTime()
+              : Infinity;
+            const keptOlder = tgCurrentRoomMsgs.filter(m => {
+              const idStr = String(m.id);
+              if (latestById.has(idStr)) return false;
+              const ts = m.created_at ? new Date(m.created_at).getTime() : 0;
+              return ts < oldestLatestTs;
+            });
+            tgCurrentRoomMsgs = keptOlder.concat(latestMsgs);
+            if (!keptOlder.length) tgRoomHasMore = Boolean(res.hasMore);
+          }
+
           if (tgSearchOpen && tgSearchQuery.trim()) {
-            tgSearchMatches = computeSearchMatches(msgs, tgSearchQuery);
+            tgSearchMatches = computeSearchMatches(tgCurrentRoomMsgs, tgSearchQuery);
             if (!tgSearchMatches.length) tgSearchIndex = -1;
             else if (tgSearchIndex < 0 || tgSearchIndex >= tgSearchMatches.length) tgSearchIndex = 0;
             updateSearchCounterUI();
           }
-          renderRoomMessages(msgs, (tgActiveMsgMenuId || tgActiveReactBarId || tgSearchOpen) ? { keepScroll: true } : opts);
+          renderRoomMessages(tgCurrentRoomMsgs, (tgActiveMsgMenuId || tgActiveReactBarId || tgSearchOpen) ? { keepScroll: true } : opts);
         } catch (err) {
           if (!silent && messagesBox) {
             messagesBox.innerHTML = '<div class="text-xs font-bold text-rose-600 text-center py-8">تعذر تحميل الرسائل. تأكد من الاتصال بالإنترنت واضغط «تحديث».</div>';
@@ -14217,10 +15190,14 @@
         }
       }
 
-      function setPeerTypingVisible(visible) {
+      function setPeerTypingVisible(visible, senderName) {
         if (tgPeerTypingHideTimer) {
           clearTimeout(tgPeerTypingHideTimer);
           tgPeerTypingHideTimer = null;
+        }
+        if (peerTypingText) {
+          const cleanName = String(senderName || '').trim();
+          peerTypingText.textContent = cleanName ? (cleanName + ' يكتب الآن') : 'جارٍ الكتابة';
         }
         if (peerTypingIndicator) {
           peerTypingIndicator.classList.toggle('hidden', !visible);
@@ -14229,7 +15206,7 @@
           tgPeerTypingHideTimer = setTimeout(() => {
             if (peerTypingIndicator) peerTypingIndicator.classList.add('hidden');
             tgPeerTypingHideTimer = null;
-          }, 4200);
+          }, 3500);
         }
       }
 
@@ -14237,11 +15214,12 @@
         if (!tgTypingChannel || !tgActiveRoom || !tgProfile || !tgProfile.handle) return;
         const myH = normalizeTgHandle(tgProfile.handle);
         if (!myH) return;
+        const myName = String(tgProfile.display_name || ('@' + myH)).trim();
         try {
           tgTypingChannel.send({
             type: 'broadcast',
             event: 'typing',
-            payload: { handle: myH, typing: Boolean(isTyping) }
+            payload: { handle: myH, name: myName, typing: Boolean(isTyping) }
           });
         } catch (_) {}
       }
@@ -14280,7 +15258,8 @@
           const payload = (msg && msg.payload) ? msg.payload : msg;
           const senderH = normalizeTgHandle(payload && payload.handle);
           if (!senderH || senderH === myH) return;
-          if (payload && payload.typing) setPeerTypingVisible(true);
+          const typerName = String((payload && payload.name) || tgProfilesMap.get(senderH) || (tgActiveRoom && tgActiveRoom.peerName) || ('@' + senderH)).trim();
+          if (payload && payload.typing) setPeerTypingVisible(true, typerName);
           else setPeerTypingVisible(false);
         });
         ch.on('broadcast', { event: 'reaction' }, (msg) => {
@@ -14471,9 +15450,14 @@
         tgActiveMsgMenuId = null;
         tgActiveReactBarId = null;
         tgCurrentRoomMsgs = [];
+        tgRoomHasMore = false;
+        tgLoadingOlder = false;
+        tgScrollUnreadCount = 0;
         setEditTarget(null, { clearInput: true });
         setReplyTarget(null);
         closeRoomSearch();
+        closePollModal();
+        closeTgDeleteConfirm();
         closeCustomReactOverlay();
         closeFavEmojiOverlay();
         closeRoomOptionsMenu();
@@ -14490,12 +15474,15 @@
         homeView.classList.add('hidden');
         chatView.classList.remove('hidden');
         renderDisappearUI();
+        renderPinnedBar();
+        updateScrollBottomBtnUI();
+        subscribePresenceChannel();
         subscribeTypingChannel(tgActiveRoom.roomKey);
         syncMyBlockedFromServer(myH);
         if (messagesBox) {
           messagesBox.innerHTML = '<div class="tc-tg-muted text-xs font-bold text-slate-500 text-center py-8">جارٍ تحميل الرسائل...</div>';
         }
-        await refreshActiveRoom({ forceScroll: true });
+        await refreshActiveRoom({ forceScroll: true, resetPagination: true });
         refreshConversations({ silent: true });
 
         tgLookupProfile(cleanPeer, true).then(prof => {
@@ -14720,7 +15707,7 @@
           if (tgTypingStopTimer) clearTimeout(tgTypingStopTimer);
           if (hasText) {
             const now = Date.now();
-            if (now - tgLastTypingTrueAt > 1200) {
+            if (now - tgLastTypingTrueAt > 1500) {
               tgLastTypingTrueAt = now;
               sendTypingStatus(true);
             }
@@ -14728,7 +15715,7 @@
               tgLastTypingTrueAt = 0;
               sendTypingStatus(false);
               tgTypingStopTimer = null;
-            }, 2500);
+            }, 3000);
           } else {
             tgLastTypingTrueAt = 0;
             sendTypingStatus(false);
@@ -14751,6 +15738,11 @@
           const peerH = normalizeTgHandle(tgActiveRoom.peerHandle);
           const body = msgInput ? msgInput.value.trim() : '';
           const fileToSend = tgPendingFile;
+          if (!tgPendingEdit && Date.now() < tgCooldownUntil) {
+            const rem = Math.max(1, Math.ceil((tgCooldownUntil - Date.now()) / 1000));
+            showComposerErr('انتظر ' + rem + ' ثانية قبل إرسال رسالة جديدة.');
+            return;
+          }
           if (!body && !fileToSend) {
             showComposerErr('اكتب رسالة أو أرفق ملفاً/صورة قبل الإرسال.');
             return;
@@ -14832,6 +15824,7 @@
             uploadedMeta: null,
             reply_to_id: replySnap && replySnap.id ? replySnap.id : null,
             reply_to_text: replySnap && replySnap.text ? replySnap.text : null,
+            reply_to_preview: replySnap && replySnap.text ? replySnap.text : null,
             reply_to_sender: replySnap && replySnap.sender ? replySnap.sender : null,
             disappear: isTgDisappearEnabled(tgActiveRoom.roomKey),
             created_at: new Date().toISOString(),
@@ -14843,6 +15836,7 @@
           if (msgInput) msgInput.value = '';
           setAttachment(null);
           setReplyTarget(null);
+          startSendCooldown(2000);
           renderRoomMessages(tgCurrentRoomMsgs, { forceScroll: true });
 
           const ok = await attemptSendTgItem(outgoingItem);
@@ -14876,10 +15870,11 @@
         modal.classList.remove('hidden');
         syncProfileInputsFromState();
         tgFetchOwnerProfile();
+        subscribePresenceChannel();
         if (tgActiveRoom) {
           subscribeTypingChannel(tgActiveRoom.roomKey);
           syncMyBlockedFromServer(tgProfile && tgProfile.handle);
-          refreshActiveRoom({ forceScroll: true });
+          refreshActiveRoom({ forceScroll: true, resetPagination: true });
         } else {
           showHomeView();
         }
@@ -14888,8 +15883,11 @@
 
       function closeModal() {
         cleanupTypingChannel();
+        cleanupPresenceChannel();
         closeRoomOptionsMenu();
         closeRoomSearch();
+        closePollModal();
+        closeTgDeleteConfirm();
         closeCustomReactOverlay();
         closeFavEmojiOverlay();
         setEditTarget(null, { clearInput: true });
@@ -15144,6 +16142,7 @@
                 reactions: {},
                 reply_to_id: target.id || null,
                 reply_to_text: target.preview || null,
+                reply_to_preview: target.preview || null,
                 reply_to_sender: target.senderName || ('@' + peerNorm)
               };
               const inserted = await tgInsertMessage(payload);
@@ -15309,7 +16308,10 @@
             : true;
 
           if (isModalOpen && isChatVisible && isSameRoom) {
-            refreshActiveRoom({ silent: true, forceScroll: isScrolledNearBottom });
+            if (!isScrolledNearBottom && typeof window.__tcOnRoomIncomingScrolledUp === 'function') {
+              window.__tcOnRoomIncomingScrolledUp();
+            }
+            refreshActiveRoom({ silent: true, forceScroll: isScrolledNearBottom, keepScroll: !isScrolledNearBottom });
             if (isScrolledNearBottom) {
               console.log('[ChatNotify] skipped (active room scrolled to bottom)', { source, id: msg.id, roomKey: msgRoomKey });
               return;
@@ -15449,6 +16451,41 @@
                 table: 'chat_messages'
               }, (ev) => {
                 processIncomingChatMessage(ev && ev.new ? ev.new : null, 'realtime');
+              })
+              .on('postgres_changes', {
+                event: 'UPDATE',
+                schema: 'public',
+                table: 'chat_messages'
+              }, (ev) => {
+                const updated = ev && ev.new ? ev.new : null;
+                if (!updated || updated.id == null) return;
+                if (tgActiveRoom && updated.room_key === tgActiveRoom.roomKey) {
+                  const idx = tgCurrentRoomMsgs.findIndex(m => String(m.id) === String(updated.id));
+                  if (idx >= 0) {
+                    const merged = Object.assign({}, tgCurrentRoomMsgs[idx], updated);
+                    if (merged.is_pinned) {
+                      tgCurrentRoomMsgs.forEach(m => { m.is_pinned = (String(m.id) === String(merged.id)); });
+                    }
+                    tgCurrentRoomMsgs[idx] = merged;
+                    renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+                  } else {
+                    refreshActiveRoom({ silent: true, keepScroll: true });
+                  }
+                }
+              })
+              .on('postgres_changes', {
+                event: 'DELETE',
+                schema: 'public',
+                table: 'chat_messages'
+              }, (ev) => {
+                const oldRow = ev && ev.old ? ev.old : null;
+                if (!oldRow || oldRow.id == null) return;
+                const prevLen = tgCurrentRoomMsgs.length;
+                tgCurrentRoomMsgs = tgCurrentRoomMsgs.filter(m => String(m.id) !== String(oldRow.id));
+                if (tgCurrentRoomMsgs.length !== prevLen) {
+                  renderRoomMessages(tgCurrentRoomMsgs, { keepScroll: true });
+                }
+                refreshConversations({ silent: true });
               })
               .subscribe((status, err) => {
                 console.log('[ChatNotify] realtime status:', status, err || '');
