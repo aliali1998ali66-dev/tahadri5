@@ -7279,6 +7279,9 @@
         if (checked) localStorage.setItem(SAVED_PIN_KEY, pin);
         else localStorage.removeItem(SAVED_PIN_KEY);
       } catch (e) {}
+      if (typeof window.__tcSyncChatPresence === 'function') {
+        try { window.__tcSyncChatPresence(); } catch (_) {}
+      }
     }
 
     function showToast(msg) {
@@ -12219,6 +12222,9 @@
       if (nameEl) nameEl.textContent = tgOwnerProfile.display_name || TG_DEFAULT_OWNER.display_name;
       if (handleEl) handleEl.textContent = '@' + (tgOwnerProfile.handle || TG_DEFAULT_OWNER.handle);
       if (avEl) renderTgAvatarElement(avEl, tgOwnerProfile.avatar_url, tgOwnerProfile.display_name || 'ح', { name: tgOwnerProfile.display_name || TG_DEFAULT_OWNER.display_name, handle: tgOwnerProfile.handle || TG_DEFAULT_OWNER.handle });
+      if (typeof window.__tcRefreshChatPresenceUI === 'function') {
+        try { window.__tcRefreshChatPresenceUI(); } catch (_) {}
+      }
     }
 
     function refreshOwnerChatProfileUI() {
@@ -13196,6 +13202,9 @@
       document.getElementById('ownerStatsContent').classList.remove('hidden');
       loadOwnerStats();
       tgFetchOwnerProfile();
+      if (typeof window.__tcSyncChatPresence === 'function') {
+        try { window.__tcSyncChatPresence(); } catch (_) {}
+      }
     });
 
     // --- واجهة تطبيق مراسلة «تواصل معنا» (للطالب والمالك) ---
@@ -13338,6 +13347,10 @@
       let tgCooldownUntil = 0;
       let tgCooldownTimer = null;
       let tgPresenceChannel = null;
+      let tgPresenceHandle = '';
+      let tgPresenceConnected = false;
+      let tgPresenceTracked = false;
+      let tgPresenceGen = 0;
       let tgOnlineUsers = [];
       let tgPendingDeleteAction = null;
 
@@ -13574,6 +13587,8 @@
           saveProfileBtn.textContent = 'جارٍ الحفظ...';
         }
         try {
+          const prevHandle = normalizePresenceHandle(tgProfile && tgProfile.handle);
+          const prevName = String((tgProfile && tgProfile.display_name) || '').trim();
           await tgUpsertProfile(cleanH, cleanN);
           tgProfile.handle = cleanH;
           tgProfile.display_name = cleanN;
@@ -13581,6 +13596,10 @@
           syncProfileInputsFromState();
           if (profileStatus) profileStatus.textContent = 'تم الحفظ ✓';
           if (showFeedback) showToast('تم حفظ معرّفك @' + cleanH + ' ✓');
+          if (prevHandle !== cleanH || prevName !== cleanN || tgPresenceHandle !== cleanH) {
+            await rejoinPresenceChannel(prevHandle !== cleanH || tgPresenceHandle !== cleanH);
+          }
+          renderOnlinePresenceUI();
           await refreshConversations({ silent: true });
           return true;
         } catch (err) {
@@ -15099,13 +15118,33 @@
       }
 
       // الحضور المباشر (نشط الآن / غير نشط) عبر Supabase Realtime Presence
-      function isTgHandleActive(handle) {
-        const h = normalizeTgHandle(handle);
+      function normalizePresenceHandle(raw) {
+        return normalizeTgHandle(String(raw || '').trim().toLowerCase().replace(/^@+/, ''));
+      }
+      function isChatModalCurrentlyOpen() {
+        return Boolean(modal && !modal.classList.contains('hidden'));
+      }
+      function isOnline(handle) {
+        const h = normalizePresenceHandle(handle);
         if (!h) return false;
-        return tgOnlineUsers.some(u => normalizeTgHandle(u.handle) === h);
+        const myH = normalizePresenceHandle(tgProfile && tgProfile.handle);
+        if (
+          myH &&
+          h === myH &&
+          isChatModalCurrentlyOpen() &&
+          document.visibilityState !== 'hidden' &&
+          tgPresenceHandle === myH &&
+          (tgPresenceConnected || tgPresenceChannel)
+        ) {
+          return true;
+        }
+        return tgOnlineUsers.some(u => normalizePresenceHandle(u.handle) === h);
+      }
+      function isTgHandleActive(handle) {
+        return isOnline(handle);
       }
       function buildTgPresenceBadgeHtml(handle, isActive) {
-        const safeH = escapeReportHtml(normalizeTgHandle(handle));
+        const safeH = escapeReportHtml(normalizePresenceHandle(handle));
         const stateCls = isActive ? 'is-active' : 'is-inactive';
         const label = isActive ? 'نشط الآن' : 'غير نشط';
         return '<span data-tg-status-handle="' + safeH + '" class="tc-tg-status-badge ' + stateCls + '">' +
@@ -15120,15 +15159,39 @@
         const label = isActive ? 'نشط الآن' : 'غير نشط';
         el.innerHTML = '<span class="tc-tg-status-dot ' + stateCls + '" aria-hidden="true"></span><span>' + label + '</span>';
       }
+      function getPresenceDisplayList() {
+        const byHandle = new Map();
+        tgOnlineUsers.forEach(u => {
+          const h = normalizePresenceHandle(u && u.handle);
+          if (!h) return;
+          byHandle.set(h, { handle: h, name: String((u && u.name) || ('@' + h)).trim() });
+        });
+        const myH = normalizePresenceHandle(tgProfile && tgProfile.handle);
+        if (
+          myH &&
+          isChatModalCurrentlyOpen() &&
+          document.visibilityState !== 'hidden' &&
+          tgPresenceHandle === myH &&
+          (tgPresenceConnected || tgPresenceChannel) &&
+          !byHandle.has(myH)
+        ) {
+          byHandle.set(myH, {
+            handle: myH,
+            name: String((tgProfile && tgProfile.display_name) || ('@' + myH)).trim()
+          });
+        }
+        return Array.from(byHandle.values());
+      }
       function renderOnlinePresenceUI() {
-        const count = Math.max(1, tgOnlineUsers.length || 0);
+        const displayUsers = getPresenceDisplayList();
+        const count = Math.max(isChatModalCurrentlyOpen() && document.visibilityState !== 'hidden' ? 1 : 0, displayUsers.length);
         if (onlineCountLabel) onlineCountLabel.textContent = 'نشط الآن: ' + count;
         if (roomOnlineCount) roomOnlineCount.textContent = String(count);
         if (onlinePresenceList) {
-          if (!tgOnlineUsers.length) {
+          if (!displayUsers.length) {
             onlinePresenceList.innerHTML = '<div class="opacity-75 text-[11px]">أنت نشط حالياً</div>';
           } else {
-            onlinePresenceList.innerHTML = tgOnlineUsers.map(u =>
+            onlinePresenceList.innerHTML = displayUsers.map(u =>
               '<div class="flex items-center gap-2 py-0.5">' +
                 '<span class="tc-tg-presence-dot"></span>' +
                 '<span class="truncate">' + escapeReportHtml(u.name || ('@' + u.handle)) + '</span>' +
@@ -15136,14 +15199,15 @@
             ).join('');
           }
         }
-        applyTgStatusBadge(ownerPresenceStatus, isTgHandleActive((tgOwnerProfile && tgOwnerProfile.handle) || TG_DEFAULT_OWNER.handle), false);
+        const ownerH = normalizePresenceHandle((tgOwnerProfile && tgOwnerProfile.handle) || TG_DEFAULT_OWNER.handle);
+        applyTgStatusBadge(ownerPresenceStatus, isOnline(ownerH), false);
         if (tgActiveRoom && tgActiveRoom.peerHandle) {
-          applyTgStatusBadge(peerPresenceStatus, isTgHandleActive(tgActiveRoom.peerHandle), true);
+          applyTgStatusBadge(peerPresenceStatus, isOnline(tgActiveRoom.peerHandle), true);
         }
         if (convListEl) {
           convListEl.querySelectorAll('[data-tg-status-handle]').forEach(badge => {
             const h = badge.getAttribute('data-tg-status-handle');
-            applyTgStatusBadge(badge, isTgHandleActive(h), false);
+            applyTgStatusBadge(badge, isOnline(h), false);
           });
         }
       }
@@ -15161,53 +15225,147 @@
           }
         });
       }
-      function cleanupPresenceChannel() {
-        if (tgPresenceChannel) {
+      async function trackCurrentPresence() {
+        const ch = tgPresenceChannel;
+        const myH = normalizePresenceHandle(tgProfile && tgProfile.handle);
+        if (!ch || !tgPresenceConnected || !myH || tgPresenceHandle !== myH) return;
+        if (document.visibilityState === 'hidden') return;
+        try {
+          await ch.track({
+            handle: myH,
+            name: String((tgProfile && tgProfile.display_name) || ('@' + myH)).trim(),
+            updated_at: Date.now()
+          });
+          tgPresenceTracked = true;
+        } catch (_) {}
+      }
+      async function cleanupPresenceChannel() {
+        tgPresenceGen += 1;
+        const oldCh = tgPresenceChannel;
+        const oldHandle = normalizePresenceHandle(tgPresenceHandle);
+        tgPresenceChannel = null;
+        tgPresenceHandle = '';
+        tgPresenceConnected = false;
+        tgPresenceTracked = false;
+        if (oldHandle) {
+          tgOnlineUsers = tgOnlineUsers.filter(u => normalizePresenceHandle(u.handle) !== oldHandle);
+        }
+        if (oldCh) {
           try {
-            if (sbClient && typeof sbClient.removeChannel === 'function') sbClient.removeChannel(tgPresenceChannel);
-            else if (typeof tgPresenceChannel.unsubscribe === 'function') tgPresenceChannel.unsubscribe();
+            if (typeof oldCh.untrack === 'function') await oldCh.untrack();
           } catch (_) {}
-          tgPresenceChannel = null;
+          try {
+            if (sbClient && typeof sbClient.removeChannel === 'function') await sbClient.removeChannel(oldCh);
+            else if (typeof oldCh.unsubscribe === 'function') await oldCh.unsubscribe();
+          } catch (_) {}
         }
       }
-      function subscribePresenceChannel() {
-        if (tgPresenceChannel || !sbClient || typeof sbClient.channel !== 'function' || !tgProfile || !tgProfile.handle) return;
-        const myH = normalizeTgHandle(tgProfile.handle);
-        if (!myH) return;
+      async function rejoinPresenceChannel(force) {
+        if (!sbClient || typeof sbClient.channel !== 'function' || !tgProfile || !tgProfile.handle) {
+          await cleanupPresenceChannel();
+          renderOnlinePresenceUI();
+          return;
+        }
+        if (!isChatModalCurrentlyOpen()) {
+          renderOnlinePresenceUI();
+          return;
+        }
+        const myH = normalizePresenceHandle(tgProfile.handle);
+        if (!myH) {
+          await cleanupPresenceChannel();
+          renderOnlinePresenceUI();
+          return;
+        }
+        if (!force && tgPresenceChannel && tgPresenceHandle === myH) {
+          if (tgPresenceConnected && document.visibilityState !== 'hidden') {
+            await trackCurrentPresence();
+          }
+          renderOnlinePresenceUI();
+          return;
+        }
+        await cleanupPresenceChannel();
+        const myGen = tgPresenceGen;
         const ch = sbClient.channel('tc_classroom_presence', {
           config: { presence: { key: myH } }
         });
+        tgPresenceChannel = ch;
+        tgPresenceHandle = myH;
+        tgPresenceConnected = false;
+        tgPresenceTracked = false;
+
         const syncPresence = () => {
+          if (myGen !== tgPresenceGen || tgPresenceChannel !== ch) return;
           try {
             const state = ch.presenceState() || {};
-            const users = [];
+            const map = new Map();
             Object.keys(state).forEach(key => {
-              const arr = state[key];
-              const entry = (Array.isArray(arr) && arr[0]) ? arr[0] : {};
-              users.push({ handle: key, name: String(entry.name || ('@' + key)).trim() });
+              const arr = Array.isArray(state[key]) ? state[key] : [];
+              arr.forEach(entry => {
+                const normH = normalizePresenceHandle((entry && entry.handle) || key);
+                if (!normH) return;
+                map.set(normH, {
+                  handle: normH,
+                  name: String((entry && entry.name) || ('@' + normH)).trim()
+                });
+              });
+              if (!arr.length) {
+                const normKey = normalizePresenceHandle(key);
+                if (normKey && !map.has(normKey)) {
+                  map.set(normKey, { handle: normKey, name: '@' + normKey });
+                }
+              }
             });
-            tgOnlineUsers = users;
+            tgOnlineUsers = Array.from(map.values());
             renderOnlinePresenceUI();
           } catch (_) {}
         };
         ch.on('presence', { event: 'sync' }, syncPresence);
         ch.on('presence', { event: 'join' }, syncPresence);
         ch.on('presence', { event: 'leave' }, syncPresence);
+        renderOnlinePresenceUI();
         try {
           ch.subscribe(async (status) => {
+            if (myGen !== tgPresenceGen || tgPresenceChannel !== ch) return;
             if (status === 'SUBSCRIBED') {
-              try {
-                await ch.track({
-                  handle: myH,
-                  name: String((tgProfile && tgProfile.display_name) || ('@' + myH)).trim(),
-                  ts: Date.now()
-                });
-              } catch (_) {}
+              tgPresenceConnected = true;
+              renderOnlinePresenceUI();
+              if (document.visibilityState !== 'hidden') {
+                await trackCurrentPresence();
+              }
+            } else if (status === 'CLOSED' || status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+              tgPresenceConnected = false;
+              tgPresenceTracked = false;
             }
           });
         } catch (_) {}
-        tgPresenceChannel = ch;
       }
+      function subscribePresenceChannel(force) {
+        return rejoinPresenceChannel(Boolean(force));
+      }
+      window.__tcSyncChatPresence = () => {
+        if (isChatModalCurrentlyOpen()) return rejoinPresenceChannel(true);
+        renderOnlinePresenceUI();
+      };
+      window.__tcRefreshChatPresenceUI = () => {
+        renderOnlinePresenceUI();
+      };
+      document.addEventListener('visibilitychange', () => {
+        if (!isChatModalCurrentlyOpen()) return;
+        if (document.visibilityState === 'hidden') {
+          tgPresenceTracked = false;
+          if (tgPresenceChannel && typeof tgPresenceChannel.untrack === 'function') {
+            try { tgPresenceChannel.untrack(); } catch (_) {}
+          }
+          renderOnlinePresenceUI();
+        } else {
+          const myH = normalizePresenceHandle(tgProfile && tgProfile.handle);
+          if (tgPresenceChannel && tgPresenceConnected && tgPresenceHandle === myH) {
+            trackCurrentPresence().finally(() => renderOnlinePresenceUI());
+          } else {
+            rejoinPresenceChannel(true);
+          }
+        }
+      });
 
       async function loadOlderMessages() {
         if (!tgActiveRoom || !tgProfile || !tgProfile.handle || tgLoadingOlder || !tgRoomHasMore) return;
@@ -15983,6 +16141,7 @@
       function closeModal() {
         cleanupTypingChannel();
         cleanupPresenceChannel();
+        tgOnlineUsers = [];
         closeRoomOptionsMenu();
         closeRoomSearch();
         closePollModal();
@@ -15996,6 +16155,7 @@
         tgActiveMsgMenuId = null;
         tgActiveReactBarId = null;
         modal.classList.add('hidden');
+        renderOnlinePresenceUI();
       }
 
       openBtn.addEventListener('click', openModal);
