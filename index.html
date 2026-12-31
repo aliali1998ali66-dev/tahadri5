@@ -2792,21 +2792,21 @@
     /* ===== شريط إشعار الرسائل العلوي التلقائي ===== */
     #chatTopNotifyBanner {
       position: fixed;
-      top: max(12px, env(safe-area-inset-top, 12px));
+      top: 12px;
       left: 50%;
-      z-index: 130;
+      z-index: 99999;
       width: min(calc(100vw - 24px), 420px);
       font-family: 'Cairo', sans-serif;
       direction: rtl;
       border-radius: 18px;
       padding: 10px 12px 12px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.94);
       color: #0f172a;
-      border: 1px solid rgba(99, 102, 241, 0.28);
-      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.65) inset;
+      border: 1px solid rgba(99, 102, 241, 0.34);
+      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
       -webkit-backdrop-filter: blur(18px) saturate(160%);
       backdrop-filter: blur(18px) saturate(160%);
-      transform: translate(-50%, calc(-100% - 28px));
+      transform: translateX(-50%) translateY(calc(-100% - 28px));
       opacity: 0;
       pointer-events: none;
       overflow: hidden;
@@ -2816,7 +2816,7 @@
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
     }
     #chatTopNotifyBanner.is-visible {
-      transform: translate(-50%, 0);
+      transform: translateX(-50%);
       opacity: 1;
       pointer-events: auto;
     }
@@ -2824,10 +2824,10 @@
       transition: none;
     }
     html.dark #chatTopNotifyBanner {
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.94);
       color: #f8fafc;
-      border-color: rgba(129, 140, 248, 0.38);
-      box-shadow: 0 20px 46px -12px rgba(2, 6, 23, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      border-color: rgba(129, 140, 248, 0.48);
+      box-shadow: 0 20px 46px -12px rgba(2, 6, 23, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
     }
     #chatTopNotifyBanner .tc-chat-banner-row {
       display: flex;
@@ -2955,7 +2955,7 @@
     @media (prefers-reduced-motion: reduce) {
       #chatTopNotifyBanner {
         transition: opacity 0.15s ease;
-        transform: translate(-50%, 0);
+        transform: translateX(-50%);
       }
       #chatTopNotifyBanner.is-counting .tc-chat-banner-progress {
         animation: none;
@@ -13713,7 +13713,10 @@
             reply_to_text: item.reply_to_text || null,
             reply_to_sender: item.reply_to_sender || null
           };
-          await tgInsertMessage(payload);
+          const insertedRow = await tgInsertMessage(payload);
+          if (insertedRow && insertedRow.id != null && typeof window.__tcMarkChatNotifSeen === 'function') {
+            window.__tcMarkChatNotifSeen(insertedRow.id);
+          }
           try {
             const senderLabel = (tgProfile && tgProfile.display_name)
               ? String(tgProfile.display_name).trim()
@@ -14848,7 +14851,7 @@
       }
       startBgUnreadCheck();
 
-      // إشعار تلقائي علوي فوري عند وصول رسالة جديدة عبر Supabase Realtime (بدون إذن إضافي)
+      // إشعار تلقائي علوي فوري عند وصول رسالة جديدة عبر Supabase Realtime + فحص احتياطي كل 3 ثوانٍ (بدون إذن إضافي)
       (function initChatTopNotifications() {
         const banner = document.getElementById('chatTopNotifyBanner');
         const avatarEl = document.getElementById('chatTopNotifyAvatar');
@@ -14856,18 +14859,31 @@
         const handleEl = document.getElementById('chatTopNotifyHandle');
         const previewEl = document.getElementById('chatTopNotifyPreview');
         const closeBannerBtn = document.getElementById('chatTopNotifyCloseBtn');
-        if (!banner || !senderEl || !previewEl) return;
+        if (!banner || !senderEl || !previewEl) {
+          console.log('[ChatNotify] skipped init: banner DOM elements missing');
+          return;
+        }
 
         const seenIds = new Set();
         const BANNER_TTL_MS = 5000;
+        const POLL_INTERVAL_MS = 3000;
         let hideTimer = null;
+        let pollTimer = null;
+        let pollInFlight = false;
+        let seededOnce = false;
         let activeNotif = null; // { id, roomKey, senderHandle, senderName }
         let pointerStartY = null;
         let dragDeltaY = 0;
         let wasSwiped = false;
 
+        function cleanHandleForCompare(raw) {
+          if (raw === null || raw === undefined) return '';
+          return String(raw).trim().replace(/^@+/, '').toLowerCase();
+        }
+
         function rememberSeenId(id) {
-          const key = String(id || '').trim();
+          if (id === null || id === undefined) return false;
+          const key = String(id).trim();
           if (!key) return false;
           if (seenIds.has(key)) return true;
           seenIds.add(key);
@@ -14877,6 +14893,10 @@
           }
           return false;
         }
+
+        window.__tcMarkChatNotifSeen = function (id) {
+          rememberSeenId(id);
+        };
 
         function hideChatTopBanner() {
           if (hideTimer) {
@@ -14898,16 +14918,23 @@
         function showChatTopBanner(info) {
           if (!info) return;
           activeNotif = info;
-          senderEl.textContent = info.senderName || ('@' + info.senderHandle);
+          const displayLabel = info.senderName || (info.senderHandle ? ('@' + info.senderHandle) : 'رسالة جديدة');
+          senderEl.textContent = displayLabel;
           if (handleEl) {
-            const showHandle = info.senderHandle && info.senderName && info.senderName !== ('@' + info.senderHandle) && info.senderName !== info.senderHandle;
+            const showHandle = Boolean(
+              info.senderHandle &&
+              info.senderName &&
+              info.senderName !== ('@' + info.senderHandle) &&
+              info.senderName !== info.senderHandle
+            );
             handleEl.textContent = showHandle ? ('@' + info.senderHandle) : '';
           }
           previewEl.textContent = info.preview || 'رسالة جديدة';
           if (avatarEl) {
-            const avUrl = tgAvatarsMap.get(info.senderHandle) || (info.senderHandle === tgOwnerProfile.handle ? tgOwnerProfile.avatar_url : '');
-            const fallbackChar = (info.senderName || info.senderHandle || 'ر').trim().charAt(0) || 'ر';
-            renderTgAvatarElement(avatarEl, avUrl, fallbackChar, { name: info.senderName || info.senderHandle, handle: info.senderHandle });
+            const normH = normalizeTgHandle(info.senderHandle);
+            const avUrl = (normH && tgAvatarsMap.get(normH)) || (normH && normH === tgOwnerProfile.handle ? tgOwnerProfile.avatar_url : '');
+            const fallbackChar = (displayLabel || 'ر').trim().charAt(0) || 'ر';
+            renderTgAvatarElement(avatarEl, avUrl, fallbackChar, { name: displayLabel, handle: normH || 'user' });
           }
           banner.style.transform = '';
           banner.classList.remove('is-dragging');
@@ -14936,7 +14963,8 @@
           hideChatTopBanner();
           openModal();
           if (target && target.senderHandle) {
-            openRoom(target.senderHandle, target.senderName || target.senderHandle);
+            const normTarget = normalizeTgHandle(target.senderHandle);
+            if (normTarget) openRoom(normTarget, target.senderName || normTarget);
           }
         });
 
@@ -14952,7 +14980,7 @@
           const dy = e.clientY - pointerStartY;
           if (dy < 0) {
             dragDeltaY = dy;
-            banner.style.transform = `translate(-50%, ${dy}px)`;
+            banner.style.transform = `translateX(-50%) translateY(${dy}px)`;
           }
         });
         function finishBannerDrag() {
@@ -14970,85 +14998,226 @@
         banner.addEventListener('pointerup', finishBannerDrag);
         banner.addEventListener('pointercancel', finishBannerDrag);
 
-        function resolveSenderDisplayName(senderH) {
-          const fromMap = tgProfilesMap.get(senderH);
-          if (fromMap) return fromMap;
-          const contacts = loadTgSavedContacts();
-          if (contacts && contacts[senderH] && contacts[senderH].display_name) {
-            return String(contacts[senderH].display_name).trim();
+        function resolveSenderDisplayName(senderRaw) {
+          const normH = normalizeTgHandle(senderRaw);
+          if (normH) {
+            const fromMap = tgProfilesMap.get(normH);
+            if (fromMap) return fromMap;
+            const contacts = loadTgSavedContacts();
+            if (contacts && contacts[normH] && contacts[normH].display_name) {
+              return String(contacts[normH].display_name).trim();
+            }
+            if (tgOwnerProfile && normalizeTgHandle(tgOwnerProfile.handle) === normH && tgOwnerProfile.display_name) {
+              return String(tgOwnerProfile.display_name).trim();
+            }
           }
-          if (tgOwnerProfile && normalizeTgHandle(tgOwnerProfile.handle) === senderH && tgOwnerProfile.display_name) {
-            return String(tgOwnerProfile.display_name).trim();
-          }
-          return '@' + senderH;
+          return senderRaw ? ('@' + senderRaw) : 'رسالة جديدة';
         }
 
-        function handleRealtimeChatInsert(ev) {
-          const msg = ev && ev.new ? ev.new : null;
-          if (!msg) return;
-          if (msg.id != null && rememberSeenId(msg.id)) return;
-          if (!tgProfile || !tgProfile.handle) return;
+        function processIncomingChatMessage(msg, source) {
+          if (!msg || typeof msg !== 'object') {
+            console.log('[ChatNotify] skipped (empty payload)', { source });
+            return;
+          }
+          const hasId = msg.id !== null && msg.id !== undefined && String(msg.id).trim() !== '';
+          if (hasId && rememberSeenId(msg.id)) {
+            if (source === 'realtime') {
+              console.log('[ChatNotify] skipped (already seen)', { source, id: msg.id });
+            }
+            return;
+          }
 
-          const myH = normalizeTgHandle(tgProfile.handle);
-          const senderH = normalizeTgHandle(msg.sender_handle);
-          const receiverH = normalizeTgHandle(msg.receiver_handle);
-          if (!senderH || senderH === myH) return;
+          // قراءة الأعمدة الفعلية لجدول public.chat_messages كما في استعلامات التطبيق
+          const myRaw = cleanHandleForCompare(tgProfile && tgProfile.handle);
+          const ownerRaw = (typeof isOwnerDevice === 'function' && isOwnerDevice() && tgOwnerProfile)
+            ? cleanHandleForCompare(tgOwnerProfile.handle)
+            : '';
+          const senderRaw = cleanHandleForCompare(msg.sender_handle);
+          const receiverRaw = cleanHandleForCompare(msg.receiver_handle);
+          const roomKeyRaw = String(msg.room_key || '').trim();
+          const roomParts = roomKeyRaw
+            ? roomKeyRaw.split('__').map(cleanHandleForCompare).filter(Boolean)
+            : [];
 
-          const roomParts = String(msg.room_key || '').split('__').map(normalizeTgHandle).filter(Boolean);
-          const isForMe = (receiverH === myH) || roomParts.includes(myH);
-          if (!isForMe) return;
+          // لا نقارن أبداً قيماً فارغة أو null أو undefined
+          if (myRaw && senderRaw && senderRaw === myRaw) {
+            console.log('[ChatNotify] skipped (own message)', { source, id: msg.id, senderRaw, myRaw });
+            return;
+          }
 
-          if (tgMyBlockedSet && tgMyBlockedSet.has(senderH)) return;
-          const localBlocked = loadTgBlockedLocal(myH);
-          if (Array.isArray(localBlocked) && localBlocked.includes(senderH)) return;
+          // إذا كان المستلم محدداً بوضوح ولا يطابق معرّف المستخدم الحالي (أو المالك على جهاز المالك) نتجاهل المحادثات الخاصة بين شخصين آخرين
+          const hasExplicitTarget = Boolean(receiverRaw || roomParts.length);
+          if (hasExplicitTarget && myRaw) {
+            const matchesMe = (receiverRaw && receiverRaw === myRaw) || roomParts.includes(myRaw);
+            const matchesOwner = Boolean(ownerRaw && ((receiverRaw && receiverRaw === ownerRaw) || roomParts.includes(ownerRaw)));
+            if (!matchesMe && !matchesOwner) {
+              console.log('[ChatNotify] skipped (different recipient)', {
+                source,
+                id: msg.id,
+                senderRaw,
+                receiverRaw,
+                roomKey: roomKeyRaw,
+                myRaw,
+                ownerRaw
+              });
+              return;
+            }
+          }
+
+          const senderNorm = normalizeTgHandle(senderRaw);
+          if (senderNorm && tgMyBlockedSet && tgMyBlockedSet.has(senderNorm)) {
+            console.log('[ChatNotify] skipped (blocked sender)', { source, id: msg.id, senderRaw });
+            return;
+          }
+          if (senderNorm && myRaw) {
+            const localBlocked = loadTgBlockedLocal(normalizeTgHandle(myRaw));
+            if (Array.isArray(localBlocked) && localBlocked.includes(senderNorm)) {
+              console.log('[ChatNotify] skipped (locally blocked sender)', { source, id: msg.id, senderRaw });
+              return;
+            }
+          }
 
           if (msg.expires_at) {
             const expTs = new Date(msg.expires_at).getTime();
-            if (expTs && expTs <= Date.now()) return;
+            if (expTs && expTs <= Date.now()) {
+              console.log('[ChatNotify] skipped (expired message)', { source, id: msg.id, expires_at: msg.expires_at });
+              return;
+            }
           }
 
-          const msgRoomKey = msg.room_key || makeTgRoomKey(myH, senderH);
+          const myNorm = normalizeTgHandle(myRaw);
+          const msgRoomKey = roomKeyRaw || (myNorm && senderNorm ? makeTgRoomKey(myNorm, senderNorm) : '');
           const isModalOpen = !modal.classList.contains('hidden');
           const isChatVisible = !chatView.classList.contains('hidden');
-          const isSameRoom = Boolean(tgActiveRoom && tgActiveRoom.roomKey === msgRoomKey);
+          const isSameRoom = Boolean(msgRoomKey && tgActiveRoom && tgActiveRoom.roomKey === msgRoomKey);
           const isScrolledNearBottom = messagesBox
             ? (messagesBox.scrollHeight - messagesBox.scrollTop - messagesBox.clientHeight) < 120
             : true;
 
           if (isModalOpen && isChatVisible && isSameRoom) {
             refreshActiveRoom({ silent: true, forceScroll: isScrolledNearBottom });
-            if (isScrolledNearBottom) return;
+            if (isScrolledNearBottom) {
+              console.log('[ChatNotify] skipped (active room scrolled to bottom)', { source, id: msg.id, roomKey: msgRoomKey });
+              return;
+            }
           } else {
             refreshConversations({ silent: true });
           }
 
-          const senderName = resolveSenderDisplayName(senderH);
+          const senderName = resolveSenderDisplayName(senderRaw);
           const preview = getTgReplySnippet(msg) || 'رسالة جديدة';
+          console.log('[ChatNotify] DETECTED & SHOWN', {
+            source,
+            id: msg.id,
+            sender_handle: msg.sender_handle,
+            receiver_handle: msg.receiver_handle,
+            room_key: msg.room_key,
+            myHandle: myRaw || '(empty)',
+            preview
+          });
+
           const notifInfo = {
             id: msg.id,
             roomKey: msgRoomKey,
-            senderHandle: senderH,
+            senderHandle: senderRaw,
             senderName: senderName,
             preview: preview
           };
           showChatTopBanner(notifInfo);
 
-          if (!tgProfilesMap.get(senderH) || !tgAvatarsMap.get(senderH)) {
-            tgLookupProfile(senderH).then(prof => {
-              if (!prof || !activeNotif || activeNotif.senderHandle !== senderH || activeNotif.id !== msg.id) return;
+          if (senderNorm && (!tgProfilesMap.get(senderNorm) || !tgAvatarsMap.get(senderNorm))) {
+            tgLookupProfile(senderNorm).then(prof => {
+              if (!prof || !activeNotif || activeNotif.senderHandle !== senderRaw || activeNotif.id !== msg.id) return;
               const nextName = prof.display_name ? String(prof.display_name).trim() : senderName;
               activeNotif.senderName = nextName;
               senderEl.textContent = nextName;
               if (handleEl) {
-                const showHandle = nextName !== ('@' + senderH) && nextName !== senderH;
-                handleEl.textContent = showHandle ? ('@' + senderH) : '';
+                const showHandle = nextName !== ('@' + senderRaw) && nextName !== senderRaw;
+                handleEl.textContent = showHandle ? ('@' + senderRaw) : '';
               }
               if (avatarEl && prof.avatar_url) {
-                renderTgAvatarElement(avatarEl, prof.avatar_url, nextName.charAt(0) || 'ر', { name: nextName, handle: senderH });
+                renderTgAvatarElement(avatarEl, prof.avatar_url, nextName.charAt(0) || 'ر', { name: nextName, handle: senderNorm });
               }
             }).catch(() => {});
           }
         }
+
+        async function fetchLatestChatMessages(limitCount) {
+          const lim = Number(limitCount) || 1;
+          try {
+            if (sbClient) {
+              const { data, error } = await sbClient
+                .from('chat_messages')
+                .select(TG_MSG_COLS_BASE)
+                .order('created_at', { ascending: false })
+                .limit(lim);
+              if (error) {
+                console.log('[ChatNotify] fetchLatest sbClient error:', error.message || error);
+                return { ok: false, rows: [] };
+              }
+              return { ok: true, rows: Array.isArray(data) ? data : [] };
+            }
+            const qs = new URLSearchParams();
+            qs.set('select', TG_MSG_COLS_BASE_REST);
+            qs.set('order', 'created_at.desc');
+            qs.set('limit', String(lim));
+            const res = await fetch(SUPABASE_URL + '/rest/v1/chat_messages?' + qs.toString(), {
+              headers: getTgRestHeaders()
+            });
+            if (!res.ok) {
+              console.log('[ChatNotify] fetchLatest REST error: HTTP', res.status);
+              return { ok: false, rows: [] };
+            }
+            const data = await res.json();
+            return { ok: true, rows: Array.isArray(data) ? data : [] };
+          } catch (err) {
+            console.log('[ChatNotify] fetchLatest exception:', err && err.message ? err.message : err);
+            return { ok: false, rows: [] };
+          }
+        }
+
+        async function seedLatestExistingMessages() {
+          const res = await fetchLatestChatMessages(10);
+          if (!res.ok) return false;
+          for (const row of res.rows) {
+            if (row && row.id !== null && row.id !== undefined) rememberSeenId(row.id);
+          }
+          seededOnce = true;
+          console.log('[ChatNotify] seeded existing message IDs:', res.rows.length, res.rows[0] ? res.rows[0].id : '(table empty)');
+          return true;
+        }
+
+        async function pollLatestMessageTick() {
+          if (document.hidden || pollInFlight) return;
+          pollInFlight = true;
+          try {
+            if (!seededOnce) {
+              await seedLatestExistingMessages();
+              return;
+            }
+            const res = await fetchLatestChatMessages(1);
+            if (!res.ok || !res.rows.length) return;
+            const latest = res.rows[0];
+            processIncomingChatMessage(latest, 'poll');
+          } finally {
+            pollInFlight = false;
+          }
+        }
+
+        function startPollingFallback() {
+          if (pollTimer) clearInterval(pollTimer);
+          pollTimer = setInterval(pollLatestMessageTick, POLL_INTERVAL_MS);
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && seededOnce) {
+              pollLatestMessageTick();
+            }
+          });
+        }
+
+        // تهيئة أولية: تخزين آخر معرّف رسالة موجودة، الاشتراك الفوري، وتشغيل الفحص الاحتياطي كل 3 ثوانٍ
+        seedLatestExistingMessages().finally(() => {
+          startPollingFallback();
+        });
 
         if (sbClient && typeof sbClient.channel === 'function') {
           try {
@@ -15060,10 +15229,18 @@
                 event: 'INSERT',
                 schema: 'public',
                 table: 'chat_messages'
-              }, handleRealtimeChatInsert)
-              .subscribe();
+              }, (ev) => {
+                processIncomingChatMessage(ev && ev.new ? ev.new : null, 'realtime');
+              })
+              .subscribe((status, err) => {
+                console.log('[ChatNotify] realtime status:', status, err || '');
+              });
             window.__tcGlobalChatNotifyChannel = ch;
-          } catch (_) {}
+          } catch (err) {
+            console.log('[ChatNotify] realtime subscribe exception:', err && err.message ? err.message : err);
+          }
+        } else {
+          console.log('[ChatNotify] sbClient unavailable; using 3s polling fallback only');
         }
       })();
     })();
