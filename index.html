@@ -3042,6 +3042,58 @@
       box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.28);
       flex-shrink: 0;
     }
+    .tc-tg-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tc-tg-status-badge.is-active {
+      color: #047857;
+    }
+    .tc-tg-status-badge.is-inactive {
+      color: #b91c1c;
+    }
+    html.dark .tc-tg-status-badge.is-active {
+      color: #6ee7b7;
+    }
+    html.dark .tc-tg-status-badge.is-inactive {
+      color: #fca5a5;
+    }
+    .tc-tg-status-badge.is-on-header.is-active {
+      color: #a7f3d0;
+    }
+    .tc-tg-status-badge.is-on-header.is-inactive {
+      color: #fecaca;
+    }
+    .tc-tg-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+    .tc-tg-status-dot.is-active {
+      background: #10b981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.24);
+    }
+    .tc-tg-status-dot.is-inactive {
+      background: #ef4444;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.24);
+    }
+    html.dark .tc-tg-status-dot.is-active,
+    .tc-tg-status-badge.is-on-header .tc-tg-status-dot.is-active {
+      background: #34d399;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.3);
+    }
+    html.dark .tc-tg-status-dot.is-inactive,
+    .tc-tg-status-badge.is-on-header .tc-tg-status-dot.is-inactive {
+      background: #f87171;
+      box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.3);
+    }
     .tc-tg-presence-popover {
       position: absolute;
       left: 0;
@@ -6628,12 +6680,12 @@
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <div class="relative">
-            <button id="tgOnlinePresenceBtn" type="button" class="tc-tg-presence-pill" aria-expanded="false" title="المتصلون الآن">
+            <button id="tgOnlinePresenceBtn" type="button" class="tc-tg-presence-pill" aria-expanded="false" title="النشطون الآن">
               <span class="tc-tg-presence-dot" aria-hidden="true"></span>
-              <span id="tgOnlineCountLabel">متصل الآن: 1</span>
+              <span id="tgOnlineCountLabel">نشط الآن: 1</span>
             </button>
             <div id="tgOnlinePresencePopover" class="hidden tc-tg-presence-popover">
-              <div class="text-[11px] font-black mb-1.5 opacity-85">المتواجدون حالياً في الدردشة</div>
+              <div class="text-[11px] font-black mb-1.5 opacity-85">النشطون حالياً في الدردشة</div>
               <div id="tgOnlinePresenceList" class="space-y-1 text-xs font-bold"></div>
             </div>
           </div>
@@ -6700,7 +6752,13 @@
                 <span id="tgOwnerNameLabel" class="text-xs sm:text-sm font-black text-slate-900 truncate">حيدر وليد مجيد</span>
                 <span class="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-black shrink-0">مالك الموقع</span>
               </div>
-              <div id="tgOwnerHandleLabel" class="text-xs font-extrabold text-emerald-700 truncate" dir="ltr">@hdr009</div>
+              <div class="flex items-center gap-x-2 gap-y-0.5 flex-wrap mt-0.5">
+                <div id="tgOwnerHandleLabel" class="text-xs font-extrabold text-emerald-700 truncate" dir="ltr">@hdr009</div>
+                <span id="tgOwnerPresenceStatus" class="tc-tg-status-badge is-inactive">
+                  <span class="tc-tg-status-dot is-inactive" aria-hidden="true"></span>
+                  <span>غير نشط</span>
+                </span>
+              </div>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -6733,7 +6791,13 @@
             <div id="tgPeerAvatar" class="w-8 h-8 rounded-full bg-white/25 text-white flex items-center justify-center font-black text-xs overflow-hidden shrink-0">؟</div>
             <div class="min-w-0 flex-1">
               <div id="tgPeerNameLabel" class="text-xs sm:text-sm font-black text-white truncate leading-tight">—</div>
-              <div id="tgPeerHandleLabel" class="text-[10px] font-bold text-white/85 truncate" dir="ltr">@—</div>
+              <div class="flex items-center gap-x-2 gap-y-0.5 flex-wrap leading-tight mt-0.5">
+                <div id="tgPeerHandleLabel" class="text-[10px] font-bold text-white/85 truncate" dir="ltr">@—</div>
+                <span id="tgPeerPresenceStatus" class="tc-tg-status-badge is-inactive is-on-header">
+                  <span class="tc-tg-status-dot is-inactive" aria-hidden="true"></span>
+                  <span>غير نشط</span>
+                </span>
+              </div>
               <div id="tgPeerTypingIndicator" class="hidden text-[10px] font-extrabold text-emerald-200 flex items-center gap-0.5 leading-tight mt-0.5">
                 <span id="tgPeerTypingText">جارٍ الكتابة</span>
                 <span class="tc-tg-typing-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
@@ -6741,7 +6805,7 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-            <span id="tgRoomOnlineBadge" class="tc-tg-presence-pill cursor-default" title="عدد المتصلين الآن">
+            <span id="tgRoomOnlineBadge" class="tc-tg-presence-pill cursor-default" title="عدد النشطين الآن">
               <span class="tc-tg-presence-dot" aria-hidden="true"></span>
               <span id="tgRoomOnlineCount">1</span>
             </span>
@@ -13243,6 +13307,8 @@
       const onlinePresencePopover = document.getElementById('tgOnlinePresencePopover');
       const onlinePresenceList = document.getElementById('tgOnlinePresenceList');
       const roomOnlineCount = document.getElementById('tgRoomOnlineCount');
+      const ownerPresenceStatus = document.getElementById('tgOwnerPresenceStatus');
+      const peerPresenceStatus = document.getElementById('tgPeerPresenceStatus');
       const peerTypingText = document.getElementById('tgPeerTypingText');
       const pinnedBar = document.getElementById('tgPinnedBar');
       const pinnedJumpBtn = document.getElementById('tgPinnedJumpBtn');
@@ -13625,10 +13691,11 @@
           return '<button type="button" data-tg-open-peer="' + safePeerH + '" data-tg-open-name="' + safePeerN + '" class="tc-tg-conv-item w-full text-right rounded-2xl p-3 flex items-center gap-3 cursor-pointer">' +
             '<div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-sm overflow-hidden shrink-0' + (hasPeerAv ? ' cursor-pointer hover:ring-2 hover:ring-indigo-400 transition' : '') + '"' + avPreviewAttrs + '>' + tgAvatarInnerHtml(peerAv, conv.peerName || conv.peerHandle) + '</div>' +
             '<div class="min-w-0 flex-1">' +
-              '<div class="flex items-center justify-between gap-2">' +
-                '<div class="flex items-center gap-1.5 min-w-0">' +
-                  '<span class="text-xs sm:text-sm font-black truncate">' + safePeerN + '</span>' +
+              '<div class="flex items-center justify-between gap-2 min-w-0">' +
+                '<div class="flex items-center gap-x-1.5 gap-y-0.5 flex-wrap min-w-0 flex-1">' +
+                  '<span class="text-xs sm:text-sm font-black truncate max-w-full">' + safePeerN + '</span>' +
                   '<span class="tc-tg-muted text-[10px] font-bold text-slate-500 truncate" dir="ltr">@' + safePeerH + '</span>' +
+                  buildTgPresenceBadgeHtml(conv.peerHandle, isTgHandleActive(conv.peerHandle)) +
                 '</div>' +
                 '<span class="tc-tg-muted text-[10px] font-bold text-slate-500 shrink-0">' + timeStr + '</span>' +
               '</div>' +
@@ -15031,14 +15098,35 @@
         });
       }
 
-      // الحضور المباشر (متصل الآن) عبر Supabase Realtime Presence
+      // الحضور المباشر (نشط الآن / غير نشط) عبر Supabase Realtime Presence
+      function isTgHandleActive(handle) {
+        const h = normalizeTgHandle(handle);
+        if (!h) return false;
+        return tgOnlineUsers.some(u => normalizeTgHandle(u.handle) === h);
+      }
+      function buildTgPresenceBadgeHtml(handle, isActive) {
+        const safeH = escapeReportHtml(normalizeTgHandle(handle));
+        const stateCls = isActive ? 'is-active' : 'is-inactive';
+        const label = isActive ? 'نشط الآن' : 'غير نشط';
+        return '<span data-tg-status-handle="' + safeH + '" class="tc-tg-status-badge ' + stateCls + '">' +
+          '<span class="tc-tg-status-dot ' + stateCls + '" aria-hidden="true"></span>' +
+          '<span>' + label + '</span>' +
+        '</span>';
+      }
+      function applyTgStatusBadge(el, isActive, onHeader) {
+        if (!el) return;
+        const stateCls = isActive ? 'is-active' : 'is-inactive';
+        el.className = 'tc-tg-status-badge ' + stateCls + (onHeader ? ' is-on-header' : '');
+        const label = isActive ? 'نشط الآن' : 'غير نشط';
+        el.innerHTML = '<span class="tc-tg-status-dot ' + stateCls + '" aria-hidden="true"></span><span>' + label + '</span>';
+      }
       function renderOnlinePresenceUI() {
         const count = Math.max(1, tgOnlineUsers.length || 0);
-        if (onlineCountLabel) onlineCountLabel.textContent = 'متصل الآن: ' + count;
+        if (onlineCountLabel) onlineCountLabel.textContent = 'نشط الآن: ' + count;
         if (roomOnlineCount) roomOnlineCount.textContent = String(count);
         if (onlinePresenceList) {
           if (!tgOnlineUsers.length) {
-            onlinePresenceList.innerHTML = '<div class="opacity-75 text-[11px]">أنت متصل حالياً</div>';
+            onlinePresenceList.innerHTML = '<div class="opacity-75 text-[11px]">أنت نشط حالياً</div>';
           } else {
             onlinePresenceList.innerHTML = tgOnlineUsers.map(u =>
               '<div class="flex items-center gap-2 py-0.5">' +
@@ -15047,6 +15135,16 @@
               '</div>'
             ).join('');
           }
+        }
+        applyTgStatusBadge(ownerPresenceStatus, isTgHandleActive((tgOwnerProfile && tgOwnerProfile.handle) || TG_DEFAULT_OWNER.handle), false);
+        if (tgActiveRoom && tgActiveRoom.peerHandle) {
+          applyTgStatusBadge(peerPresenceStatus, isTgHandleActive(tgActiveRoom.peerHandle), true);
+        }
+        if (convListEl) {
+          convListEl.querySelectorAll('[data-tg-status-handle]').forEach(badge => {
+            const h = badge.getAttribute('data-tg-status-handle');
+            applyTgStatusBadge(badge, isTgHandleActive(h), false);
+          });
         }
       }
       if (onlinePresenceBtn && onlinePresencePopover) {
@@ -15468,6 +15566,7 @@
         renderTgAvatarElement(peerAvatarEl, initialAv, resolvedName, { name: resolvedName, handle: cleanPeer });
         if (peerNameEl) peerNameEl.textContent = resolvedName;
         if (peerHandleEl) peerHandleEl.textContent = '@' + cleanPeer;
+        applyTgStatusBadge(peerPresenceStatus, isTgHandleActive(cleanPeer), true);
         setPeerTypingVisible(false);
 
         if (homeHeader) homeHeader.classList.add('hidden');
