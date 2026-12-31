@@ -2907,59 +2907,115 @@
       color: #cbd5e1;
     }
     #chatTopNotifyBanner .tc-chat-banner-close {
-      width: 28px;
       height: 28px;
+      padding: 0 10px;
       border-radius: 9px;
       flex-shrink: 0;
       border: 0;
       background: rgba(148, 163, 184, 0.16);
       color: #475569;
-      font-size: 18px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 11.5px;
       line-height: 1;
-      font-weight: 700;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       cursor: pointer;
       transition: background-color 0.16s ease, color 0.16s ease;
     }
     #chatTopNotifyBanner .tc-chat-banner-close:hover {
-      background: rgba(148, 163, 184, 0.3);
-      color: #0f172a;
+      background: rgba(244, 63, 94, 0.14);
+      color: #be123c;
     }
     html.dark #chatTopNotifyBanner .tc-chat-banner-close {
       background: rgba(148, 163, 184, 0.18);
       color: #cbd5e1;
     }
     html.dark #chatTopNotifyBanner .tc-chat-banner-close:hover {
-      background: rgba(148, 163, 184, 0.32);
+      background: rgba(244, 63, 94, 0.28);
+      color: #fecdd3;
+    }
+    #chatTopNotifyBanner .tc-chat-banner-reply-form {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    html.dark #chatTopNotifyBanner .tc-chat-banner-reply-form {
+      border-top-color: rgba(148, 163, 184, 0.2);
+    }
+    #chatTopNotifyBanner .tc-chat-banner-reply-input {
+      flex: 1;
+      min-width: 0;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      background: rgba(248, 250, 252, 0.96);
+      color: #0f172a;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    #chatTopNotifyBanner .tc-chat-banner-reply-input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+    }
+    html.dark #chatTopNotifyBanner .tc-chat-banner-reply-input {
+      background: rgba(30, 41, 59, 0.92);
+      border-color: rgba(129, 140, 248, 0.35);
+      color: #f8fafc;
+    }
+    html.dark #chatTopNotifyBanner .tc-chat-banner-reply-input::placeholder {
+      color: #94a3b8;
+    }
+    #chatTopNotifyBanner .tc-chat-banner-reply-send {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 0;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
       color: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.15s ease, opacity 0.15s ease;
     }
-    #chatTopNotifyBanner .tc-chat-banner-progress {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2.5px;
-      background: linear-gradient(90deg, #6366f1, #8b5cf6);
-      transform-origin: right center;
-      transform: scaleX(0);
+    #chatTopNotifyBanner .tc-chat-banner-reply-send:hover {
+      filter: brightness(1.06);
     }
-    #chatTopNotifyBanner.is-counting .tc-chat-banner-progress {
-      animation: tcChatBannerDrain 5s linear forwards;
+    #chatTopNotifyBanner .tc-chat-banner-reply-send:disabled {
+      opacity: 0.6;
+      cursor: default;
     }
-    @keyframes tcChatBannerDrain {
-      from { transform: scaleX(1); }
-      to { transform: scaleX(0); }
+    #chatTopNotifyBanner .tc-chat-banner-reply-status {
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #059669;
+      min-height: 0;
+    }
+    #chatTopNotifyBanner .tc-chat-banner-reply-status.is-error {
+      color: #e11d48;
+    }
+    html.dark #chatTopNotifyBanner .tc-chat-banner-reply-status {
+      color: #34d399;
+    }
+    html.dark #chatTopNotifyBanner .tc-chat-banner-reply-status.is-error {
+      color: #fda4af;
     }
     @media (prefers-reduced-motion: reduce) {
       #chatTopNotifyBanner {
         transition: opacity 0.15s ease;
         transform: translateX(-50%);
-      }
-      #chatTopNotifyBanner.is-counting .tc-chat-banner-progress {
-        animation: none;
-        transform: scaleX(1);
       }
     }
     #portalReportCard {
@@ -5134,9 +5190,9 @@
     </div>
   </div>
 
-  <!-- إشعار الرسائل العلوي التلقائي -->
+  <!-- إشعار الرسائل العلوي التلقائي (يبقى ظاهراً حتى الإغلاق مع رد سريع مباشر) -->
   <div id="chatTopNotifyBanner" dir="rtl" role="status" aria-live="polite" aria-atomic="true" aria-hidden="true">
-    <div class="tc-chat-banner-row">
+    <div id="chatTopNotifyHeaderRow" class="tc-chat-banner-row">
       <div id="chatTopNotifyAvatar" class="tc-chat-banner-avatar" aria-hidden="true">ر</div>
       <div class="tc-chat-banner-content">
         <div class="tc-chat-banner-top">
@@ -5145,9 +5201,13 @@
         </div>
         <div id="chatTopNotifyPreview" class="tc-chat-banner-preview"></div>
       </div>
-      <button id="chatTopNotifyCloseBtn" type="button" class="tc-chat-banner-close" aria-label="إغلاق الإشعار">×</button>
+      <button id="chatTopNotifyCloseBtn" type="button" class="tc-chat-banner-close" aria-label="إغلاق الإشعار">إغلاق</button>
     </div>
-    <div id="chatTopNotifyProgress" class="tc-chat-banner-progress" aria-hidden="true"></div>
+    <form id="chatTopNotifyReplyForm" class="tc-chat-banner-reply-form" autocomplete="off">
+      <input id="chatTopNotifyReplyInput" type="text" class="tc-chat-banner-reply-input" placeholder="اكتب ردك السريع هنا..." maxlength="500" aria-label="اكتب ردك السريع" />
+      <button id="chatTopNotifyReplySendBtn" type="submit" class="tc-chat-banner-reply-send">إرسال</button>
+    </form>
+    <div id="chatTopNotifyReplyStatus" class="tc-chat-banner-reply-status hidden" aria-live="polite"></div>
   </div>
 
   <!-- 1. لوحة القيادة الرئيسية (Hero + 5 بوابات + أخبار واقتباس وإحصائيات حقيقية) -->
@@ -7166,8 +7226,9 @@
       }
     }
 
-    function triggerSilentChatPush(title, body, url) {
+    function triggerSilentChatPush(title, body, url, meta) {
       try {
+        const m = meta && typeof meta === 'object' ? meta : {};
         fetch(`${SUPABASE_URL}/functions/v1/bright-responder`, {
           method: 'POST',
           headers: {
@@ -7175,9 +7236,14 @@
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
+            type: 'chat',
             title: String(title || 'رسالة جديدة — تحضيري').slice(0, 80),
             body: String(body || 'لديك رسالة جديدة').slice(0, 140),
-            url: url || '/'
+            url: url || (m.sender_handle ? '/?open_chat=' + encodeURIComponent(m.sender_handle) : '/'),
+            room_key: m.room_key || '',
+            sender_handle: m.sender_handle || '',
+            receiver_handle: m.receiver_handle || '',
+            message_id: m.message_id || null
           })
         }).catch(() => {});
       } catch (e) {}
@@ -13722,7 +13788,12 @@
               ? String(tgProfile.display_name).trim()
               : ('@' + (payload.sender_handle || 'طالب'));
             const pushBody = getTgReplySnippet(payload) || 'رسالة جديدة';
-            triggerSilentChatPush('رسالة جديدة من ' + senderLabel, pushBody, '/');
+            triggerSilentChatPush('رسالة جديدة من ' + senderLabel, pushBody, '/?open_chat=' + encodeURIComponent(payload.sender_handle || ''), {
+              room_key: payload.room_key || '',
+              sender_handle: payload.sender_handle || '',
+              receiver_handle: payload.receiver_handle || '',
+              message_id: insertedRow && insertedRow.id != null ? insertedRow.id : null
+            });
           } catch (_) {}
           removeTgFailedMessage(item.id);
           if (uploadStatus && tgActiveRoom && tgActiveRoom.roomKey === item.room_key) {
@@ -14851,30 +14922,31 @@
       }
       startBgUnreadCheck();
 
-      // إشعار تلقائي علوي فوري عند وصول رسالة جديدة عبر Supabase Realtime + فحص احتياطي كل 3 ثوانٍ (بدون إذن إضافي)
+      // إشعار تلقائي علوي فوري (يبقى حتى الإغلاق + رد مباشر) + إشعار الهاتف العلوي عبر Service Worker (بدون إذن إضافي)
       (function initChatTopNotifications() {
         const banner = document.getElementById('chatTopNotifyBanner');
+        const headerRow = document.getElementById('chatTopNotifyHeaderRow');
         const avatarEl = document.getElementById('chatTopNotifyAvatar');
         const senderEl = document.getElementById('chatTopNotifySender');
         const handleEl = document.getElementById('chatTopNotifyHandle');
         const previewEl = document.getElementById('chatTopNotifyPreview');
         const closeBannerBtn = document.getElementById('chatTopNotifyCloseBtn');
+        const replyForm = document.getElementById('chatTopNotifyReplyForm');
+        const replyInput = document.getElementById('chatTopNotifyReplyInput');
+        const replySendBtn = document.getElementById('chatTopNotifyReplySendBtn');
+        const replyStatus = document.getElementById('chatTopNotifyReplyStatus');
         if (!banner || !senderEl || !previewEl) {
           console.log('[ChatNotify] skipped init: banner DOM elements missing');
           return;
         }
 
         const seenIds = new Set();
-        const BANNER_TTL_MS = 5000;
         const POLL_INTERVAL_MS = 3000;
-        let hideTimer = null;
         let pollTimer = null;
         let pollInFlight = false;
         let seededOnce = false;
-        let activeNotif = null; // { id, roomKey, senderHandle, senderName }
-        let pointerStartY = null;
-        let dragDeltaY = 0;
-        let wasSwiped = false;
+        let activeNotif = null; // { id, roomKey, senderHandle, receiverHandle, senderName, preview }
+        let replyCloseTimer = null;
 
         function cleanHandleForCompare(raw) {
           if (raw === null || raw === undefined) return '';
@@ -14898,25 +14970,37 @@
           rememberSeenId(id);
         };
 
-        function hideChatTopBanner() {
-          if (hideTimer) {
-            clearTimeout(hideTimer);
-            hideTimer = null;
+        function setReplyStatus(text, isError) {
+          if (!replyStatus) return;
+          if (!text) {
+            replyStatus.textContent = '';
+            replyStatus.classList.add('hidden');
+            replyStatus.classList.remove('is-error');
+            return;
           }
-          banner.classList.remove('is-visible', 'is-counting', 'is-dragging');
-          banner.style.transform = '';
-          banner.setAttribute('aria-hidden', 'true');
-          activeNotif = null;
+          replyStatus.textContent = text;
+          replyStatus.classList.remove('hidden');
+          replyStatus.classList.toggle('is-error', Boolean(isError));
         }
 
-        function restartProgressBar() {
-          banner.classList.remove('is-counting');
-          void banner.offsetWidth;
-          banner.classList.add('is-counting');
+        function hideChatTopBanner() {
+          if (replyCloseTimer) {
+            clearTimeout(replyCloseTimer);
+            replyCloseTimer = null;
+          }
+          banner.classList.remove('is-visible');
+          banner.setAttribute('aria-hidden', 'true');
+          setReplyStatus('', false);
+          if (replyInput) replyInput.value = '';
+          activeNotif = null;
         }
 
         function showChatTopBanner(info) {
           if (!info) return;
+          if (replyCloseTimer) {
+            clearTimeout(replyCloseTimer);
+            replyCloseTimer = null;
+          }
           activeNotif = info;
           const displayLabel = info.senderName || (info.senderHandle ? ('@' + info.senderHandle) : 'رسالة جديدة');
           senderEl.textContent = displayLabel;
@@ -14936,14 +15020,68 @@
             const fallbackChar = (displayLabel || 'ر').trim().charAt(0) || 'ر';
             renderTgAvatarElement(avatarEl, avUrl, fallbackChar, { name: displayLabel, handle: normH || 'user' });
           }
-          banner.style.transform = '';
-          banner.classList.remove('is-dragging');
+          if (replyForm) {
+            const canReply = Boolean(normalizeTgHandle(info.senderHandle));
+            replyForm.classList.toggle('hidden', !canReply);
+          }
+          setReplyStatus('', false);
+          if (replySendBtn) replySendBtn.disabled = false;
           banner.classList.add('is-visible');
           banner.setAttribute('aria-hidden', 'false');
-          restartProgressBar();
+        }
 
-          if (hideTimer) clearTimeout(hideTimer);
-          hideTimer = setTimeout(hideChatTopBanner, BANNER_TTL_MS);
+        async function showSystemChatNotification(info) {
+          try {
+            if (!('serviceWorker' in navigator) || !('Notification' in window)) return;
+            if (Notification.permission !== 'granted') return;
+            let reg = await navigator.serviceWorker.getRegistration('/sw.js');
+            if (!reg) reg = await navigator.serviceWorker.getRegistration();
+            if (!reg || typeof reg.showNotification !== 'function') return;
+
+            const title = 'رسالة جديدة من ' + (info.senderName || (info.senderHandle ? '@' + info.senderHandle : 'طالب'));
+            const openUrl = info.senderHandle ? ('/?open_chat=' + encodeURIComponent(info.senderHandle)) : '/';
+            const options = {
+              body: info.preview || 'لديك رسالة جديدة',
+              icon: '/icon-192.png',
+              badge: '/icon-192.png',
+              silent: false,
+              requireInteraction: true,
+              tag: 'tahadri-chat-' + (info.roomKey || info.senderHandle || 'msg'),
+              renotify: true,
+              vibrate: [180, 80, 180],
+              actions: [
+                { action: 'reply', type: 'text', title: 'رد', placeholder: 'اكتب ردك هنا...' },
+                { action: 'dismiss', title: 'إغلاق' }
+              ],
+              data: {
+                type: 'chat',
+                url: openUrl,
+                room_key: info.roomKey || '',
+                sender_handle: info.senderHandle || '',
+                receiver_handle: info.receiverHandle || '',
+                message_id: info.id || null
+              }
+            };
+            try {
+              await reg.showNotification(title, options);
+            } catch (_) {
+              // fallback للمتصفحات التي لا تدعم الإدخال النصي داخل الإشعار (مثل Safari/iOS)
+              const fbOpts = Object.assign({}, options, {
+                actions: [
+                  { action: 'reply', title: 'رد' },
+                  { action: 'dismiss', title: 'إغلاق' }
+                ]
+              });
+              try {
+                await reg.showNotification(title, fbOpts);
+              } catch (__) {
+                delete fbOpts.actions;
+                await reg.showNotification(title, fbOpts);
+              }
+            }
+          } catch (err) {
+            console.log('[ChatNotify] system notification error:', err && err.message ? err.message : err);
+          }
         }
 
         if (closeBannerBtn) {
@@ -14953,50 +15091,126 @@
           });
         }
 
-        banner.addEventListener('click', (e) => {
-          if (e.target === closeBannerBtn || (closeBannerBtn && closeBannerBtn.contains(e.target))) return;
-          if (wasSwiped) {
-            wasSwiped = false;
-            return;
-          }
-          const target = activeNotif;
-          hideChatTopBanner();
-          openModal();
-          if (target && target.senderHandle) {
-            const normTarget = normalizeTgHandle(target.senderHandle);
-            if (normTarget) openRoom(normTarget, target.senderName || normTarget);
-          }
-        });
-
-        banner.addEventListener('pointerdown', (e) => {
-          if (closeBannerBtn && (e.target === closeBannerBtn || closeBannerBtn.contains(e.target))) return;
-          pointerStartY = e.clientY;
-          dragDeltaY = 0;
-          wasSwiped = false;
-          banner.classList.add('is-dragging');
-        });
-        banner.addEventListener('pointermove', (e) => {
-          if (pointerStartY === null) return;
-          const dy = e.clientY - pointerStartY;
-          if (dy < 0) {
-            dragDeltaY = dy;
-            banner.style.transform = `translateX(-50%) translateY(${dy}px)`;
-          }
-        });
-        function finishBannerDrag() {
-          if (pointerStartY === null) return;
-          banner.classList.remove('is-dragging');
-          if (dragDeltaY < -36) {
-            wasSwiped = true;
+        if (headerRow) {
+          headerRow.addEventListener('click', (e) => {
+            if (closeBannerBtn && (e.target === closeBannerBtn || closeBannerBtn.contains(e.target))) return;
+            const target = activeNotif;
             hideChatTopBanner();
-          } else {
-            banner.style.transform = '';
-          }
-          pointerStartY = null;
-          dragDeltaY = 0;
+            openModal();
+            if (target && target.senderHandle) {
+              const normTarget = normalizeTgHandle(target.senderHandle);
+              if (normTarget) openRoom(normTarget, target.senderName || normTarget);
+            }
+          });
         }
-        banner.addEventListener('pointerup', finishBannerDrag);
-        banner.addEventListener('pointercancel', finishBannerDrag);
+
+        if (replyForm && replyInput && replySendBtn) {
+          replyForm.addEventListener('click', (e) => e.stopPropagation());
+          replyForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const target = activeNotif;
+            const text = String(replyInput.value || '').trim();
+            if (!text) {
+              replyInput.focus();
+              return;
+            }
+            if (!target || !target.senderHandle) {
+              setReplyStatus('تعذر تحديد المستلم — افتح المحادثة للرد.', true);
+              return;
+            }
+            const peerNorm = normalizeTgHandle(target.senderHandle);
+            const myNorm = normalizeTgHandle((target.receiverHandle || (tgProfile && tgProfile.handle)));
+            if (!peerNorm || !myNorm) {
+              setReplyStatus('افتح «تواصل معنا» وأعد المحاولة لتحديد معرّفك.', true);
+              return;
+            }
+
+            replySendBtn.disabled = true;
+            setReplyStatus('جارٍ إرسال الرد...', false);
+            try {
+              const roomKey = target.roomKey || makeTgRoomKey(myNorm, peerNorm);
+              const payload = {
+                room_key: roomKey,
+                sender_handle: myNorm,
+                receiver_handle: peerNorm,
+                body: text,
+                file_url: null,
+                file_name: null,
+                file_type: null,
+                read_at: null,
+                deleted_for: [],
+                expires_at: null,
+                reactions: {},
+                reply_to_id: target.id || null,
+                reply_to_text: target.preview || null,
+                reply_to_sender: target.senderName || ('@' + peerNorm)
+              };
+              const inserted = await tgInsertMessage(payload);
+              if (inserted && inserted.id != null) rememberSeenId(inserted.id);
+
+              try {
+                const myLabel = (tgProfile && tgProfile.display_name) ? String(tgProfile.display_name).trim() : ('@' + myNorm);
+                triggerSilentChatPush('رسالة جديدة من ' + myLabel, text.slice(0, 120), '/?open_chat=' + encodeURIComponent(myNorm), {
+                  room_key: roomKey,
+                  sender_handle: myNorm,
+                  receiver_handle: peerNorm,
+                  message_id: inserted && inserted.id != null ? inserted.id : null
+                });
+              } catch (_) {}
+
+              replyInput.value = '';
+              setReplyStatus('تم إرسال ردك ✓', false);
+              if (tgActiveRoom && tgActiveRoom.roomKey === roomKey) {
+                refreshActiveRoom({ silent: true, forceScroll: true });
+              } else {
+                refreshConversations({ silent: true });
+              }
+              replyCloseTimer = setTimeout(hideChatTopBanner, 900);
+            } catch (err) {
+              setReplyStatus('تعذر الإرسال، حاول مجدداً.', true);
+              replySendBtn.disabled = false;
+            }
+          });
+        }
+
+        // استقبال أوامر النقر/الرد من إشعار الهاتف (Service Worker)
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.addEventListener('message', (event) => {
+            const d = event && event.data;
+            if (!d || typeof d !== 'object') return;
+            if (d.type === 'open-chat-room') {
+              hideChatTopBanner();
+              openModal();
+              const targetH = normalizeTgHandle(d.sender_handle);
+              if (targetH) openRoom(targetH, resolveSenderDisplayName(targetH));
+            } else if (d.type === 'chat-reply-sent') {
+              if (d.message && d.message.id != null) rememberSeenId(d.message.id);
+              hideChatTopBanner();
+              if (tgActiveRoom && d.room_key && tgActiveRoom.roomKey === d.room_key) {
+                refreshActiveRoom({ silent: true, forceScroll: true });
+              } else {
+                refreshConversations({ silent: true });
+              }
+            }
+          });
+        }
+
+        // فتح المحادثة مباشرة عند الدخول عبر رابط إشعار الهاتف /?open_chat=...
+        try {
+          const urlParams = new URLSearchParams(window.location.search);
+          const openChatHandle = normalizeTgHandle(urlParams.get('open_chat'));
+          if (openChatHandle) {
+            urlParams.delete('open_chat');
+            const qs = urlParams.toString();
+            const nextUrl = window.location.pathname + (qs ? '?' + qs : '') + (window.location.hash || '');
+            window.history.replaceState({}, '', nextUrl);
+            setTimeout(() => {
+              openModal();
+              openRoom(openChatHandle, resolveSenderDisplayName(openChatHandle));
+            }, 350);
+          }
+        } catch (_) {}
 
         function resolveSenderDisplayName(senderRaw) {
           const normH = normalizeTgHandle(senderRaw);
@@ -15106,7 +15320,8 @@
 
           const senderName = resolveSenderDisplayName(senderRaw);
           const preview = getTgReplySnippet(msg) || 'رسالة جديدة';
-          console.log('[ChatNotify] DETECTED & SHOWN', {
+          const effectiveReceiver = receiverRaw || myRaw || ownerRaw || '';
+          console.log('[ChatNotify] DETECTED & SHOWN (in-site + system)', {
             source,
             id: msg.id,
             sender_handle: msg.sender_handle,
@@ -15120,10 +15335,13 @@
             id: msg.id,
             roomKey: msgRoomKey,
             senderHandle: senderRaw,
+            receiverHandle: effectiveReceiver,
             senderName: senderName,
             preview: preview
           };
+
           showChatTopBanner(notifInfo);
+          showSystemChatNotification(notifInfo);
 
           if (senderNorm && (!tgProfilesMap.get(senderNorm) || !tgAvatarsMap.get(senderNorm))) {
             tgLookupProfile(senderNorm).then(prof => {
